@@ -9,3 +9,14 @@
 | v3.1 | 2026-11-26 | [proposal_v3.1.md](proposal_v3.1.md) | 마케팅 적기 분석 추가, 원가·수익성 데이터 범위 명확화, 팀 역할 2차 조정 |
 
 새 버전은 `proposal_vX.Y.md`로 추가하고 이 표에 한 줄을 더합니다. 이전 버전 파일은 지우지 않습니다.
+
+## 기획 초안
+
+기획안 작성에 참고한 초안입니다. 승인 문서가 아닙니다.
+
+| 버전 | 작성 | 파일 | 내용 |
+| --- | --- | --- | --- |
+| v0.2 | 김민지 | [planning_draft_v0.2.md](planning_draft_v0.2.md) | v0.1 기반 기획안 초안, 도입 시뮬레이션(이선진) 추가 |
+| v0.1 | 김한승 | [planning_draft_v0.1.md](planning_draft_v0.1.md) | 컨셉 프로토타입 기반 기획 초안 |
+
+PTS 개정 초안은 [`docs/planning/PTS_v0.3_draft.md`](../planning/PTS_v0.3_draft.md)에 있습니다. 승인 전까지 기준 문서는 [`PTS.md`](../planning/PTS.md)(v0.2)입니다.
