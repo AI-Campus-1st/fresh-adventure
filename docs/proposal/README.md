@@ -2,6 +2,7 @@
 
 | 버전 | 날짜 | 파일 | 주요 변경 |
 | --- | --- | --- | --- |
+| v4.1 | 2026-11-30 | [proposal_v4.1.md](proposal_v4.1.md) | **제안 (PTS v0.3 기반, 팀 검토 전)**: 문제 근거를 실무 경험 8년으로 정리, 문제점 외부 검증·사업 성과 측정을 범위 밖으로 이동, 검증을 기술 검증(V1–V8)+사용자 테스트(PV1)로 정리, 2-2 "마진·손익분기 계산 도구 부족" 항목 삭제 |
 | v4.0 | 2026-11-30 | [proposal_v4.0.md](proposal_v4.0.md) | **제안 (PTS v0.3 초안 기반, 팀 검토 전)**: 소싱 리서치 중심으로 전환(Intelligent Sourcing), AI 소싱·소싱 브리핑·상품 인텔리전스·후보 비교·소싱 리포트 화면 구성, 소싱 등급(S~D, N/A), 수익성 분석을 MD 입력 기반 도입 시뮬레이션으로 축소(KAMIS 참고값 포함) |
 | v3.4 | 2026-11-26 | [proposal_v3.4.md](proposal_v3.4.md) | 경영 분석 BA01~BA04 추가(원가 데이터 품질 5-10, 프로모션 수익성, 도매가 가격·구성 효과 분해·결정 사항 6, 과거 주간 마진), 11장 팀 역할 재정리 제안(TEAM_ROLES.md 기준, 승인 대기) |
 | v3.3 | 2026-11-26 | [proposal_v3.3.md](proposal_v3.3.md) | 일정·1차 발표(12/18) 범위 정리, 결과 테이블 명세·전달 일정 조정, 쇼핑인사이트 분야 코드 확인, 명절 효과 근거 추가, 테스트 증빙 보완, 결정 필요 사항 추가 |
@@ -19,4 +20,4 @@
 | v0.2 | 김민지 | [planning_draft_v0.2.md](planning_draft_v0.2.md) | v0.1 기반 기획안 초안, 도입 시뮬레이션(이선진) 추가 |
 | v0.1 | 김한승 | [planning_draft_v0.1.md](planning_draft_v0.1.md) | 컨셉 프로토타입 기반 기획 초안 |
 
-PTS 개정 초안은 [`docs/planning/PTS_v0.3_draft.md`](../planning/PTS_v0.3_draft.md)에 있습니다. 승인 전까지 기준 문서는 [`PTS.md`](../planning/PTS.md)(v0.2)입니다.
+PTS 개정안 v0.3은 [`docs/planning/PTS_v0.3.md`](../planning/PTS_v0.3.md)에 있습니다(승인 전). 승인 전까지 기준 문서는 [`PTS.md`](../planning/PTS.md)(v0.2)입니다.
