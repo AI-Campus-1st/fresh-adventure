@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Document | RULES.md |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | PROPOSED |
-| Last Updated | 2026-11-27 |
+| Last Updated | 2026-12-01 |
 | Approved by | Pending |
 | Approval Date | Pending |
 | Document Owner | 김한승 |
@@ -18,6 +18,8 @@
 
 - 승인된 PTS와 프로젝트 문서를 기준으로 작업한다.
 - 데이터 분석은 검증 가능한 근거와 재현성을 확보한다.
+- 소싱 등급은 검토 우선순위이며 판매 예측이 아니다. 도입 시뮬레이션은 MD 입력 가정에 따른 계산이며 예측·추천이 아니다.
+- 사업 성과(시간 단축, 매출 증가, 재고 감소)를 주장하지 않는다.
 - 승인 없이 제품 범위, 분석 방법, 기술 명세를 변경하지 않는다.
 - 실제 `.env`, API 키, 계정정보 및 비밀정보를 AI, Git, 로그, 공개 결과물에 노출하지 않는다.
 - AI 개발 도구는 Claude Code를 사용한다. CLAUDE.md를 AI 실행 지침의 정본으로, AGENTS.md는 최소 호환 지침으로 유지한다.
@@ -88,7 +90,9 @@ If a material conflict cannot be resolved, stop the affected work, identify the 
 
 Follow the approved PTS as the strategic baseline.
 
-Follow PTS Section 8 for the definition and interpretation constraints of Golden Time.
+Follow PTS Section 8 for the definition, governance, and interpretation constraints of the Sourcing Grade.
+
+Follow PTS Sections 2.4 and 16 for the validation scope: technical validation (V1–V8) and user testing (PV1). Do not claim or imply business outcomes such as time savings, revenue growth, or inventory reduction.
 
 Do not prematurely establish product features, analytical formulas, or technical decisions.
 
@@ -153,6 +157,10 @@ Distinguish observations, estimates, assumptions, hypotheses, and recommendation
 Do not automatically interpret consumer interest indicators as actual demand, purchases, revenue, conversion, or market share.
 
 Do not automatically interpret market prices as individual seller costs or margins.
+
+Do not present Sourcing Grades as sales predictions, profitability estimates, or purchase recommendations. Issue N/A when evidence is insufficient; do not impute missing inputs silently.
+
+Present Introduction Simulation outputs as calculations under user-entered assumptions, not as forecasts or recommendations. Do not use them as inputs to Sourcing Grades.
 
 Do not claim causation, statistical significance, model accuracy, or business outcomes without supporting evidence.
 
@@ -258,6 +266,8 @@ Never fabricate file contents, data sources, citations, API capabilities, analyt
 Do not conceal failures or unresolved limitations.
 
 Product-facing AI responses must rely on permitted data and appropriately validated evidence.
+
+Product-facing AI must not invent, independently calculate, or modify authoritative numbers, Sourcing Grades, or simulation inputs. It retrieves, interprets, and integrates verified results with source attribution (PTS §7.4).
 
 Communicate uncertainty when sufficient evidence is unavailable.
 
@@ -435,3 +445,4 @@ Maintain concise, actionable instructions and avoid unnecessary synchronization 
 | 0.4 | 2026-11-27 | PROPOSED | Established CLAUDE.md as the primary agent protocol, retained minimal AGENTS.md compatibility instructions, and introduced proportionate security verification. |
 | 0.5 | 2026-11-27 | PROPOSED | Designated Claude Code as the sole AI coding tool (D-001), clarified that AGENTS.md does not authorize other tools, and qualified the security guide reference. |
 | 0.6 | 2026-11-27 | PROPOSED | Moved to the repository root, corrected the TEAM_ROLES section reference (Section 6), and aligned shared context update responsibilities with TEAM_ROLES v0.6. |
+| 0.7 | 2026-12-01 | PROPOSED | Aligned with PTS v1.0: replaced the Golden Time reference with the Sourcing Grade (PTS §8), added the validation scope (PTS §2.4, §16), Sourcing Grade and Introduction Simulation interpretation rules, and the product-facing AI boundary (PTS §7.4). |
