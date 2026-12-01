@@ -11,8 +11,8 @@ AI-Campus-1st 캡스톤 프로젝트 fresh-adventure의 메인 레포입니다.
 | 컨셉 | AI-powered Product Sourcing & Workflow Automation |
 | 핵심 가치 | Intelligent Sourcing (근거 기반 소싱 후보 우선순위화) |
 
-> **기획 방향 상태:** 아래 내용은 기획안 [v4.1](docs/proposal/proposal_v4.1.md)(제안, 팀 검토 전)과 [PTS v0.3](docs/planning/PTS_v0.3.md)(승인 전)을 기준으로 합니다.
-> 승인된 기준 문서는 여전히 [PTS v0.2](docs/planning/PTS.md)(Golden Time Discovery, 2026-11-26 승인)이며, PTS v0.3이 승인되면 기준이 바뀝니다.
+> **기획 방향 상태:** 제품 전략 기준은 [PTS v1.0](docs/planning/PTS.md)(Intelligent Sourcing, 2026-12-01 승인)입니다.
+> 기획안은 [v4.1](docs/proposal/proposal_v4.1.md)(제안, 팀 검토 전)을 따릅니다. 이전 기준 PTS v0.2(Golden Time Discovery)는 대체되었습니다.
 
 ## 프로젝트 개요
 
@@ -30,7 +30,7 @@ MD가 자연어로 소싱 조건을 요청하면, 공개 시장 데이터와 문
 | 하지 않는 것 | 실제 판매량·매출 예측, 최적 매입 수량, 공급사 협상, 발주 실행, 최종 도입 결정 |
 
 - 기획안: [docs/proposal/](docs/proposal/) (최신 v4.1 제안, 버전 목록은 폴더 README 참고)
-- 승인된 PTS 기준: [docs/planning/PTS.md](docs/planning/PTS.md) (v0.2, 2026-11-26 승인)
+- 승인된 PTS 기준: [docs/planning/PTS.md](docs/planning/PTS.md) (v1.0, 2026-12-01 승인)
 - 프로젝트 규칙: [RULES.md](RULES.md) (승인 대기)
 - 컨셉 프로토타입(합성 데이터): [fresh-adventure-fe/prototype](https://github.com/AI-Campus-1st/fresh-adventure-fe/tree/main/prototype) (PR 병합 후 경로 유효)
 
@@ -87,7 +87,7 @@ Private 레포는 팀원만 접근할 수 있습니다.
 ## 현재 상태
 
 - Phase 01(PTS 정의) 완료: PTS v0.2 승인 (2026-11-26)
-- 제품 방향 전환 검토 중: PTS v0.3(Intelligent Sourcing) 작성, 기획안 v4.1 제안 (팀 검토 전)
+- 제품 방향 전환: PTS v1.0(Intelligent Sourcing) 승인 (2026-12-01), v0.2 대체. 기획안 v4.1 제안 (팀 검토 전)
 - 컨셉 프로토타입(합성 데이터, 시뮬레이션 AI) 작성: `fresh-adventure-fe/prototype/`
 - 4개 레포 초기 구조 구성 완료.
 - 애플리케이션 기능, 데이터 파이프라인, 분석 결과는 아직 구현되지 않았습니다.
