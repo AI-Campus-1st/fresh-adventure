@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Document | DECISION_LOG.md |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | PROPOSED |
-| Last Updated | 2026-11-27 |
+| Last Updated | 2026-12-01 |
 | Approved by | Pending |
 | Approval Date | Pending |
 | Document Owner | 김한승 |
@@ -29,6 +29,7 @@ This log records significant project decisions, their rationale, impact, and app
 | --- | --- | --- | --- | --- |
 | D-001 | AI Coding Tools and Agent Context Architecture | 2026-11-27 | PROPOSED | [RULES.md](../RULES.md) §8, TEAM_ROLES.md v0.6 §6, §14 |
 | D-002 | Repository and Documentation Architecture | 2026-11-27 | PROPOSED | [RULES.md](../RULES.md) §7, §9, §11, TEAM_ROLES.md v0.6 §5.2, §6 |
+| D-003 | Product Strategy Revision — PTS v1.0 (Intelligent Sourcing) | 2026-12-01 | APPROVED | [PTS.md](planning/PTS.md) v1.0, [proposal v4.1](proposal/proposal_v4.1.md) |
 
 ## 3. Decisions
 
@@ -137,6 +138,51 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 - [ ] Decide the name and location of the security guide (`docs/SECURITY.md` is shown by GitHub as the repository security policy).
 - [ ] Review `fresh-adventure-be/app/` and `fresh-adventure-fe/src/` structures when TECHSTACK is approved.
 
+### D-003 — Product Strategy Revision — PTS v1.0 (Intelligent Sourcing)
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-01 |
+| Status | APPROVED |
+| Proposed by | 김한승 |
+| Approved by | Project lead |
+| Approval Date | 2026-12-01 |
+
+#### Decision
+
+- PTS v1.0 (content of the v0.3 draft) replaces PTS v0.2 as the approved product strategy baseline in `docs/planning/PTS.md`. PTS v0.2 (Golden Time Discovery) is `SUPERSEDED` and retained in Git history.
+- Domain: Commerce Intelligence. Concept: AI-powered Product Sourcing & Workflow Automation. Core value: Intelligent Sourcing.
+- Product Intelligence (including assumption-based Introduction Simulation) and the AI Sourcing Assistant form one integrated product. Human users retain final decision authority.
+- The problem definition is based on the document owner's eight years of practitioner experience. External validation of pain points and measurement of business outcomes (time savings, revenue growth, inventory reduction) are out of scope.
+- Validation follows the official project guide: technical validation V1–V8 and user testing PV1. V9 and S1 are optional.
+- PTS decisions D1–D12 are approved.
+
+#### Rationale
+
+- The MD's core decision is what to source and whether the evidence is sufficient; the Golden Time direction made this secondary.
+- AI-assisted sourcing research gives the AI layer a core, verifiable role.
+- Comparable decision-support services do not guarantee business outcomes; the project focuses on a reliable and useful service within the schedule.
+
+#### Alternatives Considered
+
+| Alternative | Outcome |
+| --- | --- |
+| Keep PTS v0.2 (Golden Time Discovery) | Not adopted — timing-centered value leaves the MD's sourcing decision secondary. |
+| Keep business-outcome validation (interviews B1–B3, time comparison S2) | Not adopted — outside project scope; replaced by technical validation and user testing. |
+
+#### Impact
+
+- Proposal v4.1 is the planning document aligned with this baseline.
+- TEAM_ROLES v0.6 assignments based on Golden Time (e.g., H03, MA03, MA04, BI03) need review in the next TEAM_ROLES revision.
+- RULES.md §8 references PTS Section 8 for Golden Time; Section 8 now defines the Sourcing Grade.
+- MARKET_RESEARCH and PERSONA drafts that cite PTS v0.2 as the baseline should be updated by their owners.
+
+#### Follow-up
+
+- [ ] Revise TEAM_ROLES for the new product structure.
+- [ ] Update the RULES.md Golden Time reference.
+- [ ] Start DATA_FEASIBILITY (category, evaluation unit, source terms).
+
 ---
 
 ## Revision History
@@ -145,3 +191,4 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 | --- | --- | --- | --- |
 | 0.1 | 2026-11-27 | PROPOSED | Initial decision log with D-001 (AI coding tools and agent context architecture). |
 | 0.2 | 2026-11-27 | PROPOSED | Moved to `docs/`, added the TEAM_ROLES §6 impact to D-001, and added D-002 (repository and documentation architecture). |
+| 0.3 | 2026-12-01 | PROPOSED | Added D-003 (PTS v1.0 approved; supersedes PTS v0.2). |

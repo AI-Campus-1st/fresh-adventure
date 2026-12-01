@@ -20,4 +20,4 @@
 | v0.2 | 김민지 | [planning_draft_v0.2.md](planning_draft_v0.2.md) | v0.1 기반 기획안 초안, 도입 시뮬레이션(이선진) 추가 |
 | v0.1 | 김한승 | [planning_draft_v0.1.md](planning_draft_v0.1.md) | 컨셉 프로토타입 기반 기획 초안 |
 
-PTS 개정안 v0.3은 [`docs/planning/PTS_v0.3.md`](../planning/PTS_v0.3.md)에 있습니다(승인 전). 승인 전까지 기준 문서는 [`PTS.md`](../planning/PTS.md)(v0.2)입니다.
+제품 전략 기준은 [`PTS.md`](../planning/PTS.md)(v1.0, 2026-12-01 승인)입니다. 승인 검토에 쓴 초안은 [`PTS_v0.3.md`](../planning/PTS_v0.3.md)에 기록으로 남겨 둡니다.
