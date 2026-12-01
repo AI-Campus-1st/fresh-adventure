@@ -3,12 +3,12 @@
 | Item | Value |
 | --- | --- |
 | Status | DRAFT |
-| Version | 0.1 |
+| Version | 0.2 |
 | Date | 2026-11-30 |
 | Owner | 지혜인 |
 | Approved by | — |
 | Approval date | — |
-| Source | [Proposal v4.0](../proposal/proposal_v4.0.md), [PTS](PTS.md) |
+| Source | [PTS v1.0](PTS.md) (승인 기준, 2026-12-01), [Proposal v4.0](../proposal/proposal_v4.0.md) (작성 당시 참조) |
 | Scope | 유사·경쟁 서비스 조사와 기획안 11-1 차별성 검증. 시장 규모·성장은 MARKET_RESEARCH 범위 |
 
 > 서비스별 사용 기록과 실사용 테스트 원자료는 [COMPETITOR_ANALYSIS_EVIDENCE.md](COMPETITOR_ANALYSIS_EVIDENCE.md)에 있습니다.
@@ -230,4 +230,5 @@
 
 | Version | Date | Status | Changes |
 | --- | --- | --- | --- |
+| 0.2 | 2026-12-01 | DRAFT | 기준 문서를 PTS v1.0(승인)으로 갱신 |
 | 0.1 | 2026-11-30 | DRAFT | 최초 작성. 국내·해외 유사 서비스 조사, Accio 2회 실행 테스트, 기획안 11-1 차별성 판정 |

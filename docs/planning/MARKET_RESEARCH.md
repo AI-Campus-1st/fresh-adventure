@@ -3,15 +3,15 @@
 | Item | Value |
 | --- | --- |
 | Status | DRAFT (뼈대) |
-| Version | 0.8 |
+| Version | 0.9 |
 | Date | 2026-11-30 |
 | Owner | 지혜인 |
 | Approved by | — |
 | Approval date | — |
-| Source | [Proposal v4.0](../proposal/proposal_v4.0.md) (제안, 팀 검토 전), [PTS v0.2](PTS.md) (승인 기준) |
+| Source | [PTS v1.0](PTS.md) (승인 기준, 2026-12-01), [Proposal v4.0](../proposal/proposal_v4.0.md) (작성 당시 참조) |
 | Scope | 타깃 사용자의 존재와 시장 규모. 경쟁 서비스는 [COMPETITOR_ANALYSIS](COMPETITOR_ANALYSIS.md), 가격·원가는 BUSINESS_ANALYTICS 범위 |
 
-> 기획안 v4.0(가공식품 포함 소싱 리서치) 방향을 기준으로 씁니다. 승인된 PTS v0.2는 이전 방향(신선식품 마케팅 타이밍)이므로, 방향이 확정되면 이 문서도 다시 맞춥니다.
+> 승인된 [PTS v1.0](PTS.md)(소싱 리서치 방향)을 기준으로 합니다. 주 타깃 정의는 PTS 6.1(중소형 온라인 커머스의 신규 상품 소싱 MD, 직매입 우선)을 따르며, 이 문서는 그 정의를 바꾸지 않고 시장 근거만 정리합니다.
 
 ---
 
@@ -181,6 +181,7 @@
 | Version | Date | Status | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-11-30 | DRAFT | 뼈대 작성. 조사 질문 MR1~MR6, 재검증 대상 수치 R1~R5 |
+| 0.9 | 2026-12-01 | DRAFT | 기준 문서를 PTS v1.0(승인)으로 갱신 |
 | 0.8 | 2026-11-30 | DRAFT | 현직자 인터뷰 영상 섹션 삭제 |
 | 0.7 | 2026-11-30 | DRAFT | MR1에 현직자 인터뷰 영상 2편(2차 자료) 추가 |
 | 0.6 | 2026-11-30 | DRAFT | MR1 식품몰 수를 추정 불가로 정리(통신판매업 신고 데이터 검토) |
