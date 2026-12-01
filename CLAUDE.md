@@ -15,7 +15,7 @@ Read the documents relevant to the task. Do not load everything by default.
 | Document | Purpose |
 | --- | --- |
 | [RULES.md](RULES.md) | Project-wide governance and quality standards |
-| [docs/planning/PTS.md](docs/planning/PTS.md) | Product strategy, target users, Golden Time definition |
+| [docs/planning/PTS.md](docs/planning/PTS.md) | Product strategy, target users, Sourcing Grade definition, validation scope |
 | [docs/planning/TEAM_ROLES.md](docs/planning/TEAM_ROLES.md) | Responsibilities and document ownership |
 | [docs/DECISION_LOG.md](docs/DECISION_LOG.md) | Significant decisions (D-001, D-002, ...) |
 | [docs/conventions.md](docs/conventions.md) | Branch, commit, PR, secret, and data-file rules |
@@ -28,7 +28,7 @@ Read the documents relevant to the task. Do not load everything by default.
 4. Do not install dependencies or initialize frameworks until the technology stack (TECHSTACK) is approved.
 5. Do not change the approval status (`DRAFT`, `PROPOSED`, `APPROVED`, `SUPERSEDED`) of any document. Approval is a human decision.
 6. Do not treat drafts, proposals, or AI-generated suggestions as approved decisions. Check each document's Status field.
-7. Do not duplicate definitions owned by another document (for example, Golden Time in PTS §8). Link to the source instead.
+7. Do not duplicate definitions owned by another document (for example, the Sourcing Grade in PTS §8). Link to the source instead.
 8. Report actual results only. Never fabricate file contents, data, test results, or completion status. Report failures and limitations.
 9. Preserve unrelated work and other contributors' changes. Inspect the branch and working tree before editing.
 10. Follow Git conventions in the main repository's `docs/conventions.md`.
