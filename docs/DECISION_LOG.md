@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | DECISION_LOG.md |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | PROPOSED |
 | Last Updated | 2026-12-02 |
 | Approved by | Pending |
@@ -31,6 +31,7 @@ This log records significant project decisions, their rationale, impact, and app
 | D-002 | Repository and Documentation Architecture | 2026-11-27 | PROPOSED | [RULES.md](../RULES.md) §7, §9, §11, TEAM_ROLES.md v0.6 §5.2, §6 |
 | D-003 | Product Strategy Revision — PTS v1.0 (Intelligent Sourcing) | 2026-12-01 | APPROVED | [PTS.md](planning/PTS.md) v1.0, [proposal v4.1](proposal/proposal_v4.1.md) |
 | D-004 | Team Roles Revision — TEAM_ROLES v0.8 | 2026-12-02 | APPROVED | [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.8, [PTS.md](planning/PTS.md) v1.0 |
+| D-005 | Representative Items and Market Data Sources | 2026-12-02 | APPROVED (team decision) | [대표품목_16개_확정안](analytics/대표품목_16개_확정안.md), [PTS.md](planning/PTS.md) §11, TEAM_ROLES §8.2 |
 
 ## 3. Decisions
 
@@ -74,10 +75,10 @@ This log records significant project decisions, their rationale, impact, and app
 
 #### Follow-up
 
-- [ ] Migrate valid existing instructions from `AGENTS.md` into `CLAUDE.md` in all four repositories.
-- [ ] Reduce `AGENTS.md` to essential compatibility instructions.
-- [ ] Eliminate circular references between `CLAUDE.md` and `AGENTS.md`.
-- [ ] Reflect this decision in the next approved revision of TEAM_ROLES.md.
+- [x] Migrate valid existing instructions from `AGENTS.md` into `CLAUDE.md` in all four repositories.
+- [x] Reduce `AGENTS.md` to essential compatibility instructions.
+- [x] Eliminate circular references between `CLAUDE.md` and `AGENTS.md`.
+- [x] Reflect this decision in the next approved revision of TEAM_ROLES.md (v0.8 §6).
 
 
 ### D-002 — Repository and Documentation Architecture
@@ -228,6 +229,55 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 - [ ] Decide R30 (first-demo scope) and R31 (BA02–BA04 treatment).
 - [ ] Record the owner (이선진) in PERSONA.md metadata when it is next revised.
 
+### D-005 — Representative Items and Market Data Sources
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-02 (decisions of 2026-11-30 to 2026-12-02) |
+| Status | APPROVED (team decision) |
+| Proposed by | 지혜인 (items), 이선진 (market size and growth), 김민지 (collection and rule testing) |
+| Approved by | Team, as recorded in [대표품목_16개_확정안](analytics/대표품목_16개_확정안.md) |
+| Approval Date | 2026-12-01 (items, sources, collection); 2026-12-02 (customs exclusion, outlier rule, garlic scope) |
+
+#### Decision
+
+- The 16 representative items (8 fruits, 8 vegetables) are the initial evaluation set: 딸기, 수박, 참외, 사과, 포도, 감귤, 복숭아, 단감, 배추, 미나리, 무, 감자, 양파, 대파, 마늘, 고추.
+- Market size and growth (BS01) use aT nationwide wholesale settlement data (정산정보, data.go.kr 15141809): size is the latest 12-month volume total, growth is the change against the previous 12 months. Both are labeled as wholesale-market volume.
+- 정산정보 is collected in full for five years (2021-01 to 2026-10), split by period across three members.
+- KOSIS online shopping is used for market background only, because its finest product group (agricultural, livestock, and fishery products) cannot give item-level growth.
+- Customs trade statistics are not used.
+- Item scope uses fixed "include" code lists (for example, garlic 1209, including the 2026 codes 11, 60, and 62). At each collection, if unlisted domestic codes exceed 1% of an item's volume, the list is reviewed.
+- Transactions whose price per kg is below 1/10 or above 10 times the item-subcategory-year median are excluded (k = 10). The median is taken over transactions (count-based), not volume-weighted.
+- The code lists and outlier rule are confirmed by the BS01 owner (2026-12-02) and are to be written into the analytical specification.
+
+#### Rationale
+
+- The items meet the confirmed coverage criteria (KAMIS prices, a shopping peak item in every month).
+- 정산정보 gives item-level volume; weekly sampling showed ±2–3 percentage-point errors and a sign change for garlic.
+- Without the outlier rule, a repeated data-entry error reverses garlic's growth direction.
+
+#### Alternatives Considered
+
+| Alternative | Outcome |
+| --- | --- |
+| KOSIS online shopping for item-level growth | Not adopted — the finest product group is a single category |
+| Weekly one-day sampling or 24-month collection | Not adopted — sampling error and sign changes |
+| k = 5 or k = 20 | Not adopted — k = 5 removes normal low-grade trades; k = 20 misses some errors |
+
+#### Impact
+
+- Within PTS §11.1 (food categories assessed first), the evaluation set is fresh produce. PTS §11.1 leaves the final MVP category to DATA_FEASIBILITY, which should record this set; processed foods are outside it unless DATA_FEASIBILITY adds them.
+- TEAM_ROLES v0.9 updates the collector table and BS01 data sources (no assignment changes).
+- DATA_FEASIBILITY should record these decisions and the 정산정보 terms check (DA3).
+- Proposal v4.4 (PR #10) reflects the source change but predates the 2026-12-02 follow-up decisions (count-based median, new garlic codes included, garlic growth −6.5%); it should be updated before merge.
+
+#### Follow-up
+
+- [x] Decide the outlier-rule median basis — count-based (2026-12-02).
+- [x] Decide whether new 2026 garlic codes (11, 60, 62) are included — included (2026-12-02).
+- [ ] Confirm 정산정보 usage terms (storage, processing, publication, AI use) (DA3).
+- [ ] Write the code lists, new-code check, and outlier rule into BUSINESS_ANALYTICS (BS01).
+
 ---
 
 ## Revision History
@@ -238,3 +288,4 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 | 0.2 | 2026-11-27 | PROPOSED | Moved to `docs/`, added the TEAM_ROLES §6 impact to D-001, and added D-002 (repository and documentation architecture). |
 | 0.3 | 2026-12-01 | PROPOSED | Added D-003 (PTS v1.0 approved; supersedes PTS v0.2). |
 | 0.4 | 2026-12-02 | PROPOSED | Added D-004 (TEAM_ROLES v0.7 and v0.8 approved; supersedes v0.6); closed D-003 follow-ups for TEAM_ROLES and RULES. |
+| 0.5 | 2026-12-02 | PROPOSED | Added D-005 (representative items and market data sources, team decisions); closed completed D-001 follow-ups. |
