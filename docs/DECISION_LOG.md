@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Document | DECISION_LOG.md |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | PROPOSED |
-| Last Updated | 2026-12-01 |
+| Last Updated | 2026-12-02 |
 | Approved by | Pending |
 | Approval Date | Pending |
 | Document Owner | 김한승 |
@@ -30,6 +30,7 @@ This log records significant project decisions, their rationale, impact, and app
 | D-001 | AI Coding Tools and Agent Context Architecture | 2026-11-27 | PROPOSED | [RULES.md](../RULES.md) §8, TEAM_ROLES.md v0.6 §6, §14 |
 | D-002 | Repository and Documentation Architecture | 2026-11-27 | PROPOSED | [RULES.md](../RULES.md) §7, §9, §11, TEAM_ROLES.md v0.6 §5.2, §6 |
 | D-003 | Product Strategy Revision — PTS v1.0 (Intelligent Sourcing) | 2026-12-01 | APPROVED | [PTS.md](planning/PTS.md) v1.0, [proposal v4.1](proposal/proposal_v4.1.md) |
+| D-004 | Team Roles Revision — TEAM_ROLES v0.8 | 2026-12-02 | APPROVED | [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.8, [PTS.md](planning/PTS.md) v1.0 |
 
 ## 3. Decisions
 
@@ -179,9 +180,53 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 
 #### Follow-up
 
-- [ ] Revise TEAM_ROLES for the new product structure.
-- [ ] Update the RULES.md Golden Time reference.
+- [x] Revise TEAM_ROLES for the new product structure (D-004).
+- [x] Update the RULES.md Golden Time reference (RULES v0.7, proposed).
 - [ ] Start DATA_FEASIBILITY (category, evaluation unit, source terms).
+
+### D-004 — Team Roles Revision — TEAM_ROLES v0.8
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-02 |
+| Status | APPROVED |
+| Proposed by | 김한승 |
+| Approved by | Project lead |
+| Approval Date | 2026-12-02 |
+
+#### Decision
+
+- TEAM_ROLES v0.7 (alignment with PTS v1.0) is approved, and v0.8 is approved as the current team-role baseline. TEAM_ROLES v0.6 (Golden Time scope) is `SUPERSEDED` and retained in Git history.
+- Roles and organization are unchanged: primary roles, Team Leader, Project Manager, Proposal Owner, and Repository Administrator stay as in v0.6.
+- Analytical workstreams follow the PTS v1.0 product: DQ01 and BI01–BI04 (김민지); SG01, AI01, AI02 (김한승); BS01–BS03 and BS05 (이선진); MK01–MK06 (지혜인).
+- Golden Time workstreams, AV1–AV3, MA03, and MA04 are removed. BA02–BA04 remain suspended pending PTS §19.2.
+- Context ownership is assigned in pairs: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인.
+- Decisions R28 (simulation formula owner), R29 (consumer interest indicators to 지혜인), and R32 (context ownership) are approved.
+
+#### Rationale
+
+- The PTS v1.0 product structure (D-003) left the Golden Time assignments in v0.6 without a product basis.
+- Context ownership follows who writes and maintains each document. Pairing keeps user definition (persona → scenarios) and market research (market → competitors) each with one owner.
+
+#### Alternatives Considered
+
+| Alternative | Outcome |
+| --- | --- |
+| Keep v0.6 until a full re-estimation | Not adopted — v0.6 workstreams have no basis in PTS v1.0. |
+| Approve v0.7 only | Not adopted — the context-ownership change (v0.8) was requested at the same time. |
+
+#### Impact
+
+- Workload hours from v0.6 remain withdrawn; re-estimation is open (R27).
+- Proposal v4.3 §12 states TEAM_ROLES v0.7 as proposed and v0.8 as under review; this is corrected in the next proposal revision, as earlier proposals are not modified.
+- COMPETITOR_ANALYSIS.md and MARKET_RESEARCH.md already list 지혜인 as owner, consistent with v0.8.
+- DESIGN and PV1 test tasks (지혜인) depend on PERSONA and USER_SCENARIO (이선진).
+
+#### Follow-up
+
+- [ ] Re-estimate the PTS v1.0 task set (R27).
+- [ ] Decide R30 (first-demo scope) and R31 (BA02–BA04 treatment).
+- [ ] Record the owner (이선진) in PERSONA.md metadata when it is next revised.
 
 ---
 
@@ -192,3 +237,4 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 | 0.1 | 2026-11-27 | PROPOSED | Initial decision log with D-001 (AI coding tools and agent context architecture). |
 | 0.2 | 2026-11-27 | PROPOSED | Moved to `docs/`, added the TEAM_ROLES §6 impact to D-001, and added D-002 (repository and documentation architecture). |
 | 0.3 | 2026-12-01 | PROPOSED | Added D-003 (PTS v1.0 approved; supersedes PTS v0.2). |
+| 0.4 | 2026-12-02 | PROPOSED | Added D-004 (TEAM_ROLES v0.7 and v0.8 approved; supersedes v0.6); closed D-003 follow-ups for TEAM_ROLES and RULES. |
