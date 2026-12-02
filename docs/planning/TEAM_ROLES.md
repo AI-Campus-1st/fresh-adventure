@@ -4,21 +4,21 @@
 
 | Item | Value |
 | --- | --- |
-| Status | **APPROVED** |
-| Version | 0.8 (approved baseline) |
+| Status | **PROPOSED** |
+| Version | 0.9 |
 | Date | 2026-12-02 |
-| Approved by | Project lead |
-| Approval date | 2026-12-02 |
+| Approved by | Pending |
+| Approval date | Pending |
 | Document owner | 김한승 |
 | Team | 땅굴탐험대 (4 members) |
 | Strategy baseline | [PTS v1.0 (approved 2026-12-01)](PTS.md) — Intelligent Sourcing |
-| Planning reference | [Proposal v4.3](../proposal/proposal_v4.3.md) (proposed; Proposal Owner: 김민지). Workstreams were mapped from proposal v4.1 §12; v4.2–v4.3 add the Introduction Review Record without changing assignments. Earlier proposals are not modified |
-| Previous approved versions | v0.7 (approved 2026-12-02; superseded the same day by v0.8, which adds the context-ownership change). v0.6 (approved 2026-11-26, Golden Time scope) — `SUPERSEDED` 2026-12-02, retained in Git history |
+| Planning reference | [Proposal v4.3](../proposal/proposal_v4.3.md) (proposed; Proposal Owner: 김민지); proposal v4.4 under review (PR #10). Workstreams were mapped from proposal v4.1 §12; v4.2–v4.4 do not change assignments. Representative items and market data sources: [대표품목_16개_확정안](../analytics/대표품목_16개_확정안.md) (team decisions, D-005). Earlier proposals are not modified |
+| Previous approved versions | v0.8 (approved 2026-12-02) remains the approved team-role baseline until this revision is approved. v0.7 (approved 2026-12-02; superseded the same day by v0.8). v0.6 (approved 2026-11-26, Golden Time scope) — `SUPERSEDED` 2026-12-02, retained in Git history |
 | Scope | Team organization, analytical and implementation ownership for the PTS v1.0 product, context ownership, BI/frontend boundaries, validation ownership, and open decisions. No MVP features, technologies, architecture, or milestone dates are decided here |
 
 Member names are listed in Korean alphabetical order (가나다순): 김민지, 김한승, 이선진, 지혜인.
 
-### 1.0 What v0.7–v0.8 Change
+### 1.0 What v0.7–v0.9 Change
 
 1. **Strategy baseline:** PTS v0.2 (Golden Time Discovery) → PTS v1.0 (Intelligent Sourcing). Analytical workstreams are remapped to the integrated product: Product Intelligence (with Introduction Simulation) and the AI Sourcing Assistant (PTS §7).
 2. **Roles and organization unchanged:** primary roles, Team Leader, Project Manager, Proposal Owner, and Repository Administrator stay as in v0.6 (§2).
@@ -27,6 +27,7 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 5. **Validation ownership:** aligned with PTS §16 — technical validation V1–V8 and user testing PV1; V9 and S1 optional; business-outcome validation (B1–B3, S2) out of scope.
 6. **Workload model:** the v0.6 hour estimates were built on the Golden Time task list and are withdrawn for task content. This revision lists the new task set without hours; re-estimation is an open decision (R27).
 7. **Context ownership (v0.8):** documents are assigned in pairs. 이선진 owns **PERSONA and USER_SCENARIO** (user definition); 지혜인 owns **MARKET_RESEARCH and COMPETITOR_ANALYSIS** (market and competitor research) (R32).
+8. **Data sources and items (v0.9):** the 16 representative items are confirmed (2026-12-01); aT wholesale settlement data (정산정보) is the source for market size and growth (BS01); KOSIS online shopping is market background only; customs trade statistics are excluded (2026-12-02). Collector and responsibility tables are updated accordingly (D-005, R33). No member assignment changes.
 
 ### 1.1 Evidence Inspected (2026-12-01)
 
@@ -37,6 +38,8 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 | Concept prototype (synthetic data, simulated AI) | `fresh-adventure-fe/prototype/` (merged in fe PR #2) | Completed; not a product implementation |
 | RULES.md, DECISION_LOG.md | Main repository | PROPOSED |
 | PERSONA.md, MARKET_RESEARCH.md | Main repository (drafts citing PTS v0.2 at v0.7; updated to PTS v1.0 on 2026-12-01) | Draft |
+| Representative items and market data decisions | `docs/analytics/대표품목_16개_확정안.md` | Confirmed 2026-12-01; rules added 2026-12-02 (v0.9) |
+| Proposal v4.4 | PR #10 (김민지) | Under review (v0.9) |
 | DATA_FEASIBILITY, MVP, PRD, TECHSTACK, ANALYTICS | Not found | Not started |
 | Application, analysis, BI, or backend code | Package skeletons only | Not started |
 
@@ -87,7 +90,7 @@ Governance: major strategic decisions and scope changes require team agreement, 
 | Proposal | 김민지 | v4.3 proposed | Proposal Owner review and team agreement |
 | TEAM_ROLES | 김한승 | v0.8 approved (this document) | Re-estimation (R27); open decisions R30, R31 |
 | RULES.md, root CLAUDE/AGENTS, DECISION_LOG | 김한승 | Proposed | Approval; shared-context snapshots |
-| DATA_FEASIBILITY | 김한승 | Not started | Category, evaluation unit, source terms (DA1–DA4) |
+| DATA_FEASIBILITY | 김한승 | Not started (items and market sources decided in [대표품목_16개_확정안](../analytics/대표품목_16개_확정안.md)) | Record the decided items and sources; source terms (DA3, incl. 정산정보), RAG rights (DA4), coverage |
 | MVP, PRD | 김한승 | Not started | Screen and feature scope from proposal v4.1 |
 | MARKET_RESEARCH | 지혜인 | Draft (PTS v1.0) | Complete against PTS v1.0 |
 | COMPETITOR_ANALYSIS | 지혜인 | Draft (PTS v1.0) | Complete against PTS v1.0 |
@@ -95,7 +98,8 @@ Governance: major strategic decisions and scope changes require team agreement, 
 | USER_SCENARIO | 이선진 | Not started | Write against PTS v1.0 and PERSONA |
 | Golden Time analytics (H03–H06), AV1–AV3, MA03, MA04, X01 | — | **Removed** (no basis in PTS v1.0) | — |
 | BA02–BA04 | 이선진 | **Suspended** (PTS §19.2) | Decision in proposal/PRD |
-| ASOS weather and wholesale settlement collectors | — | **Deferred** (not a source in proposal v4.1 §7-2) | Re-add only if DATA_FEASIBILITY needs them |
+| Wholesale settlement (정산정보) collection | Three members by period; 김민지 integration | **Completed** for 2021-01–2026-10, 16 items (2026-12-01 team decision) | Item code lists and outlier rule into BUSINESS_ANALYTICS (BS01); terms check (DA3) |
+| ASOS weather collector | — | **Deferred** (not a source) | Re-add only if DATA_FEASIBILITY needs it |
 | AWS deployment, end-to-end integration coordination | **TBD** | Not started | R21, R22 |
 
 ---
@@ -137,12 +141,12 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 
 | ID | Analytical question | Methods | Data | Validation | Deliverables |
 | --- | --- | --- | --- | --- | --- |
-| BS01 Market size and growth | How large is each candidate market and how fast is it growing? | Period-over-period growth, category mapping to candidates | KOSIS online shopping; FIS (unverified) | Category-to-candidate mapping documented; no inference of sales | Growth indicators, mapping table, limitations |
+| BS01 Market size and growth | How large is each candidate's wholesale market and how fast is it growing? | 12-month wholesale volume totals and period-over-period change; 'include' item-code scope; outlier exclusion rule | aT wholesale settlement (정산정보); KOSIS online shopping as market background only; FIS (unverified) | Code lists and outlier rule documented; labeled as wholesale-market volume only; no inference of sales or consumption | Size and growth indicators, item-code lists, outlier rule, limitations |
 | BS02 Market price trend and volatility | How have market prices moved and how volatile are they? | Price series, coefficient of variation, price data quality rules (formerly BA01 scope) | KAMIS; 한국소비자원 참가격 (unverified) | Market price ≠ purchase cost; survey gaps not zero-filled; processed and frozen coverage reported | Price indicators, price quality rules, coverage report |
 | BS03 Introduction Simulation formula specification | Do revenue, margin, break-even, and reference initial-order formulas behave correctly? | Formula specification, rounding and fixed-cost rules, KAMIS reference-value unit conversion | MD-entered assumptions; KAMIS reference values | V2 tests on known inputs; outputs labeled as calculations under MD assumptions | Formula specification (BUSINESS_ANALYTICS section), test cases |
 | BS05 Target user persona and user scenarios | Who is the primary MD user, what are their sourcing tasks, and how do they move through the product? | Persona synthesis from practitioner evidence (PTS §2.1, §6); task-based scenarios over the proposal user flow | Practitioner evidence; PTS v1.0; proposal §6 | Labeled as practitioner-based; not external validation (PTS §2.4) | PERSONA, USER_SCENARIO |
 
-- **Collectors (proposed):** KOSIS online shopping, KAMIS; FIS and 참가격 after DATA_FEASIBILITY confirms terms and coverage.
+- **Collectors:** KOSIS online shopping (background), KAMIS; 정산정보 collected (5-year full data); FIS and 참가격 after DATA_FEASIBILITY confirms terms and coverage.
 - **Suspended:** BA02–BA04 (PTS §19.2). BA01 cost-data quality rules carry over only as price data quality inside BS02.
 - **Moved out:** BS04 competitor and benchmark analysis (COMPETITOR_ANALYSIS) moves to 지혜인 as MK06.
 - **Contexts:** PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions.
@@ -308,15 +312,16 @@ Analytical owners are accountable for metric validity. 김민지 is accountable 
 | Source (proposal v4.1 §7-2) | Collector owner | Integration | Status |
 | --- | --- | --- | --- |
 | NAVER DataLab (Search Trend, Shopping Insight) | 김민지 | 김민지 | Call-tested; credential restriction |
-| KOSIS online shopping | 이선진 | 김민지 | Call-tested |
+| KOSIS online shopping | 이선진 | 김민지 | Call-tested; market background only (no item-level growth) |
+| aT wholesale settlement (정산정보, data.go.kr 15141809) | Three members by period (2026-12-01) | 김민지 | Collected 2021-01–2026-10, 16 items; terms check (DA3) pending |
 | KAMIS wholesale and retail prices | 이선진 | 김민지 | Call-tested; processed and frozen coverage unverified |
 | FIS food industry statistics | 이선진 | 김민지 | **Unverified** |
 | 한국소비자원 참가격 | 이선진 | 김민지 | **Unverified** |
 | 식품안전나라 documents (RAG) | 김한승 | — | **Unverified** (usage rights, DA4) |
 | Standard codes | 김민지 | 김민지 | Low complexity |
 | Holiday information | 지혜인 | 김민지 | Very low complexity |
-| Customs trade statistics | Deferred | — | Only if imported products are in scope |
-| ASOS weather, wholesale settlement, KOSIS agricultural production | Deferred | — | Not a source in proposal v4.1 |
+| Customs trade statistics | — | — | **Excluded** (2026-12-02 team decision) |
+| ASOS weather, KOSIS agricultural production | Deferred | — | Not a source |
 
 If a contributor cannot deliver a collector by the W1–W2 milestone, 김민지 takes it back and an optional item is deferred.
 
@@ -572,7 +577,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | R4 | Repository Administrator | Decided: 김한승 | — |
 | R5 | Product planning ownership | Decided: 김한승; 김민지 Proposal Owner | — |
 | R6 | Weekly hours and skill constraints | **TBD** | Blocks R27 |
-| R7 | Collector distribution | Proposed | §8.2 |
+| R7 | Collector distribution | Proposed | §8.2; 정산정보 collection split by period (2026-12-01) |
 | R8 | Final submission and competition dates | **TBD** | 1/6 vs. 1/7–1/8 |
 | R9 | Promotion scoring owner | **Closed** | Removed with PTS v1.0 |
 | R10, R11 | BA03 adoption and data-readiness gate | **Closed** | BA03 suspended |
@@ -597,6 +602,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | R30 | First-demo (12/18) scope | **TBD** | Proposal v4.1 §14 suggests product exploration and Product Intelligence on real data |
 | R31 | BA02–BA04 treatment | **TBD** | PTS §19.2 |
 | R32 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진; MARKET_RESEARCH and COMPETITOR_ANALYSIS to 지혜인 | **Approved** (v0.8) | Requested by the project lead on 2026-12-01; pairing clarified on 2026-12-02 |
+| R33 | Representative items and market data sources | **Decided** (team, 2026-12-01/02) | 16 items; 정산정보 for BS01; KOSIS background only; customs excluded (D-005) |
 
 ---
 
@@ -611,7 +617,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | T5 | RACI, deliverables, acceptance criteria, validation ownership (§9–§11) |
 | T6 | Boundaries and issues (§12), collaboration rules (§13) |
 | T7 | Task set and milestones without hour estimates (§14) |
-| T8 | Open decisions R27–R32 |
+| T8 | Open decisions R27–R33 |
 
 | Member | Agreement | Date |
 | --- | --- | --- |
@@ -624,6 +630,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
+| 0.9 | PROPOSED | Pending | — | Data sources and items (D-005, R33); no assignment changes |
 | 0.8 | APPROVED | Project lead | 2026-12-02 | Current baseline. Includes v0.7 plus the paired context-ownership change (R32) |
 | 0.7 | APPROVED → superseded by v0.8 | Project lead | 2026-12-02 | PTS v1.0 alignment (T1–T8) |
 | 0.6 | APPROVED → `SUPERSEDED` | Project lead | 2026-11-26 | Golden Time scope |
@@ -644,3 +651,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.6 (approved) | 2026-11-26 | Domain analytics MA01–MA04 and BI01–BI04; AI-assisted workload model; approved by the project lead |
 | 0.7 (approved) | 2026-12-01 | Aligned with PTS v1.0 and proposal v4.1: roles unchanged; Golden Time, cost-risk, AV1–AV3, MA03, MA04 removed; BA02–BA04 suspended; new workstreams DQ01, SG01, AI01, AI02, BS01–BS04, MK01–MK04; screen-based visualization ownership; validation ownership for V1–V8 and PV1; v0.6 hour estimates withdrawn pending re-estimation (R27); decision register updated (R9, R10, R11, R14, R17, R18, R26 closed; R27–R31 added). Approved by the project lead on 2026-12-02 |
 | 0.8 (approved) | 2026-12-02 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인; handoffs from BS05 to DESIGN and PV1 added; RACI, deliverables, and task set updated; R32 added. Metadata, proposal reference (v4.3), and document status updated; R28, R29, R32 approved; v0.6 `SUPERSEDED`. Approved by the project lead on 2026-12-02 |
+| 0.9 | 2026-12-02 | Recorded the confirmed 16 representative items and market data sources: 정산정보 for BS01 (size and growth, collected 2021-01–2026-10), KOSIS online shopping as background only, customs trade statistics excluded; collector table, responsibility baseline, evidence, and R7 updated; R33 added. No member assignment changes. Status PROPOSED |
