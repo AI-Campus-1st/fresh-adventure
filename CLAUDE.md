@@ -15,7 +15,7 @@ Read the documents relevant to the task. Do not load everything by default.
 | Document | Purpose |
 | --- | --- |
 | [RULES.md](RULES.md) | Project-wide governance and quality standards |
-| [docs/planning/PTS.md](docs/planning/PTS.md) | Product strategy, target users, Sourcing Grade definition, validation scope |
+| [docs/planning/PTS.md](docs/planning/PTS.md) | Product strategy baseline (PTS v1.0, Intelligent Sourcing): target users, Sourcing Grade definition, validation scope |
 | [docs/planning/TEAM_ROLES.md](docs/planning/TEAM_ROLES.md) | Responsibilities and document ownership |
 | [docs/DECISION_LOG.md](docs/DECISION_LOG.md) | Significant decisions (D-001, D-002, ...) |
 | [docs/conventions.md](docs/conventions.md) | Branch, commit, PR, secret, and data-file rules |
