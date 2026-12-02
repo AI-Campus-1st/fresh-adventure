@@ -198,15 +198,15 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 
 - TEAM_ROLES v0.7 (alignment with PTS v1.0) is approved, and v0.8 is approved as the current team-role baseline. TEAM_ROLES v0.6 (Golden Time scope) is `SUPERSEDED` and retained in Git history.
 - Roles and organization are unchanged: primary roles, Team Leader, Project Manager, Proposal Owner, and Repository Administrator stay as in v0.6.
-- Analytical workstreams follow the PTS v1.0 product: DQ01 and BI01–BI04 (김민지); SG01, AI01, AI02 (김한승); BS01–BS05 (이선진); MK01–MK05 (지혜인).
+- Analytical workstreams follow the PTS v1.0 product: DQ01 and BI01–BI04 (김민지); SG01, AI01, AI02 (김한승); BS01–BS03 and BS05 (이선진); MK01–MK06 (지혜인).
 - Golden Time workstreams, AV1–AV3, MA03, and MA04 are removed. BA02–BA04 remain suspended pending PTS §19.2.
-- Context ownership: PERSONA moves to 이선진 (BS05); MARKET_RESEARCH moves to 지혜인 (MK05); COMPETITOR_ANALYSIS stays with 이선진 (BS04).
+- Context ownership is assigned in pairs: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인.
 - Decisions R28 (simulation formula owner), R29 (consumer interest indicators to 지혜인), and R32 (context ownership) are approved.
 
 #### Rationale
 
 - The PTS v1.0 product structure (D-003) left the Golden Time assignments in v0.6 without a product basis.
-- Context ownership follows who writes and maintains each document.
+- Context ownership follows who writes and maintains each document. Pairing keeps user definition (persona → scenarios) and market research (market → competitors) each with one owner.
 
 #### Alternatives Considered
 
@@ -219,13 +219,14 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 
 - Workload hours from v0.6 remain withdrawn; re-estimation is open (R27).
 - Proposal v4.3 §12 states TEAM_ROLES v0.7 as proposed and v0.8 as under review; this is corrected in the next proposal revision, as earlier proposals are not modified.
-- COMPETITOR_ANALYSIS.md lists 지혜인 as owner; TEAM_ROLES v0.8 assigns it to 이선진. The document owner field needs alignment.
+- COMPETITOR_ANALYSIS.md and MARKET_RESEARCH.md already list 지혜인 as owner, consistent with v0.8.
+- DESIGN and PV1 test tasks (지혜인) depend on PERSONA and USER_SCENARIO (이선진).
 
 #### Follow-up
 
 - [ ] Re-estimate the PTS v1.0 task set (R27).
 - [ ] Decide R30 (first-demo scope) and R31 (BA02–BA04 treatment).
-- [ ] Align the COMPETITOR_ANALYSIS owner field with TEAM_ROLES v0.8.
+- [ ] Record the owner (이선진) in PERSONA.md metadata when it is next revised.
 
 ---
 

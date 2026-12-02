@@ -26,7 +26,7 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 4. **New or remapped workstreams:** Sourcing Grade and AI Sourcing Assistant (김한승); market size, price trend and volatility, and Introduction Simulation formula specification (이선진); consumer interest, seasonality, and briefing signals (지혜인); data integration, evidence status, candidate comparison, and visualization (김민지). Mapping follows proposal v4.1 §12.
 5. **Validation ownership:** aligned with PTS §16 — technical validation V1–V8 and user testing PV1; V9 and S1 optional; business-outcome validation (B1–B3, S2) out of scope.
 6. **Workload model:** the v0.6 hour estimates were built on the Golden Time task list and are withdrawn for task content. This revision lists the new task set without hours; re-estimation is an open decision (R27).
-7. **Context ownership (v0.8):** PERSONA moves to 이선진; MARKET_RESEARCH moves to 지혜인 (R32).
+7. **Context ownership (v0.8):** documents are assigned in pairs. 이선진 owns **PERSONA and USER_SCENARIO** (user definition); 지혜인 owns **MARKET_RESEARCH and COMPETITOR_ANALYSIS** (market and competitor research) (R32).
 
 ### 1.1 Evidence Inspected (2026-12-01)
 
@@ -90,9 +90,9 @@ Governance: major strategic decisions and scope changes require team agreement, 
 | DATA_FEASIBILITY | 김한승 | Not started | Category, evaluation unit, source terms (DA1–DA4) |
 | MVP, PRD | 김한승 | Not started | Screen and feature scope from proposal v4.1 |
 | MARKET_RESEARCH | 지혜인 | Draft (PTS v1.0) | Complete against PTS v1.0 |
-| COMPETITOR_ANALYSIS | 이선진 | Draft | Align with PTS v1.0 |
+| COMPETITOR_ANALYSIS | 지혜인 | Draft (PTS v1.0) | Complete against PTS v1.0 |
 | PERSONA | 이선진 | Draft v0.4 (PTS v1.0) | Complete against PTS v1.0 |
-| USER_SCENARIO | 지혜인 | Not started | Write against PTS v1.0 and PERSONA |
+| USER_SCENARIO | 이선진 | Not started | Write against PTS v1.0 and PERSONA |
 | Golden Time analytics (H03–H06), AV1–AV3, MA03, MA04, X01 | — | **Removed** (no basis in PTS v1.0) | — |
 | BA02–BA04 | 이선진 | **Suspended** (PTS §19.2) | Decision in proposal/PRD |
 | ASOS weather and wholesale settlement collectors | — | **Deferred** (not a source in proposal v4.1 §7-2) | Re-add only if DATA_FEASIBILITY needs them |
@@ -140,12 +140,12 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 | BS01 Market size and growth | How large is each candidate market and how fast is it growing? | Period-over-period growth, category mapping to candidates | KOSIS online shopping; FIS (unverified) | Category-to-candidate mapping documented; no inference of sales | Growth indicators, mapping table, limitations |
 | BS02 Market price trend and volatility | How have market prices moved and how volatile are they? | Price series, coefficient of variation, price data quality rules (formerly BA01 scope) | KAMIS; 한국소비자원 참가격 (unverified) | Market price ≠ purchase cost; survey gaps not zero-filled; processed and frozen coverage reported | Price indicators, price quality rules, coverage report |
 | BS03 Introduction Simulation formula specification | Do revenue, margin, break-even, and reference initial-order formulas behave correctly? | Formula specification, rounding and fixed-cost rules, KAMIS reference-value unit conversion | MD-entered assumptions; KAMIS reference values | V2 tests on known inputs; outputs labeled as calculations under MD assumptions | Formula specification (BUSINESS_ANALYTICS section), test cases |
-| BS04 Competitor and benchmark analysis | Which benchmark services frame the product, and how does it differ? | Benchmark feature comparison | Public materials | Only verified information; benchmark statements labeled as team review | COMPETITOR_ANALYSIS |
-| BS05 Target user persona | Who is the primary MD user and what are their sourcing tasks? | Persona synthesis from practitioner evidence (PTS §2.1, §6) | Practitioner evidence; PTS v1.0 | Labeled as practitioner-based; not external validation (PTS §2.4) | PERSONA |
+| BS05 Target user persona and user scenarios | Who is the primary MD user, what are their sourcing tasks, and how do they move through the product? | Persona synthesis from practitioner evidence (PTS §2.1, §6); task-based scenarios over the proposal user flow | Practitioner evidence; PTS v1.0; proposal §6 | Labeled as practitioner-based; not external validation (PTS §2.4) | PERSONA, USER_SCENARIO |
 
 - **Collectors (proposed):** KOSIS online shopping, KAMIS; FIS and 참가격 after DATA_FEASIBILITY confirms terms and coverage.
 - **Suspended:** BA02–BA04 (PTS §19.2). BA01 cost-data quality rules carry over only as price data quality inside BS02.
-- **Contexts:** COMPETITOR_ANALYSIS; PERSONA; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions.
+- **Moved out:** BS04 competitor and benchmark analysis (COMPETITOR_ANALYSIS) moves to 지혜인 as MK06.
+- **Contexts:** PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions.
 - **Portfolio focus:** market growth and price analytics, and a verified decision-support calculation model.
 
 ### 4.4 지혜인 — Marketing & Product Experience Lead, Project Manager
@@ -157,12 +157,12 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 | MK03 Customer segment interest (optional) | Do segments show distinct interest patterns? | Segment comparison (gender, age, device) | Shopping Insight | Comparability checked; no share interpretation | Segment outputs, limitations |
 | MK04 Sourcing briefing signals | Which candidates should the briefing surface this week? | Signal rules (interest surge, upcoming season, growth with interest, evidence gap) over approved indicators | MK01, MK02, BS01, DQ01 | Labeled "review signal — not a purchase recommendation"; thresholds documented | Signal specification, signal result table |
 
-- **Market research (MK05):** MARKET_RESEARCH — market and consumer trends that frame candidate categories; only verified sources; no business-outcome claims.
-- **Product experience:** USER_SCENARIO (based on PERSONA by 이선진), DESIGN (UX, design system, information architecture), frontend application (pages, routing, global filters, AI sourcing and simulation input screens, runtime, hosting).
+- **Market and competitor research (MK05, MK06):** MARKET_RESEARCH — market and consumer trends that frame candidate categories; COMPETITOR_ANALYSIS — benchmark services and differentiation (formerly BS04). Only verified sources; benchmark statements labeled as team review; no business-outcome claims.
+- **Product experience:** DESIGN (UX, design system, information architecture; based on PERSONA and USER_SCENARIO by 이선진), frontend application (pages, routing, global filters, AI sourcing and simulation input screens, runtime, hosting).
 - **User testing (PV1):** USER_TEST plan, sessions with realistic sourcing tasks, feedback log, and documented changes (PTS §16.2).
 - **Project management:** Notion kanban, weekly execution logs, ROADMAP.
 - **Removed:** MA03 marketing timing rules and MA04 promotion scoring (no basis in PTS v1.0); PROMOTION_STRATEGY is no longer a planned document.
-- **Contexts:** MARKET_RESEARCH; USER_SCENARIO; DESIGN; MARKETING_ANALYTICS (MK01–MK04); USER_TEST; ROADMAP; weekly logs; `fresh-adventure-fe` local context.
+- **Contexts:** MARKET_RESEARCH; COMPETITOR_ANALYSIS; DESIGN; MARKETING_ANALYTICS (MK01–MK04); USER_TEST; ROADMAP; weekly logs; `fresh-adventure-fe` local context.
 - **Portfolio focus:** consumer interest and seasonality analytics, briefing signal design, and user-tested product experience.
 
 ---
@@ -173,8 +173,8 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 | --- | --- |
 | 김민지 | Proposal; TECHSTACK; ARCHITECTURE; DATA_SPEC; ERD; DATA_CONTRACT (source, mart); BI visualization section; `fresh-adventure-data` local context |
 | 김한승 | PTS; DATA_FEASIBILITY; MVP; PRD; RULES; root CLAUDE/AGENTS; global context; ANALYTICS (incl. Sourcing Grade specification); TEST_PLAN; API_SPEC; DATA_CONTRACT (analytical output, API, consolidation); AI_CONTEXT; AI_EVALUATION; README; TEAM_ROLES; DECISION_LOG; `fresh-adventure` and `fresh-adventure-be` local context |
-| 이선진 | COMPETITOR_ANALYSIS; PERSONA; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions |
-| 지혜인 | MARKET_RESEARCH; USER_SCENARIO; DESIGN; MARKETING_ANALYTICS (MK01–MK04); USER_TEST; ROADMAP; weekly logs; Notion kanban; `fresh-adventure-fe` local context |
+| 이선진 | PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions |
+| 지혜인 | MARKET_RESEARCH; COMPETITOR_ANALYSIS; DESIGN; MARKETING_ANALYTICS (MK01–MK04); USER_TEST; ROADMAP; weekly logs; Notion kanban; `fresh-adventure-fe` local context |
 
 ### 5.1 Phase Matrix
 
@@ -184,11 +184,11 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 | 1 | Proposal | 김민지 | v4.3 proposed |
 | 1 | DATA_FEASIBILITY | 김한승 | Not started |
 | 1 | MARKET_RESEARCH | 지혜인 | Draft |
-| 1 | COMPETITOR_ANALYSIS | 이선진 | Draft |
+| 1 | COMPETITOR_ANALYSIS | 지혜인 | Draft |
 | 2 | RULES, root CLAUDE/AGENTS, DECISION_LOG | 김한승 | Proposed |
 | 3 | MVP, PRD | 김한승 | Not started |
 | 3 | PERSONA | 이선진 | Draft |
-| 3 | USER_SCENARIO | 지혜인 | Not started |
+| 3 | USER_SCENARIO | 이선진 | Not started |
 | 3 | TECHSTACK | 김민지 | Not started |
 | 4 | ARCHITECTURE, DATA_SPEC, ERD | 김민지 | Not started |
 | 4 | DATA_CONTRACT | 김민지, 김한승 | Not started |
@@ -227,9 +227,9 @@ Shared rules live only in the main repository. Each code repository holds a vers
 | BS01 Market size and growth | 이선진 | 김민지 | Existing |
 | BS02 Market price trend and volatility | 이선진 | 김민지 | Existing (price index) + volatility |
 | BS03 Introduction Simulation formulas | 이선진 (R28 approved) | 김한승 (implementation) | Remapped from profitability and break-even |
-| BS04 Competitor and benchmark analysis | 이선진 | 지혜인 | Existing |
-| BS05 Target user persona | 이선진 | 지혜인 | **Moved** from 지혜인 |
+| BS05 Target user persona and user scenarios | 이선진 | 지혜인 | **Moved** from 지혜인 |
 | MK05 Market research | 지혜인 | 이선진 | **Moved** from 이선진 |
+| MK06 Competitor and benchmark analysis | 지혜인 | 이선진 | **Moved** from 이선진 (formerly BS04) |
 | MK01 Consumer interest indicators | 지혜인 | 김한승 (standards) | **Moved** from 김한승 (v0.6 consumer interest trends) |
 | MK02 Seasonality and event interest | 지혜인 | 김한승 | Existing (MA02) |
 | MK03 Customer segment interest (optional) | 지혜인 | 김민지 | Existing (MA01), optional |
@@ -249,6 +249,8 @@ Shared rules live only in the main repository. Each code repository holds a vers
 | 김민지 ↔ 지혜인 | Chart components → pages | One frontend application; 김민지 charts, 지혜인 UX, layouts, routing, integration, user testing |
 | 김한승 ↔ 김민지 | Schema and marts → backend data access and APIs | Explicit producer–consumer contracts |
 | DQ01 ↔ BS02 | Pipeline quality flags → price data quality rules | Shared flags reused; price-specific rules stay with 이선진 |
+| BS05 → 지혜인 | PERSONA, USER_SCENARIO → DESIGN, PV1 test tasks | Design and user-test tasks follow the approved persona and scenarios; changes go back to 이선진 |
+| MK05, MK06 → 이선진, 김한승 | Market and competitor findings → BS01 category mapping, SG01 indicator selection | Research informs; it does not change indicator definitions |
 
 ### 7.3 Visualization Ownership by Screen (subject to approved MVP scope)
 
@@ -337,9 +339,9 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 | PTS maintenance, DATA_FEASIBILITY, MVP, PRD | C | A/R | C | C |
 | Global context engineering (RULES, root CLAUDE/AGENTS, snapshots) | C | A/R | I | C |
 | Market research | I | C | C | A/R |
-| Competitor analysis | I | C | A/R | C |
+| Competitor analysis | I | C | C | A/R |
 | Persona | I | C | A/R | C |
-| User research, user scenarios | I | C | C | A/R |
+| User scenarios | I | C | A/R | C |
 | TECHSTACK, ARCHITECTURE, DATA_SPEC, ERD | A/R | C | I | C |
 | DATA_CONTRACT — source and mart | A/R | C | I | C |
 | DATA_CONTRACT — analytical output, API | C | A/R | C | C |
@@ -380,8 +382,8 @@ Document ownership, AI-generated code, screenshots, or presentation materials al
 | --- | --- | --- |
 | 김민지 | DQ01 evidence-status model; BI01 EDA; BI02 candidate comparison model; chart components; BI03 evidence visualization; BI04 reconciliation tests | Proposal; TECHSTACK; ARCHITECTURE; DATA_SPEC; ERD; source/mart contracts; collectors and integration; shared Compose |
 | 김한승 | SG01 grading module with sensitivity report; AI01 assistant with tool calling and retrieval; AI02 evidence trace and report generator; V5–V8 evaluation | PTS, DATA_FEASIBILITY, MVP, PRD; context set; ANALYTICS; TEST_PLAN; API_SPEC; backend APIs; simulation calculation function |
-| 이선진 | BS01 growth indicators; BS02 price trend, volatility, and price quality rules; BS03 simulation formula specification with test cases | COMPETITOR_ANALYSIS; PERSONA; BUSINESS_ANALYTICS; KOSIS, KAMIS (and FIS, 참가격 if approved) collectors |
-| 지혜인 | MK01 interest indicators; MK02 seasonal and event profiles; MK04 briefing signal module; MK03 if adopted | MARKET_RESEARCH; USER_SCENARIO; DESIGN; frontend application; USER_TEST and PV1 results; ROADMAP; Notion; weekly logs; holiday collector |
+| 이선진 | BS01 growth indicators; BS02 price trend, volatility, and price quality rules; BS03 simulation formula specification with test cases | PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS; KOSIS, KAMIS (and FIS, 참가격 if approved) collectors |
+| 지혜인 | MK01 interest indicators; MK02 seasonal and event profiles; MK04 briefing signal module; MK03 if adopted | MARKET_RESEARCH; COMPETITOR_ANALYSIS; DESIGN; frontend application; USER_TEST and PV1 results; ROADMAP; Notion; weekly logs; holiday collector |
 
 ---
 
@@ -515,13 +517,12 @@ Re-estimation for the PTS v1.0 task set is open (R27). Until it is done, no memb
 | DQ01 | Evidence status and coverage | 김민지 | W2 | P0 |
 | BI01–BI04 | EDA, comparison model, evidence visualization, reconciliation | 김민지 | W2–W5 | P0–P1 |
 | V02–V04 | Chart interface and chart components | 김민지 | W1–W4 | P0 |
-| B01 | MARKET_RESEARCH | 지혜인 | W1–W3 | P0 |
-| B02 | COMPETITOR_ANALYSIS | 이선진 | W1–W3 | P0 |
-| J01a | PERSONA | 이선진 | W1–W2 | P0 |
+| B01, B02 | MARKET_RESEARCH, COMPETITOR_ANALYSIS | 지혜인 | W1–W3 | P0 |
+| J01a, J01b | PERSONA, USER_SCENARIO | 이선진 | W1–W2 | P0 |
 | D10, D11 | KOSIS, KAMIS collectors (FIS, 참가격 if approved) | 이선진 | W1–W2 | P0 |
 | BS01, BS02 | Market growth; price trend and volatility | 이선진 | W2–W3 | P0 |
 | BS03 | Simulation formula specification and test cases | 이선진 | W2–W3 | P1 |
-| J01b, J07 | USER_SCENARIO, DESIGN | 지혜인 | W1–W2 | P0 |
+| J07 | DESIGN | 지혜인 | W1–W2 | P0 |
 | D13 | Holiday collector | 지혜인 | W1 | P0 |
 | MK01, MK02 | Interest indicators; seasonality and events | 지혜인 | W2–W3 | P0 |
 | MK04 | Briefing signals | 지혜인 | W3–W4 | P1 |
@@ -595,7 +596,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | R29 | Consumer interest indicators moved to 지혜인 | **Approved** (v0.7) | Follows proposal v4.1 §12 |
 | R30 | First-demo (12/18) scope | **TBD** | Proposal v4.1 §14 suggests product exploration and Product Intelligence on real data |
 | R31 | BA02–BA04 treatment | **TBD** | PTS §19.2 |
-| R32 | PERSONA to 이선진, MARKET_RESEARCH to 지혜인 | **Approved** (v0.8) | Requested by the document owner on 2026-12-01 |
+| R32 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진; MARKET_RESEARCH and COMPETITOR_ANALYSIS to 지혜인 | **Approved** (v0.8) | Requested by the project lead on 2026-12-01; pairing clarified on 2026-12-02 |
 
 ---
 
@@ -623,7 +624,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
-| 0.8 | APPROVED | Project lead | 2026-12-02 | Current baseline. Includes v0.7 plus the context-ownership change (R32) |
+| 0.8 | APPROVED | Project lead | 2026-12-02 | Current baseline. Includes v0.7 plus the paired context-ownership change (R32) |
 | 0.7 | APPROVED → superseded by v0.8 | Project lead | 2026-12-02 | PTS v1.0 alignment (T1–T8) |
 | 0.6 | APPROVED → `SUPERSEDED` | Project lead | 2026-11-26 | Golden Time scope |
 
@@ -642,4 +643,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.5 | 2026-11-26 | Baseline correction of planning ownership; 김민지 realigned to BI & Data Visualization Lead; BI/frontend boundary; AWS and integration recorded as TBD |
 | 0.6 (approved) | 2026-11-26 | Domain analytics MA01–MA04 and BI01–BI04; AI-assisted workload model; approved by the project lead |
 | 0.7 (approved) | 2026-12-01 | Aligned with PTS v1.0 and proposal v4.1: roles unchanged; Golden Time, cost-risk, AV1–AV3, MA03, MA04 removed; BA02–BA04 suspended; new workstreams DQ01, SG01, AI01, AI02, BS01–BS04, MK01–MK04; screen-based visualization ownership; validation ownership for V1–V8 and PV1; v0.6 hour estimates withdrawn pending re-estimation (R27); decision register updated (R9, R10, R11, R14, R17, R18, R26 closed; R27–R31 added). Approved by the project lead on 2026-12-02 |
-| 0.8 (approved) | 2026-12-02 | Context ownership: PERSONA moved to 이선진 (BS05), MARKET_RESEARCH moved to 지혜인 (MK05); COMPETITOR_ANALYSIS stays with 이선진 (BS04); USER_SCENARIO stays with 지혜인; RACI, deliverables, and task set updated; R32 added. Metadata, proposal reference (v4.3), and document status updated; R28, R29, R32 approved; v0.6 `SUPERSEDED`. Approved by the project lead on 2026-12-02 |
+| 0.8 (approved) | 2026-12-02 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인; handoffs from BS05 to DESIGN and PV1 added; RACI, deliverables, and task set updated; R32 added. Metadata, proposal reference (v4.3), and document status updated; R28, R29, R32 approved; v0.6 `SUPERSEDED`. Approved by the project lead on 2026-12-02 |
