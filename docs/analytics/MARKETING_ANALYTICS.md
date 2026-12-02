@@ -1,0 +1,102 @@
+# fresh-adventure — Marketing Analytics (MK01–MK04)
+
+| Item | Value |
+| --- | --- |
+| Document | MARKETING_ANALYTICS.md |
+| Status | **DRAFT** |
+| Version | 0.1 |
+| Date | 2026-12-02 |
+| Approved by | — |
+| Approval date | — |
+| Document owner | 지혜인 |
+| Reviewer | 김한승 (indicator standards) |
+| Scope | Consumer interest indicators (MK01), seasonality and event interest (MK02), customer segment interest (MK03, optional), and sourcing briefing signals (MK04), as assigned in [TEAM_ROLES §4.4](../planning/TEAM_ROLES.md) |
+
+> This draft records decisions made so far (issue #17, 2026-12-02) and marks open items as **TBD**. Thresholds marked TBD are set after the MK01 result table for the 16 representative items is available (W2, 12/7–12/13).
+>
+> Market growth (BS01) and price volatility (BS02) are defined in BUSINESS_ANALYTICS (owner 이선진). This document only references them.
+
+---
+
+## 1. Interpretation Limits
+
+These apply to every indicator and signal in this document ([PTS §12.2](../planning/PTS.md)).
+
+- Search and shopping interest are **relative indices**. They are not sales, purchases, conversion, or market share.
+- Wholesale settlement volume (BS01) describes the market as a whole. It is not the volume a retailer can sell.
+- Indicators and signals describe **past trends**. They are not forecasts.
+- Missing inputs are shown as **N/A** with a reason. They are never filled with 0 ([PTS §8.3](../planning/PTS.md)).
+- Raw NAVER DataLab index values are not stored in this repository. Only derived indicators are published.
+
+## 2. MK01 Consumer Interest Indicators
+
+| Indicator | Definition | Period basis |
+| --- | --- | --- |
+| Interest growth (관심 증가율) | (mean index, latest 3 months) / (mean index, same 3 months one year earlier) − 1 | Prior-year comparison |
+| Momentum (모멘텀) | (mean index, latest 3 months) / (mean index, preceding 3 months) − 1 | Prior-period comparison |
+
+**Why interest growth uses the prior year.** A prior-period comparison rises whenever a season starts (for example, strawberry search in December is always higher than in September–November). Comparing with the same months one year earlier removes this seasonal effect.
+
+**Comparability (DA1).** DataLab scales each request to its own maximum. Both periods of a ratio must come from the same request so that they share one scale.
+
+**Low-volume rule (TBD).** When the prior-year baseline index is very small, the ratio swings widely (for example, 2 → 6 is +200%). Candidate rule: below a baseline threshold, set interest growth to N/A or flag `caution`. The threshold is set after reviewing the MK01 result table.
+
+## 3. MK02 Seasonality and Event Interest
+
+Not yet specified (W2).
+
+## 4. MK03 Customer Segment Interest (optional)
+
+Not yet specified. Adopted only if schedule allows (TEAM_ROLES P2).
+
+## 5. MK04 Sourcing Briefing Signals
+
+Signals reuse approved indicators from MK01, MK02, BS01, and DQ01. They do not recalculate those indicators and are **not grades** (Sourcing Grade is defined in [PTS §8](../planning/PTS.md) and ANALYTICS).
+
+### 5.1 Growth with interest (성장·관심 동반 상승)
+
+Decided 2026-12-02 in issue #17 (proposal by 지혜인; agreed by 이선진 and 김민지; summarized by 김한승).
+
+| Input | Definition | Owner |
+| --- | --- | --- |
+| Market growth | Settlement volume, latest 12 months vs. prior 12 months (BS01; issue #11) | 이선진 |
+| Interest growth | Latest 3 months vs. same 3 months one year earlier (MK01, §2) | 지혜인 |
+
+- **Momentum is not used** in this signal. It includes seasonal effects.
+- **A 3-month market growth is not used.** Off-season months of seasonal items have near-zero settlement volume, short periods are more exposed to erroneous trades, and it would conflict with the confirmed BS01 value.
+- The signal reads the BS01 and MK01 result tables as published. If BS01 is recalculated, the signal follows the updated table.
+- Briefing signals and the Product Intelligence screen use the same indicator values.
+- **N/A inputs** follow the existing N/A display: shown as N/A with its reason, never filled with 0. Example: 고추 market growth is shown as "N/A — 건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". A proposal to drop N/A items from this signal was rejected (issue #17, 2026-12-02).
+
+**Open items (TBD, decide with 이선진 after the MK01 result table):**
+
+1. Selection threshold: what counts as "both in the upper range" (for example, both positive, both in the top *n* of 16, or both above a fixed percentage).
+2. How an item with N/A market growth is judged by this signal.
+3. Low-volume rule for interest growth (§2).
+
+### 5.2 Other signals
+
+Interest surge, upcoming season, and evidence gap (TEAM_ROLES §4.4) are not yet specified.
+
+## 6. Briefing Screen Copy
+
+The header, ⓘ detail, and [근거 보기] link were accepted by 김한승 (2026-12-02) as meeting the TEAM_ROLES "review signal — not a purchase recommendation" requirement. The signal card text is a proposal.
+
+| Location | Copy | Visibility |
+| --- | --- | --- |
+| Briefing header | 데이터를 근거로 찾은 이번 주 후보예요. 지금까지의 흐름이라, 앞으로의 판매와는 다를 수 있어요. | Always shown |
+| ⓘ detail | 검색 관심도와 도매 거래량은 판매량이 아니에요. 그래서 이 목록은 구매 추천이 아니라, 살펴볼 후보예요. | On request |
+| Signal card (growth with interest) | 거래와 관심이 함께 늘고 있어요 · 지난 1년 도매 거래량이 작년보다 늘었고, 최근 3개월 검색 관심도도 작년 같은 때보다 높아요. | Per card |
+| Signal card link | [근거 보기] — shows the indicators, sources, and periods that triggered the signal | Per card |
+
+- The evidence view states that the two indicators cover **different periods** (market growth 12 months; interest growth latest 3 months).
+- **Avoid:** 예측 (signals are past trends); 보장, 책임, 참고용일 뿐 (disclaimer tone); 추천 품목, 유망, 지금 사야 할 (reads as a purchase recommendation); 수요, 판매 증가 (indices and wholesale volume are not sales); a growth figure without what grew and over which period.
+- Final wording and layout are refined in DESIGN.
+
+---
+
+## Revision History
+
+| Version | Date | Author | Changes |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-02 | 지혜인 | Initial draft: interpretation limits; MK01 interest growth and momentum definitions; MK04 growth-with-interest signal (issue #17); N/A display; briefing screen copy (header and ⓘ accepted by 김한승, card text proposed); open items marked TBD |
