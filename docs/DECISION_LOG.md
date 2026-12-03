@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Document | DECISION_LOG.md |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | PROPOSED |
-| Last Updated | 2026-12-02 |
+| Last Updated | 2026-12-03 |
 | Approved by | Pending |
 | Approval Date | Pending |
 | Document Owner | 김한승 |
@@ -276,7 +276,15 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 - [x] Decide the outlier-rule median basis — count-based (2026-12-02).
 - [x] Decide whether new 2026 garlic codes (11, 60, 62) are included — included (2026-12-02).
 - [ ] Confirm 정산정보 usage terms (storage, processing, publication, AI use) (DA3).
-- [ ] Write the code lists, new-code check, and outlier rule into BUSINESS_ANALYTICS (BS01).
+- [ ] Write the code lists, new-code check, and outlier rule into BUSINESS_ANALYTICS (BS01). In progress: BUSINESS_ANALYTICS v0.1 (PR #27, DRAFT).
+
+#### Clarification (2026-12-03)
+
+Two bullets in the Decision above summarize the BS01 rules incompletely. This clarification records the rules as the BS01 owner confirmed them on 2026-12-02 ([대표품목_16개_확정안](analytics/대표품목_16개_확정안.md) §4, issue #11). It does not change the decision.
+
+- **Item scope.** Only garlic uses a fixed "include" code list (1209, including the 2026 codes 11, 60, and 62). Every other item uses the whole mid-category minus its excluded sub-codes. Sub-codes whose name contains "수입" (import) are excluded automatically for every item. The 1% new-code review applies to both cases: for garlic, whether to include the code; for other items, whether to exclude it.
+- **Outlier rule grouping.** The k = 10 median is taken per item, sub-code, year, and package unit (`unit_qty`). If a package-unit group has fewer than 30 transactions, the item-subcategory-year median is used.
+- **Related rules recorded later.** Negative transactions and zero-value transactions are also excluded before the k = 10 rule (issues #19 and #21). Dried red pepper (고추, 1207) market size and growth are not computed (확정안 §4).
 
 ---
 
@@ -289,3 +297,4 @@ Owners follow TEAM_ROLES v0.6 §5. Whether PERSONA and USER_SCENARIO, or AI_CONT
 | 0.3 | 2026-12-01 | PROPOSED | Added D-003 (PTS v1.0 approved; supersedes PTS v0.2). |
 | 0.4 | 2026-12-02 | PROPOSED | Added D-004 (TEAM_ROLES v0.7 and v0.8 approved; supersedes v0.6); closed D-003 follow-ups for TEAM_ROLES and RULES. |
 | 0.5 | 2026-12-02 | PROPOSED | Added D-005 (representative items and market data sources, team decisions); closed completed D-001 follow-ups. |
+| 0.6 | 2026-12-03 | PROPOSED | D-005: added a clarification of the item-scope and outlier-grouping rules as confirmed in 대표품목_16개_확정안 §4 (decision unchanged); noted BUSINESS_ANALYTICS progress. |
