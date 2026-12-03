@@ -25,7 +25,7 @@ These apply to every indicator and signal in this document ([PTS §12.2](../plan
 - Search and shopping interest are **relative indices**. They are not sales, purchases, conversion, or market share.
 - Wholesale settlement volume (BS01) describes the market as a whole. It is not the volume a retailer can sell.
 - Indicators and signals describe **past trends**. They are not forecasts.
-- Missing values are shown as **`-`**, with the reason in the evidence view. They are never filled with 0 ([PTS §8.3](../planning/PTS.md)). This matches the missing-value notation agreed with BUSINESS_ANALYTICS (이선진).
+- In this document, missing values are written as **`-`** with a reason, as in BUSINESS_ANALYTICS (이선진). They are never filled with 0 ([PTS §8.3](../planning/PTS.md)). How missing values appear on screens and in API responses is decided in DESIGN and API_SPEC.
 - Raw NAVER DataLab index values are not stored in this repository. Only derived indicators are published.
 
 ## 2. MK01 Consumer Interest Indicators
@@ -77,7 +77,7 @@ Decided 2026-12-02 in issue #17 (proposal by 지혜인; agreed by 이선진 and 
 - **A 3-month market growth is not used.** Off-season months of seasonal items have near-zero settlement volume, short periods are more exposed to erroneous trades, and it would conflict with the confirmed BS01 value.
 - The signal reads the BS01 and MK01 result tables as published. If BS01 is recalculated, the signal follows the updated table.
 - Briefing signals and the Product Intelligence screen use the same indicator values.
-- **Missing inputs** are shown as `-` (§1), never filled with 0, and the reason appears in the evidence view. Example: 고추 market growth is shown as `-`, with the reason "건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". A proposal to drop items with a missing input from this signal was rejected (issue #17, 2026-12-02).
+- **Missing inputs** are written as `-` with a reason (§1), never filled with 0. Example: 고추 market growth is `-`, with the reason "건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". A proposal to drop items with a missing input from this signal was rejected (issue #17, 2026-12-02).
 
 **Open items (TBD, decide with 이선진 after the MK01 result table):**
 
@@ -87,22 +87,31 @@ Decided 2026-12-02 in issue #17 (proposal by 지혜인; agreed by 이선진 and 
 
 ### 5.2 Other signals
 
-Interest surge, upcoming season, and evidence gap (TEAM_ROLES §4.4) are not yet specified.
+The briefing detail tab lists four signals ([proposal v4.5 §4-1](../proposal/proposal_v4.5.md)). Their indicator composition was not fixed at the 2026-12-02 meeting, so only growth with interest (§5.1) is specified here.
 
-## 6. Briefing Screen Copy
+| Signal | Selection basis (example, proposal v4.5) | Indicators | Status |
+| --- | --- | --- | --- |
+| Interest surge (관심 급상승) | Top momentum over the latest 3 months | MK01 momentum | Not yet specified. Showing about 3 items is under discussion |
+| Upcoming season (다가오는 시즌) | Top seasonal index for the next 3 months | MK02 | Not yet specified |
+| Growth with interest (성장·관심 동반 상승) | Market growth and interest growth both in the upper range | BS01, MK01 | §5.1 |
+| Evidence gap (근거 보강 필요) | No grade (N/A) or partly missing evidence | DQ01 | Not yet specified. Reason for four signals and display criteria to be rechecked |
 
-The header, ⓘ detail, and [근거 보기] link were accepted by 김한승 (2026-12-02) as meeting the TEAM_ROLES "review signal — not a purchase recommendation" requirement. The signal card text is a proposal.
+## 6. Briefing Copy (input to PRD and DESIGN)
+
+Screen layout follows [proposal v4.5 §4-1](../proposal/proposal_v4.5.md) [회의 결정]: the top of the AI Sourcing screen shows a one-line "이번 주 AI 요약" and three keyword buttons inside the question box, **without a separate "소싱 브리핑" guidance line**. Signals are listed in the **briefing detail tab** below. Final wording is decided in PRD and layout in DESIGN; this section records the copy and principles that MK04 hands over.
+
+The tab header, ⓘ detail, and [근거 보기] link were accepted by 김한승 (2026-12-02) as meeting the TEAM_ROLES "review signal — not a purchase recommendation" requirement. The signal card text is a proposal.
 
 | Location | Copy | Visibility |
 | --- | --- | --- |
-| Briefing header | 데이터를 근거로 찾은 이번 주 후보예요. 지금까지의 흐름이라, 앞으로의 판매와는 다를 수 있어요. | Always shown |
+| Briefing detail tab header | 데이터를 근거로 찾은 이번 주 후보예요. 지금까지의 흐름이라, 앞으로의 판매와는 다를 수 있어요. | Always shown in the tab |
 | ⓘ detail | 검색 관심도와 도매 거래량은 판매량이 아니에요. 그래서 이 목록은 구매 추천이 아니라, 살펴볼 후보예요. | On request |
 | Signal card (growth with interest) | 거래와 관심이 함께 늘고 있어요 · 지난 1년 도매 거래량이 작년보다 늘었고, 최근 3개월 검색 관심도도 작년 같은 때보다 높아요. | Per card |
 | Signal card link | [근거 보기] — shows the indicators, sources, and periods that triggered the signal | Per card |
 
-- The evidence view states that the two indicators cover **different periods** (market growth 12 months; interest growth latest 3 months).
+- **Same principle for the top area.** "검토 신호 — 구매 추천 아님" also applies to the AI summary line and the keyword buttons (proposal v4.5 §4-1). The AI summary only restates signal and indicator results and does not create numbers.
+- **Periods.** The evidence view states that the two indicators cover **different periods** (market growth 12 months; interest growth latest 3 months). Screen dates are shown in 3-month units (meeting action item); the format is decided in PRD.
 - **Avoid:** 예측 (signals are past trends); 보장, 책임, 참고용일 뿐 (disclaimer tone); 추천 품목, 유망, 지금 사야 할 (reads as a purchase recommendation); 수요, 판매 증가 (indices and wholesale volume are not sales); a growth figure without what grew and over which period.
-- Final wording and layout are refined in DESIGN.
 
 ---
 
@@ -111,4 +120,4 @@ The header, ⓘ detail, and [근거 보기] link were accepted by 김한승 (202
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-02 | 지혜인 | Initial draft: interpretation limits; MK01 interest growth and momentum definitions; MK04 growth-with-interest signal (issue #17); N/A display; briefing screen copy (header and ⓘ accepted by 김한승, card text proposed); open items marked TBD |
-| 0.2 | 2026-12-03 | 지혜인 | §2 data and period (issue #23): Shopping Insight primary and Search Trend reference; latest 3 months 2026-08 to 2026-10 aligned with BS01; weekly-to-monthly rule by week start date; two-keyword items summed per week (포도, 감귤); data handling. Missing-value notation changed from N/A to `-` to match BUSINESS_ANALYTICS (§1, §2, §5.1) |
+| 0.2 | 2026-12-03 | 지혜인 | §2 data and period (issue #23): Shopping Insight primary and Search Trend reference; latest 3 months 2026-08 to 2026-10 aligned with BS01; weekly-to-monthly rule by week start date; two-keyword items summed per week (포도, 감귤); data handling. Missing-value notation changed from N/A to `-` to match BUSINESS_ANALYTICS (§1, §2, §5.1); screen and API display left to DESIGN and API_SPEC. Aligned with proposal v4.5 §4-1: §5.2 lists the four briefing signals; §6 moves the header copy to the briefing detail tab, applies the review-signal principle to the AI summary and keyword buttons, and leaves final wording to PRD and layout to DESIGN |
