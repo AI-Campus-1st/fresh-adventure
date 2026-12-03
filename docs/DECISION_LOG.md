@@ -350,6 +350,7 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
   - Level 2: branch and pull request; verbal approval from the designated approver, recorded by the author in the pull request.
   - Level 3: branch and pull request; formal GitHub Review → Approve by the designated approver, in addition to the pre-execution approval required by RULES §4.
 - Designated approvers in all four repositories: 김한승 for other members; 이선진 for 김한승. Substitutes when the default approver is absent: 이선진 (for 김민지 and 지혜인), 지혜인 (for 이선진 and 김한승). If the substitute is also absent, the merge waits.
+- A pull request that changes another member's metrics, formulas, or result tables also needs a confirmation comment from that domain owner (RULES §3). Pull requests and issues in a member's repository or owned documents mention 지혜인 (fe, schedule, owned documents) or 김민지 (data, owned documents) for awareness only; merges do not wait for a reply.
 - Pull request approval permits a merge only. It does not grant technical, analytical, or strategic decision authority, and it does not change a document's approval status.
 - AI agents record a verbal approval only when the user explicitly confirms it was received; AI Git operations still require explicit authorization (RULES §10).
 
