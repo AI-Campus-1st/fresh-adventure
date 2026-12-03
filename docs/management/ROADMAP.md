@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | ROADMAP.md |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | DRAFT |
 | Last Updated | 2026-12-03 |
 | Approved by | Pending |
@@ -17,7 +17,7 @@
 - 프로젝트 전체 일정을 주차·마일스톤 단위로 보여 주는 문서다. 일감 단위 진행은 Notion WBS가 기준이다.
 - 마일스톤과 작업 목록은 **승인된 PTS v1.0, TEAM_ROLES v0.8 §14, 기획안 v5.2**를 따른다. 제안·초안 문서에서 온 내용(v4.5 우선순위 등)은 [Proposed]로 표시한다.
 - 기획안 기준은 **v5.2 (2026-12-03 승인, PR #24·#30, 검토 이슈 #25 종료)** 다. v5.2는 세부 요구사항과 결정 1~33을 컨텍스트 문서(MVP, PRD, DATA_FEASIBILITY, ANALYTICS, AI 평가)가 승인될 때까지 **v4.5**를 기준으로 한다고 정했다. 그래서 우선순위(P0·P1·P2), 회의 액션 아이템, 결정 1~33은 v4.5를 참고로 쓴다.
-- 일정: 12/18 1차 발표·주요 기능 시연, **1/7 최종 마감, 1/8 경진대회**(PTS §18 제약 조건). v5.2 9-2는 두 날짜를 [미정](TEAM_ROLES R8)으로 표시했다. R8이 정해지면 W6을 다시 확인한다.
+- 일정: 12/18 1차 발표·주요 기능 시연, **1/8 경진대회(발표) 확정**(2026-12-03 PM 확인). **최종 결과물 제출일은 [미정]**(TEAM_ROLES R8)이다. PTS §18은 1/7을 제약 조건으로 적었지만 팀 확정 일정은 아니다. 제출일이 정해지면 W6을 다시 확인한다.
 - 기능: 핵심 기능은 AI 소싱 어시스턴트와 상품 인텔리전스 두 가지다. 브리핑은 AI 소싱 화면 안에 있고(키워드는 질문 입력창과 같은 박스, 대표 품목 16개 안에서만), 상품 탐색과 후보 비교가 하나로 묶였고, 리포트에 '제안서 생성'(요청 시에만)이 붙었다.
 - **도입 시뮬레이션은 v5.2에서 상품 인텔리전스의 일부로 [확정]됐다**(PTS §7.2, D6). 결과는 MD 가정에 따른 계산이고 등급과 분리된다. 채택 여부가 남은 추가 기능은 도입 검토 기록뿐이며, 기록 안에서 시뮬레이션을 실행할 수 있다(화면 배치는 MVP·PRD).
 - v5.2 8-2의 '일반 LLM 활용 방식과 비교'는 [제안]이고 PTS §16 필수 검증(V1–V8, PV1)에 없으므로 선택 항목으로 둔다.
@@ -43,7 +43,7 @@ Status markers: items without a marker follow PTS v1.0, TEAM_ROLES v0.8, proposa
 
 ## 2. Milestones
 
-Internal milestone dates are unchanged; content follows TEAM_ROLES v0.8 §14.3. The final dates follow the PTS v1.0 §18 schedule constraint. Proposal v5.2 §9-2 lists the same dates but marks them [미정] until TEAM_ROLES R8 is closed.
+Internal milestone dates are unchanged; content follows TEAM_ROLES v0.8 §14.3. The project competition (presentation) on 1/8 is confirmed (PM, 2026-12-03). The final deliverable submission date is still [미정] (TEAM_ROLES R8); PTS v1.0 §18 lists 1/7 as a schedule constraint, and proposal v5.2 §9-2 marks both dates [미정].
 
 | Date | Milestone | Exit criteria |
 | --- | --- | --- |
@@ -52,8 +52,8 @@ Internal milestone dates are unchanged; content follows TEAM_ROLES v0.8 §14.3. 
 | **12/18 (Fri)** | **First presentation and demo of key features** | Product search and Product Intelligence on real data; AI sourcing as prototype or limited real flow. The actual data and AI demo scope is decided by implementation progress (R30) |
 | 12/27 (Sun) | Feature completion | Sourcing Grade v1 (SG01); AI sourcing and reports (AI01–AI02); briefing signals (MK04); Introduction Simulation (SIM); Introduction Review Record stage 1 if adopted |
 | 1/3 (Sun) | Feature freeze | V1–V8 results; PV1 user testing and fixes; deployment |
-| **1/7 (Thu)** | **Final project deadline** | PTS §18; proposal v5.2 §9-2 marks it [미정] (R8 open) |
-| **1/8 (Fri)** | **Project competition** | PTS §18; proposal v5.2 §9-2 marks it [미정] (R8 open) |
+| [미정] | **Final deliverable submission** | Date not decided (R8 open). PTS §18 lists 1/7 (Thu) as a constraint; proposal v5.2 §9-2 marks it [미정] |
+| **1/8 (Fri)** | **Project competition (presentation)** | Confirmed (PM, 2026-12-03); matches PTS §18 |
 
 ### 2.1 Feature Scope by Milestone
 
@@ -123,7 +123,7 @@ Owners follow TEAM_ROLES v0.8 §14.2.
 
 ### W6 — 1/4 to 1/8
 
-Bug fixes after feature freeze, final figures check, documentation consistency, rehearsal (1/4), presentation material fixed (1/5), final deadline (1/7) and competition (1/8). Rehearsal dates are rechecked once R8 is closed.
+Bug fixes after feature freeze, final figures check, documentation consistency, rehearsal (1/4), presentation material fixed (1/5), competition presentation (1/8, confirmed). The final deliverable submission date is [미정] (R8; PTS §18 lists 1/7); rehearsal and material dates are rechecked once it is decided.
 
 ## 4. Critical Dependencies
 
@@ -163,7 +163,7 @@ Handoff rules (result tables are the handoff; one implementation per indicator) 
 
 | ID | Decision | Affects | Source |
 | --- | --- | --- | --- |
-| R8 | Final submission and competition dates: TEAM_ROLES lists 1/6 vs 1/7–1/8; PTS §18 gives 1/7 deadline and 1/8 competition; proposal v5.2 §9-2 marks both [미정]; internal presentation schedule also open | W6 | TEAM_ROLES §16; PTS §18; proposal v5.2 §9-2, §10 |
+| R8 | Final deliverable submission date: TEAM_ROLES lists 1/6 vs 1/7; PTS §18 gives 1/7; proposal v5.2 §9-2 marks it [미정]. The competition (presentation) on 1/8 is confirmed (PM, 2026-12-03). Internal presentation schedule also open | W6 | TEAM_ROLES §16; PTS §18; proposal v5.2 §9-2, §10 |
 | R30 | First-presentation (12/18) demo scope; tied to implementation progress | W2–W3 | TEAM_ROLES §16; proposal v5.2 §10 |
 | R27 | Workload re-estimation for the PTS v1.0 task set | All weeks | TEAM_ROLES §16 (before W2) |
 | R21, R22 | AWS deployment and end-to-end integration owners | W3, W5 | TEAM_ROLES §16 |
@@ -196,3 +196,4 @@ If the schedule slips, reduce scope in the order defined in TEAM_ROLES v0.8 §14
 | 0.1 | 2026-12-02 | DRAFT | Initial draft based on PTS v1.0, TEAM_ROLES v0.7 (proposed), proposal v4.2 (proposed), and Notion WBS as of 2026-12-02. |
 | 0.2 | 2026-12-02 | DRAFT | Rebased on TEAM_ROLES v0.8 (approved 2026-12-02) and proposal v4.3: removed [Proposed] markers from TEAM_ROLES content; applied paired context ownership (PERSONA and USER_SCENARIO to 이선진; MARKET_RESEARCH and COMPETITOR_ANALYSIS to 지혜인) and the BS05 and MK05–MK06 handoffs; added the BS01 data-source discrepancy and R2, R3, R31 to open decisions. Same day: added D-005 and proposal v4.4 to the basis; marked the BS01 data-source item resolved (D-005); noted TEAM_ROLES v0.9 as proposed. Added MARKETING_ANALYTICS v0.1 (basis, W2 signal thresholds, W3 MK04 implementation, dependency, snapshot). Added §2.1 feature scope by milestone from proposal v4.4 §4 (priorities, 12/18 exclusions, review record stages 1–2); expanded W5 validation (V1–V8 contents, PV1 understanding check, §8-3 evaluation set); added BS01 code lists to W2; added MVP screen scope, review-record decisions 13–23, and data terms checks to open decisions; updated the Notion WBS snapshot. |
 | 0.3 | 2026-12-03 | DRAFT | Moved the proposal basis to v5.2 (approved 2026-12-03; PR #24, #30; issue #25 closed), with v4.5 as the detailed reference for priorities, meeting action items, and decisions 1–33 until the context documents are approved (v5.2 header). §1: added PTS §7.2, §16, §18; proposal v5.2 approved; MARKETING_ANALYTICS v0.2 and BUSINESS_ANALYTICS v0.1 (both merged); PR #28 merged. §2: final deadline 1/7 and competition 1/8 from PTS §18, noted as [미정] in v5.2 §9-2 (R8 open); 12/18 renamed to first presentation and demo of key features. §2.1: rebuilt on the v5.2 feature set (briefing inside the AI Sourcing screen with keywords in the question box and three briefing principles, product search merged with candidate comparison, report with on-request proposal, '탐험 중' progress display); Introduction Simulation [확정] under Product Intelligence (v5.2 4-1, PTS §7.2); only the Introduction Review Record remains subject to adoption, with the simulation runnable inside it; "Sourcing Grade" per PTS §8 and v5.2 6-3; v4.5 priorities kept as [Proposed]. §3: added 12/2 meeting follow-up and v5.2 approval to W1; MVP decisions, BS03, and briefing detail tab to W2; proposal generation to W4; split W5 into mandatory (PTS §16) and optional validation, with the general-LLM comparison as optional ([제안] in v5.2 §8-2); dates to W6. §4: added screen layout, simulation, and review-record dependencies. §5: snapshot as of 12/3. §6: R8 restated; added v5.2 §10 decisions; data row adds RAG sources [미정] (DA4). KOSIS: collector merged 12/3 (data PR #7), recorded in §3 W1 and §5; the Notion D10 card was marked done (12/3), and the earlier KOSIS status gap is removed from §6. |
+| 0.4 | 2026-12-03 | DRAFT | Schedule: the project competition (presentation) on 1/8 is confirmed (PM, 2026-12-03); the final deliverable submission date remains [미정] under R8 (PTS §18 lists 1/7). Updated the Korean summary, §2 note and milestone table, W6, and the R8 row. |
