@@ -31,7 +31,7 @@ Read the documents relevant to the task. Do not load everything by default.
 7. Do not duplicate definitions owned by another document (for example, the Sourcing Grade in PTS §8). Link to the source instead.
 8. Report actual results only. Never fabricate file contents, data, test results, or completion status. Report failures and limitations.
 9. Preserve unrelated work and other contributors' changes. Inspect the branch and working tree before editing.
-10. Follow Git conventions in the main repository's `docs/conventions.md`.
+10. Follow Git conventions in `docs/conventions.md`, including the merge conditions by risk level (§3). Record a verbal approval in a pull request only when the user explicitly confirms it was actually received; never infer or create it. Rule 2 still applies.
 
 ## Repository-Specific Rules
 

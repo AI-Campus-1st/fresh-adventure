@@ -10,11 +10,11 @@ Index of project documents. Each document's own header is authoritative for vers
 | CLAUDE.md | [CLAUDE.md](../CLAUDE.md) | 김한승 (root CLAUDE/AGENTS) | — | — | AI execution protocol (D-001); no version field |
 | AGENTS.md | [AGENTS.md](../AGENTS.md) | 김한승 (root CLAUDE/AGENTS) | — | — | Minimal compatibility file (D-001); no version field |
 | README | [README.md](../README.md) | 김한승 | — | — | Repository overview (Korean); no version field |
-| Conventions | [conventions.md](conventions.md) | Not listed in §5 (header owner: 김한승) | 0.3 | APPROVED (2026-12-03) | Branch, commit, PR, secret, and data-file rules |
-| DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.7 | APPROVED (2026-12-03) | D-001–D-006 |
+| Conventions | [conventions.md](conventions.md) | Not listed in §5 (header owner: 김한승) | 0.4 | PROPOSED | Branch, commit, PR, secret, and data-file rules; risk-based merge approval (D-007). v0.3 APPROVED in force until approval |
+| DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.8 | APPROVED (v0.7, 2026-12-03) | D-001–D-006; D-007 PROPOSED |
 | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) | Product strategy baseline (D-003) |
 | PTS v0.3 | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (header) | Review record of the draft approved as PTS v1.0; not a baseline |
-| TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.9 | PROPOSED | v0.8 is the approved version (D-004) |
+| TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.10 | PROPOSED | Includes v0.9; v0.8 APPROVED baseline (D-004) |
 | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.4 | DRAFT | |
 | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.9 | DRAFT (뼈대) | |
 | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.2 | DRAFT | |
@@ -47,4 +47,4 @@ Index of project documents. Each document's own header is authoritative for vers
 | USER_TEST | 지혜인 |
 | ROADMAP | 지혜인 |
 
-As of commit `44375cd` with the changes in the pull request that adds this index, 2026-12-03. Update this index in the same PR whenever a document's version or status changes.
+As of commit `877dd0a` with the changes in the pull request that proposes D-007, 2026-12-03. Update this index in the same PR whenever a document's version or status changes.
