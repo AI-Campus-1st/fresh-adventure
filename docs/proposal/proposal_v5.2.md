@@ -3,10 +3,12 @@
 | Item | Details |
 | --- | --- |
 | Version | 5.2 |
-| Status | DRAFT · Before team review |
+| Status | **APPROVED** |
+| Approved by | Project lead (김한승), with team confirmation |
+| Approval date | 2026-12-03 |
 | Date | 2026-12-03 |
 | Proposal owner | 김민지 |
-| Restructuring | Restructured by 김한승 (v5.0–v5.2); proposal owner review pending |
+| Restructuring | Restructured by 김한승 (v5.0–v5.2); reviewed by the proposal owner |
 | Product strategy baseline | PTS v1.0 · Approved 2026-12-01 |
 | Korean review copy | [proposal_v5.2_ko.md](proposal_v5.2_ko.md) — Korean copy is for review only; the English file is authoritative. |
 | Detail reference | [Proposal v4.5](proposal_v4.5.md) |
