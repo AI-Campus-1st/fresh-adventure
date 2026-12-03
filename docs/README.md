@@ -1,0 +1,50 @@
+# Document Index
+
+Index of project documents. Each document's own header is authoritative for version and status; TEAM_ROLES §5 is authoritative for ownership.
+
+## Documents
+
+| Document | Path | Owner (per TEAM_ROLES §5) | Version | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| RULES | [RULES.md](../RULES.md) | 김한승 | 0.7 | APPROVED (2026-12-03) | Project-wide governance and quality standards |
+| CLAUDE.md | [CLAUDE.md](../CLAUDE.md) | 김한승 (root CLAUDE/AGENTS) | — | — | AI execution protocol (D-001); no version field |
+| AGENTS.md | [AGENTS.md](../AGENTS.md) | 김한승 (root CLAUDE/AGENTS) | — | — | Minimal compatibility file (D-001); no version field |
+| README | [README.md](../README.md) | 김한승 | — | — | Repository overview (Korean); no version field |
+| Conventions | [conventions.md](conventions.md) | Not listed in §5 (header owner: 김한승) | 0.3 | APPROVED (2026-12-03) | Branch, commit, PR, secret, and data-file rules |
+| DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.7 | APPROVED (2026-12-03) | D-001–D-006 |
+| PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) | Product strategy baseline (D-003) |
+| PTS v0.3 | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (header) | Review record of the draft approved as PTS v1.0; not a baseline |
+| TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.9 | PROPOSED | v0.8 is the approved version (D-004) |
+| PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.4 | DRAFT | |
+| MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.9 | DRAFT (뼈대) | |
+| COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.2 | DRAFT | |
+| COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 (COMPETITOR_ANALYSIS) | 0.1 | DRAFT | Source records for COMPETITOR_ANALYSIS |
+| BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.1 | DRAFT | BS01–BS03 |
+| MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.2 | DRAFT | MK01–MK04 |
+| 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not listed in §5 (author: 지혜인) | — | 확정 (team decision, 2026-12-01) | Decision record for D-005 |
+| 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author: 지혜인) | v2 (file name) | 팀 검토 전 | Keyword and category list for DataLab requests |
+| Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 (current) | APPROVED (2026-12-03) | D-006. Earlier versions are records; v4.5 is a non-binding reference |
+
+## Planned documents (not yet created)
+
+| Document | Owner (per TEAM_ROLES §5) |
+| --- | --- |
+| DATA_FEASIBILITY | 김한승 |
+| MVP | 김한승 |
+| PRD | 김한승 |
+| ANALYTICS | 김한승 |
+| API_SPEC | 김한승 |
+| AI_CONTEXT | 김한승 |
+| AI_EVALUATION | 김한승 |
+| TEST_PLAN | 김한승 |
+| TECHSTACK | 김민지 |
+| ARCHITECTURE | 김민지 |
+| DATA_SPEC | 김민지 |
+| ERD | 김민지 |
+| DATA_CONTRACT | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) |
+| USER_SCENARIO | 이선진 |
+| DESIGN | 지혜인 |
+| USER_TEST | 지혜인 |
+| ROADMAP | 지혜인 |
+
+As of commit `44375cd` with the changes in the pull request that adds this index, 2026-12-03. Update this index in the same PR whenever a document's version or status changes.

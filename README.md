@@ -12,7 +12,7 @@ AI-Campus-1st 캡스톤 프로젝트 fresh-adventure의 메인 레포입니다.
 | 핵심 가치 | Intelligent Sourcing (근거 기반 소싱 후보 우선순위화) |
 
 > **기획 방향 상태:** 제품 전략 기준은 [PTS v1.0](docs/planning/PTS.md)(Intelligent Sourcing, 2026-12-01 승인)입니다.
-> 기획안은 [v4.3](docs/proposal/proposal_v4.3.md)(제안, 팀 검토 전)을 따릅니다. 이전 기준 PTS v0.2(Golden Time Discovery)는 대체되었습니다.
+> 기획안은 [v5.2](docs/proposal/proposal_v5.2.md)(2026-12-03 승인, D-006)를 따릅니다. 기획안 v4.5 이하는 참고 기록이며 구속력이 없습니다. 이전 기준 PTS v0.2(Golden Time Discovery)는 대체되었습니다.
 
 ## 프로젝트 개요
 
@@ -29,9 +29,10 @@ MD가 자연어로 소싱 조건을 요청하면, 공개 시장 데이터와 문
 | 후보 데이터 | 네이버 데이터랩, KOSIS, KAMIS, FIS 식품산업통계정보, 한국소비자원 참가격, 식품안전나라, 관세청 (일부 미검증, 데이터 타당성 검토에서 확정) |
 | 하지 않는 것 | 실제 판매량·매출 예측, 최적 매입 수량, 공급사 협상, 발주 실행, 최종 도입 결정 |
 
-- 기획안: [docs/proposal/](docs/proposal/) (최신 v4.3 제안, 버전 목록은 폴더 README 참고)
+- 기획안: [docs/proposal/](docs/proposal/) (현재 v5.2 승인, 버전 목록은 폴더 README 참고)
 - 승인된 PTS 기준: [docs/planning/PTS.md](docs/planning/PTS.md) (v1.0, 2026-12-01 승인)
-- 프로젝트 규칙: [RULES.md](RULES.md) (승인 대기)
+- 프로젝트 규칙: [RULES.md](RULES.md) (v0.7, 2026-12-03 승인)
+- 문서 색인: [docs/README.md](docs/README.md) (문서별 버전·상태·담당)
 - 컨셉 프로토타입(합성 데이터): [fresh-adventure-fe/prototype](https://github.com/AI-Campus-1st/fresh-adventure-fe/tree/main/prototype) (PR 병합 후 경로 유효)
 
 여기에 적힌 기능은 모두 **계획 단계**입니다. 프로토타입의 수치·후보·문서는 실제 분석 결과가 아닙니다.
@@ -67,8 +68,9 @@ Private 레포는 팀원만 접근할 수 있습니다.
 | 경로 | 내용 |
 | --- | --- |
 | [RULES.md](RULES.md) | 프로젝트 공통 규칙 (거버넌스·분석·보안·협업) |
+| [docs/README.md](docs/README.md) | 문서 색인 (문서별 버전·상태·담당) |
 | [docs/DECISION_LOG.md](docs/DECISION_LOG.md) | 주요 결정 기록 |
-| [docs/proposal/](docs/proposal/) | 버전별 기획안 (최신: v4.3 제안) |
+| [docs/proposal/](docs/proposal/) | 버전별 기획안 (현재: v5.2 승인) |
 | [docs/planning/](docs/planning/) | PTS, 팀 역할, 시장조사, MVP·PRD 등 기획·요구사항 |
 | [docs/architecture/](docs/architecture/) | 시스템 아키텍처 명세 |
 | [docs/data/](docs/data/) | 데이터 출처, 스키마, 데이터 사전 |
@@ -86,9 +88,16 @@ Private 레포는 팀원만 접근할 수 있습니다.
 
 ## 현재 상태
 
-- Phase 01(PTS 정의) 완료: PTS v0.2 승인 (2026-11-26)
-- 제품 방향 전환: PTS v1.0(Intelligent Sourcing) 승인 (2026-12-01), v0.2 대체. 기획안 v4.3 제안 (팀 검토 전)
-- 컨셉 프로토타입(합성 데이터, 시뮬레이션 AI) 작성: `fresh-adventure-fe/prototype/`
+현재 기준:
+
+- 제품 전략: PTS v1.0(Intelligent Sourcing) 승인 (2026-12-01). PTS v0.2는 대체됨
+- 기획안: v5.2 승인 (2026-12-03, D-006)
+- 평가 대상: 대표 품목 16개 (D-005)
+- 컨셉 프로토타입(합성 데이터, 시뮬레이션 AI): `fresh-adventure-fe/prototype/`
+
+경과:
+
+- Phase 01(PTS 정의): PTS v0.2 승인 (2026-11-26) → PTS v1.0으로 제품 방향 전환 (2026-12-01)
 - 4개 레포 초기 구조 구성 완료.
 - 애플리케이션 기능, 데이터 파이프라인, 분석 결과는 아직 구현되지 않았습니다.
 - 프런트엔드·백엔드 기술 스택은 팀 승인 대기 중입니다.
