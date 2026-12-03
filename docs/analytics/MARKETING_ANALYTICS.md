@@ -4,15 +4,15 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.1 |
-| Date | 2026-12-02 |
+| Version | 0.2 |
+| Date | 2026-12-03 |
 | Approved by | — |
 | Approval date | — |
 | Document owner | 지혜인 |
 | Reviewer | 김한승 (indicator standards) |
 | Scope | Consumer interest indicators (MK01), seasonality and event interest (MK02), customer segment interest (MK03, optional), and sourcing briefing signals (MK04), as assigned in [TEAM_ROLES §4.4](../planning/TEAM_ROLES.md) |
 
-> This draft records decisions made so far (issue #17, 2026-12-02) and marks open items as **TBD**. Thresholds marked TBD are set after the MK01 result table for the 16 representative items is available (W2, 12/7–12/13).
+> This draft records decisions made so far (issues #17 and #23) and marks open items as **TBD**. Thresholds marked TBD are set after the MK01 result table for the 16 representative items is available (W2, 12/7–12/13).
 >
 > Market growth (BS01) and price volatility (BS02) are defined in BUSINESS_ANALYTICS (owner 이선진). This document only references them.
 
@@ -34,6 +34,16 @@ These apply to every indicator and signal in this document ([PTS §12.2](../plan
 | --- | --- | --- |
 | Interest growth (관심 증가율) | (mean index, latest 3 months) / (mean index, same 3 months one year earlier) − 1 | Prior-year comparison |
 | Momentum (모멘텀) | (mean index, latest 3 months) / (mean index, preceding 3 months) − 1 | Prior-period comparison |
+
+**Data and period** (decided 2026-12-03, issue #23):
+
+| Item | Rule |
+| --- | --- |
+| Source | **Shopping Insight is primary** (one request per item; keywords and categories per [대표품목_키워드_v2.md](대표품목_키워드_v2.md), including the corrections in [대표품목_16개_확정안.md](대표품목_16개_확정안.md) §4). Search Trend bundles (with the reference keyword 양배추) are reference only |
+| Latest 3 months | 2026-08 to 2026-10. The end month matches BS01's latest 12 months (2025-11 to 2026-10), so both inputs of the growth-with-interest signal (§5.1) end at the same month |
+| Comparison periods | Interest growth: 2025-08 to 2025-10. Momentum: 2026-05 to 2026-07 |
+| Unit | Existing weekly series aggregated to months. A week that spans two months belongs to the **month of its start date** (for example, the week of 10/26–11/1 is October). The monthly value is the mean of its weekly values |
+| Data handling | Weekly data collected 2026-11-26 (2017-07-31 to 2026-10-26 weeks), delivered by 김민지 on 2026-12-03 without new calls. Raw values are kept locally, not in any repository; only the calculation script and derived indicators are shared |
 
 **Why interest growth uses the prior year.** A prior-period comparison rises whenever a season starts (for example, strawberry search in December is always higher than in September–November). Comparing with the same months one year earlier removes this seasonal effect.
 
@@ -100,3 +110,4 @@ The header, ⓘ detail, and [근거 보기] link were accepted by 김한승 (202
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-02 | 지혜인 | Initial draft: interpretation limits; MK01 interest growth and momentum definitions; MK04 growth-with-interest signal (issue #17); N/A display; briefing screen copy (header and ⓘ accepted by 김한승, card text proposed); open items marked TBD |
+| 0.2 | 2026-12-03 | 지혜인 | §2 data and period (issue #23): Shopping Insight primary and Search Trend reference; latest 3 months 2026-08 to 2026-10 aligned with BS01; weekly-to-monthly rule by week start date; data handling |
