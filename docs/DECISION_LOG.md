@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document | DECISION_LOG.md |
-| Version | 0.6 |
-| Status | PROPOSED |
+| Version | 0.7 |
+| Status | **APPROVED** |
 | Last Updated | 2026-12-03 |
-| Approved by | Pending |
-| Approval Date | Pending |
+| Approved by | Project lead (김한승) |
+| Approval Date | 2026-12-03 |
 | Document Owner | 김한승 |
 | Project | fresh-adventure |
 | Team | 땅굴탐험대 |
@@ -27,11 +27,12 @@ This log records significant project decisions, their rationale, impact, and app
 
 | ID | Title | Date | Status | Related Documents |
 | --- | --- | --- | --- | --- |
-| D-001 | AI Coding Tools and Agent Context Architecture | 2026-11-27 | PROPOSED | [RULES.md](../RULES.md) §8, TEAM_ROLES.md v0.6 §6, §14 |
-| D-002 | Repository and Documentation Architecture | 2026-11-27 | PROPOSED | [RULES.md](../RULES.md) §7, §9, §11, TEAM_ROLES.md v0.6 §5.2, §6 |
+| D-001 | AI Coding Tools and Agent Context Architecture | 2026-11-27 | APPROVED (2026-12-03) | [RULES.md](../RULES.md) §8, TEAM_ROLES.md v0.6 §6, §14 |
+| D-002 | Repository and Documentation Architecture | 2026-11-27 | APPROVED (2026-12-03) | [RULES.md](../RULES.md) §7, §9, §11, TEAM_ROLES.md v0.6 §5.2, §6 |
 | D-003 | Product Strategy Revision — PTS v1.0 (Intelligent Sourcing) | 2026-12-01 | APPROVED | [PTS.md](planning/PTS.md) v1.0, [proposal v4.1](proposal/proposal_v4.1.md) |
 | D-004 | Team Roles Revision — TEAM_ROLES v0.8 | 2026-12-02 | APPROVED | [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.8, [PTS.md](planning/PTS.md) v1.0 |
 | D-005 | Representative Items and Market Data Sources | 2026-12-02 | APPROVED (team decision) | [대표품목_16개_확정안](analytics/대표품목_16개_확정안.md), [PTS.md](planning/PTS.md) §11, TEAM_ROLES §8.2 |
+| D-006 | Proposal v5.2 Approval and Detail Reference Status | 2026-12-03 | APPROVED | [proposal v5.2](proposal/proposal_v5.2.md), [proposal v4.5](proposal/proposal_v4.5.md), [PTS.md](planning/PTS.md) v1.0 |
 
 ## 3. Decisions
 
@@ -40,10 +41,10 @@ This log records significant project decisions, their rationale, impact, and app
 | Field | Value |
 | --- | --- |
 | Date | 2026-11-27 |
-| Status | PROPOSED |
+| Status | APPROVED |
 | Proposed by | 김한승 |
-| Approved by | Pending |
-| Approval Date | Pending |
+| Approved by | Project lead (김한승) |
+| Approval Date | 2026-12-03 |
 
 #### Decision
 
@@ -86,11 +87,11 @@ This log records significant project decisions, their rationale, impact, and app
 | Field | Value |
 | --- | --- |
 | Date | 2026-11-27 |
-| Status | PROPOSED |
+| Status | APPROVED |
 | Proposed by | 김한승 |
 | Accepted for implementation | 김한승 (document owner), 2026-11-27 |
-| Approved by | Pending (project lead) |
-| Approval Date | Pending |
+| Approved by | Project lead (김한승) |
+| Approval Date | 2026-12-03 |
 
 #### Decision
 
@@ -286,6 +287,51 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 - **Outlier rule grouping.** The k = 10 median is taken per item, sub-code, year, and package unit (`unit_qty`). If a package-unit group has fewer than 30 transactions, the item-subcategory-year median is used.
 - **Related rules recorded later.** Negative transactions and zero-value transactions are also excluded before the k = 10 rule (issues #19 and #21). Dried red pepper (고추, 1207) market size and growth are not computed (확정안 §4).
 
+### D-006 — Proposal v5.2 Approval and Detail Reference Status
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-03 |
+| Status | APPROVED |
+| Proposed by | 김한승 (restructuring, v5.0–v5.2); proposal owner 김민지 |
+| Approved by | Project lead (김한승), with team confirmation |
+| Approval Date | 2026-12-03 |
+
+#### Decision
+
+- [Proposal v5.2](proposal/proposal_v5.2.md) is the approved planning document under PTS v1.0 (approved 2026-12-03 by the project lead with team confirmation).
+- It confirms the 2026-12-02 meeting decisions recorded in v5.2:
+  - §4-2 AI Sourcing Briefing and its principles (keywords only from the 16 representative items; review signals, not purchase recommendations; the AI summary does not create numbers).
+  - §4-4 proposals are generated only on the user's explicit request.
+  - §4-5 the '탐험 중' status display during AI research.
+  - §6-1 the 16 representative items, per D-005.
+- [Proposal v4.5](proposal/proposal_v4.5.md) is a **non-binding reference**. Its decisions 1–33 and detailed rules become binding only when adopted in an approved context document (MVP, PRD, DATA_FEASIBILITY, ANALYTICS, BUSINESS_ANALYTICS, MARKETING_ANALYTICS, AI evaluation) or recorded in this log.
+
+#### Rationale
+
+- An approved document must not inherit unapproved content.
+- Proposal v4.5 was never approved and mixes decided and open items.
+
+#### Alternatives Considered
+
+| Alternative | Outcome |
+| --- | --- |
+| Treat proposal v4.5 as binding detail until context documents exist | Not adopted — v4.5 is unapproved and mixes decided and open items. |
+| Keep proposal v5.2 as a draft until the context documents exist | Not adopted — the team confirmed v5.2 as the planning baseline on 2026-12-03. |
+
+#### Impact
+
+- The v5.2 header and §10 wording that names v4.5 as the "detail reference" is interpreted by this decision; the next proposal revision aligns the wording.
+- MARKETING_ANALYTICS cites proposal v4.5 §4-1 for the briefing screen layout. Its owner (지혜인) updates the citation to v5.2 §4-2 in the next revision.
+- Code repository `docs/SHARED_CONTEXT.md` snapshots need a sync to this decision (RULES §11.3).
+
+#### Follow-up
+
+- [ ] Sync `docs/SHARED_CONTEXT.md` in the data, backend, and frontend repositories.
+- [ ] DATA_FEASIBILITY records D-005 and the 정산정보 terms check (DA3).
+- [ ] MARKETING_ANALYTICS reference update from proposal v4.5 §4-1 to v5.2 §4-2 (owner 지혜인).
+- [ ] PERSONA scope (food, fresh and processed) checked against the MVP items (owner 이선진).
+
 ---
 
 ## Revision History
@@ -298,3 +344,4 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | 0.4 | 2026-12-02 | PROPOSED | Added D-004 (TEAM_ROLES v0.7 and v0.8 approved; supersedes v0.6); closed D-003 follow-ups for TEAM_ROLES and RULES. |
 | 0.5 | 2026-12-02 | PROPOSED | Added D-005 (representative items and market data sources, team decisions); closed completed D-001 follow-ups. |
 | 0.6 | 2026-12-03 | PROPOSED | D-005: added a clarification of the item-scope and outlier-grouping rules as confirmed in 대표품목_16개_확정안 §4 (decision unchanged); noted BUSINESS_ANALYTICS progress. |
+| 0.7 | 2026-12-03 | APPROVED | Added D-006 (proposal v5.2 approval; proposal v4.5 is a non-binding reference). Approved D-001, D-002, and this document by the project lead; no change to the content of D-001 or D-002. |

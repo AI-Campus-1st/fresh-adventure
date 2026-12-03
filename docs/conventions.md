@@ -4,10 +4,10 @@
 | --- | --- |
 | Document | conventions.md |
 | Version | 0.3 |
-| Status | PROPOSED |
-| Last Updated | 2026-12-02 |
-| Approved by | Pending |
-| Approval Date | Pending |
+| Status | **APPROVED** |
+| Last Updated | 2026-12-03 |
+| Approved by | Project lead (김한승) |
+| Approval Date | 2026-12-03 |
 | Document Owner | 김한승 |
 | Scope | 4개 레포(메인·data·fe·be) 공통 Git·협업·비밀값·데이터 파일 규칙 |
 
@@ -68,3 +68,4 @@
 | 0.1 | 2026-11-26 | (상태 표기 없음) | 초기 협업 규칙 (Phase 01 레포 구조 초기화 시 작성). |
 | 0.2 | 2026-11-27 | PROPOSED | 문서 메타데이터 추가, DataLab 키 보유자를 TEAM_ROLES 기준으로 수정, 승인 전 기술 결정(S3·RDS) 문구 제거. |
 | 0.3 | 2026-12-02 | PROPOSED | §4 근거 표기를 기획안 v3.4 5-7로 명확히 하고, §5에 정산정보 원본 파일 규칙 추가 (D-005). |
+| 0.3 approval | 2026-12-03 | APPROVED | Approved by the project lead; no content change. |

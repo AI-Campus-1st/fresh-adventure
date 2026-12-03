@@ -4,10 +4,10 @@
 | --- | --- |
 | Document | RULES.md |
 | Version | 0.7 |
-| Status | PROPOSED |
-| Last Updated | 2026-12-01 |
-| Approved by | Pending |
-| Approval Date | Pending |
+| Status | **APPROVED** |
+| Last Updated | 2026-12-03 |
+| Approved by | Project lead (김한승) |
+| Approval Date | 2026-12-03 |
 | Document Owner | 김한승 |
 | Project | fresh-adventure |
 | Team | 땅굴탐험대 |
@@ -446,3 +446,4 @@ Maintain concise, actionable instructions and avoid unnecessary synchronization 
 | 0.5 | 2026-11-27 | PROPOSED | Designated Claude Code as the sole AI coding tool (D-001), clarified that AGENTS.md does not authorize other tools, and qualified the security guide reference. |
 | 0.6 | 2026-11-27 | PROPOSED | Moved to the repository root, corrected the TEAM_ROLES section reference (Section 6), and aligned shared context update responsibilities with TEAM_ROLES v0.6. |
 | 0.7 | 2026-12-01 | PROPOSED | Aligned with PTS v1.0: replaced the Golden Time reference with the Sourcing Grade (PTS §8), added the validation scope (PTS §2.4, §16), Sourcing Grade and Introduction Simulation interpretation rules, and the product-facing AI boundary (PTS §7.4). |
+| 0.7 approval | 2026-12-03 | APPROVED | Approved by the project lead; no content change. |
