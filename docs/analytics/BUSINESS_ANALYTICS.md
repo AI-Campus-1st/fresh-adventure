@@ -34,9 +34,9 @@
 ## 2. Common Rules
 
 1. **Missing is not zero.** A value that cannot be computed is stored as null (empty) with `status: na` and a reason. It is never filled with 0 or an estimate (PTS §8.3 item 4).
-2. **Display of missing values.** Screens, presentations, and documents show **`-`**, with a one-line reason next to it or in the evidence view. Example: "`-` · 건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". This matches MARKETING_ANALYTICS.
+2. **Display of missing values in documents.** Documents show **`-`**, with a one-line reason next to it. Example: "`-` · 건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". This matches MARKETING_ANALYTICS. How screens and API responses display missing values is decided in DESIGN and API_SPEC (§6).
 3. **Interpretation limits** from PTS §12.2 apply. In particular, market-level prices are not a retailer's purchase cost or margin, and wholesale-market volume is not total market demand.
-4. **Data period on every value.** Each indicator is shown with its source and period, because one-year comparisons depend on that year's harvest.
+4. **Data period on every value.** Each indicator is shown with its source and period, because one-year comparisons depend on that year's harvest. BS01 runs to 2026-10 and BS02 to 2026-11, so a briefing that shows both labels each period.
 5. **Same rule for all items.** Item-specific handling is allowed only where written in this document (garlic scope, dried pepper not computed, cabbage and radish variety weighting).
 
 ---
@@ -167,7 +167,7 @@ Recent 12 months 2025-11 to 2026-10 vs previous 12 months 2024-11 to 2025-10, af
 | --- | --- |
 | Script | `fresh-adventure-data/scripts/settlement/make_bs01_k10.py` (requires complete collection; stops if any query unit is incomplete) |
 | Output | `data/processed/settlement/bs01_market_growth_k10.csv` (not in Git) |
-| Key columns | item, scope (codes), recent and previous 12-month tonnes, growth % (the script writes `N/A` for pepper; documents and screens show `-`), reference trade value, outlier share (24 months), zero-value and negative trade counts and tonnes, package-unit missing share, note |
+| Key columns | item, scope (codes), recent and previous 12-month tonnes, growth % (empty with `status: na` and `na_reason` under §2 rule 1; the current script still writes the string `N/A` for pepper and will be changed to follow §2 rule 1, §6 item 7), reference trade value, outlier share (24 months), zero-value and negative trade counts and tonnes, package-unit missing share, note |
 | Baseline | `data/processed/settlement/bs01_code_baseline_2025-11_2026-10.csv` |
 | API | Follows the API_SPEC draft conventions (issue #14): `status: available | na`, `na_reason`, null instead of 0 |
 
@@ -286,8 +286,8 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 - Formulas for revenue, margin, break-even, and a **reference** initial order quantity from MD-entered assumptions.
 - Rounding rules, fixed-cost treatment, and KAMIS reference-value unit conversion.
 - Test cases with known inputs and expected outputs (V2).
-- Constraints: one backend implementation (김한승); the frontend only displays results; outputs are labelled as calculations under MD assumptions, not forecasts (PTS §12.2); KAMIS values are never auto-filled into inputs (I-53); simulation results are not grade inputs (PTS §8.3 item 7).
-- Screen placement: inside the 도입 검토 기록 record as the "내 가정으로 계산하기" cell (team discussion; to be confirmed in the proposal).
+- Constraints: one backend implementation (김한승); the frontend only displays results; outputs are labelled as calculations under MD assumptions, not forecasts (PTS §12.2); KAMIS values are never auto-filled into inputs (TEAM_ROLES I-53); simulation results are not grade inputs (PTS §8.3 item 7).
+- Screen placement: inside the 도입 검토 기록 record as the "내 가정으로 계산하기" cell (team discussion; to be confirmed in MVP and PRD).
 
 ## 6. Open Items
 
@@ -299,3 +299,13 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 4 | Price data quality rules for BS02 beyond survey gaps (processed and frozen coverage, carried over from BA01) | 이선진 | W3 |
 | 5 | BS03 formula specification and test cases | 이선진 | After 2026-12-18 |
 | 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-13 |
+| 7 | Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A` (data repository PR) | 이선진 | Before SG01 reads the BS01 output |
+| 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
+
+---
+
+## Revision History
+
+| Version | Date | Author | Changes |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-02 | 이선진 | Initial draft: BS01 and BS02 definitions, data rules, result tables, output contracts, and interpretation limits; BS03 scope |
