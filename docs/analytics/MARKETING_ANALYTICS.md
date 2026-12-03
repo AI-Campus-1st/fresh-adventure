@@ -25,7 +25,7 @@ These apply to every indicator and signal in this document ([PTS §12.2](../plan
 - Search and shopping interest are **relative indices**. They are not sales, purchases, conversion, or market share.
 - Wholesale settlement volume (BS01) describes the market as a whole. It is not the volume a retailer can sell.
 - Indicators and signals describe **past trends**. They are not forecasts.
-- Missing inputs are shown as **N/A** with a reason. They are never filled with 0 ([PTS §8.3](../planning/PTS.md)).
+- Missing values are shown as **`-`**, with the reason in the evidence view. They are never filled with 0 ([PTS §8.3](../planning/PTS.md)). This matches the missing-value notation agreed with BUSINESS_ANALYTICS (이선진).
 - Raw NAVER DataLab index values are not stored in this repository. Only derived indicators are published.
 
 ## 2. MK01 Consumer Interest Indicators
@@ -43,13 +43,14 @@ These apply to every indicator and signal in this document ([PTS §12.2](../plan
 | Latest 3 months | 2026-08 to 2026-10. The end month matches BS01's latest 12 months (2025-11 to 2026-10), so both inputs of the growth-with-interest signal (§5.1) end at the same month |
 | Comparison periods | Interest growth: 2025-08 to 2025-10. Momentum: 2026-05 to 2026-07 |
 | Unit | Existing weekly series aggregated to months. A week that spans two months belongs to the **month of its start date** (for example, the week of 10/26–11/1 is October). The monthly value is the mean of its weekly values |
+| Two-keyword items | Items with two Shopping Insight keywords in one request (포도: 포도 + 샤인머스캣; 감귤: 감귤 + 귤) are **summed per week** before monthly aggregation, as in [대표품목_키워드_v2.md](대표품목_키워드_v2.md) §2. Both keywords share one scale because they come from the same request. 샤인머스캣 is also kept as a separate reference trend. 고추 uses 건고추 only |
 | Data handling | Weekly data collected 2026-11-26 (2017-07-31 to 2026-10-26 weeks), delivered by 김민지 on 2026-12-03 without new calls. Raw values are kept locally, not in any repository; only the calculation script and derived indicators are shared |
 
 **Why interest growth uses the prior year.** A prior-period comparison rises whenever a season starts (for example, strawberry search in December is always higher than in September–November). Comparing with the same months one year earlier removes this seasonal effect.
 
 **Comparability (DA1).** DataLab scales each request to its own maximum. Both periods of a ratio must come from the same request so that they share one scale.
 
-**Low-volume rule (TBD).** When the prior-year baseline index is very small, the ratio swings widely (for example, 2 → 6 is +200%). Candidate rule: below a baseline threshold, set interest growth to N/A or flag `caution`. The threshold is set after reviewing the MK01 result table.
+**Low-volume rule (TBD).** When the prior-year baseline index is very small, the ratio swings widely (for example, 2 → 6 is +200%). Candidate rule: below a baseline threshold, treat interest growth as missing (`-`) or flag `caution`. The threshold is set after reviewing the MK01 result table.
 
 ## 3. MK02 Seasonality and Event Interest
 
@@ -76,12 +77,12 @@ Decided 2026-12-02 in issue #17 (proposal by 지혜인; agreed by 이선진 and 
 - **A 3-month market growth is not used.** Off-season months of seasonal items have near-zero settlement volume, short periods are more exposed to erroneous trades, and it would conflict with the confirmed BS01 value.
 - The signal reads the BS01 and MK01 result tables as published. If BS01 is recalculated, the signal follows the updated table.
 - Briefing signals and the Product Intelligence screen use the same indicator values.
-- **N/A inputs** follow the existing N/A display: shown as N/A with its reason, never filled with 0. Example: 고추 market growth is shown as "N/A — 건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". A proposal to drop N/A items from this signal was rejected (issue #17, 2026-12-02).
+- **Missing inputs** are shown as `-` (§1), never filled with 0, and the reason appears in the evidence view. Example: 고추 market growth is shown as `-`, with the reason "건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". A proposal to drop items with a missing input from this signal was rejected (issue #17, 2026-12-02).
 
 **Open items (TBD, decide with 이선진 after the MK01 result table):**
 
 1. Selection threshold: what counts as "both in the upper range" (for example, both positive, both in the top *n* of 16, or both above a fixed percentage).
-2. How an item with N/A market growth is judged by this signal.
+2. How an item with missing (`-`) market growth is judged by this signal.
 3. Low-volume rule for interest growth (§2).
 
 ### 5.2 Other signals
@@ -110,4 +111,4 @@ The header, ⓘ detail, and [근거 보기] link were accepted by 김한승 (202
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-02 | 지혜인 | Initial draft: interpretation limits; MK01 interest growth and momentum definitions; MK04 growth-with-interest signal (issue #17); N/A display; briefing screen copy (header and ⓘ accepted by 김한승, card text proposed); open items marked TBD |
-| 0.2 | 2026-12-03 | 지혜인 | §2 data and period (issue #23): Shopping Insight primary and Search Trend reference; latest 3 months 2026-08 to 2026-10 aligned with BS01; weekly-to-monthly rule by week start date; data handling |
+| 0.2 | 2026-12-03 | 지혜인 | §2 data and period (issue #23): Shopping Insight primary and Search Trend reference; latest 3 months 2026-08 to 2026-10 aligned with BS01; weekly-to-monthly rule by week start date; two-keyword items summed per week (포도, 감귤); data handling. Missing-value notation changed from N/A to `-` to match BUSINESS_ANALYTICS (§1, §2, §5.1) |
