@@ -1,0 +1,311 @@
+# fresh-adventure — Business Analytics Specification (BS01–BS03)
+
+| Item | Value |
+| --- | --- |
+| Document | BUSINESS_ANALYTICS.md |
+| Status | **DRAFT** |
+| Version | 0.1 |
+| Date | 2026-12-02 |
+| Approved by | - |
+| Approval date | - |
+| Document owner | 이선진 (Business Strategy Lead) |
+| Reviewers | 김한승 (grade consumer, simulation implementation), 김민지 (data pipeline), 지혜인 (screen wording) |
+| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21; data repository PRs #2 and #5 |
+| Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth) and BS02 (market price trend and volatility). BS03 (Introduction Simulation formulas) is listed with its scope only and will be specified in a later version. |
+
+> This is a draft analytical specification. It records rules the team has agreed in issues and in 대표품목_16개_확정안 §4; it does not make them approved by itself. Where this document and 대표품목_16개_확정안 differ, report the difference to the document owner.
+>
+> Grade definitions, levels, and N/A grade governance belong to [PTS §8](../planning/PTS.md). This document defines the **indicators** that the grading module consumes; it does not define how they are weighted or graded.
+
+---
+
+## 1. Purpose and Scope
+
+| ID | Question | Status |
+| --- | --- | --- |
+| BS01 | How large is each item's wholesale market, and is it growing? | Result table fixed (2026-12-02) |
+| BS02 | How have market prices moved, and how volatile are they? | Result table fixed (2026-12-02) |
+| BS03 | Do the Introduction Simulation formulas (revenue, margin, break-even, reference initial order) behave correctly on known inputs? | Not started (after 2026-12-18) |
+
+- **Items:** the 16 representative items in 대표품목_16개_확정안 §1 (fruit 8, vegetables 8).
+- **Consumers:** BS01 and BS02 result tables feed the Sourcing Grade (SG01, 김한승) and briefing signals (MK04, 지혜인). Consumers use the values as delivered; they do not recalculate them (TEAM_ROLES handoffs).
+- **Implementation:** one script per indicator in `fresh-adventure-data` (§3.8, §4.8). Result files stay out of Git.
+
+## 2. Common Rules
+
+1. **Missing is not zero.** A value that cannot be computed is stored as null (empty) with `status: na` and a reason. It is never filled with 0 or an estimate (PTS §8.3 item 4).
+2. **Display of missing values in documents.** Documents show **`-`**, with a one-line reason next to it. Example: "`-` · 건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". This matches MARKETING_ANALYTICS. How screens and API responses display missing values is decided in DESIGN and API_SPEC (§6).
+3. **Interpretation limits** from PTS §12.2 apply. In particular, market-level prices are not a retailer's purchase cost or margin, and wholesale-market volume is not total market demand.
+4. **Data period on every value.** Each indicator is shown with its source and period, because one-year comparisons depend on that year's harvest. BS01 runs to 2026-10 and BS02 to 2026-11, so a briefing that shows both labels each period.
+5. **Same rule for all items.** Item-specific handling is allowed only where written in this document (garlic scope, dried pepper not computed, cabbage and radish variety weighting).
+
+---
+
+## 3. BS01 Market Size and Growth
+
+### 3.1 Definition
+
+| Item | Definition |
+| --- | --- |
+| Market size | Total traded volume (tonnes) over the **recent 12 months** |
+| Growth | (recent 12 months ÷ previous 12 months − 1) × 100 |
+| Recent 12 months | 2025-11 to 2026-10 |
+| Previous 12 months | 2024-11 to 2025-10 |
+| Screen label | "공영도매시장 경유 물량" / "도매 거래 물량 증감률" (wholesale-market volume, not total demand) |
+| Reference only | Recent 12-month trade value (KRW) is shown as a reference. It mixes price movement, so it is not used for growth |
+
+**Why volume, not value:** trade value moves with price, which BS02 already measures. Using volume keeps the two indicators separate (대표품목_16개_확정안 §4, 2026-12-01).
+
+**Why 12 months, not 3 months (issue #17, 2026-12-02):** the briefing signal "growth with interest" uses this 12-month growth for the market side and a 3-month comparison only for the interest side (MARKETING_ANALYTICS). A 3-month market comparison is not used because (a) seasonal items have almost no off-season volume, so short-window growth swings or cannot be computed, (b) single erroneous trades move short windows more, and (c) it would conflict with the fixed 12-month values.
+
+### 3.2 Data Source
+
+| Item | Value |
+| --- | --- |
+| Source | aT nationwide wholesale settlement data (정산정보), data.go.kr 15141809 |
+| Coverage | 32 public wholesale markets, full census (not a sample), collected 2021-01 to 2026-10 |
+| Trades used | Units `unit_cd` 12 and 72 (both "kg" in the standard code list); volume = `unit_tot_qty` |
+| Collection | Split by period across three members, integrated by 김민지 (TEAM_ROLES §8.2) |
+| Terms | Storage, processing, publication, and AI use are still to be confirmed (DA3) |
+
+### 3.3 Item Scope (code lists)
+
+General rule: **mid-category code minus excluded sub-codes**, except garlic, which uses an **include list**. Any sub-code whose name contains "수입" (import) is **excluded automatically for every item**.
+
+| Item | Mid-category | Excluded sub-codes (besides automatic import exclusion) |
+| --- | --- | --- |
+| 딸기 Strawberry | 0804 | 산딸기 09 |
+| 수박 Watermelon | 0801 | - |
+| 참외 Oriental melon | 0802 | - |
+| 사과 Apple | 0601 | - |
+| 포도 Grape | 0603 | - |
+| 감귤 Mandarin | 0614 | - |
+| 복숭아 Peach | 0604 | - |
+| 단감 Sweet persimmon | 0605 | - |
+| 배추 Napa cabbage | 1001 | 쌈배추 08, 절임배추 11 |
+| 미나리 Water dropwort | 1009 | - |
+| 무 Radish | 1101 | 다발무 06 (세척무 18 is **kept**: washed fresh radish) |
+| 감자 Potato | 0501 | - |
+| 양파 Onion | 1201 | 깐양파 04 |
+| 대파 Green onion | 1202 | 깐대파 02 |
+| 마늘 Garlic | 1209 | Include list only (below) |
+| 고추 Dried red pepper | 1207 (건고추) | Market size and growth not computed, shown as `-` (§3.6) |
+
+**Garlic include list** (2026-12-02):
+
+| Group | Sub-codes |
+| --- | --- |
+| Domestic peeled garlic | 41 한지, 42 대서, 43 남도 |
+| Whole garlic | 03 · 22 · 23 (new-season), 01 · 02 · 32 · 33 (storage), 11 · 60 · 62 (new codes in 2026, moved from existing whole-garlic codes) |
+| Not included | Imports (16, 18, 98), garlic scapes (07, 17), green garlic (05), ground garlic (19), other (99), unnamed codes (00, 04, 06, 08, …) |
+
+Garlic uses an include list because code 1209 mixes imports, processed products, green garlic, and scapes (about 20% of recent 12-month volume), and new codes appear each year.
+
+**Exclusion lists in the script** also name some import codes explicitly (for example 포도 97·98, 배추·양파·대파 98). These are caught by the automatic import rule as well; the result is the same.
+
+### 3.4 Outlier and Correction Rules
+
+Applied in this order to each trade inside the item scope:
+
+| Step | Rule |
+| --- | --- |
+| 1 | **Negative trades** (volume < 0 or value < 0, i.e. corrections) are all excluded. Counts and tonnes over 24 months are reported per item. They cannot be reliably matched to the original trade |
+| 2 | **Zero-value trades** (volume > 0, value = 0) are treated as outliers and excluded |
+| 3 | **k = 10 price rule:** a trade is excluded if its price per kg is below 1/10 or above 10 times the median price per kg of the same **item · sub-code · year · package unit (`unit_qty`)** |
+| 3a | The median is a **trade-count median** (not volume-weighted, which large erroneous trades pull) computed from normal trades only (volume > 0 and value > 0) |
+| 3b | If a package-unit group has **fewer than 30 trades**, the item · sub-code · year median is used instead |
+
+- **Why package unit:** in 배추 기타(99), small packs (high price per kg) and 10–12 kg net trades are mixed. Without the package unit, normal net trades were removed (4.15% of 24-month cabbage volume).
+- **Why k = 10:** k = 20 catches only the garlic error; k = 5 also removes normal low-grade trades (apple +16.2% → +13.3%).
+- **Effect:** steps 1–2 change recent 12-month volume by at most about ±100 tonnes per item and leave every growth rate unchanged to one decimal place (issue #19). Zero-value trades are ≤ 0.1% of item volume; negative trades are ≤ 0.11% of trade counts.
+- **Package-unit check:** if any trade lacks `unit_qty`, the script prints the share and writes it to the result. Current data: 0 rows missing.
+
+**Data quality note — Ulsan peeled garlic (대서 42):** 110 trades at 50 KRW/kg from 2024-12-19 (normal median at the same market: 7,470 KRW/kg), 5,054 tonnes in the recent 12 months. All are removed by the k = 10 rule. Without the rule, garlic growth would be +7.8% (calculated before the 2026 new codes were added) instead of −6.5%: the erroneous trades reverse the direction. The rule is applied on every collection because such trades may recur.
+
+### 3.5 New-Code Check
+
+- The recent 12-month national sub-code list is saved as the **baseline** (`bs01_code_baseline_2025-11_2026-10.csv`, 626 codes, each with status included / excluded / excluded (import)).
+- On each new collection, a domestic sub-code **not in the baseline** whose volume share exceeds **1%** of its item is reviewed: for garlic, whether to include it; for other items, whether to exclude it (for example a processed product).
+- Status: the baseline file exists; the automatic 1% check is a follow-up (§6).
+
+### 3.6 Dried Red Pepper (고추) — Not Computed
+
+- Market size and growth are **not computed** and are shown as `-`. They are not used in grading.
+- Reason: dried red pepper (1207) shows only **536 tonnes** in the recent 12 months (about 540 tonnes a year), under 1% of total pepper volume. Most dried pepper does not pass through wholesale markets; 2021–2024 shows the same pattern.
+- Screen text: "건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함".
+- Price (KAMIS 화건), interest, and seasonality for pepper are still used. Green pepper (1205) and red pepper (1208) are different products and are not included.
+
+### 3.7 Results (fixed 2026-12-02)
+
+Recent 12 months 2025-11 to 2026-10 vs previous 12 months 2024-11 to 2025-10, after §3.3–§3.4.
+
+| Rank | Item | Recent 12-month volume (t) | Previous 12-month volume (t) | Growth (%) |
+| --- | --- | ---: | ---: | ---: |
+| 1 | 감귤 Mandarin | 199,624 | 161,030 | +24.0 |
+| 2 | 수박 Watermelon | 235,025 | 198,319 | +18.5 |
+| 3 | 사과 Apple | 338,404 | 291,902 | +15.9 |
+| 4 | 복숭아 Peach | 97,624 | 86,185 | +13.3 |
+| 5 | 양파 Onion | 515,995 | 471,346 | +9.5 |
+| 6 | 딸기 Strawberry | 67,114 | 62,634 | +7.2 |
+| 7 | 참외 Oriental melon | 90,791 | 84,714 | +7.2 |
+| 8 | 미나리 Water dropwort | 24,775 | 23,928 | +3.5 |
+| 9 | 무 Radish | 390,540 | 381,030 | +2.5 |
+| 10 | 대파 Green onion | 210,685 | 209,402 | +0.6 |
+| 11 | 감자 Potato | 201,279 | 201,409 | −0.1 |
+| 12 | 배추 Napa cabbage | 293,575 | 296,278 | −0.9 |
+| 13 | 마늘 Garlic | 29,981 | 32,057 | −6.5 |
+| 14 | 포도 Grape | 105,737 | 116,091 | −8.9 |
+| 15 | 단감 Sweet persimmon | 51,441 | 57,202 | −10.1 |
+| - | 고추 Dried red pepper | 536 | - | - |
+
+- **Garlic reference:** peeled only −3.9% (22,729 t), whole only −13.9%. Both move in the same direction as the combined value; show both with the garlic result.
+- Volumes are from the merged script in data PR #5 (issues #19 and #21); growth rates are identical to the values fixed in issue #11. Dried red pepper shows `-` for rank, previous 12-month volume, and growth (§3.6).
+
+### 3.8 Output Contract and Reproduction
+
+| Item | Value |
+| --- | --- |
+| Script | `fresh-adventure-data/scripts/settlement/make_bs01_k10.py` (requires complete collection; stops if any query unit is incomplete) |
+| Output | `data/processed/settlement/bs01_market_growth_k10.csv` (not in Git) |
+| Key columns | item, scope (codes), recent and previous 12-month tonnes, growth % (empty with `status: na` and `na_reason` under §2 rule 1; the current script still writes the string `N/A` for pepper and will be changed to follow §2 rule 1, §6 item 7), reference trade value, outlier share (24 months), zero-value and negative trade counts and tonnes, package-unit missing share, note |
+| Baseline | `data/processed/settlement/bs01_code_baseline_2025-11_2026-10.csv` |
+| API | Follows the API_SPEC draft conventions (issue #14): `status: available | na`, `na_reason`, null instead of 0 |
+
+### 3.9 Interpretation Limits
+
+- **Wholesale-market volume only.** Direct trade, online channels, and contract farming are not included. Items that bypass wholesale markets (dried pepper) are not computed and shown as `-`.
+- **One-year comparison.** Growth reflects that year's harvest and weather. Always show the period.
+- **Scope differs by indicator for garlic.** Market size uses peeled + whole garlic; price and volatility use 깐마늘 대서 (03, 04); interest uses all garlic. Show the scope on screen.
+
+---
+
+## 4. BS02 Market Price Trend and Volatility
+
+### 4.1 Definition
+
+| Item | Definition |
+| --- | --- |
+| Price index | Monthly KAMIS wholesale average price of the cost variety ÷ mean of the **same variety, same calendar month, 2021–2025** × 100 |
+| Volatility | Coefficient of variation (CV) of the price index = sample standard deviation ÷ mean × 100 |
+| Window | Recent 24 months, 2024-12 to 2026-11 |
+
+**Why an index against the same month:** the index removes normal seasonal movement, so the CV measures unusual price swings, not seasonality (seasonality is a separate indicator owned by 지혜인). It also avoids false jumps when the cost variety changes between months (apple 후지 ↔ 홍로, garlic 03 ↔ 04).
+
+### 4.2 Data Source and Cost Varieties
+
+| Item | Value |
+| --- | --- |
+| Source | KAMIS daily wholesale (중도매) prices, monthly averages, 2021-01 to 2026-11 |
+| Input file | `bs02_kamis_wholesale_monthly_cost_variety_2021-01_2026-11.csv` (김민지, 2026-12-02) |
+| Cost varieties | Defined in 대표품목_16개_확정안 §4 (for example apple 후지 05 / 홍로 07 in Aug–Oct, garlic 깐마늘 대서 03 / 햇깐마늘 대서 04 in July, pepper 화건 00, peach 백도 01, grape 캠벨얼리 01) |
+| Survey gaps | Months without survey data are not filled; they reduce the observation count |
+
+### 4.3 Shipping Months and Seasons
+
+- **Shipping month:** a calendar month in which the cost variety has a price in **at least 3 of the 5 years 2021–2025**. Only shipping months are used. This is computed from the data, so it is reproducible.
+- **Season:** one continuous run of shipping months (runs that cross the year end, such as 단감, 감귤, 딸기, count as one). A season at the edge of the 24-month window counts only if **at least half** of its shipping months fall inside the window. Observed months in a partial season are still used in the CV.
+- Year-round items count one season per 12 months.
+
+### 4.4 Computation Conditions
+
+The CV is computed only if **all** of the following hold in the 24-month window; otherwise the result is `na` with the failed conditions as the reason.
+
+| Condition | Threshold |
+| --- | --- |
+| Observed months | ≥ 6 |
+| Seasons | ≥ 2 |
+| Observation rate (observed ÷ shipping months in the window) | ≥ 80% |
+
+The earlier threshold (≥ 10 observed months) was set around 단감 and made short-season items (peach, grape) never computable. Counting seasons instead of months fixes this.
+
+### 4.5 Months with Two Varieties (cabbage, radish)
+
+When two cost varieties are surveyed in the same month (for example spring and winter cabbage in May), each gets an index against its own normal, and the month's index is the **average weighted by survey days** (`price_days`).
+
+Volume weighting by crop type (from 정산정보) was tested as a reference: cabbage 29.8% vs 28.5%, radish 37.3% vs 36.1% (+1.2–1.3 %p). It slightly exceeds the 1 %p threshold set in advance, but the ranking is the same, and volume weighting is unstable in months where crop type is unknown for much of the volume (monthly median known share: cabbage 64%, radish 44%; radish July 0%). Survey-day weighting is kept because it is reproducible from KAMIS alone.
+
+### 4.6 Display Labels
+
+| Condition | Label |
+| --- | --- |
+| Seasonal item (not year-round) and computed | "시즌 한정 계산 (관측 n개월, n시즌)" |
+| Computed with fewer than 10 observed months | `caution: true`, "관측이 적어 해석 주의 (관측 n개월, n시즌); 참고: 36개월 기준 x%" |
+| Not computed | `status: na`, `cv_pct` empty, reason in `na_reason`; the 36-month reference is also empty |
+
+The 36-month reference (2023-12 to 2026-11, same rules) is for interpretation only and is not used in grading.
+
+### 4.7 Results (fixed 2026-12-02)
+
+| Rank | Item | Shipping months | Observed | Obs. rate | Seasons | CV (%) | Label |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 1 | 무 Radish | Year-round | 24 | 100% | 2 | **36.1** | Volume-weighted reference 37.3 |
+| 2 | 배추 Napa cabbage | Year-round | 24 | 100% | 2 | **28.5** | Volume-weighted reference 29.8 |
+| 3 | 양파 Onion | Year-round | 24 | 100% | 2 | 18.2 | |
+| 4 | 감자 Potato | Year-round | 24 | 100% | 2 | 17.2 | |
+| 5 | 대파 Green onion | Year-round | 24 | 100% | 2 | 17.0 | |
+| 6 | 복숭아 Peach | Jul–Sep | 6 | 100% | 2 | 15.5 | Seasonal; caution (36 months 12.8) |
+| 7 | 사과 Apple | Year-round | 24 | 100% | 2 | 13.7 | |
+| 8 | 감귤 Mandarin | Oct–Feb | 10 | 100% | 2 | 12.9 | Seasonal |
+| 9 | 미나리 Water dropwort | Year-round | 24 | 100% | 2 | 12.5 | |
+| 10 | 단감 Sweet persimmon | Oct–Feb | 8 | 80% | 2 | 10.4 | Seasonal; caution (36 months 17.3) |
+| 11 | 수박 Watermelon | Year-round | 24 | 100% | 2 | 10.3 | |
+| 12 | 참외 Oriental melon | Mar–Aug | 12 | 100% | 2 | 9.8 | Seasonal |
+| 13 | 포도 Grape | Jul–Oct | 8 | 100% | 2 | 8.2 | Seasonal; caution (36 months 17.4) |
+| 14 | 마늘 Garlic | Year-round | 24 | 100% | 2 | 7.1 | |
+| 15 | 딸기 Strawberry | Dec–May | 10 | 83% | 2 | 5.6 | Seasonal |
+| 16 | 고추 Dried red pepper | Year-round | 24 | 100% | 2 | 2.1 | |
+
+All 16 items are `available`. Input file SHA-256 prefix: `a430fec26cbd`.
+
+### 4.8 Output Contract and Reproduction
+
+| Item | Value |
+| --- | --- |
+| Script | `fresh-adventure-data/scripts/kamis/make_bs02_volatility.py` |
+| Output | `data/processed/kamis/bs02_price_volatility_2024-12_2026-11.csv` (not in Git) |
+| Columns | `item, status, cv_pct, na_reason, caution, caution_reason, shipping_months, shipping_in_24m, observed, obs_rate_pct, seasons, idx_min, idx_max, cv_36m_ref_pct, note` |
+| Null rules | `cv_pct`, `idx_min`, `idx_max`, and `cv_36m_ref_pct` are empty when not computable or when `status` is `na` |
+| API | API_SPEC draft endpoint 4.6 (issue #14) |
+| Tests run | Real data reproduces the table; peach without 2025-08 → `na` ("관측 5개월 (6개월 미만)"); grape with the recent 24 months removed → `na` with two reasons and empty index and reference fields |
+
+### 4.9 Interpretation Limits
+
+- **Market price ≠ purchase cost.** The CV describes KAMIS wholesale price swings, not a retailer's purchase price risk.
+- **Seasonal items compare two seasons**, so the value depends on those years' harvests. Grape doubles to 17.4% over 36 months because 2024 (a low-price year) enters the window.
+- **Strawberry November excluded.** 2026-11 had 10 survey days, but November had prices in only 2 of 5 years, so it is not a shipping month. If the season keeps starting earlier, the value may change at the next update.
+- **Dried pepper is lowest (2.1%)** because the 화건 30 kg price stayed at about 650,000–680,000 KRW over the 24 months (checked in the data).
+- **Normal period overlaps the window.** 2025 is part of both the 2021–2025 normal and the 24-month window.
+- **Months with few survey days** (for example peach 2026-09, 3 days) are kept and only flagged in this version.
+
+---
+
+## 5. BS03 Introduction Simulation Formulas (planned)
+
+Specification starts after the first presentation (2026-12-18). Scope fixed by TEAM_ROLES §4.3 and R28:
+
+- Formulas for revenue, margin, break-even, and a **reference** initial order quantity from MD-entered assumptions.
+- Rounding rules, fixed-cost treatment, and KAMIS reference-value unit conversion.
+- Test cases with known inputs and expected outputs (V2).
+- Constraints: one backend implementation (김한승); the frontend only displays results; outputs are labelled as calculations under MD assumptions, not forecasts (PTS §12.2); KAMIS values are never auto-filled into inputs (TEAM_ROLES I-53); simulation results are not grade inputs (PTS §8.3 item 7).
+- Screen placement: inside the 도입 검토 기록 record as the "내 가정으로 계산하기" cell (team discussion; to be confirmed in MVP and PRD).
+
+## 6. Open Items
+
+| # | Item | Owner | Due |
+| --- | --- | --- | --- |
+| 1 | Confirm 정산정보 terms of use (storage, processing, publication, AI use) (DA3) | 이선진 | Before publication of results |
+| 2 | Automate the new-code 1% check (§3.5) | 김민지 | Before the next collection |
+| 3 | Apply the k = 10 rule to the five-year trend (`aggregate()`) as required by 대표품목_16개_확정안 §4 | 김민지 | Follow-up |
+| 4 | Price data quality rules for BS02 beyond survey gaps (processed and frozen coverage, carried over from BA01) | 이선진 | W3 |
+| 5 | BS03 formula specification and test cases | 이선진 | After 2026-12-18 |
+| 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-13 |
+| 7 | Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A` (data repository PR) | 이선진 | Before SG01 reads the BS01 output |
+| 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
+
+---
+
+## Revision History
+
+| Version | Date | Author | Changes |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-02 | 이선진 | Initial draft: BS01 and BS02 definitions, data rules, result tables, output contracts, and interpretation limits; BS03 scope |
