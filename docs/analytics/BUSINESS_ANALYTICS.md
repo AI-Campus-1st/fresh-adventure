@@ -34,10 +34,10 @@
 ## 2. Common Rules
 
 1. **Missing is not zero.** A value that cannot be computed is stored as null (empty) with `status: na` and a reason. It is never filled with 0 or an estimate (PTS §8.3 item 4).
-2. **Display of missing values.** Screens, presentations, and documents show **N/A** with a one-line reason next to it. Example: "N/A — 건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함".
+2. **Display of missing values.** Screens, presentations, and documents show **`-`**, with a one-line reason next to it or in the evidence view. Example: "`-` · 건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함". This matches MARKETING_ANALYTICS.
 3. **Interpretation limits** from PTS §12.2 apply. In particular, market-level prices are not a retailer's purchase cost or margin, and wholesale-market volume is not total market demand.
 4. **Data period on every value.** Each indicator is shown with its source and period, because one-year comparisons depend on that year's harvest.
-5. **Same rule for all items.** Item-specific handling is allowed only where written in this document (garlic scope, dried pepper N/A, cabbage and radish variety weighting).
+5. **Same rule for all items.** Item-specific handling is allowed only where written in this document (garlic scope, dried pepper not computed, cabbage and radish variety weighting).
 
 ---
 
@@ -89,7 +89,7 @@ General rule: **mid-category code minus excluded sub-codes**, except garlic, whi
 | 양파 Onion | 1201 | 깐양파 04 |
 | 대파 Green onion | 1202 | 깐대파 02 |
 | 마늘 Garlic | 1209 | Include list only (below) |
-| 고추 Dried red pepper | 1207 (건고추) | Market size and growth are **N/A** (§3.6) |
+| 고추 Dried red pepper | 1207 (건고추) | Market size and growth not computed, shown as `-` (§3.6) |
 
 **Garlic include list** (2026-12-02):
 
@@ -128,9 +128,9 @@ Applied in this order to each trade inside the item scope:
 - On each new collection, a domestic sub-code **not in the baseline** whose volume share exceeds **1%** of its item is reviewed: for garlic, whether to include it; for other items, whether to exclude it (for example a processed product).
 - Status: the baseline file exists; the automatic 1% check is a follow-up (§6).
 
-### 3.6 Dried Red Pepper (고추) — N/A
+### 3.6 Dried Red Pepper (고추) — Not Computed
 
-- Market size and growth are **N/A** and are not used in grading.
+- Market size and growth are **not computed** and are shown as `-`. They are not used in grading.
 - Reason: dried red pepper (1207) shows only **536 tonnes** in the recent 12 months (about 540 tonnes a year), under 1% of total pepper volume. Most dried pepper does not pass through wholesale markets; 2021–2024 shows the same pattern.
 - Screen text: "건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함".
 - Price (KAMIS 화건), interest, and seasonality for pepper are still used. Green pepper (1205) and red pepper (1208) are different products and are not included.
@@ -156,10 +156,10 @@ Recent 12 months 2025-11 to 2026-10 vs previous 12 months 2024-11 to 2025-10, af
 | 13 | 마늘 Garlic | 29,981 | 32,057 | −6.5 |
 | 14 | 포도 Grape | 105,737 | 116,091 | −8.9 |
 | 15 | 단감 Sweet persimmon | 51,441 | 57,202 | −10.1 |
-| - | 고추 Dried red pepper | 536 | - | **N/A** |
+| - | 고추 Dried red pepper | 536 | - | - |
 
 - **Garlic reference:** peeled only −3.9% (22,729 t), whole only −13.9%. Both move in the same direction as the combined value; show both with the garlic result.
-- Volumes are from the merged script in data PR #5 (issues #19 and #21); growth rates are identical to the values fixed in issue #11. Dried red pepper has no rank or previous 12-month volume (-) because its growth is N/A.
+- Volumes are from the merged script in data PR #5 (issues #19 and #21); growth rates are identical to the values fixed in issue #11. Dried red pepper shows `-` for rank, previous 12-month volume, and growth (§3.6).
 
 ### 3.8 Output Contract and Reproduction
 
@@ -167,13 +167,13 @@ Recent 12 months 2025-11 to 2026-10 vs previous 12 months 2024-11 to 2025-10, af
 | --- | --- |
 | Script | `fresh-adventure-data/scripts/settlement/make_bs01_k10.py` (requires complete collection; stops if any query unit is incomplete) |
 | Output | `data/processed/settlement/bs01_market_growth_k10.csv` (not in Git) |
-| Key columns | item, scope (codes), recent and previous 12-month tonnes, growth % (`N/A` for pepper), reference trade value, outlier share (24 months), zero-value and negative trade counts and tonnes, package-unit missing share, note |
+| Key columns | item, scope (codes), recent and previous 12-month tonnes, growth % (the script writes `N/A` for pepper; documents and screens show `-`), reference trade value, outlier share (24 months), zero-value and negative trade counts and tonnes, package-unit missing share, note |
 | Baseline | `data/processed/settlement/bs01_code_baseline_2025-11_2026-10.csv` |
 | API | Follows the API_SPEC draft conventions (issue #14): `status: available | na`, `na_reason`, null instead of 0 |
 
 ### 3.9 Interpretation Limits
 
-- **Wholesale-market volume only.** Direct trade, online channels, and contract farming are not included. Items that bypass wholesale markets (dried pepper) are N/A.
+- **Wholesale-market volume only.** Direct trade, online channels, and contract farming are not included. Items that bypass wholesale markets (dried pepper) are not computed and shown as `-`.
 - **One-year comparison.** Growth reflects that year's harvest and weather. Always show the period.
 - **Scope differs by indicator for garlic.** Market size uses peeled + whole garlic; price and volatility use 깐마늘 대서 (03, 04); interest uses all garlic. Show the scope on screen.
 
@@ -216,7 +216,7 @@ The CV is computed only if **all** of the following hold in the 24-month window;
 | Seasons | ≥ 2 |
 | Observation rate (observed ÷ shipping months in the window) | ≥ 80% |
 
-The earlier threshold (≥ 10 observed months) was set around 단감 and made short-season items (peach, grape) always N/A. Counting seasons instead of months fixes this.
+The earlier threshold (≥ 10 observed months) was set around 단감 and made short-season items (peach, grape) never computable. Counting seasons instead of months fixes this.
 
 ### 4.5 Months with Two Varieties (cabbage, radish)
 
