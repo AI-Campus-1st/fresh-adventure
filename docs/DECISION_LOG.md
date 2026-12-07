@@ -33,7 +33,7 @@ This log records significant project decisions, their rationale, impact, and app
 | D-004 | Team Roles Revision — TEAM_ROLES v0.8 | 2026-12-02 | APPROVED | [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.8, [PTS.md](planning/PTS.md) v1.0 |
 | D-005 | Representative Items and Market Data Sources | 2026-12-02 | APPROVED (team decision) | [대표품목_16개_확정안](analytics/대표품목_16개_확정안.md), [PTS.md](planning/PTS.md) §11, TEAM_ROLES §8.2 |
 | D-006 | Proposal v5.2 Approval and Detail Reference Status | 2026-12-03 | APPROVED | [proposal v5.2](proposal/proposal_v5.2.md), [proposal v4.5](proposal/proposal_v4.5.md), [PTS.md](planning/PTS.md) v1.0 |
-| D-007 | Risk-Based Git Merge Approval | 2026-12-03 | PROPOSED | [conventions.md](conventions.md) v0.4 §3, [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10, [RULES.md](../RULES.md) §4, §10 |
+| D-007 | Repository Ownership and Risk-Based Merge Approval | 2026-12-07 | PROPOSED | [conventions.md](conventions.md) v0.4 §3, [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §4, §10, §11.3 |
 
 ## 3. Decisions
 
@@ -333,11 +333,11 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 - [ ] MARKETING_ANALYTICS reference update from proposal v4.5 §4-1 to v5.2 §4-2 (owner 지혜인).
 - [ ] PERSONA scope (food, fresh and processed) checked against the MVP items (owner 이선진).
 
-### D-007 — Risk-Based Git Merge Approval
+### D-007 — Repository Ownership and Risk-Based Merge Approval
 
 | Field | Value |
 | --- | --- |
-| Date | 2026-12-03 |
+| Date | 2026-12-07 (first proposed 2026-12-03) |
 | Status | PROPOSED |
 | Proposed by | 김한승 |
 | Approved by | Pending |
@@ -345,42 +345,46 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 
 #### Decision
 
-- Git merge conditions follow the risk levels of RULES §4 (conventions v0.4 §3):
-  - Level 1: no merge approval; low-risk documentation changes may be pushed directly to `main` (RULES §10). Code comment changes use a pull request merged by the author.
-  - Level 2: branch and pull request; verbal approval from the designated approver, recorded by the author in the pull request.
-  - Level 3: branch and pull request; formal GitHub Review → Approve by the designated approver, in addition to the pre-execution approval required by RULES §4.
-- Designated approvers in all four repositories: 김한승 for other members; 이선진 for 김한승. Substitutes when the default approver is absent: 이선진 (for 김민지 and 지혜인), 지혜인 (for 이선진 and 김한승). If the substitute is also absent, the merge waits.
-- A pull request that changes another member's metrics, formulas, or result tables also needs a confirmation comment from that domain owner (RULES §3). Pull requests and issues in a member's repository or owned documents mention 지혜인 (fe, schedule, owned documents) or 김민지 (data, owned documents) for awareness only; merges do not wait for a reply.
-- Pull request approval permits a merge only. It does not grant technical, analytical, or strategic decision authority, and it does not change a document's approval status.
-- AI agents record a verbal approval only when the user explicitly confirms it was received; AI Git operations still require explicit authorization (RULES §10).
+- Each repository has one repository owner who operates it and approves other members' pull requests: `fresh-adventure` 이선진, `fresh-adventure-data` 김민지, `fresh-adventure-be` 김한승, `fresh-adventure-fe` 지혜인 (TEAM_ROLES §6). The main repository owner changes from 김한승 to 이선진. The Repository Administrator role is replaced.
+- Global context, product planning, and document ownership are unchanged. 김한승 keeps the main repository README, root CLAUDE.md and AGENTS.md, and the global context; he authors SHARED_CONTEXT synchronization pull requests, which repository owners review and merge (RULES §11.3).
+- Merge conditions follow the risk levels of RULES §4 (conventions v0.4 §3):
+  - Level 1: no merge approval; low-risk documentation may be pushed directly to `main` (RULES §10); other Level 1 changes use a pull request merged by the author.
+  - Level 2: branch and pull request. In one's own repository, the owner self-merges after self-review. In another owner's repository, the owner's verbal approval is recorded by the author.
+  - Level 3: branch and pull request, plus the pre-execution approval of RULES §4. Formal GitHub Review → Approve by the repository owner; for the owner's own pull request, by one related member.
+- If the owner is absent, one related member other than the author and the owner approves in their place; otherwise the merge waits.
+- Repository ownership and pull request approval do not grant authority over strategy, shared policies, analytical methods, or shared contracts, and do not change a document's approval status.
+- AI agents record a verbal approval only when the user explicitly confirms it was received. Self-merge permission applies to humans; AI Git operations still require explicit authorization (RULES §10).
 
 #### Rationale
 
-- The v0.3 rule ("review by at least one member") applied the same wait to every change, including routine documentation, in a four-member team working in person.
-- Risk-based conditions keep formal approval where it matters (Level 3) and remove waiting where it does not.
+- Each member gains hands-on repository management experience for the portfolio.
+- Responsibility and authority become explicit per repository.
+- Approval waiting moves from one person to the owner of each repository.
+- Central context engineering is kept: common standards stay central; operation is distributed.
 
 #### Alternatives Considered
 
 | Alternative | Outcome |
 | --- | --- |
-| Keep v0.3 (one reviewer for every PR) | Not adopted — waiting time on routine changes. |
-| Enforce all levels with branch protection and CODEOWNERS | Not adopted — blocks Level 1 direct pushes; protection may be unavailable for private repositories on the current plan. |
-| Approvers per repository lead (김민지 for data, 지혜인 for fe) | Not adopted — a single default approver is simpler for an in-person team; repository leads keep their roles. |
+| Keep conventions v0.3 (one reviewer for every PR) | Not adopted — waiting time on routine changes. |
+| Central approver for all repositories (PR #39 first draft: 김한승, 이선진 for 김한승's PRs) | Not adopted — concentrates approval and repository work on one person; limits other members' repository experience. |
+| Enforce rules with branch protection and CODEOWNERS | Not adopted — blocks Level 1 direct pushes and self-merge; protection unavailable for private repositories on the current plan. |
 
 #### Impact
 
-- conventions v0.4 replaces §1 `main` rule and §3; §2, §4, §5 unchanged.
-- TEAM_ROLES v0.10 adds PR approval responsibilities (no role or ownership changes).
+- conventions v0.4 replaces the `main` rule in §1 and §3; §2, §4, §5 unchanged.
+- TEAM_ROLES v0.10: repository owners in §2 and §6; R4 superseded; §9, §11.1, §13 aligned. No analytical role or document ownership changes.
 - Pull request templates in all four repositories gain `Level` and `Approval` fields.
 - `docs/SHARED_CONTEXT.md` in code repositories is synchronized after approval.
-- Until approval, conventions v0.3 remains in force (including for the open CONTEXT_REGISTRY pull request).
+- GitHub permissions are reviewed against repository ownership (owner admin on own repository; others write).
+- Until approval, conventions v0.3 and TEAM_ROLES v0.8 remain in force.
 
 #### Follow-up
 
 - [ ] Approve conventions v0.4, TEAM_ROLES v0.10, and D-007.
-- [ ] Update PR templates in all four repositories.
+- [ ] Update PR templates in all four repositories (each repository owner merges).
 - [ ] Synchronize SHARED_CONTEXT in data, be, fe.
-- [ ] Check GitHub branch protection and rulesets in all four repositories against conventions §3-6.
+- [ ] Review GitHub permissions and branch protection per repository (separate authorization).
 
 ---
 
@@ -395,4 +399,4 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | 0.5 | 2026-12-02 | PROPOSED | Added D-005 (representative items and market data sources, team decisions); closed completed D-001 follow-ups. |
 | 0.6 | 2026-12-03 | PROPOSED | D-005: added a clarification of the item-scope and outlier-grouping rules as confirmed in 대표품목_16개_확정안 §4 (decision unchanged); noted BUSINESS_ANALYTICS progress. |
 | 0.7 | 2026-12-03 | APPROVED | Added D-006 (proposal v5.2 approval; proposal v4.5 is a non-binding reference). Approved D-001, D-002, and this document by the project lead; no change to the content of D-001 or D-002. |
-| 0.8 | 2026-12-03 | PROPOSED | Added D-007 (PROPOSED): risk-based Git merge approval (conventions v0.4 §3, TEAM_ROLES v0.10). Document header status unchanged; D-001–D-006 statuses unchanged. |
+| 0.8 | 2026-12-03 | PROPOSED | Added D-007 (PROPOSED): repository ownership and risk-based merge approval (conventions v0.4 §3, TEAM_ROLES v0.10). Document header status unchanged; D-001–D-006 statuses unchanged. |

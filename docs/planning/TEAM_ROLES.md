@@ -6,7 +6,7 @@
 | --- | --- |
 | Status | **PROPOSED** |
 | Version | 0.10 |
-| Date | 2026-12-03 |
+| Date | 2026-12-07 |
 | Approved by | Pending |
 | Approval date | Pending |
 | Document owner | 김한승 |
@@ -21,14 +21,14 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 ### 1.0 What v0.7–v0.10 Change
 
 1. **Strategy baseline:** PTS v0.2 (Golden Time Discovery) → PTS v1.0 (Intelligent Sourcing). Analytical workstreams are remapped to the integrated product: Product Intelligence (with Introduction Simulation) and the AI Sourcing Assistant (PTS §7).
-2. **Roles and organization unchanged:** primary roles, Team Leader, Project Manager, Proposal Owner, and Repository Administrator stay as in v0.6 (§2).
+2. **Roles and organization unchanged:** primary roles, Team Leader, Project Manager, and Proposal Owner stay as in v0.6 (§2); repository administration is replaced by repository owners in v0.10 (§6).
 3. **Removed workstreams:** Golden Time, Rising Point, Peak, Demand Lead Time, cost-risk analysis, AV1–AV3, MA03 marketing timing rules, MA04 promotion opportunity scoring. BA02–BA04 are suspended pending the PTS §19.2 decision on proposal v3.4 profitability analyses.
 4. **New or remapped workstreams:** Sourcing Grade and AI Sourcing Assistant (김한승); market size, price trend and volatility, and Introduction Simulation formula specification (이선진); consumer interest, seasonality, and briefing signals (지혜인); data integration, evidence status, candidate comparison, and visualization (김민지). Mapping follows proposal v4.1 §12.
 5. **Validation ownership:** aligned with PTS §16 — technical validation V1–V8 and user testing PV1; V9 and S1 optional; business-outcome validation (B1–B3, S2) out of scope.
 6. **Workload model:** the v0.6 hour estimates were built on the Golden Time task list and are withdrawn for task content. This revision lists the new task set without hours; re-estimation is an open decision (R27).
 7. **Context ownership (v0.8):** documents are assigned in pairs. 이선진 owns **PERSONA and USER_SCENARIO** (user definition); 지혜인 owns **MARKET_RESEARCH and COMPETITOR_ANALYSIS** (market and competitor research) (R32).
 8. **Data sources and items (v0.9):** the 16 representative items are confirmed (2026-12-01); aT wholesale settlement data (정산정보) is the source for market size and growth (BS01); KOSIS online shopping is market background only; customs trade statistics are excluded (2026-12-02). Collector and responsibility tables are updated accordingly (D-005, R33). No member assignment changes.
-9. **PR approval responsibilities (v0.10):** 김한승 approves other members' Level 2 and 3 pull requests as Repository Administrator; 이선진 approves 김한승's and serves as a designated substitute; 지혜인 serves as a designated substitute. The approval matrix and procedure are in `docs/conventions.md` §3 (D-007). Roles, document ownership, and repository leads are unchanged.
+9. **Repository ownership and PR approval (v0.10):** each repository has one repository owner who runs it and approves other members' pull requests: main 이선진, data 김민지, be 김한승, fe 지혜인 (§6). The main repository owner changes from 김한승 to 이선진; global context and document ownership are unchanged. The Repository Administrator role is replaced by repository owners (R4). Merge conditions are in `docs/conventions.md` §3 (D-007).
 
 ### 1.1 Evidence Inspected (2026-12-01)
 
@@ -52,20 +52,20 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 
 | Member | Organizational responsibility |
 | --- | --- |
-| 김민지 | Proposal Owner; project idea originator |
-| 김한승 | Product Planning & Context Engineering Owner; Repository Administrator (repository settings and permissions; default approver of other members' Level 2 and 3 pull requests, conventions §3) |
-| 이선진 | Team Leader (final decision only when the team cannot reach agreement); approver of 김한승's Level 2 and 3 pull requests and designated substitute approver (conventions §3) |
-| 지혜인 | Project Manager (Notion kanban, progress tracking, weekly execution log); designated substitute approver (conventions §3) |
+| 김민지 | Proposal Owner; project idea originator; repository owner of `fresh-adventure-data` (§6) |
+| 김한승 | Product Planning & Context Engineering Owner (global context); repository owner of `fresh-adventure-be` (§6) |
+| 이선진 | Team Leader (final decision only when the team cannot reach agreement); repository owner of `fresh-adventure` (§6) |
+| 지혜인 | Project Manager (Notion kanban, progress tracking, weekly execution log); repository owner of `fresh-adventure-fe` (§6) |
 | Presenter | **TBD** (R2) |
 
-Governance: major strategic decisions and scope changes require team agreement, with the Team Leader deciding only if agreement cannot be reached; **document ownership does not grant strategic approval authority**. PTS changes follow PTS §19.4. Pull request approval (conventions §3) permits a merge; it does not grant authority over technical, analytical, or strategic decisions. Document approval (`APPROVED` status) is recorded by the project lead (김한승) under each document's change control and is separate from pull request approval.
+Governance: major strategic decisions and scope changes require team agreement, with the Team Leader deciding only if agreement cannot be reached; **document ownership does not grant strategic approval authority**. PTS changes follow PTS §19.4. Repository ownership and pull request approval (conventions §3) cover repository operation and merges; they do not grant authority over strategy, shared policies, analytical methods, or shared contracts. Document approval (`APPROVED` status) is recorded by the project lead (김한승) under each document's change control and is separate from pull request approval.
 
 ### 2.2 Role Structure (unchanged from v0.6)
 
 | Member | Primary role | Secondary role | Additional responsibility |
 | --- | --- | --- | --- |
 | 김민지 | BI & Data Visualization Lead | Data Engineering & Data Modeling | Proposal Owner |
-| 김한승 | Analytics & AI Lead | Product Planning & Backend Development | Context Engineering; Repository Administration |
+| 김한승 | Analytics & AI Lead | Product Planning & Backend Development | Context Engineering |
 | 이선진 | Business Strategy Lead | Business Data Analyst | Team Leader |
 | 지혜인 | Marketing & Product Experience Lead | Marketing Data Analytics & Frontend Development | Project Manager |
 
@@ -78,7 +78,7 @@ Governance: major strategic decisions and scope changes require team agreement, 
 | Implementation Owner | Delivery of the component |
 | Reviewer | Review before acceptance |
 | Approver | Team agreement (Team Leader decides if agreement cannot be reached); PTS changes follow PTS change control |
-| PR Approver | Confirms a Level 2 or 3 pull request before merge, per conventions §3. Not a decision authority |
+| Repository Owner | Operates one repository: issues, branches, pull request approval and merge, settings, quality, and security compliance (conventions §3). Not a decision authority over strategy, shared policies, methods, or contracts |
 
 ---
 
@@ -207,14 +207,14 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 
 ## 6. Repository-Specific Context Ownership
 
-| Repository | Visibility | Repository lead | Local context owner | Global context owner | Contributors |
+| Repository | Visibility | Repository owner | Local context owner | Global context owner | Contributors |
 | --- | --- | --- | --- | --- | --- |
-| `fresh-adventure` | Public | 김한승 | 김한승 | 김한승 | All |
+| `fresh-adventure` | Public | **이선진** | 김한승 (README, root CLAUDE/AGENTS) | 김한승 | All |
 | `fresh-adventure-data` | Private | 김민지 | 김민지 | 김한승 | All (collectors, analyses) |
 | `fresh-adventure-be` | Private | 김한승 | 김한승 | 김한승 | 김민지 (schema review), 이선진 (simulation formula review) |
 | `fresh-adventure-fe` | Public | 지혜인 | 지혜인 | 김한승 | 김민지 (chart components) |
 
-Shared rules live only in the main repository. Each code repository holds a versioned `docs/SHARED_CONTEXT.md` snapshot referenced by its `CLAUDE.md` (D-001); 김한승 updates snapshots by pull request and local owners review. Public snapshots exclude credentials, restricted data descriptions, and private repository internals.
+Shared rules live only in the main repository. Each code repository holds a versioned `docs/SHARED_CONTEXT.md` snapshot referenced by its `CLAUDE.md` (D-001); 김한승 updates snapshots by pull request and local owners review. Public snapshots exclude credentials, restricted data descriptions, and private repository internals. Repository owners review and merge SHARED_CONTEXT synchronization pull requests in their repositories (RULES §11.3). Where RULES §9.5 refers to the repository administrator, read it as the owner of the affected repository.
 
 ---
 
@@ -341,7 +341,8 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 | --- | --- | --- | --- | --- |
 | Notion kanban, progress tracking, ROADMAP, weekly log | C | C | C | A/R |
 | Final decision when agreement cannot be reached | C | C | A/R | C |
-| Repository structure, README, TEAM_ROLES, DECISION_LOG | C | A/R | C | C |
+| README, TEAM_ROLES, DECISION_LOG | C | A/R | C | C |
+| Repository operation and PR approval (conventions §3) | A/R (data) | A/R (be) | A/R (main) | A/R (fe) |
 | Proposal | A/R | C | C | C |
 | PTS maintenance, DATA_FEASIBILITY, MVP, PRD | C | A/R | C | C |
 | Global context engineering (RULES, root CLAUDE/AGENTS, snapshots) | C | A/R | I | C |
@@ -400,7 +401,7 @@ Document ownership, AI-generated code, screenshots, or presentation materials al
 
 - Agreed repository and path, named owner, version.
 - Sources, periods, and assumptions stated; unverified results labeled (PTS §2.3).
-- Reviewed by at least one other member.
+- Reviewed and merged per conventions §3.
 - No credentials, restricted data, or private details in public repositories or Notion.
 - No claims of time savings, revenue growth, inventory reduction, or other business outcomes (PTS §2.4).
 
@@ -489,7 +490,7 @@ Document ownership, AI-generated code, screenshots, or presentation materials al
 2. **Sample-first.** Analyses start on validated samples; charts and pages start on contract-conformant mock data.
 3. **Result tables are the handoff.** Grading, backend, charts, and the AI layer consume result tables; nobody re-implements another owner's analysis.
 4. **Single implementation** for each indicator, the grading module, and the simulation function.
-5. **Pull requests:** at least one reviewer; repository leads review their repositories; 김민지 reviews chart components, 지혜인 page integration, 이선진 simulation formulas.
+5. **Pull requests:** follow conventions §3 (repository owner approval by risk level); 김민지 reviews chart components, 지혜인 page integration, 이선진 simulation formulas.
 6. **Credentials:** DataLab calls only by 김민지; others submit requests.
 7. **Decisions:** team agreement; Team Leader decides if agreement cannot be reached; recorded in DECISION_LOG.
 8. **Weekly cycle:** update Notion before the weekly meeting; 지혜인 writes the weekly log; 김한승 updates context documents when shared rules change.
@@ -576,7 +577,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | R1 | Project Manager | Decided: 지혜인 | — |
 | R2 | Presenter | **TBD** | — |
 | R3 | Presentation material accountable owner | **TBD** | — |
-| R4 | Repository Administrator | Decided: 김한승 | — |
+| R4 | Repository Administrator | **Superseded** (v0.10) — replaced by repository owners (§6, D-007) | — |
 | R5 | Product planning ownership | Decided: 김한승; 김민지 Proposal Owner | — |
 | R6 | Weekly hours and skill constraints | **TBD** | Blocks R27 |
 | R7 | Collector distribution | Proposed | §8.2; 정산정보 collection split by period (2026-12-01) |
@@ -620,7 +621,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | T6 | Boundaries and issues (§12), collaboration rules (§13) |
 | T7 | Task set and milestones without hour estimates (§14) |
 | T8 | Open decisions R27–R33 |
-| T9 | PR approval responsibilities (§2.1, §2.3; conventions §3, D-007) |
+| T9 | Repository ownership and PR approval (§2, §6, §9, §11, §13; conventions §3, D-007) |
 
 | Member | Agreement | Date |
 | --- | --- | --- |
@@ -633,7 +634,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
-| 0.10 | PROPOSED | Pending | — | Includes v0.9; PR approval responsibilities (D-007) |
+| 0.10 | PROPOSED | Pending | — | Includes v0.9; repository ownership and PR approval (D-007) |
 | 0.9 | PROPOSED | Pending | — | Data sources and items (D-005, R33); no assignment changes |
 | 0.8 | APPROVED | Project lead | 2026-12-02 | Current baseline. Includes v0.7 plus the paired context-ownership change (R32) |
 | 0.7 | APPROVED → superseded by v0.8 | Project lead | 2026-12-02 | PTS v1.0 alignment (T1–T8) |
@@ -656,4 +657,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.7 (approved) | 2026-12-01 | Aligned with PTS v1.0 and proposal v4.1: roles unchanged; Golden Time, cost-risk, AV1–AV3, MA03, MA04 removed; BA02–BA04 suspended; new workstreams DQ01, SG01, AI01, AI02, BS01–BS04, MK01–MK04; screen-based visualization ownership; validation ownership for V1–V8 and PV1; v0.6 hour estimates withdrawn pending re-estimation (R27); decision register updated (R9, R10, R11, R14, R17, R18, R26 closed; R27–R31 added). Approved by the project lead on 2026-12-02 |
 | 0.8 (approved) | 2026-12-02 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인; handoffs from BS05 to DESIGN and PV1 added; RACI, deliverables, and task set updated; R32 added. Metadata, proposal reference (v4.3), and document status updated; R28, R29, R32 approved; v0.6 `SUPERSEDED`. Approved by the project lead on 2026-12-02 |
 | 0.9 | 2026-12-02 | Recorded the confirmed 16 representative items and market data sources: 정산정보 for BS01 (size and growth, collected 2021-01–2026-10), KOSIS online shopping as background only, customs trade statistics excluded; collector table, responsibility baseline, evidence, and R7 updated; R33 added; BS01 item-code scope wording corrected to match 대표품목_16개_확정안 §4 (2026-12-03). No member assignment changes. Status PROPOSED |
-| 0.10 | 2026-12-03 | Added PR approval responsibilities: Repository Administrator (김한승) as default approver, Team Leader (이선진) as approver of 김한승's PRs and substitute, Project Manager (지혜인) as substitute; distinguished PR approval from document approval (D-007). Includes v0.9 changes. No role, ownership, or repository lead changes. Status PROPOSED |
+| 0.10 | 2026-12-07 | Repository ownership: each repository has one owner who operates it and approves other members' pull requests (main 이선진, data 김민지, be 김한승, fe 지혜인); the main repository owner changes from 김한승 to 이선진; Repository Administrator role replaced (R4 superseded); PR review rules in §11.1 and §13 point to conventions §3; repository ownership separated from global context and document ownership (D-007). Includes v0.9 changes. No changes to analytical roles or document ownership. Status PROPOSED |
