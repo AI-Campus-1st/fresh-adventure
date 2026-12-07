@@ -47,7 +47,7 @@
 | Planning | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.1 | DRAFT |
 | Planning | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT |
 | Planning | COMPETITOR_ANALYSIS (+ evidence) | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md), [evidence](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 | 0.3 / 0.1 | DRAFT |
-| Analytics | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.2 | DRAFT |
+| Analytics | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.3 | DRAFT |
 | Analytics | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.2 | DRAFT |
 | Analytics | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not listed in §5 (author 지혜인; BS01 §4 by 이선진) | — | Team decision record (D-005) |
 | Analytics | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author 지혜인) | v2 (file name) | Team review pending |
