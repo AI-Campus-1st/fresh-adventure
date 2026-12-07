@@ -4,16 +4,16 @@
 
 | Item | Value |
 | --- | --- |
-| Status | **PROPOSED** |
+| Status | **APPROVED** |
 | Version | 0.10 |
 | Date | 2026-12-07 |
-| Approved by | Pending |
-| Approval date | Pending |
+| Approved by | Project lead (김한승) |
+| Approval date | 2026-12-07 |
 | Document owner | 김한승 |
 | Team | 땅굴탐험대 (4 members) |
 | Strategy baseline | [PTS v1.0 (approved 2026-12-01)](PTS.md) — Intelligent Sourcing |
 | Planning reference | [Proposal v4.3](../proposal/proposal_v4.3.md) (proposed; Proposal Owner: 김민지); proposal v4.4 under review (PR #10). Workstreams were mapped from proposal v4.1 §12; v4.2–v4.4 do not change assignments. Representative items and market data sources: [대표품목_16개_확정안](../analytics/대표품목_16개_확정안.md) (team decisions, D-005). Earlier proposals are not modified |
-| Previous approved versions | v0.8 (approved 2026-12-02) remains the approved team-role baseline until this revision is approved. v0.7 (approved 2026-12-02; superseded the same day by v0.8). v0.6 (approved 2026-11-26, Golden Time scope) — `SUPERSEDED` 2026-12-02, retained in Git history |
+| Previous approved versions | v0.8 (approved 2026-12-02; superseded by v0.10 on 2026-12-07). v0.9 was not approved separately; its changes are included in v0.10. v0.7 (approved 2026-12-02; superseded the same day by v0.8). v0.6 (approved 2026-11-26, Golden Time scope) — `SUPERSEDED` 2026-12-02, retained in Git history |
 | Scope | Team organization, analytical and implementation ownership for the PTS v1.0 product, context ownership, BI/frontend boundaries, validation ownership, and open decisions. No MVP features, technologies, architecture, or milestone dates are decided here |
 
 Member names are listed in Korean alphabetical order (가나다순): 김민지, 김한승, 이선진, 지혜인.
@@ -28,7 +28,7 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 6. **Workload model:** the v0.6 hour estimates were built on the Golden Time task list and are withdrawn for task content. This revision lists the new task set without hours; re-estimation is an open decision (R27).
 7. **Context ownership (v0.8):** documents are assigned in pairs. 이선진 owns **PERSONA and USER_SCENARIO** (user definition); 지혜인 owns **MARKET_RESEARCH and COMPETITOR_ANALYSIS** (market and competitor research) (R32).
 8. **Data sources and items (v0.9):** the 16 representative items are confirmed (2026-12-01); aT wholesale settlement data (정산정보) is the source for market size and growth (BS01); KOSIS online shopping is market background only; customs trade statistics are excluded (2026-12-02). Collector and responsibility tables are updated accordingly (D-005, R33). No member assignment changes.
-9. **Repository ownership and PR approval (v0.10):** each repository has one repository owner who runs it and approves other members' pull requests: main 이선진, data 김민지, be 김한승, fe 지혜인 (§6). The main repository owner changes from 김한승 to 이선진; global context and document ownership are unchanged. The Repository Administrator role is replaced by repository owners (R4). Merge conditions are in `docs/conventions.md` §3 (D-007); in the main repository, Level 2 changes are approved by document owner (§5). Technical document placement by repository is proposed in D-008.
+9. **Repository ownership and PR approval (v0.10):** each repository has one repository owner who runs it and approves other members' pull requests: main 이선진, data 김민지, be 김한승, fe 지혜인 (§6). The main repository owner changes from 김한승 to 이선진; global context and document ownership are unchanged. The Repository Administrator role is replaced by repository owners (R4). Merge conditions are in `docs/conventions.md` §3 (D-007); in the main repository, Level 2 changes are approved by document owner (§5). Technical document placement by repository follows D-008.
 
 ### 1.1 Evidence Inspected (2026-12-01)
 
@@ -216,7 +216,7 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 
 Shared rules live only in the main repository. Each code repository holds a versioned `docs/SHARED_CONTEXT.md` snapshot referenced by its `CLAUDE.md` (D-001); 김한승 updates snapshots by pull request and local owners review. Public snapshots exclude credentials, restricted data descriptions, and private repository internals. Repository owners review and merge SHARED_CONTEXT synchronization pull requests in their repositories (RULES §11.3); in the data, backend, and frontend repositories the repository owner is also the local context owner. Where RULES §9.5 refers to the repository administrator, read it as the owner of the affected repository.
 
-The main repository is the project documentation hub. Under D-008 (PROPOSED; D-002 placement applies until approval), detailed technical documents created from now on are kept in the `docs/` folder of the repository that implements them; shared contracts (DATA_CONTRACT, API_SPEC), common ANALYTICS definitions, TECHSTACK, system-level ARCHITECTURE, and TEST_PLAN stay canonical in the main repository. Code repositories receive the approved content they need as a reference copy through `docs/SHARED_CONTEXT.md`, with its source commit; a reference copy is never canonical. Document location does not change document or domain ownership (§2.3, §5).
+The main repository is the project documentation hub. Under D-008 (approved 2026-12-07; amends D-002 placement), detailed technical documents created from now on are kept in the `docs/` folder of the repository that implements them; shared contracts (DATA_CONTRACT, API_SPEC), common ANALYTICS definitions, TECHSTACK, system-level ARCHITECTURE, and TEST_PLAN stay canonical in the main repository. Code repositories receive the approved content they need as a reference copy through `docs/SHARED_CONTEXT.md`, with its source commit; a reference copy is never canonical. Document location does not change document or domain ownership (§2.3, §5).
 
 ---
 
@@ -636,9 +636,9 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
-| 0.10 | PROPOSED | Pending | — | Includes v0.9; repository ownership and PR approval (D-007) |
-| 0.9 | PROPOSED | Pending | — | Data sources and items (D-005, R33); no assignment changes |
-| 0.8 | APPROVED | Project lead | 2026-12-02 | Current baseline. Includes v0.7 plus the paired context-ownership change (R32) |
+| 0.10 | APPROVED | Project lead | 2026-12-07 | Current baseline. Includes v0.9; repository ownership and PR approval (D-007); document placement reference (D-008) |
+| 0.9 | PROPOSED → included in v0.10 | — | — | Data sources and items (D-005, R33); no assignment changes |
+| 0.8 | APPROVED → superseded by v0.10 | Project lead | 2026-12-02 | Includes v0.7 plus the paired context-ownership change (R32) |
 | 0.7 | APPROVED → superseded by v0.8 | Project lead | 2026-12-02 | PTS v1.0 alignment (T1–T8) |
 | 0.6 | APPROVED → `SUPERSEDED` | Project lead | 2026-11-26 | Golden Time scope |
 
@@ -659,4 +659,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.7 (approved) | 2026-12-01 | Aligned with PTS v1.0 and proposal v4.1: roles unchanged; Golden Time, cost-risk, AV1–AV3, MA03, MA04 removed; BA02–BA04 suspended; new workstreams DQ01, SG01, AI01, AI02, BS01–BS04, MK01–MK04; screen-based visualization ownership; validation ownership for V1–V8 and PV1; v0.6 hour estimates withdrawn pending re-estimation (R27); decision register updated (R9, R10, R11, R14, R17, R18, R26 closed; R27–R31 added). Approved by the project lead on 2026-12-02 |
 | 0.8 (approved) | 2026-12-02 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인; handoffs from BS05 to DESIGN and PV1 added; RACI, deliverables, and task set updated; R32 added. Metadata, proposal reference (v4.3), and document status updated; R28, R29, R32 approved; v0.6 `SUPERSEDED`. Approved by the project lead on 2026-12-02 |
 | 0.9 | 2026-12-02 | Recorded the confirmed 16 representative items and market data sources: 정산정보 for BS01 (size and growth, collected 2021-01–2026-10), KOSIS online shopping as background only, customs trade statistics excluded; collector table, responsibility baseline, evidence, and R7 updated; R33 added; BS01 item-code scope wording corrected to match 대표품목_16개_확정안 §4 (2026-12-03). No member assignment changes. Status PROPOSED |
-| 0.10 | 2026-12-07 | Repository ownership: each repository has one owner who operates it and approves other members' pull requests (main 이선진, data 김민지, be 김한승, fe 지혜인); the main repository owner changes from 김한승 to 이선진; Repository Administrator role replaced (R4 superseded); PR review rules in §11.1 and §13 point to conventions §3; repository ownership separated from global context and document ownership (D-007); main repository Level 2 approval by document owner (D-007); main repository as documentation hub and technical document placement by repository in §6 (D-008, proposed). Includes v0.9 changes. No changes to analytical roles or document ownership. Status PROPOSED |
+| 0.10 (approved) | 2026-12-07 | Repository ownership: each repository has one owner who operates it and approves other members' pull requests (main 이선진, data 김민지, be 김한승, fe 지혜인); the main repository owner changes from 김한승 to 이선진; Repository Administrator role replaced (R4 superseded); PR review rules in §11.1 and §13 point to conventions §3; repository ownership separated from global context and document ownership (D-007); main repository Level 2 approval by document owner (D-007); main repository as documentation hub and technical document placement by repository in §6 (D-008, proposed). Includes v0.9 changes. No changes to analytical roles or document ownership. Approved by the project lead on 2026-12-07 |
