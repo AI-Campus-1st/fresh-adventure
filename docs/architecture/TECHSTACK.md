@@ -3,18 +3,18 @@
 | Item | Value |
 | --- | --- |
 | Document | TECHSTACK.md |
-| Status | **DRAFT** |
-| Version | 0.2 |
+| Status | **APPROVED** |
+| Version | 0.3 |
 | Date | 2026-12-07 |
-| Approved by | - |
-| Approval date | - |
+| Approved by | Project lead (김한승) |
+| Approval date | 2026-12-07 |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, AI), 지혜인 (frontend), 이선진 (KOSIS·KAMIS collectors, BS03 formulas) |
-| Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5 |
+| Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5; [MVP](../planning/MVP.md) v0.4 (DRAFT, reference) |
 
 > This draft proposes the technologies for each layer. Nothing here is approved until the document status changes. Until approval, CLAUDE.md rule 4 still applies: do not install dependencies or initialize frameworks.
 >
-> TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided by the deployment owner (R21) in W3–W5. The capstone guide's deployment requirement was confirmed by 김한승 on 2026-12-07. ROADMAP v0.5 sets approval before page implementation (by 12/13).
+> TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. MVP v0.4 (DRAFT) is the current reference; [Open] items that depend on it stay open until MVP approval. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided by the deployment owner (R21) in W3–W5. The capstone guide's deployment requirement was confirmed by 김한승 on 2026-12-07. ROADMAP v0.5 sets approval before page implementation (by 12/13).
 >
 > This document only decides **which technologies are used**. Procedures, verification criteria, and policies are set in their owner documents; this document links to them (CLAUDE.md rule 7).
 
@@ -110,7 +110,7 @@ The choices follow these constraints.
 | Keys | Read from the repository `.env` (`DATA_GO_KR_SERVICE_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`, `KOSIS_API_KEY`). Never printed or logged |
 | Raw output | `data/raw/{source}/`, excluded from Git (`data/**` in `.gitignore`) |
 | Processed output | `data/processed/{source}/`, excluded from Git |
-| DataLab | Terms reviewed (proposal v3.4 5-7; conventions §4). 김민지 is the sole key holder and caller. Weekly data for 2017-07 to 2026-10 collected on 2026-11-26. Raw values are not committed. The collector script is being moved into the data repository (data repository PR #14, open) (김민지) |
+| DataLab | Terms reviewed (proposal v3.4 5-7; conventions §4). 김민지 is the sole key holder and caller. Collector in the data repository `scripts/datalab/` (data PR #14, merged 2026-12-07): weekly Shopping Insight and Search Trend, monthly Shopping Insight by age. Raw values are not committed. |
 
 Sources and their usage terms are decided in DATA_FEASIBILITY, not here.
 
@@ -156,7 +156,7 @@ The backend owns the simulation calculation function and the AI endpoints (TEAM_
 
 - Technologies: a pure Python function, `decimal.Decimal` for amounts, Pydantic for input validation, pytest for tests.
 - It calculates only from MD-entered assumptions; the LLM does not create values. KAMIS market prices are shown only as reference values and are never auto-filled. Results do not affect the Sourcing Grade.
-- Formulas, rounding, and input ranges are set in BUSINESS_ANALYTICS BS03 (이선진); the API shape in API_SPEC. Whether results are stored depends on the MVP adoption of the introduction review record and is decided in PRD.
+- Formulas, rounding, and input ranges are set in BUSINESS_ANALYTICS BS03 (이선진); the API shape in API_SPEC. Whether results are stored is decided in PRD. The Introduction Review Record is decided after the 12/18 first demonstration (MVP v0.4 §3).
 
 ### 4.6 AI Layer
 
@@ -164,14 +164,14 @@ The backend owns the simulation calculation function and the AI endpoints (TEAM_
 | --- | --- | --- |
 | LLM provider and model | **[Open]**. Decided after MVP fixes the AI scope. Criteria: data-handling terms for prompts, Korean output quality, structured output and tool-calling support, cost within the team budget | After the MVP scope, before the related work |
 | Where the LLM is called | **Backend only.** Keys in `LLM_API_KEY` and `LLM_MODEL` (backend `.env`); never in the frontend | Proposed |
-| Data sent to the LLM | DataLab raw values are never sent; derived indicators only (`AI_EXCLUDE_DATALAB` setting kept on). 정산정보 terms permit AI use ([BUSINESS_ANALYTICS](../analytics/BUSINESS_ANALYTICS.md) §3.2, DA3). External transfer of sources whose terms are not yet confirmed is decided after DATA_FEASIBILITY confirms them | Proposed (proposal v3.4 §5-7; be repository CLAUDE.md) |
+| Data sent to the LLM | DataLab raw values are never sent; derived indicators only (`AI_EXCLUDE_DATALAB` setting kept on). 정산정보 terms permit AI use ([BUSINESS_ANALYTICS](../analytics/BUSINESS_ANALYTICS.md) §3.2, DA3). External transfer of sources whose terms are not yet confirmed is decided after DATA_FEASIBILITY confirms them. MVP v0.4 §5 also proposes keeping absolute supplier amounts and unrestricted commercial free text out of LLM inputs (effective on MVP approval) | Proposed (proposal v3.4 §5-7; be repository CLAUDE.md) |
 | LLM permissions | No arbitrary SQL execution or database writes by the LLM; it calls only tool functions defined by the backend | Proposed |
 | Response validation | Pydantic validation of tool inputs and structured responses | Proposed |
-| Call limits | Call timeout; output length, call count, and cost limits. Values are set in AI_CONTEXT | Proposed |
+| Call limits | Call timeout; output length, call count, and cost limits. Values are set in AI_CONTEXT. MVP v0.4 §6 requires an enforceable spending limit before live use | Proposed |
 | Retrieval store | **[Open]**. Candidate: `pgvector` extension in the same PostgreSQL, to avoid a separate service | After the MVP scope and DA4, before RAG work |
 | Embedding model | **[Open]**. Chosen with the LLM provider | After the MVP scope, before the related work |
 | Orchestration | Direct SDK calls with the backend's own tool functions first. A framework is added only if MVP needs one | Proposed |
-| RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | Pending DA4 |
+| RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | Pending DA4 (proposed decision date 2026-12-13, MVP v0.4 §5). If DA4 is open at the first demonstration, AI answers use approved analysis only and mark document-dependent requests as unavailable. This mode does not meet the final V7 (RAG) requirement |
 
 The LLM interprets requests and explains results. It does not create, calculate, or change numbers, grades, or simulation inputs (PTS §7.4, §9.1). Tool-call flow, evidence linking, handling of insufficient evidence, and briefing summaries are set in AI_CONTEXT and MARKETING_ANALYTICS.
 
@@ -214,7 +214,7 @@ Compose run order, health checks, and migration and load checks are set in ARCHI
 
 ### 4.10 Sourcing Report and Proposal
 
-Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal generated only on request). Storage and output scope, and whether authentication is needed, are decided in MVP and PRD.
+Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal generated only on request). MVP v0.4 makes Reports (F5) and on-request proposals (F6) P0. Storage scope, export, and whether to use sign-in or a shared team workspace are decided in PRD (MVP v0.4 §6, §11).
 
 | Item | Technology | Status |
 | --- | --- | --- |
@@ -242,10 +242,10 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 4 | Retrieval store (`pgvector` or other) | 김한승 | After the MVP scope and DA4, before RAG work |
 | 5 | Deployed database (RDS or PostgreSQL on EC2) and frontend hosting | Deployment owner (R21) | W3–W5 |
 | 6 | Confirm the capstone guide's deployment requirement (Docker, AWS EC2) | 김한승 (PTS owner) | Confirmed 2026-12-07 (Docker required, AWS EC2 specified, no frontend constraint; #45) |
-| 7 | Move the DataLab collector script into the data repository (data repository PR #14, open) | 김민지 | Before collector integration (W2) |
+| 7 | Move the DataLab collector script into the data repository (data repository PR #14) | 김민지 | Done 2026-12-07 |
 | 8 | Dependency pinning method | 김민지, 김한승 | Before writing dependency files |
 | 9 | Shared Compose location and repository linking | 김민지 with component owners | Before integrated runs |
-| 10 | Report storage and output scope; whether authentication is needed | MVP and PRD owner (김한승), with backend and frontend | After the MVP scope, before the related work |
+| 10 | Report storage and output scope; whether authentication is needed | PRD (김한승), with backend and frontend | After the MVP scope, before the related work |
 | 11 | Frontend test tools and code quality tools | Each owner | After the related runtime is set |
 
 ## 7. Approval
@@ -260,3 +260,5 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | 김민지 | Initial draft: stack overview, layers (language, collection, processing, storage, backend, AI, frontend, runtime and deployment, collaboration), not-adopted list, open items |
 | 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 agreed by the team (all members installed). Frontend React + TypeScript + Vite, runtime Node.js 24 LTS with npm, and chart library Apache ECharts proposed (issue #44); API base URL variable `VITE_API_BASE_URL`; frontend test tools kept [Open]. Review fixes: LLM data-transfer source corrected to proposal v3.4 §5-7; 정산정보 AI use confirmed (DA3); DataLab collector move (data PR #14); D-008 and conventions v0.4 added to sources; BS01 runtime dependencies (`requests`, `python-dotenv`) stated; BS02 heatmap named as the ECharts heatmap use |
+| 0.3 | 2026-12-07 | 김민지 | MVP v0.4 (DRAFT) added as reference: simulation result storage, LLM input limits and spending limit, DA4 date, Reports and proposal scope. DataLab collector move done (data PR #14). Review fixes (김한승): DA4 analytics-only mode marks document-dependent requests unavailable and does not meet V7; §6 item 10 decided in PRD |
+| 0.3 approval | 2026-12-07 | 김한승 (project lead) | Approved by the project lead (PR #55, commit `f7bd121`); GitHub Approve by the main repository owner (이선진). Scope: Proposed items only; [Open] items excluded. No content change. |
