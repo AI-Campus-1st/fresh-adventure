@@ -10,11 +10,11 @@ Index of project documents. Each document's own header is authoritative for vers
 | CLAUDE.md | [CLAUDE.md](../CLAUDE.md) | 김한승 (root CLAUDE/AGENTS) | — | — | AI execution protocol (D-001); no version field |
 | AGENTS.md | [AGENTS.md](../AGENTS.md) | 김한승 (root CLAUDE/AGENTS) | — | — | Minimal compatibility file (D-001); no version field |
 | README | [README.md](../README.md) | 김한승 | — | — | Repository overview (Korean); no version field |
-| Conventions | [conventions.md](conventions.md) | Not listed in §5 (header owner: 김한승) | 0.4 | PROPOSED | Branch, commit, PR, secret, and data-file rules; repository ownership and risk-based merge approval; main Level 2 by document owner (D-007). v0.3 APPROVED in force until approval |
-| DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.9 | APPROVED (v0.7, 2026-12-03) | D-001–D-006; D-007, D-008 PROPOSED |
+| Conventions | [conventions.md](conventions.md) | Not listed in §5 (header owner: 김한승) | 0.4 | APPROVED (2026-12-07) | Branch, commit, PR, secret, and data-file rules; repository ownership and risk-based merge approval; main Level 2 by document owner (D-007) |
+| DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.9 | APPROVED (2026-12-07) | D-001–D-008 |
 | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) | Product strategy baseline (D-003) |
 | PTS v0.3 | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (header) | Review record of the draft approved as PTS v1.0; not a baseline |
-| TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.10 | PROPOSED | Includes v0.9; repository owners (§6, D-007); document placement reference (§6, D-008); v0.8 APPROVED baseline (D-004) |
+| TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.10 | APPROVED (2026-12-07) | Includes v0.9; repository owners (D-007); document placement (D-008) |
 | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.5 | DRAFT | |
 | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.1 | DRAFT | |
 | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT (뼈대) | |
@@ -26,9 +26,11 @@ Index of project documents. Each document's own header is authoritative for vers
 | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author: 지혜인) | v2 (file name) | 팀 검토 전 | Keyword and category list for DataLab requests |
 | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 (current) | APPROVED (2026-12-03) | D-006. Earlier versions are records; v4.5 is a non-binding reference. v5.2 Master (submission version) listed in the folder README |
 | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.5 | DRAFT | Project schedule |
-| Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.3 | Reference | Owners by member, repository context files, open context gaps |
+| Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.4 | Reference | Repository, path, owner, version, and status of context documents in all four repositories |
 
 ## Planned documents (not yet created)
+
+Locations follow D-002 as amended by D-008; detailed technical documents go to the implementing repository. See [CONTEXT_REGISTRY](CONTEXT_REGISTRY.md) §2 for the planned repository and path.
 
 | Document | Owner (per TEAM_ROLES §5) |
 | --- | --- |
@@ -48,4 +50,4 @@ Index of project documents. Each document's own header is authoritative for vers
 | DESIGN | 지혜인 |
 | USER_TEST | 지혜인 |
 
-As of commit `eded9e5` with the changes in the pull request that proposes D-008, 2026-12-07. Update this index in the same PR whenever a document's version or status changes.
+As of commit `8c3276d` with the changes in the pull request that records the D-007 and D-008 approvals, 2026-12-07. Update this index in the same PR whenever a document's version or status changes.

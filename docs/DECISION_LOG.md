@@ -4,10 +4,10 @@
 | --- | --- |
 | Document | DECISION_LOG.md |
 | Version | 0.9 |
-| Status | **APPROVED** (v0.7) |
+| Status | **APPROVED** |
 | Last Updated | 2026-12-07 |
 | Approved by | Project lead (김한승) |
-| Approval Date | 2026-12-03 |
+| Approval Date | 2026-12-07 |
 | Document Owner | 김한승 |
 | Project | fresh-adventure |
 | Team | 땅굴탐험대 |
@@ -33,8 +33,8 @@ This log records significant project decisions, their rationale, impact, and app
 | D-004 | Team Roles Revision — TEAM_ROLES v0.8 | 2026-12-02 | APPROVED | [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.8, [PTS.md](planning/PTS.md) v1.0 |
 | D-005 | Representative Items and Market Data Sources | 2026-12-02 | APPROVED (team decision) | [대표품목_16개_확정안](analytics/대표품목_16개_확정안.md), [PTS.md](planning/PTS.md) §11, TEAM_ROLES §8.2 |
 | D-006 | Proposal v5.2 Approval and Detail Reference Status | 2026-12-03 | APPROVED | [proposal v5.2](proposal/proposal_v5.2.md), [proposal v4.5](proposal/proposal_v4.5.md), [PTS.md](planning/PTS.md) v1.0 |
-| D-007 | Repository Ownership and Risk-Based Merge Approval | 2026-12-07 | PROPOSED | [conventions.md](conventions.md) v0.4 §3, [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §4, §10, §11.3 |
-| D-008 | Technical Document Placement by Repository | 2026-12-07 | PROPOSED | D-002 (partial amendment), [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §7, §11 |
+| D-007 | Repository Ownership and Risk-Based Merge Approval | 2026-12-07 | APPROVED (2026-12-07) | [conventions.md](conventions.md) v0.4 §3, [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §4, §10, §11.3 |
+| D-008 | Technical Document Placement by Repository | 2026-12-07 | APPROVED (2026-12-07) | D-002 (partial amendment), [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §7, §11 |
 
 ## 3. Decisions
 
@@ -339,10 +339,10 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | Field | Value |
 | --- | --- |
 | Date | 2026-12-07 (first proposed 2026-12-03) |
-| Status | PROPOSED |
+| Status | APPROVED |
 | Proposed by | 김한승 |
-| Approved by | Pending |
-| Approval Date | Pending |
+| Approved by | Project lead (김한승) |
+| Approval Date | 2026-12-07 |
 
 #### Decision
 
@@ -385,7 +385,7 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 
 #### Follow-up
 
-- [ ] Approve conventions v0.4, TEAM_ROLES v0.10, and D-007.
+- [x] Approve conventions v0.4, TEAM_ROLES v0.10, and D-007 (project lead, 2026-12-07).
 - [ ] Update PR templates in all four repositories (each repository owner merges).
 - [ ] Synchronize SHARED_CONTEXT in data, be, fe.
 - [ ] Review GitHub permissions and branch protection per repository (separate authorization).
@@ -396,10 +396,10 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | Field | Value |
 | --- | --- |
 | Date | 2026-12-07 |
-| Status | PROPOSED |
+| Status | APPROVED |
 | Proposed by | 김한승 |
-| Approved by | Pending |
-| Approval Date | Pending |
+| Approved by | Project lead (김한승) |
+| Approval Date | 2026-12-07 |
 | Amends | D-002, Document Placement table (rows listed below only). D-002 remains in force until this decision is approved; its record is not modified |
 
 #### Decision
@@ -455,10 +455,10 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 
 #### Follow-up
 
-- [ ] Approve D-008 together with conventions v0.4, TEAM_ROLES v0.10, and D-007.
+- [x] Approve D-008 together with conventions v0.4, TEAM_ROLES v0.10, and D-007 (project lead, 2026-12-07).
 - [ ] Update CONTEXT_REGISTRY planned locations after approval.
 - [ ] Add document-location and contract-reference lines to SHARED_CONTEXT in data, be, fe.
-- [ ] Update the main `CLAUDE.md` rule "Place documents according to D-002" to D-002 as amended by D-008.
+- [x] Update the main `CLAUDE.md` rule "Place documents according to D-002" to D-002 as amended by D-008.
 
 ---
 
@@ -475,3 +475,4 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | 0.7 | 2026-12-03 | APPROVED | Added D-006 (proposal v5.2 approval; proposal v4.5 is a non-binding reference). Approved D-001, D-002, and this document by the project lead; no change to the content of D-001 or D-002. |
 | 0.8 | 2026-12-07 | PROPOSED | Added D-007 (PROPOSED): repository ownership and risk-based merge approval (conventions v0.4 §3, TEAM_ROLES v0.10). Document header status unchanged; D-001–D-006 statuses unchanged. |
 | 0.9 | 2026-12-07 | PROPOSED | D-007: main repository Level 2 approval by document owner, risk level by change rather than document status, issue and pull request location. Added D-008 (PROPOSED): technical document placement by repository, partially amending D-002. PR #42 review: follow-ups for unlisted document owners (D-007) and the main `CLAUDE.md` placement rule (D-008). Document header status unchanged; D-001–D-006 statuses unchanged. |
+| 0.9 approval | 2026-12-07 | APPROVED | Approved D-007 and D-008 and this document by the project lead (PR #39 and PR #42 approved by the main repository owner, 이선진); no content change to the decisions. D-002 remains approved as amended by D-008. |
