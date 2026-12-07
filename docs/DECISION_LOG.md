@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | DECISION_LOG.md |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | **APPROVED** (v0.7) |
 | Last Updated | 2026-12-07 |
 | Approved by | Project lead (김한승) |
@@ -34,6 +34,7 @@ This log records significant project decisions, their rationale, impact, and app
 | D-005 | Representative Items and Market Data Sources | 2026-12-02 | APPROVED (team decision) | [대표품목_16개_확정안](analytics/대표품목_16개_확정안.md), [PTS.md](planning/PTS.md) §11, TEAM_ROLES §8.2 |
 | D-006 | Proposal v5.2 Approval and Detail Reference Status | 2026-12-03 | APPROVED | [proposal v5.2](proposal/proposal_v5.2.md), [proposal v4.5](proposal/proposal_v4.5.md), [PTS.md](planning/PTS.md) v1.0 |
 | D-007 | Repository Ownership and Risk-Based Merge Approval | 2026-12-07 | PROPOSED | [conventions.md](conventions.md) v0.4 §3, [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §4, §10, §11.3 |
+| D-008 | Technical Document Placement by Repository | 2026-12-07 | PROPOSED | D-002 (partial amendment), [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §7, §11 |
 
 ## 3. Decisions
 
@@ -349,17 +350,19 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 - Global context, product planning, and document ownership are unchanged. 김한승 keeps the main repository root README.md, root CLAUDE.md and AGENTS.md, and the global context; he authors SHARED_CONTEXT synchronization pull requests, which repository owners review and merge (RULES §11.3).
 - Merge conditions follow the risk levels of RULES §4 (conventions v0.4 §3):
   - Level 1: no merge approval; low-risk documentation may be pushed directly to `main` (RULES §10); other Level 1 changes use a pull request merged by the author.
-  - Level 2: branch and pull request. In one's own repository, the owner self-merges after self-review. In another owner's repository, the owner's verbal approval is recorded by the author.
+  - Level 2: branch and pull request. In the data, backend, and frontend repositories, the owner self-merges in their own repository after self-review; in another owner's repository, that owner's verbal approval is recorded by the author. In the main repository, Level 2 approval follows document ownership (TEAM_ROLES §5): changes only to one's own documents are self-merged; a change to another member's document needs that document owner's verbal approval; a file without an owner needs the main repository owner's verbal approval; a pull request that changes several owners' documents needs each other owner's verbal approval. The author records verbal approvals.
   - Level 3: branch and pull request, plus the pre-execution approval of RULES §4. Formal GitHub Review → Approve by the repository owner; for the owner's own pull request, by one related member.
-- If the owner is absent, one related member other than the author and the owner approves in their place; otherwise the merge waits.
-- Repository ownership and pull request approval do not grant authority over strategy, shared policies, analytical methods, or shared contracts, and do not change a document's approval status.
+- The risk level is judged by the change, not by the document status (RULES §4). Low-risk corrections of approved documents are Level 1; substantive changes to approved documents and changes with a material effect on shared strategy, contracts, or approval criteria are Level 3.
+- If the approver (repository owner or document owner) is absent, one related member other than the author and the approver approves in their place; otherwise the merge waits.
+- Issues and pull requests are managed in the repository where the change occurs. Cross-repository work links to the issue in the primary repository; no duplicate issue is created in the main repository. Shared contract changes are handled by a pull request in the main repository. Public repositories do not expose private repository internals.
+- Repository ownership and pull request approval do not grant authority over strategy, shared policies, analytical methods, or shared contracts, and do not change a document's approval status. Self-merge likewise does not confer `APPROVED` status or strategic approval.
 - AI agents record a verbal approval only when the user explicitly confirms it was received. Self-merge permission applies to humans; AI Git operations still require explicit authorization (RULES §10).
 
 #### Rationale
 
 - Each member gains hands-on repository management experience for the portfolio.
 - Responsibility and authority become explicit per repository.
-- Approval waiting moves from one person to the owner of each repository.
+- Approval waiting moves from one person to the owner of each repository; document-owner approval for main repository Level 2 keeps approval from concentrating on the main repository owner.
 - Central context engineering is kept: common standards stay central; operation is distributed.
 
 #### Alternatives Considered
@@ -374,6 +377,7 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 
 - conventions v0.4 replaces the `main` rule in §1 and §3; §2, §4, §5 unchanged.
 - TEAM_ROLES v0.10: repository owners in §2 and §6; R4 superseded; §9, §11.1, §13 aligned. No analytical role or document ownership changes.
+- conventions v0.4 §3-3 (main repository Level 2 by document owner) and §3-6 (issue and pull request location).
 - Pull request templates in all four repositories gain `Level` and `Approval` fields.
 - `docs/SHARED_CONTEXT.md` in code repositories is synchronized after approval.
 - GitHub permissions are reviewed against repository ownership (owner admin on own repository; others write).
@@ -385,6 +389,74 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 - [ ] Update PR templates in all four repositories (each repository owner merges).
 - [ ] Synchronize SHARED_CONTEXT in data, be, fe.
 - [ ] Review GitHub permissions and branch protection per repository (separate authorization).
+
+### D-008 — Technical Document Placement by Repository
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-07 |
+| Status | PROPOSED |
+| Proposed by | 김한승 |
+| Approved by | Pending |
+| Approval Date | Pending |
+| Amends | D-002, Document Placement table (rows listed below only). D-002 remains in force until this decision is approved; its record is not modified |
+
+#### Decision
+
+- Documents already created are not moved.
+- The main repository is the project documentation hub. Detailed technical documents created from now on are kept in the `docs/` folder of the repository that implements them:
+
+| Repository | Detailed technical documents |
+| --- | --- |
+| `fresh-adventure-data` | DATA_FEASIBILITY, DATA_SPEC (incl. data dictionary), ERD, collection and preprocessing specifications, data quality validation, data pipeline, BI implementation specification |
+| `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION, LLM and RAG design, Sourcing Grade implementation specification, backend architecture, backend testing, other backend and AI technical documents |
+| `fresh-adventure-fe` | DESIGN (incl. BI visualization section), screen and UI specifications, frontend architecture, frontend testing, publishable USER_TEST materials, API integration guide |
+
+- Canonical in the main repository (unchanged from D-002): existing planning and analysis documents, global context and shared policies, MVP, PRD, DATA_CONTRACT, API_SPEC, TECHSTACK, ARCHITECTURE (system level), ANALYTICS (common analytical definitions and validation criteria), TEST_PLAN (project-wide validation plan), and publishable project deliverables.
+- Rows of the D-002 Document Placement table changed by this decision:
+
+| Document | D-002 location (main) | D-008 location |
+| --- | --- | --- |
+| DATA_FEASIBILITY | `docs/planning/` | `fresh-adventure-data/docs/` |
+| DATA_SPEC, ERD | `docs/data/` | `fresh-adventure-data/docs/` |
+| AI_CONTEXT | `docs/architecture/` | `fresh-adventure-be/docs/` |
+| AI_EVALUATION | `docs/testing/` | `fresh-adventure-be/docs/` |
+| DESIGN | `docs/design/` | `fresh-adventure-fe/docs/` |
+| USER_TEST | `docs/testing/` | `fresh-adventure-fe/docs/` (publishable materials) |
+
+- Shared contracts and references: the canonical versions of shared contracts and common definitions stay in the main repository. Each code repository receives the approved content it needs as a reference copy through the existing `docs/SHARED_CONTEXT.md` synchronization, with the source version or commit. A reference copy is never maintained as an independent canonical version. When a shared contract changes, the global context owner synchronizes the affected repositories (RULES §11.3). No new automation or context management system is introduced.
+- Implementation specifications in code repositories do not redefine common definitions (PTS §8, ANALYTICS, contracts) (RULES §7).
+- For private repositories, only publishable summaries of detailed technical documents and validation results are kept in the main repository for the final portfolio. Publishable key decisions from DATA_FEASIBILITY are recorded in this log.
+- Document location does not change Document Owner or Domain Owner (TEAM_ROLES §2.3, §5).
+
+#### Rationale
+
+- Prevents technical documents, issues, and approvals from concentrating in the main repository.
+- Each repository owner manages the technical documents of their area, and agents in code repositories can read them locally.
+- Detailed descriptions of restricted data and private implementation stay in private repositories.
+
+#### Alternatives Considered
+
+| Alternative | Outcome |
+| --- | --- |
+| Keep D-002 (all documents in the main repository) | Not adopted — concentrates documents and approvals in the main repository; code repository agents cannot read them. |
+| Move existing documents as well | Not adopted — churn and broken references with no benefit. |
+| Place API_SPEC in the backend repository | Not adopted — the frontend repository and its agent cannot read the private backend repository; contracts stay canonical in main. |
+| Separate documentation repository or automated synchronization | Not adopted — adds management overhead. |
+
+#### Impact
+
+- On approval, the D-002 rows above are replaced; the rest of D-002 is unchanged.
+- TEAM_ROLES v0.10 §6 records the main repository as documentation hub and the reference-copy rule; ownership is unchanged.
+- CONTEXT_REGISTRY planned locations are updated after approval.
+- `docs/SHARED_CONTEXT.md` in data, be, fe gains document-location and contract-reference lines in the next synchronization.
+- Code repository `CLAUDE.md` pointers are maintained by local context owners when needed.
+
+#### Follow-up
+
+- [ ] Approve D-008 together with conventions v0.4, TEAM_ROLES v0.10, and D-007.
+- [ ] Update CONTEXT_REGISTRY planned locations after approval.
+- [ ] Add document-location and contract-reference lines to SHARED_CONTEXT in data, be, fe.
 
 ---
 
@@ -400,3 +472,4 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | 0.6 | 2026-12-03 | PROPOSED | D-005: added a clarification of the item-scope and outlier-grouping rules as confirmed in 대표품목_16개_확정안 §4 (decision unchanged); noted BUSINESS_ANALYTICS progress. |
 | 0.7 | 2026-12-03 | APPROVED | Added D-006 (proposal v5.2 approval; proposal v4.5 is a non-binding reference). Approved D-001, D-002, and this document by the project lead; no change to the content of D-001 or D-002. |
 | 0.8 | 2026-12-07 | PROPOSED | Added D-007 (PROPOSED): repository ownership and risk-based merge approval (conventions v0.4 §3, TEAM_ROLES v0.10). Document header status unchanged; D-001–D-006 statuses unchanged. |
+| 0.9 | 2026-12-07 | PROPOSED | D-007: main repository Level 2 approval by document owner, risk level by change rather than document status, issue and pull request location. Added D-008 (PROPOSED): technical document placement by repository, partially amending D-002. Document header status unchanged; D-001–D-006 statuses unchanged. |
