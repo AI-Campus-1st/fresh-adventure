@@ -4,13 +4,13 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.1 |
-| Date | 2026-12-02 |
+| Version | 0.2 |
+| Date | 2026-12-07 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
 | Reviewers | 김한승 (grade consumer, simulation implementation), 김민지 (data pipeline), 지혜인 (screen wording) |
-| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21; data repository PRs #2 and #5 |
+| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21; data repository PRs #2, #5, and #10 |
 | Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth) and BS02 (market price trend and volatility). BS03 (Introduction Simulation formulas) is listed with its scope only and will be specified in a later version. |
 
 > This is a draft analytical specification. It records rules the team has agreed in issues and in 대표품목_16개_확정안 §4; it does not make them approved by itself. Where this document and 대표품목_16개_확정안 differ, report the difference to the document owner.
@@ -167,7 +167,7 @@ Recent 12 months 2025-11 to 2026-10 vs previous 12 months 2024-11 to 2025-10, af
 | --- | --- |
 | Script | `fresh-adventure-data/scripts/settlement/make_bs01_k10.py` (requires complete collection; stops if any query unit is incomplete) |
 | Output | `data/processed/settlement/bs01_market_growth_k10.csv` (not in Git) |
-| Key columns | item, scope (codes), recent and previous 12-month tonnes, growth % (empty with `status: na` and `na_reason` under §2 rule 1; the current script still writes the string `N/A` for pepper and will be changed to follow §2 rule 1, §6 item 7), reference trade value, outlier share (24 months), zero-value and negative trade counts and tonnes, package-unit missing share, note |
+| Key columns | item, `status` (`available` \| `na`), `na_reason`, scope (codes), recent and previous 12-month tonnes, growth % (empty when `status` is `na`, §2 rule 1; pepper since data repository PR #10), reference trade value, outlier share (24 months), zero-value and negative trade counts and tonnes, package-unit missing share, note |
 | Baseline | `data/processed/settlement/bs01_code_baseline_2025-11_2026-10.csv` |
 | API | Follows the API_SPEC draft conventions (issue #14): `status: available | na`, `na_reason`, null instead of 0 |
 
@@ -299,7 +299,7 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 4 | Price data quality rules for BS02 beyond survey gaps (processed and frozen coverage, carried over from BA01) | 이선진 | W3 |
 | 5 | BS03 formula specification and test cases | 이선진 | After 2026-12-18 |
 | 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-13 |
-| 7 | Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A` (data repository PR) | 이선진 | Before SG01 reads the BS01 output |
+| 7 | ~~Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A`~~ **Done** in data repository PR #10 (`b7b8f6b`); 김민지 verified on the full cache that only the pepper cells changed | 이선진 | Done 2026-12-07 |
 | 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
 
 ---
@@ -309,3 +309,4 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-02 | 이선진 | Initial draft: BS01 and BS02 definitions, data rules, result tables, output contracts, and interpretation limits; BS03 scope |
+| 0.2 | 2026-12-07 | 이선진 | §3.8 BS01 key columns: `status` and `na_reason` added, pepper growth empty (data repository PR #10); §6 item 7 marked done; source list updated |
