@@ -6,6 +6,11 @@
 
 - closes #
 
+## 승인 (conventions §3)
+
+- Level: <!-- 1 / 2 / 3 (RULES §4) -->
+- Approval: <!-- L1: 불필요 · L2 본인 담당 문서만: 불필요 — 셀프 병합 · L2 다른 담당 문서·공용 파일: 구두 승인: [문서 담당 또는 이선진] (YYYY-MM-DD, 커밋 abc1234) · L3: GitHub Review로 확인 -->
+
 ## 체크리스트
 
 - [ ] API 키·`.env`·원본 데이터가 포함되지 않았다
