@@ -270,7 +270,7 @@ All 16 items are `available`. Input file SHA-256 prefix: `a430fec26cbd`.
 | Monthly index null rules | `index_pct` is empty with `status: na` when the month is outside the shipping months (`출하 기간 아님`), has no survey price (`조사 가격 없음`), or has no 2021–2025 normal for its variety (`평년(2021~2025) 기준 없음`). Screens show these cells as `-` or grey, never as 100 or 0 |
 | Heatmap use | Item × month price index heatmap: rows are the 16 items, columns the 24 months, colour around 100. It shows when each item was above or below its normal and how much it swung; it is a display of BS02, not a new indicator, and it is not a grade input |
 | API | API_SPEC draft endpoint 4.6 (issue #14) |
-| Tests run | Monthly index output (2026-12-07, test data): the volatility table is byte-identical to the previous script; each item's monthly `index_pct` range equals its `idx_min`–`idx_max`; a missing shipping month gives `조사 가격 없음`. Real-data run pending (김민지). Volatility table: real data reproduces the table; peach without 2025-08 → `na` ("관측 5개월 (6개월 미만)"); grape with the recent 24 months removed → `na` with two reasons and empty index and reference fields |
+| Tests run | Monthly index output (2026-12-07, test data): the volatility table is byte-identical to the previous script; each item's monthly `index_pct` range equals its `idx_min`–`idx_max`; a missing shipping month gives `조사 가격 없음`. Real data (2026-12-07, 김민지, data repository PR #11): volatility table byte-identical before and after the change and to the 12/2 result; 384 rows (294 with values; 86 `출하 기간 아님`, matching `shipping_month=false`; 4 `조사 가격 없음`: 단감 2026-01·02, 딸기 2025-05·2026-05; 0 `평년(2021~2025) 기준 없음`); no row where `status`, `index_pct`, and `na_reason` disagree; per-item min/max equal `idx_min`/`idx_max` and shipping and observed month counts equal `shipping_in_24m`/`observed` for all 16 items; index range 57.6–189.2. Volatility table: real data reproduces the table; peach without 2025-08 → `na` ("관측 5개월 (6개월 미만)"); grape with the recent 24 months removed → `na` with two reasons and empty index and reference fields |
 
 ### 4.9 Interpretation Limits
 
@@ -305,7 +305,7 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-13 |
 | 7 | ~~Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A`~~ **Done** in data repository PR #10 (`b7b8f6b`); 김민지 verified on the full cache that only the pepper cells changed | 이선진 | Done 2026-12-07 |
 | 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
-| 9 | BS02 monthly index heatmap: run on real data (data repository PR), then screen design (DESIGN) and chart component | 김민지 (run, chart), 지혜인 (DESIGN) | Before 2026-12-18 if used in the presentation |
+| 9 | BS02 monthly index heatmap: real-data run done (data repository PR #11, 김민지 2026-12-07); next, screen design (DESIGN) and chart component | 김민지 (run, chart), 지혜인 (DESIGN) | Before 2026-12-18 if used in the presentation |
 
 ---
 
