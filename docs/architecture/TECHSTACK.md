@@ -23,7 +23,7 @@
 ## Korean Summary
 
 - 이 문서는 레이어별 기술 선택 **초안**이다. 승인 전에는 패키지 설치·프레임워크 초기화를 하지 않는다 (CLAUDE.md 규칙 4).
-- **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인 필요).
+- **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인 필요).
 - **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 가이드 확인 후 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
@@ -74,6 +74,7 @@ The choices follow these constraints.
 | Layer | Technology | Status | Owner |
 | --- | --- | --- | --- |
 | Language (data, backend) | Python 3.13 | Proposed | 김민지 |
+| Language / runtime (frontend) | TypeScript, Node.js 24 LTS, npm (`package-lock.json` committed) | Proposed (issue #44) | 지혜인 |
 | Dependency management | pip with `requirements.txt` (new in each repository) | Proposed | Repository owners |
 | Data collection | Python scripts with `requests`; standard library where possible | **In use** (data repository `scripts/`) | Collector owners |
 | Data processing and analysis | Python; `pandas` for preprocessing and marts | Proposed | 김민지, analytical owners |
@@ -86,7 +87,7 @@ The choices follow these constraints.
 | Retrieval store (RAG) | **[Open]** — candidate: `pgvector` in the same PostgreSQL | After the MVP scope and DA4, before RAG work | 김한승 |
 | Frontend framework | React, TypeScript, Vite | Proposed (issue #44) | 지혜인 |
 | Chart library | Apache ECharts | Proposed (issue #44) | 김민지 |
-| Test tools | pytest, FastAPI TestClient (Python); frontend after the framework is set | Proposed | Each owner |
+| Test tools | pytest, FastAPI TestClient (Python); frontend: **[Open]**, candidates Vitest, Playwright (§4.7) | Proposed (Python); frontend [Open] | Each owner |
 | Local runtime | Docker and Docker Compose | Proposed | 김민지 (shared Compose), component owners |
 | Deployment | AWS EC2 with Docker | Proposed; owner TBD (R21) | TBD |
 | Collaboration | GitHub (Issues, PRs), Claude Code, Notion (WBS) | **In use** | All |
@@ -97,6 +98,7 @@ The choices follow these constraints.
 
 - Data and backend use **Python 3.13**, pinned in dependency files, virtual environments, and Docker images.
 - **Dependencies:** the data and backend repositories have no dependency file yet. Each gets a new `requirements.txt`, installed with pip. How direct and indirect dependencies are pinned is agreed by the team; moving to uv is considered only if needed. The dependency files include `requests`, `python-dotenv`, and `openpyxl`, which the existing collectors use.
+- The frontend uses **Node.js 24 LTS** with **npm**; `package-lock.json` is committed to pin dependencies (proposed by 지혜인, issue #44). Node.js 24 is chosen over 26 for longer-tested library compatibility within the project schedule. After approval, the fe repository pins the version in `.nvmrc` (`24`) and `package.json` `engines.node` (`>=24 <25`), and the Docker build uses a `node:24` image whose build output is served by Nginx.
 
 ### 4.2 Data Collection
 
@@ -234,8 +236,8 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 
 | # | Item | Decided by | When |
 | --- | --- | --- | --- |
-| 1 | ~~Frontend framework and language~~ Proposed in §4.7: React, TypeScript, Vite (issue #44) | 지혜인 | Done 2026-12-07 |
-| 2 | ~~Chart library~~ Proposed in §4.7: Apache ECharts (issue #44) | 김민지 with 지혜인 | Done 2026-12-07 |
+| 1 | Frontend framework, language, and runtime: proposed in §4.1 and §4.7 — React, TypeScript, Vite, Node.js 24 LTS, npm (issue #44) | 지혜인 | Proposed 2026-12-07 (binding on approval) |
+| 2 | Chart library: proposed in §4.7 — Apache ECharts (issue #44) | 김민지 with 지혜인 | Proposed 2026-12-07 (binding on approval) |
 | 3 | LLM provider, model, embedding model | 김한승 | After the MVP scope, before AI work (embedding after DA4, before RAG work) |
 | 4 | Retrieval store (`pgvector` or other) | 김한승 | After the MVP scope and DA4, before RAG work |
 | 5 | Deployed database (RDS or PostgreSQL on EC2) and frontend hosting | Deployment owner (R21) | W3–W5 |
@@ -257,4 +259,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | 김민지 | Initial draft: stack overview, layers (language, collection, processing, storage, backend, AI, frontend, runtime and deployment, collaboration), not-adopted list, open items |
-| 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 decided. Frontend React + TypeScript + Vite and chart library Apache ECharts proposed (issue #44); API base URL variable `VITE_API_BASE_URL` |
+| 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 agreed by the team (all members installed). Frontend React + TypeScript + Vite, runtime Node.js 24 LTS with npm, and chart library Apache ECharts proposed (issue #44); API base URL variable `VITE_API_BASE_URL`; frontend test tools kept [Open] |
