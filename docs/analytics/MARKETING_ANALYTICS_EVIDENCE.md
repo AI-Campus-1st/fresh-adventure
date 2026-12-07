@@ -4,19 +4,19 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS_EVIDENCE.md |
 | Status | DRAFT |
-| Version | 0.1 |
+| Version | 0.2 |
 | Date | 2026-12-07 |
 | Document owner | 지혜인 |
 | Reviewer | 김한승 (indicator standards), 이선진 (BS01; MK04 growth-with-interest signal) |
 | Approved by | — |
 | Approval date | — |
-| Parent | [MARKETING_ANALYTICS.md](MARKETING_ANALYTICS.md) v0.3 §2 (MK01), §5.1 (MK04) |
+| Parent | [MARKETING_ANALYTICS.md](MARKETING_ANALYTICS.md) v0.4 §2 (MK01), §5.1 (MK04) |
 
 > This document collects the evidence behind the MK01 and MK04 decisions recorded in MARKETING_ANALYTICS v0.3. MARKETING_ANALYTICS remains the canonical source for indicator definitions; this document does not redefine them.
 >
 > - No NAVER DataLab index values are included. Figures below are **growth rates and correlations computed within a single DataLab request** (derived indicators). Ratios between index values (for example, between categories) are described in words only (§3.4).
 > - The cause in §3 is a **hypothesis supported by several sources**. NAVER does not publish the exact click scope of Shopping Insight.
-> - Decisions 3 and 4 in §8 are proposals by 지혜인, to be confirmed with 이선진 on 2026-12-09.
+> - Decisions 3, 4, and 6 in §8 were decided with 이선진 (BS01 owner) on 2026-12-07.
 
 ---
 
@@ -253,9 +253,9 @@ Relative growth is computed for each age group (20s–60s) and weighted by the i
 
 ---
 
-## 7. MK04 Growth with Interest: Selection Criteria (proposal)
+## 7. MK04 Growth with Interest: Selection Criteria
 
-> Proposed by 지혜인 on 2026-12-07; **to be confirmed with 이선진 (BS01 owner) on 2026-12-09.** Until then, MARKETING_ANALYTICS §5.1 open items 1 and 2 remain open.
+> Proposed by 지혜인 and reviewed by 이선진 (BS01 owner) in PR #49; **decided 2026-12-07** together with the boundary-item label (§7.8). Recorded in MARKETING_ANALYTICS v0.4 §5.1.
 
 ### 7.1 Criteria
 
@@ -265,6 +265,7 @@ Relative growth is computed for each age group (20s–60s) and weighted by the i
 | Display | Up to **3** qualifying items, **ordered by relative interest growth** |
 | No candidates | The signal is left empty with a notice (wording in PRD) |
 | An input is `-` | Not a card candidate; listed in the signal's [근거 보기] as an **"item that cannot be judged"** with values and the reason (§7.7) |
+| Boundary item | A card item with market growth or relative interest growth **below +3 pp** gets a "boundary item" note in [근거 보기] only (§7.8) |
 
 ### 7.2 Inputs
 
@@ -318,14 +319,14 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 
 ### 7.6 Notes
 
-- **Boundary items:** radish (+2.5% / +3.2%) is close to zero on both. On the other side, potato (−0.1% / +1.3%) and napa cabbage (−0.9% / +8.2%) miss by the market condition. [근거 보기] shows the numbers, so users can see the size.
+- **Boundary items:** radish (+2.5% / +3.2%) is close to zero on both and carries the boundary-item note (§7.8). On the other side, potato (−0.1% / +1.3%) and napa cabbage (−0.9% / +8.2%) miss by the market condition; non-card items get no note.
 - **Why mandarin is excluded:** its market grew the most (+24.0%), but interest is lower than other items (−6.7%; age-adjusted −20.5%). It declined evenly across age groups (§6).
 - **If BS01 is recalculated**, the signal follows the updated table (MARKETING_ANALYTICS §5.1).
 - Card and no-candidate wording go to PRD; the number of cards shown goes to DESIGN.
 
 ### 7.7 Items with a missing input (MARKETING_ANALYTICS §5.1 open item 2)
 
-> Proposed by 지혜인 on 2026-12-07; confirmed together with §7.1 on 2026-12-09.
+> Proposed by 지혜인; decided 2026-12-07 with 이선진 together with §7.1.
 
 **Rule:** an item whose market growth or relative interest growth is `-` **is not a card candidate**. It is listed in the signal's [근거 보기] as an **"item that cannot be judged"**, with the remaining value and the reason for the missing value. The rule applies to any item with a `-` input, not only pepper.
 
@@ -347,6 +348,33 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 
 **Note:** the "evidence gap" (근거 보강 필요, DQ01) signal is not yet specified. When it is, consider listing **items with no market value but high interest** (currently pepper) there.
 
+### 7.8 Boundary-item label
+
+> Suggested by 이선진 in the PR #49 review; decided 2026-12-07 (지혜인, 이선진).
+
+**Rule:** if a **card item's** market growth or relative interest growth is **below +3 pp**, its [근거 보기] adds a note such as "경계 품목 · 값이 0에 가까워 다음 계산에서 바뀔 수 있어요" (wording in PRD). The label **does not change the selection** and is **not shown on the card face**. Items that are not on a card get no label.
+
+**Why 3 pp:** the threshold reflects how much each input moves without any real change.
+
+| Input | Observed variation | Source |
+|---|---|---|
+| Relative interest growth | When items are missing, the item median moves 1–2 pp on average and up to 2.5 pp with 14 items | §4.1 Evidence 1 |
+| Market growth (BS01) | When scope rules changed in issue #11, values moved 1–4 pp (for example, radish +4.0% → +2.5%, grape −12.9% → −8.9%) | Issue #11, [대표품목_16개_확정안](대표품목_16개_확정안.md) §4 |
+
+A value within about 3 pp of zero can change sign from these effects alone.
+
+**2026-08–10:** radish (market +2.5%) carries the label; onion and water parsley do not.
+
+| Card item | Market growth | Relative interest | Label |
+|---|---|---|---|
+| 양파 | +9.5% | +34.4% | – |
+| 미나리 | +3.5% | +6.0% | – |
+| 무 | +2.5% | +3.2% | Boundary item (market below +3 pp) |
+
+**Difference from the rejected "both ≥ +5%" rule (§7.5):** that rule changed the selection and had no basis for 5%. This label only adds information, and its threshold comes from the observed variation above.
+
+**Alternative considered:** no label (users read the numbers in [근거 보기]). Not adopted because it leaves the "is a small rise really growth?" question unanswered on screen.
+
 ---
 
 ## 8. Decision Summary
@@ -356,9 +384,10 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 | 0 | Indicator names: YoY interest growth / interest growth vs. previous 3 months (v0.2: interest growth / momentum) | Decided (지혜인, 2026-12-07) | §2.1 |
 | 1 | Use relative interest growth; age-adjusted relative growth for validation only | Decided (지혜인, 2026-12-07) | §4, §6 |
 | 2 | Show the original YoY value **only in [근거 보기]** (below) | Decided (지혜인, 2026-12-07) | §8 |
-| 3 | Growth with interest: market > 0 and relative interest > 0; up to 3, ordered by interest | Proposal; **to be confirmed with 이선진 on 2026-12-09** | §7.1–7.6 |
-| 4 | Items with a `-` input: not card candidates; "item that cannot be judged" in [근거 보기] | Proposal; **to be confirmed with 이선진 on 2026-12-09** | §7.7 |
+| 3 | Growth with interest: market > 0 and relative interest > 0; up to 3, ordered by interest | Decided (지혜인, 이선진, 2026-12-07) | §7.1–7.6 |
+| 4 | Items with a `-` input: not card candidates; "item that cannot be judged" in [근거 보기] | Decided (지혜인, 이선진, 2026-12-07) | §7.7 |
 | 5 | Minimum items: at least three quarters of fruit and of vegetables (currently 6 of 8 each) | Decided (지혜인, 2026-12-07) | §4.1 |
+| 6 | Boundary-item label: card items with an input below +3 pp get a note in [근거 보기] only | Decided (지혜인, 이선진, 2026-12-07) | §7.8 |
 
 **Decision 2 detail:** briefings and signal cards use relative growth only and state the comparison basis ("than other items"). [근거 보기] shows the original value with a short note: "Clicks fell for all 16 items (median), likely because of a change in how NAVER Shopping is used, so values are judged against other items." The age-adjusted value is not shown on screens. The API returns both the original and the relative value (API_SPEC, issue #14). Wording is decided in PRD and layout in DESIGN.
 
@@ -390,3 +419,4 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | 지혜인 | Initial draft: all-negative YoY problem; cause check (KOSIS, NAVER IR, DataLab category statistics); relative interest growth decision and minimum-item rule; issues and responses; age-adjusted validation; MK04 growth-with-interest criteria and missing-input rule (proposals); decision summary. PR #49 review (이선진): §3.4 category ratios and index resolution figures removed (DataLab redistribution); BUSINESS_ANALYTICS v0.3 noted |
+| 0.2 | 2026-12-07 | 지혜인 | §7 and §7.7 decided with 이선진 (no longer proposals); §7.8 boundary-item label added (below +3 pp, [근거 보기] only) with the basis for 3 pp; §8 decision 6 added |
