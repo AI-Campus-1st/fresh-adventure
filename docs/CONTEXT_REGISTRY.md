@@ -31,7 +31,7 @@
 | `fresh-adventure` | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
 | `fresh-adventure` | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 | APPROVED (2026-12-03, D-006) |
 | `fresh-adventure` | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.5 | DRAFT |
-| `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.3 | DRAFT |
+| `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.1 | DRAFT |
 | `fresh-adventure` | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT |
 | `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT |

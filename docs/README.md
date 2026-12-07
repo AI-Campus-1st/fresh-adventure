@@ -16,7 +16,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | PTS v0.3 | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (header) | Review record of the draft approved as PTS v1.0; not a baseline |
 | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.10 | APPROVED (2026-12-07) | Includes v0.9; repository owners (D-007); document placement (D-008) |
 | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.5 | DRAFT | |
-| MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.3 | DRAFT | MVP scope and acceptance criteria |
+| MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.4 | DRAFT | MVP scope and acceptance criteria |
 | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.1 | DRAFT | |
 | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT (뼈대) | |
 | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT | |
