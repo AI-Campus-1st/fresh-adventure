@@ -209,12 +209,12 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 
 | Repository | Visibility | Repository owner | Local context owner | Global context owner | Contributors |
 | --- | --- | --- | --- | --- | --- |
-| `fresh-adventure` | Public | **이선진** | 김한승 (README, root CLAUDE/AGENTS) | 김한승 | All |
+| `fresh-adventure` | Public | **이선진** | 김한승 (root `README.md`, CLAUDE/AGENTS) | 김한승 | All |
 | `fresh-adventure-data` | Private | 김민지 | 김민지 | 김한승 | All (collectors, analyses) |
 | `fresh-adventure-be` | Private | 김한승 | 김한승 | 김한승 | 김민지 (schema review), 이선진 (simulation formula review) |
 | `fresh-adventure-fe` | Public | 지혜인 | 지혜인 | 김한승 | 김민지 (chart components) |
 
-Shared rules live only in the main repository. Each code repository holds a versioned `docs/SHARED_CONTEXT.md` snapshot referenced by its `CLAUDE.md` (D-001); 김한승 updates snapshots by pull request and local owners review. Public snapshots exclude credentials, restricted data descriptions, and private repository internals. Repository owners review and merge SHARED_CONTEXT synchronization pull requests in their repositories (RULES §11.3). Where RULES §9.5 refers to the repository administrator, read it as the owner of the affected repository.
+Shared rules live only in the main repository. Each code repository holds a versioned `docs/SHARED_CONTEXT.md` snapshot referenced by its `CLAUDE.md` (D-001); 김한승 updates snapshots by pull request and local owners review. Public snapshots exclude credentials, restricted data descriptions, and private repository internals. Repository owners review and merge SHARED_CONTEXT synchronization pull requests in their repositories (RULES §11.3); in the data, backend, and frontend repositories the repository owner is also the local context owner. Where RULES §9.5 refers to the repository administrator, read it as the owner of the affected repository.
 
 ---
 

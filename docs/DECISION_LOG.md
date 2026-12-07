@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | DECISION_LOG.md |
 | Version | 0.8 |
-| Status | **APPROVED** |
-| Last Updated | 2026-12-03 |
+| Status | **APPROVED** (v0.7) |
+| Last Updated | 2026-12-07 |
 | Approved by | Project lead (김한승) |
 | Approval Date | 2026-12-03 |
 | Document Owner | 김한승 |
@@ -346,7 +346,7 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 #### Decision
 
 - Each repository has one repository owner who operates it and approves other members' pull requests: `fresh-adventure` 이선진, `fresh-adventure-data` 김민지, `fresh-adventure-be` 김한승, `fresh-adventure-fe` 지혜인 (TEAM_ROLES §6). The main repository owner changes from 김한승 to 이선진. The Repository Administrator role is replaced.
-- Global context, product planning, and document ownership are unchanged. 김한승 keeps the main repository README, root CLAUDE.md and AGENTS.md, and the global context; he authors SHARED_CONTEXT synchronization pull requests, which repository owners review and merge (RULES §11.3).
+- Global context, product planning, and document ownership are unchanged. 김한승 keeps the main repository root README.md, root CLAUDE.md and AGENTS.md, and the global context; he authors SHARED_CONTEXT synchronization pull requests, which repository owners review and merge (RULES §11.3).
 - Merge conditions follow the risk levels of RULES §4 (conventions v0.4 §3):
   - Level 1: no merge approval; low-risk documentation may be pushed directly to `main` (RULES §10); other Level 1 changes use a pull request merged by the author.
   - Level 2: branch and pull request. In one's own repository, the owner self-merges after self-review. In another owner's repository, the owner's verbal approval is recorded by the author.
@@ -399,4 +399,4 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | 0.5 | 2026-12-02 | PROPOSED | Added D-005 (representative items and market data sources, team decisions); closed completed D-001 follow-ups. |
 | 0.6 | 2026-12-03 | PROPOSED | D-005: added a clarification of the item-scope and outlier-grouping rules as confirmed in 대표품목_16개_확정안 §4 (decision unchanged); noted BUSINESS_ANALYTICS progress. |
 | 0.7 | 2026-12-03 | APPROVED | Added D-006 (proposal v5.2 approval; proposal v4.5 is a non-binding reference). Approved D-001, D-002, and this document by the project lead; no change to the content of D-001 or D-002. |
-| 0.8 | 2026-12-03 | PROPOSED | Added D-007 (PROPOSED): repository ownership and risk-based merge approval (conventions v0.4 §3, TEAM_ROLES v0.10). Document header status unchanged; D-001–D-006 statuses unchanged. |
+| 0.8 | 2026-12-07 | PROPOSED | Added D-007 (PROPOSED): repository ownership and risk-based merge approval (conventions v0.4 §3, TEAM_ROLES v0.10). Document header status unchanged; D-001–D-006 statuses unchanged. |

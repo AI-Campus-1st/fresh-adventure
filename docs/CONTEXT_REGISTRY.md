@@ -6,7 +6,7 @@
 | Version | 0.2 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-07 |
-| As of | PR #39 branch `docs/d007-merge-approval` (main `origin/main` `3c4315c` plus PR #39 changes) |
+| As of | Main repository `origin/main` after the PR #39 merge (base `3c4315c`) |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Ownership source | TEAM_ROLES v0.8 §5–§6 (APPROVED 2026-12-02); v0.9 (PROPOSED) does not change §5–§6; v0.10 (PROPOSED) adds repository owners in §6 and does not change §5 |
 | Related | [Document Index](README.md) — per-document version and status |
@@ -84,7 +84,7 @@ Global context owner: 김한승 — updates `SHARED_CONTEXT.md` by pull request;
 
 | Repository | Visibility | Repository owner (v0.10, PROPOSED) | Local context owner | Context files | SHARED_CONTEXT |
 | --- | --- | --- | --- | --- | --- |
-| `fresh-adventure` | Public | 이선진 | 김한승 (README, root CLAUDE/AGENTS) | `CLAUDE.md`, `AGENTS.md`, `RULES.md` | — (source of shared context) |
+| `fresh-adventure` | Public | 이선진 | 김한승 (root `README.md`, CLAUDE/AGENTS) | `CLAUDE.md`, `AGENTS.md`, `RULES.md` | — (source of shared context) |
 | `fresh-adventure-data` | Private | 김민지 | 김민지 | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | v0.2 PROPOSED; source commit `4f9134b` (2026-12-03) |
 | `fresh-adventure-be` | Private | 김한승 | 김한승 | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | v0.2 PROPOSED; source commit `4f9134b` (2026-12-03) |
 | `fresh-adventure-fe` | Public | 지혜인 | 지혜인 | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | v0.2 PROPOSED; source commit `4f9134b` (2026-12-03) |
