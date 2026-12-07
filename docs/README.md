@@ -20,7 +20,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT (뼈대) | |
 | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT | |
 | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 (COMPETITOR_ANALYSIS) | 0.1 | DRAFT | Source records for COMPETITOR_ANALYSIS |
-| BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.1 | DRAFT | BS01–BS03 |
+| BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.2 | DRAFT | BS01–BS03 |
 | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.2 | DRAFT | MK01–MK04 |
 | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not listed in §5 (author: 지혜인) | — | 확정 (team decision, 2026-12-01) | Decision record for D-005 |
 | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author: 지혜인) | v2 (file name) | 팀 검토 전 | Keyword and category list for DataLab requests |
@@ -50,4 +50,4 @@ Locations follow D-002 as amended by D-008; detailed technical documents go to t
 | DESIGN | 지혜인 |
 | USER_TEST | 지혜인 |
 
-As of commit `8c3276d` with the changes in the pull request that records the D-007 and D-008 approvals, 2026-12-07. Update this index in the same PR whenever a document's version or status changes.
+As of commit `0b04535` with the changes in the pull request that records the D-007 and D-008 approvals, 2026-12-07. Update this index in the same PR whenever a document's version or status changes.
