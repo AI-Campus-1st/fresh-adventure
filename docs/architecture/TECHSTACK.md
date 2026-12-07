@@ -10,11 +10,11 @@
 | Approval date | - |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, AI), 지혜인 (frontend), 이선진 (KOSIS·KAMIS collectors, BS03 formulas) |
-| Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5 |
+| Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5 |
 
 > This draft proposes the technologies for each layer. Nothing here is approved until the document status changes. Until approval, CLAUDE.md rule 4 still applies: do not install dependencies or initialize frameworks.
 >
-> TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store, frontend hosting) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. Hosting is decided after the deployment requirement is confirmed. ROADMAP v0.5 sets approval before page implementation (by 12/13).
+> TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided after the deployment requirement is confirmed. ROADMAP v0.5 sets approval before page implementation (by 12/13).
 >
 > This document only decides **which technologies are used**. Procedures, verification criteria, and policies are set in their owner documents; this document links to them (CLAUDE.md rule 7).
 
@@ -26,7 +26,7 @@
 - **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인 필요).
 - **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 가이드 확인 후 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
-- 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
+- 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
 
 ---
 
@@ -75,7 +75,7 @@ The choices follow these constraints.
 | --- | --- | --- | --- |
 | Language (data, backend) | Python 3.13 | Proposed | 김민지 |
 | Language / runtime (frontend) | TypeScript, Node.js 24 LTS, npm (`package-lock.json` committed) | Proposed (issue #44) | 지혜인 |
-| Dependency management | pip with `requirements.txt` (new in each repository) | Proposed | Repository owners |
+| Dependency management (Python) | pip with `requirements.txt` (new in each Python repository) | Proposed | Repository owners |
 | Data collection | Python scripts with `requests`; standard library where possible | **In use** (data repository `scripts/`) | Collector owners |
 | Data processing and analysis | Python; `pandas` for preprocessing and marts | Proposed | 김민지, analytical owners |
 | ETL runs | Python CLI, `logging` | Proposed | 김민지 |
@@ -85,7 +85,7 @@ The choices follow these constraints.
 | Backend API | FastAPI, Uvicorn | Proposed | 김한승 |
 | LLM provider | **[Open]** | After the MVP scope, before AI work | 김한승 |
 | Retrieval store (RAG) | **[Open]** — candidate: `pgvector` in the same PostgreSQL | After the MVP scope and DA4, before RAG work | 김한승 |
-| Frontend framework | React, TypeScript, Vite | Proposed (issue #44) | 지혜인 |
+| Frontend framework | React, Vite | Proposed (issue #44) | 지혜인 |
 | Chart library | Apache ECharts | Proposed (issue #44) | 김민지 |
 | Test tools | pytest, FastAPI TestClient (Python); frontend: **[Open]**, candidates Vitest, Playwright (§4.7) | Proposed (Python); frontend [Open] | Each owner |
 | Local runtime | Docker and Docker Compose | Proposed | 김민지 (shared Compose), component owners |
@@ -110,7 +110,7 @@ The choices follow these constraints.
 | Keys | Read from the repository `.env` (`DATA_GO_KR_SERVICE_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`, `KOSIS_API_KEY`). Never printed or logged |
 | Raw output | `data/raw/{source}/`, excluded from Git (`data/**` in `.gitignore`) |
 | Processed output | `data/processed/{source}/`, excluded from Git |
-| DataLab | Terms reviewed (proposal v3.4 5-7; conventions §4). 김민지 is the sole key holder and caller. Weekly data for 2017-07 to 2026-10 collected on 2026-11-26. Raw values are not committed. **The collector script is not yet in the data repository and is to be moved there** (김민지) |
+| DataLab | Terms reviewed (proposal v3.4 5-7; conventions §4). 김민지 is the sole key holder and caller. Weekly data for 2017-07 to 2026-10 collected on 2026-11-26. Raw values are not committed. The collector script is being moved into the data repository (data repository PR #14, open) (김민지) |
 
 Sources and their usage terms are decided in DATA_FEASIBILITY, not here.
 
@@ -164,7 +164,7 @@ The backend owns the simulation calculation function and the AI endpoints (TEAM_
 | --- | --- | --- |
 | LLM provider and model | **[Open]**. Decided after MVP fixes the AI scope. Criteria: data-handling terms for prompts, Korean output quality, structured output and tool-calling support, cost within the team budget | After the MVP scope, before the related work |
 | Where the LLM is called | **Backend only.** Keys in `LLM_API_KEY` and `LLM_MODEL` (backend `.env`); never in the frontend | Proposed |
-| Data sent to the LLM | DataLab raw values are never sent; derived indicators only (`AI_EXCLUDE_DATALAB` setting kept on). External transfer of sources whose terms are not yet confirmed (for example 정산정보, DA3) is decided after DATA_FEASIBILITY confirms them | Proposed (proposal v4.5 §4-9 reference) |
+| Data sent to the LLM | DataLab raw values are never sent; derived indicators only (`AI_EXCLUDE_DATALAB` setting kept on). 정산정보 terms permit AI use ([BUSINESS_ANALYTICS](../analytics/BUSINESS_ANALYTICS.md) §3.2, DA3). External transfer of sources whose terms are not yet confirmed is decided after DATA_FEASIBILITY confirms them | Proposed (proposal v3.4 §5-7; be repository CLAUDE.md) |
 | LLM permissions | No arbitrary SQL execution or database writes by the LLM; it calls only tool functions defined by the backend | Proposed |
 | Response validation | Pydantic validation of tool inputs and structured responses | Proposed |
 | Call limits | Call timeout; output length, call count, and cost limits. Values are set in AI_CONTEXT | Proposed |
@@ -242,7 +242,7 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 4 | Retrieval store (`pgvector` or other) | 김한승 | After the MVP scope and DA4, before RAG work |
 | 5 | Deployed database (RDS or PostgreSQL on EC2) and frontend hosting | Deployment owner (R21) | W3–W5 |
 | 6 | Confirm the capstone guide's deployment requirement (Docker, AWS EC2) | 김한승 (PTS owner) | Before approval |
-| 7 | Move the DataLab collector script into the data repository | 김민지 | Before collector integration (W2) |
+| 7 | Move the DataLab collector script into the data repository (data repository PR #14, open) | 김민지 | Before collector integration (W2) |
 | 8 | Dependency pinning method | 김민지, 김한승 | Before writing dependency files |
 | 9 | Shared Compose location and repository linking | 김민지 with component owners | Before integrated runs |
 | 10 | Report storage and output scope; whether authentication is needed | MVP and PRD owner (김한승), with backend and frontend | After the MVP scope, before the related work |
@@ -259,4 +259,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | 김민지 | Initial draft: stack overview, layers (language, collection, processing, storage, backend, AI, frontend, runtime and deployment, collaboration), not-adopted list, open items |
-| 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 agreed by the team (all members installed). Frontend React + TypeScript + Vite, runtime Node.js 24 LTS with npm, and chart library Apache ECharts proposed (issue #44); API base URL variable `VITE_API_BASE_URL`; frontend test tools kept [Open] |
+| 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 agreed by the team (all members installed). Frontend React + TypeScript + Vite, runtime Node.js 24 LTS with npm, and chart library Apache ECharts proposed (issue #44); API base URL variable `VITE_API_BASE_URL`; frontend test tools kept [Open]. Review fixes: LLM data-transfer source corrected to proposal v3.4 §5-7; 정산정보 AI use confirmed (DA3); DataLab collector move (data PR #14); D-008 and conventions v0.4 added to sources |
