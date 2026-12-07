@@ -404,7 +404,7 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 
 - Calculation script: data repository `scripts/datalab/make_mk01_interest.py` (data PR #15: YoY, previous-3-months, relative, and age-adjusted growth).
 - Inputs: DataLab Shopping Insight weekly and age responses (collected by 김민지 on 2026-11-26) and category statistics (web, 2026-12-07). **Raw responses are kept locally and are not committed to any repository.**
-- From the next collection, the script reads `data/processed/datalab/shop_weekly.csv` written by the data repository collector `scripts/datalab/fetch_datalab.py` (data PR #14). Age-adjusted growth needs the age responses (`--age-dir`) until the collector also collects them.
+- From the next collection, the script reads `data/processed/datalab/shop_weekly.csv` written by the data repository collector `scripts/datalab/fetch_datalab.py` (data PR #14). The collector also writes `data/processed/datalab/age_monthly.csv` (monthly age-group share per Shopping Insight keyword, latest 24 months; data PR #14). Until the script reads it (follow-up to data PR #15), age-adjusted growth uses the age responses via `--age-dir`.
 - KOSIS and NAVER IR are public sources.
 
 ## Sources
@@ -422,4 +422,4 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | 지혜인 | Initial draft: all-negative YoY problem; cause check (KOSIS, NAVER IR, DataLab category statistics); relative interest growth decision and minimum-item rule; issues and responses; age-adjusted validation; MK04 growth-with-interest criteria and missing-input rule (proposals); decision summary. PR #49 review (이선진): §3.4 category ratios and index resolution figures removed (DataLab redistribution); BUSINESS_ANALYTICS v0.3 noted |
 | 0.2 | 2026-12-07 | 지혜인 | §7 and §7.7 decided with 이선진 (no longer proposals); §7.8 boundary-item label added (below +3 pp, [근거 보기] only) with the basis for 3 pp; §8 decision 6 added |
-| 0.3 | 2026-12-07 | 지혜인 | §5 issue 7 added: the last week of the latest period has 6 days of data (data PR #15 review, 김민지). §10 updated: script scope and collector output as input (data PR #14, #15) |
+| 0.3 | 2026-12-07 | 지혜인 | §5 issue 7 added: the last week of the latest period has 6 days of data (data PR #15 review, 김민지). §10 updated: script scope and collector output as input (data PR #14, #15); age output `age_monthly.csv` noted (PR #53 review, 김민지) |
