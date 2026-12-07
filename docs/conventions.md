@@ -4,10 +4,10 @@
 | --- | --- |
 | Document | conventions.md |
 | Version | 0.4 |
-| Status | PROPOSED |
+| Status | **APPROVED** |
 | Last Updated | 2026-12-07 |
-| Approved by | Pending |
-| Approval Date | Pending |
+| Approved by | Project lead (김한승) |
+| Approval Date | 2026-12-07 |
 | Document Owner | 김한승 |
 | Scope | 4개 레포(메인·data·fe·be) 공통 Git·협업·비밀값·데이터 파일 규칙 |
 
@@ -189,3 +189,4 @@ Level 1 직접 push와 본인 레포 셀프 병합을 허용하므로, `main`에
 | 0.3 | 2026-12-02 | PROPOSED | §4 근거 표기를 기획안 v3.4 5-7로 명확히 하고, §5에 정산정보 원본 파일 규칙 추가 (D-005). |
 | 0.3 approval | 2026-12-03 | APPROVED | Approved by the project lead; no content change. |
 | 0.4 | 2026-12-07 | PROPOSED | §3을 저장소 책임자 중심으로 정리 (D-007): 저장소 책임자(§3-1), 위험도별 병합 조건과 본인 레포 셀프 병합(§3-2), 레포별 승인자와 부재 시 규칙(§3-3), 승인 기록(§3-4), 책임 구분(§3-5), 확인용 알림 일반화(§3-6), GitHub 설정과 팀 규칙 구분(§3-7). Level 1 저위험 문서의 `main` 직접 push 허용, "팀원 1명 이상 리뷰" 규칙 대체. PR #39 1차안(김한승 중앙 승인)을 대체. PR #39 2차안 리뷰 반영: 루트 `README.md` 명시, 코드 레포의 책임자·로컬 컨텍스트 담당 겸임 명시. 3차안(2026-12-07): 메인 Level 2를 문서 담당 기준으로 승인(§3-3), Level은 문서 상태가 아닌 변경 위험도로 판단(§3-2), 셀프 병합과 문서 승인 구분(§3-5), 이슈·PR 관리 위치(§3-6) (D-007, D-008). PR #42 리뷰 반영: 분석 산식 작성과 변경의 Level 구분. §2·§4·§5 변경 없음. |
+| 0.4 approval | 2026-12-07 | APPROVED | Approved by the project lead; PR #39 and PR #42 approved by the main repository owner (이선진) by GitHub Review. No content change. |
