@@ -14,7 +14,7 @@
 
 > This draft proposes the technologies for each layer. Nothing here is approved until the document status changes. Until approval, CLAUDE.md rule 4 still applies: do not install dependencies or initialize frameworks.
 >
-> TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided after the deployment requirement is confirmed. ROADMAP v0.5 sets approval before page implementation (by 12/13).
+> TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided by the deployment owner (R21) in W3–W5. The capstone guide's deployment requirement was confirmed by 김한승 on 2026-12-07. ROADMAP v0.5 sets approval before page implementation (by 12/13).
 >
 > This document only decides **which technologies are used**. Procedures, verification criteria, and policies are set in their owner documents; this document links to them (CLAUDE.md rule 7).
 
@@ -23,8 +23,8 @@
 ## Korean Summary
 
 - 이 문서는 레이어별 기술 선택 **초안**이다. 승인 전에는 패키지 설치·프레임워크 초기화를 하지 않는다 (CLAUDE.md 규칙 4).
-- **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인 필요).
-- **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 가이드 확인 후 결정한다. AWS 배포 담당(R21)은 미정이다.
+- **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인됨: 김한승, 2026-12-07).
+- **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 배포 담당(R21)이 W3–W5에 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
 
@@ -61,7 +61,7 @@ The choices follow these constraints.
 | Constraint | Source |
 | --- | --- |
 | Independent public data only; reproducible pipeline with raw and processed data separated | PTS §12.1, §18 |
-| Docker and AWS EC2 deployment | PTS §18 (capstone guide, to be confirmed against the official text) |
+| Docker and AWS EC2 deployment | PTS §18; capstone guide confirmed (김한승, 2026-12-07): Docker required, AWS EC2 specified |
 | Data analysis integrated with AI, including RAG with source attribution | PTS §18 |
 | AI techniques, model provider, vector database, and orchestration are decided in TECHSTACK and ARCHITECTURE | PTS §19.2 |
 | No forecasting of sales, demand, or cost | PTS §7, §12.1 |
@@ -195,7 +195,7 @@ Screens show the values returned by the backend API and do not recalculate grade
 | Containers | Docker | Proposed (PTS §18) |
 | Local orchestration | **Docker Compose**, one shared file (D21, 김민지): PostgreSQL and pipeline services first; backend and frontend services added by their owners | Proposed |
 | Compose location | Which repository holds it and how other repositories are linked: **[Open]**. The four independent repositories stay; no parent Git repository is created | Before integrated runs |
-| Deployment | AWS EC2 with Docker. Candidate: a single EC2 host with Docker Compose, with Nginx and HTTPS if needed | Proposed (PTS §18, guide to be confirmed); owner TBD (R21) |
+| Deployment | AWS EC2 with Docker. Candidate: a single EC2 host with Docker Compose, with Nginx and HTTPS if needed | Proposed (PTS §18; capstone guide confirmed by 김한승, 2026-12-07); owner TBD (R21) |
 | Frontend hosting | **[Open]**. Same EC2 host, or static hosting (for example S3 with CloudFront, as in proposal v3.4). The frontend owner prefers the same EC2 host behind Nginx (issue #44) | With deployment owner |
 | Database access | The deployed database is not exposed publicly | Proposed |
 | Cost control | Run AWS resources only when needed; set an AWS Budgets alert. Check remaining costs such as EBS and S3 after stopping EC2. An alert is not a spending cap | Proposed |
@@ -241,7 +241,7 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 3 | LLM provider, model, embedding model | 김한승 | After the MVP scope, before AI work (embedding after DA4, before RAG work) |
 | 4 | Retrieval store (`pgvector` or other) | 김한승 | After the MVP scope and DA4, before RAG work |
 | 5 | Deployed database (RDS or PostgreSQL on EC2) and frontend hosting | Deployment owner (R21) | W3–W5 |
-| 6 | Confirm the capstone guide's deployment requirement (Docker, AWS EC2) | 김한승 (PTS owner) | Before approval |
+| 6 | Confirm the capstone guide's deployment requirement (Docker, AWS EC2) | 김한승 (PTS owner) | Confirmed 2026-12-07 (Docker required, AWS EC2 specified, no frontend constraint; #45) |
 | 7 | Move the DataLab collector script into the data repository (data repository PR #14, open) | 김민지 | Before collector integration (W2) |
 | 8 | Dependency pinning method | 김민지, 김한승 | Before writing dependency files |
 | 9 | Shared Compose location and repository linking | 김민지 with component owners | Before integrated runs |
