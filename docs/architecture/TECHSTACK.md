@@ -23,8 +23,8 @@
 ## Korean Summary
 
 - 이 문서는 레이어별 기술 선택 **초안**이다. 승인 전에는 패키지 설치·프레임워크 초기화를 하지 않는다 (CLAUDE.md 규칙 4).
-- **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인 필요).
-- **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 프런트엔드 프레임워크·차트는 화면 구현 전, 배포 구성은 가이드 확인 후 결정한다. AWS 배포 담당(R21)은 미정이다.
+- **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인 필요).
+- **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 가이드 확인 후 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
 
@@ -84,8 +84,8 @@ The choices follow these constraints.
 | Backend API | FastAPI, Uvicorn | Proposed | 김한승 |
 | LLM provider | **[Open]** | After the MVP scope, before AI work | 김한승 |
 | Retrieval store (RAG) | **[Open]** — candidate: `pgvector` in the same PostgreSQL | After the MVP scope and DA4, before RAG work | 김한승 |
-| Frontend framework | **[Open]** — candidate: React + TypeScript + Vite | Before page work | 지혜인 |
-| Chart library | **[Open]** — candidates: Apache ECharts, Recharts (if React) | With the frontend framework | 김민지 |
+| Frontend framework | React, TypeScript, Vite | Proposed (issue #44) | 지혜인 |
+| Chart library | Apache ECharts | Proposed (issue #44) | 김민지 |
 | Test tools | pytest, FastAPI TestClient (Python); frontend after the framework is set | Proposed | Each owner |
 | Local runtime | Docker and Docker Compose | Proposed | 김민지 (shared Compose), component owners |
 | Deployment | AWS EC2 with Docker | Proposed; owner TBD (R21) | TBD |
@@ -177,11 +177,11 @@ The LLM interprets requests and explains results. It does not create, calculate,
 
 | Item | Decision | Status |
 | --- | --- | --- |
-| Framework | **[Open]**. Decided by 지혜인 before page work. The `fresh-adventure-fe/src/` layout (`app`, `pages`, `components`, `hooks`, `services/api`) fits a component-based single-page app. Candidate: React + TypeScript + Vite (not approved) | Before page work |
-| Language | TypeScript or JavaScript, with the framework | Before page work |
-| Chart library | **[Open]**. Decided by 김민지 with the framework. Criteria: works with the chosen framework, line and bar charts with tooltips, accessible labels, no paid license. Candidates: Apache ECharts, Recharts (if React). Decided after checking license and compatibility | With the framework |
-| Test tools | Decided with the framework. Candidates: Vitest (unit), Playwright (user flows) | With the framework |
-| API base URL | `API_BASE_URL` (frontend `.env.example`); the actual variable name follows the framework's convention. No keys in the frontend | Proposed |
+| Framework | **React with Vite** (single-page app). Chosen by 지혜인 (issue #44): the `fresh-adventure-fe/src/` layout (`app`, `pages`, `components`, `hooks`, `services/api`) is already component-based; `vite build` produces static files that can be served from the same EC2 host. Not chosen: Next.js (no server rendering needed; adds a Node server), Streamlit (does not fit the separate FastAPI backend or the planned screen layouts), Vue and vanilla JS (no advantage over React for this repository) | Proposed |
+| Language | **TypeScript**, so that screen types follow the API_SPEC responses | Proposed |
+| Chart library | **Apache ECharts** (Apache License 2.0). Chosen by 김민지 with 지혜인 (issue #44): line, bar, and heatmap charts; zoom over long weekly series such as MK01 (2017–2026) with several items overlaid; accessible labels (`aria`). Only the needed chart modules are imported to keep the bundle small. Not chosen: Recharts (basic charts; a heatmap would need another library) | Proposed |
+| Test tools | Decided with the framework. Candidates: Vitest (unit), Playwright (user flows) | [Open] |
+| API base URL | `VITE_API_BASE_URL` (Vite exposes only `VITE_`-prefixed variables to the client). The fe `.env.example` currently uses `API_BASE_URL` and is renamed after approval. No keys in the frontend | Proposed |
 | Prototype | `prototype/` (HTML, CSS, vanilla JS, synthetic data) stays as a reference only | In place |
 
 Screens show the values returned by the backend API and do not recalculate grades or indicators. BI verification methods (for example DB, API, and screen value checks) are set in TEST_PLAN.
@@ -194,7 +194,7 @@ Screens show the values returned by the backend API and do not recalculate grade
 | Local orchestration | **Docker Compose**, one shared file (D21, 김민지): PostgreSQL and pipeline services first; backend and frontend services added by their owners | Proposed |
 | Compose location | Which repository holds it and how other repositories are linked: **[Open]**. The four independent repositories stay; no parent Git repository is created | Before integrated runs |
 | Deployment | AWS EC2 with Docker. Candidate: a single EC2 host with Docker Compose, with Nginx and HTTPS if needed | Proposed (PTS §18, guide to be confirmed); owner TBD (R21) |
-| Frontend hosting | **[Open]**. Same EC2 host, or static hosting (for example S3 with CloudFront, as in proposal v3.4) | With deployment owner |
+| Frontend hosting | **[Open]**. Same EC2 host, or static hosting (for example S3 with CloudFront, as in proposal v3.4). The frontend owner prefers the same EC2 host behind Nginx (issue #44) | With deployment owner |
 | Database access | The deployed database is not exposed publicly | Proposed |
 | Cost control | Run AWS resources only when needed; set an AWS Budgets alert. Check remaining costs such as EBS and S3 after stopping EC2. An alert is not a spending cap | Proposed |
 
@@ -234,8 +234,8 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 
 | # | Item | Decided by | When |
 | --- | --- | --- | --- |
-| 1 | Frontend framework and language | 지혜인 | Before page work (W2) |
-| 2 | Chart library | 김민지 with 지혜인 | With item 1 |
+| 1 | ~~Frontend framework and language~~ Proposed in §4.7: React, TypeScript, Vite (issue #44) | 지혜인 | Done 2026-12-07 |
+| 2 | ~~Chart library~~ Proposed in §4.7: Apache ECharts (issue #44) | 김민지 with 지혜인 | Done 2026-12-07 |
 | 3 | LLM provider, model, embedding model | 김한승 | After the MVP scope, before AI work (embedding after DA4, before RAG work) |
 | 4 | Retrieval store (`pgvector` or other) | 김한승 | After the MVP scope and DA4, before RAG work |
 | 5 | Deployed database (RDS or PostgreSQL on EC2) and frontend hosting | Deployment owner (R21) | W3–W5 |
@@ -257,4 +257,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | 김민지 | Initial draft: stack overview, layers (language, collection, processing, storage, backend, AI, frontend, runtime and deployment, collaboration), not-adopted list, open items |
-| 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 decided |
+| 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 decided. Frontend React + TypeScript + Vite and chart library Apache ECharts proposed (issue #44); API base URL variable `VITE_API_BASE_URL` |
