@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.2 |
+| Version | 0.3 |
 | Date | 2026-12-07 |
 | Approved by | - |
 | Approval date | - |
@@ -66,7 +66,7 @@
 | Coverage | 32 public wholesale markets, full census (not a sample), collected 2021-01 to 2026-10 |
 | Trades used | Units `unit_cd` 12 and 72 (both "kg" in the standard code list); volume = `unit_tot_qty` |
 | Collection | Split by period across three members, integrated by 김민지 (TEAM_ROLES §8.2) |
-| Terms | Storage, processing, publication, and AI use are still to be confirmed (DA3) |
+| Terms | Checked 2026-12-07 (DA3): storage, processing, publication of results, and AI use are permitted. data.go.kr 15141809 states "이용허락범위 제한 없음" and free of charge, with no further conditions on the page; the portal terms (in force 2023-06-08) prohibit only infringing third-party rights and service-disrupting use; 공공데이터법 §3④ bars providers from restricting use, including commercial use, and §3⑤ requires users to respect public interest, third-party rights, and usage conditions. Stored fields contain no personal or business-party data (market, item codes, settlement date, unit, volume, amount). Attribution is not required but is shown: "자료: 한국농수산식품유통공사, 전국 공영도매시장 정산정보(공공데이터포털)". Not checked: the API specification attachment; the daily call limit is not shown on the page (collector self-limits to 9,500 calls a day). Raw data stays out of Git under the team rule |
 
 ### 3.3 Item Scope (code lists)
 
@@ -265,8 +265,12 @@ All 16 items are `available`. Input file SHA-256 prefix: `a430fec26cbd`.
 | Output | `data/processed/kamis/bs02_price_volatility_2024-12_2026-11.csv` (not in Git) |
 | Columns | `item, status, cv_pct, na_reason, caution, caution_reason, shipping_months, shipping_in_24m, observed, obs_rate_pct, seasons, idx_min, idx_max, cv_36m_ref_pct, note` |
 | Null rules | `cv_pct`, `idx_min`, `idx_max`, and `cv_36m_ref_pct` are empty when not computable or when `status` is `na` |
+| Monthly index output (heatmap) | `data/processed/kamis/bs02_price_index_monthly_2024-12_2026-11.csv` (not in Git), written by the same script: one row per item and window month (16 × 24). `index_pct` is the same monthly index used for the CV (100 = normal) |
+| Monthly index columns | `item, ym, month, shipping_month, status, index_pct, na_reason` |
+| Monthly index null rules | `index_pct` is empty with `status: na` when the month is outside the shipping months (`출하 기간 아님`), has no survey price (`조사 가격 없음`), or has no 2021–2025 normal for its variety (`평년(2021~2025) 기준 없음`). Screens show these cells as `-` or grey, never as 100 or 0 |
+| Heatmap use | Item × month price index heatmap: rows are the 16 items, columns the 24 months, colour around 100. It shows when each item was above or below its normal and how much it swung; it is a display of BS02, not a new indicator, and it is not a grade input |
 | API | API_SPEC draft endpoint 4.6 (issue #14) |
-| Tests run | Real data reproduces the table; peach without 2025-08 → `na` ("관측 5개월 (6개월 미만)"); grape with the recent 24 months removed → `na` with two reasons and empty index and reference fields |
+| Tests run | Monthly index output (2026-12-07, test data): the volatility table is byte-identical to the previous script; each item's monthly `index_pct` range equals its `idx_min`–`idx_max`; a missing shipping month gives `조사 가격 없음`. Real data (2026-12-07, 김민지, data repository PR #11): volatility table byte-identical before and after the change and to the 12/2 result; 384 rows (294 with values; 86 `출하 기간 아님`, matching `shipping_month=false`; 4 `조사 가격 없음`: 단감 2026-01·02, 딸기 2025-05·2026-05; 0 `평년(2021~2025) 기준 없음`); no row where `status`, `index_pct`, and `na_reason` disagree; per-item min/max equal `idx_min`/`idx_max` and shipping and observed month counts equal `shipping_in_24m`/`observed` for all 16 items; index range 57.6–189.2. Volatility table: real data reproduces the table; peach without 2025-08 → `na` ("관측 5개월 (6개월 미만)"); grape with the recent 24 months removed → `na` with two reasons and empty index and reference fields |
 
 ### 4.9 Interpretation Limits
 
@@ -293,7 +297,7 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 
 | # | Item | Owner | Due |
 | --- | --- | --- | --- |
-| 1 | Confirm 정산정보 terms of use (storage, processing, publication, AI use) (DA3) | 이선진 | Before publication of results |
+| 1 | ~~Confirm 정산정보 terms of use (storage, processing, publication, AI use) (DA3)~~ **Done**: permitted, see §3.2. Record in DATA_FEASIBILITY when it is created (D-005) | 이선진 | Done 2026-12-07 |
 | 2 | Automate the new-code 1% check (§3.5) | 김민지 | Before the next collection |
 | 3 | Apply the k = 10 rule to the five-year trend (`aggregate()`) as required by 대표품목_16개_확정안 §4 | 김민지 | Follow-up |
 | 4 | Price data quality rules for BS02 beyond survey gaps (processed and frozen coverage, carried over from BA01) | 이선진 | W3 |
@@ -301,6 +305,7 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-13 |
 | 7 | ~~Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A`~~ **Done** in data repository PR #10 (`b7b8f6b`); 김민지 verified on the full cache that only the pepper cells changed | 이선진 | Done 2026-12-07 |
 | 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
+| 9 | BS02 monthly index heatmap: real-data run done (data repository PR #11, 김민지 2026-12-07); next, screen design (DESIGN) and chart component | 김민지 (run, chart), 지혜인 (DESIGN) | Before 2026-12-18 if used in the presentation |
 
 ---
 
@@ -310,3 +315,4 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-02 | 이선진 | Initial draft: BS01 and BS02 definitions, data rules, result tables, output contracts, and interpretation limits; BS03 scope |
 | 0.2 | 2026-12-07 | 이선진 | §3.8 BS01 key columns: `status` and `na_reason` added, pepper growth empty (data repository PR #10); §6 item 7 marked done; source list updated |
+| 0.3 | 2026-12-07 | 이선진 | §3.2 정산정보 terms checked (DA3): storage, processing, publication, and AI use permitted; attribution wording; §6 item 1 marked done; §4.8 BS02 monthly index output for a heatmap (columns, null rules, use) and §6 item 9 |
