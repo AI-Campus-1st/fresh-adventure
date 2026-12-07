@@ -26,6 +26,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author: 지혜인) | v2 (file name) | 팀 검토 전 | Keyword and category list for DataLab requests |
 | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 (current) | APPROVED (2026-12-03) | D-006. Earlier versions are records; v4.5 is a non-binding reference. v5.2 Master (submission version) listed in the folder README |
 | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.5 | DRAFT | Project schedule |
+| TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.2 | DRAFT | Common technology stack; [Open] items after MVP (#44) |
 | Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.3 | Reference | Owners by member, repository context files, open context gaps |
 
 ## Planned documents (not yet created)
@@ -40,7 +41,6 @@ Index of project documents. Each document's own header is authoritative for vers
 | AI_CONTEXT | 김한승 |
 | AI_EVALUATION | 김한승 |
 | TEST_PLAN | 김한승 |
-| TECHSTACK | 김민지 |
 | ARCHITECTURE | 김민지 |
 | DATA_SPEC | 김민지 |
 | ERD | 김민지 |
