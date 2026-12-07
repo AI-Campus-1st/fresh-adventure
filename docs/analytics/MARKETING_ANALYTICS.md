@@ -105,7 +105,7 @@ Decided 2026-12-02 in issue #17 (proposal by 지혜인; agreed by 이선진 and 
 **Open items (decide with 이선진):**
 
 1. Selection threshold. **Proposal (지혜인, 2026-12-07; to be confirmed 2026-12-09):** market growth > 0 **and** YoY relative interest growth > 0; show up to 3 qualifying items ordered by relative interest growth; if none qualify, the signal is empty with a notice (wording in PRD). Because market growth is an absolute value, candidates fall away in years when markets shrink. 2026-08–10 result: 양파, 미나리, 무 (same with age-adjusted interest). Alternatives and reasons: [evidence §7](MARKETING_ANALYTICS_EVIDENCE.md).
-2. Items with a missing (`-`) input. **Proposal (지혜인, 2026-12-07; to be confirmed 2026-12-09):** not a card candidate; listed in the signal's [근거 보기] as an "item that cannot be judged" with the remaining value and the reason (for example, 고추). This keeps the item visible as required by issue #17 and reads `status` and `na_reason` from the BS01 file (BUSINESS_ANALYTICS v0.2). Evidence: [evidence §7.7](MARKETING_ANALYTICS_EVIDENCE.md).
+2. Items with a missing (`-`) input. **Proposal (지혜인, 2026-12-07; to be confirmed 2026-12-09):** not a card candidate; listed in the signal's [근거 보기] as an "item that cannot be judged" with the remaining value and the reason (for example, 고추). This keeps the item visible as required by issue #17 and reads `status` and `na_reason` from the BS01 file (BUSINESS_ANALYTICS v0.2 and later). Evidence: [evidence §7.7](MARKETING_ANALYTICS_EVIDENCE.md).
 3. Low-volume rule for interest growth (§2).
 
 ### 5.2 Other signals

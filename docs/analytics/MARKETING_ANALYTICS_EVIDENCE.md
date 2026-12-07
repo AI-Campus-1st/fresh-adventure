@@ -14,7 +14,7 @@
 
 > This document collects the evidence behind the MK01 and MK04 decisions recorded in MARKETING_ANALYTICS v0.3. MARKETING_ANALYTICS remains the canonical source for indicator definitions; this document does not redefine them.
 >
-> - No NAVER DataLab index values are included. All figures below are **growth rates, shares, or ratios computed within a single DataLab request** (derived indicators).
+> - No NAVER DataLab index values are included. Figures below are **growth rates and correlations computed within a single DataLab request** (derived indicators). Ratios between index values (for example, between categories) are described in words only (§3.4).
 > - The cause in §3 is a **hypothesis supported by several sources**. NAVER does not publish the exact click scope of Shopping Insight.
 > - Decisions 3 and 4 in §8 are proposals by 지혜인, to be confirmed with 이선진 on 2026-12-09.
 
@@ -103,16 +103,11 @@ Sources: KOSIS 「온라인쇼핑몰 판매매체별/상품군별거래액」 (D
 
 ### 3.4 DataLab category statistics (web)
 
-The Shopping Insight web page allows **at most one year per query**, so each year was queried separately and index values are not compared across years. Instead, **ratios between categories within the same query** are compared (Aug–Oct total, all devices; one query contains 식품 > 농산물, 식품, and 생활/건강).
+The Shopping Insight web page allows **at most one year per query**, so each year was queried separately and index values are not compared across years. Instead, the **relative position of categories within the same query** was compared for Aug–Oct of 2024, 2025, and 2026 (all devices; one query contains 식품 > 농산물, 식품, and 생활/건강).
 
-| Year | Agricultural ÷ Living and health | Agricultural ÷ Food |
-|---|---|---|
-| 2024 | 5.9% | 9.7% |
-| 2025 | 7.6% | 14.3% |
-| 2026 | 7.0% | 13.4% |
-
-- The agricultural share **did not fall** relative to other categories. Since the 16 items fell sharply, other categories must have fallen by a similar amount → the decline is not specific to agricultural products.
-- Limit: monthly agricultural index values are small integers (4–6), so rounding error is large. Read only as "did not fall more".
+- In each year, agricultural products **did not fall relative to** food or living and health. Since the 16 items fell sharply, the other categories must have fallen by a similar amount → the decline is not specific to agricultural products.
+- Limit: the monthly agricultural index has low resolution, so rounding error is large. Read only as "did not fall more".
+- Figures are not published here because they are derived directly from DataLab index values (redistribution is prohibited). They are kept locally with the raw responses.
 
 ### 3.5 Assessment
 
@@ -346,7 +341,7 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 
 1. **Consistent with issue #17.** A proposal to drop items with a missing input from this signal was rejected on 2026-12-02 (이선진, 김한승); missing values are shown as `-` with a reason ([PTS §8.3](../planning/PTS.md)). This rule keeps the item visible in [근거 보기].
 2. **Keeps the card wording true.** "Volume and interest are growing together" requires both values. Showing pepper by interest alone would make the card inaccurate.
-3. **Matches the BS01 data format.** Since BUSINESS_ANALYTICS v0.2 (PR #43), the BS01 file writes missing growth as empty with `status: na` and `na_reason`. MK04 reads these two columns.
+3. **Matches the BS01 data format.** Since BUSINESS_ANALYTICS v0.2 (PR #43; unchanged in v0.3), the BS01 file writes missing growth as empty with `status: na` and `na_reason`. MK04 reads these two columns.
 
 **Alternatives considered:** judging by interest alone when market growth is missing (pepper would appear 2nd, but "growing together" would be untrue); substituting another market indicator such as KAMIS prices (pepper alone would use a different basis and a new indicator would be needed).
 
@@ -394,4 +389,4 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 
 | Version | Date | Author | Changes |
 | --- | --- | --- | --- |
-| 0.1 | 2026-12-07 | 지혜인 | Initial draft: all-negative YoY problem; cause check (KOSIS, NAVER IR, DataLab category statistics); relative interest growth decision and minimum-item rule; issues and responses; age-adjusted validation; MK04 growth-with-interest criteria and missing-input rule (proposals); decision summary |
+| 0.1 | 2026-12-07 | 지혜인 | Initial draft: all-negative YoY problem; cause check (KOSIS, NAVER IR, DataLab category statistics); relative interest growth decision and minimum-item rule; issues and responses; age-adjusted validation; MK04 growth-with-interest criteria and missing-input rule (proposals); decision summary. PR #49 review (이선진): §3.4 category ratios and index resolution figures removed (DataLab redistribution); BUSINESS_ANALYTICS v0.3 noted |
