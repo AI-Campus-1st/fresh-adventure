@@ -5,8 +5,8 @@
 | Item | Value |
 | --- | --- |
 | Status | **PROPOSED** |
-| Version | 0.9 |
-| Date | 2026-12-02 |
+| Version | 0.11 |
+| Date | 2026-12-07 |
 | Approved by | Pending |
 | Approval date | Pending |
 | Document owner | 김한승 |
@@ -207,7 +207,7 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 
 | Repository | Visibility | Repository lead | Local context owner | Global context owner | Contributors |
 | --- | --- | --- | --- | --- | --- |
-| `fresh-adventure` | Public | 김한승 | 김한승 | 김한승 | All |
+| `fresh-adventure` | Public | 이선진 | 김한승 | 김한승 | All |
 | `fresh-adventure-data` | Private | 김민지 | 김민지 | 김한승 | All (collectors, analyses) |
 | `fresh-adventure-be` | Private | 김한승 | 김한승 | 김한승 | 김민지 (schema review), 이선진 (simulation formula review) |
 | `fresh-adventure-fe` | Public | 지혜인 | 지혜인 | 김한승 | 김민지 (chart components) |
@@ -630,6 +630,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
+| 0.11 | PROPOSED | Pending | — | Main repository lead changed to 이선진 (§6); follows v0.10 (PR #39) |
 | 0.9 | PROPOSED | Pending | — | Data sources and items (D-005, R33); no assignment changes |
 | 0.8 | APPROVED | Project lead | 2026-12-02 | Current baseline. Includes v0.7 plus the paired context-ownership change (R32) |
 | 0.7 | APPROVED → superseded by v0.8 | Project lead | 2026-12-02 | PTS v1.0 alignment (T1–T8) |
@@ -652,3 +653,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.7 (approved) | 2026-12-01 | Aligned with PTS v1.0 and proposal v4.1: roles unchanged; Golden Time, cost-risk, AV1–AV3, MA03, MA04 removed; BA02–BA04 suspended; new workstreams DQ01, SG01, AI01, AI02, BS01–BS04, MK01–MK04; screen-based visualization ownership; validation ownership for V1–V8 and PV1; v0.6 hour estimates withdrawn pending re-estimation (R27); decision register updated (R9, R10, R11, R14, R17, R18, R26 closed; R27–R31 added). Approved by the project lead on 2026-12-02 |
 | 0.8 (approved) | 2026-12-02 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인; handoffs from BS05 to DESIGN and PV1 added; RACI, deliverables, and task set updated; R32 added. Metadata, proposal reference (v4.3), and document status updated; R28, R29, R32 approved; v0.6 `SUPERSEDED`. Approved by the project lead on 2026-12-02 |
 | 0.9 | 2026-12-02 | Recorded the confirmed 16 representative items and market data sources: 정산정보 for BS01 (size and growth, collected 2021-01–2026-10), KOSIS online shopping as background only, customs trade statistics excluded; collector table, responsibility baseline, evidence, and R7 updated; R33 added; BS01 item-code scope wording corrected to match 대표품목_16개_확정안 §4 (2026-12-03). No member assignment changes. Status PROPOSED |
+| 0.11 | 2026-12-07 | Repository leads confirmed by team agreement: `fresh-adventure` (main) 이선진, `fresh-adventure-fe` 지혜인, `fresh-adventure-be` 김한승, `fresh-adventure-data` 김민지. Only the main-repository lead changes (김한승 → 이선진); local and global context ownership, Repository Administrator (R4), and the D-007 approver assignments are unchanged. Follows v0.10 (PR #39) |
