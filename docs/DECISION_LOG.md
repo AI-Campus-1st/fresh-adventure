@@ -389,6 +389,7 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 - [ ] Update PR templates in all four repositories (each repository owner merges).
 - [ ] Synchronize SHARED_CONTEXT in data, be, fe.
 - [ ] Review GitHub permissions and branch protection per repository (separate authorization).
+- [ ] Assign owners of main repository documents not listed in TEAM_ROLES §5 (representative-item documents; CONTEXT_REGISTRY G6). Until assigned, conventions §3-3 "file without an owner" applies to their Level 2 changes.
 
 ### D-008 — Technical Document Placement by Repository
 
@@ -457,6 +458,7 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 - [ ] Approve D-008 together with conventions v0.4, TEAM_ROLES v0.10, and D-007.
 - [ ] Update CONTEXT_REGISTRY planned locations after approval.
 - [ ] Add document-location and contract-reference lines to SHARED_CONTEXT in data, be, fe.
+- [ ] Update the main `CLAUDE.md` rule "Place documents according to D-002" to D-002 as amended by D-008.
 
 ---
 
@@ -472,4 +474,4 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | 0.6 | 2026-12-03 | PROPOSED | D-005: added a clarification of the item-scope and outlier-grouping rules as confirmed in 대표품목_16개_확정안 §4 (decision unchanged); noted BUSINESS_ANALYTICS progress. |
 | 0.7 | 2026-12-03 | APPROVED | Added D-006 (proposal v5.2 approval; proposal v4.5 is a non-binding reference). Approved D-001, D-002, and this document by the project lead; no change to the content of D-001 or D-002. |
 | 0.8 | 2026-12-07 | PROPOSED | Added D-007 (PROPOSED): repository ownership and risk-based merge approval (conventions v0.4 §3, TEAM_ROLES v0.10). Document header status unchanged; D-001–D-006 statuses unchanged. |
-| 0.9 | 2026-12-07 | PROPOSED | D-007: main repository Level 2 approval by document owner, risk level by change rather than document status, issue and pull request location. Added D-008 (PROPOSED): technical document placement by repository, partially amending D-002. Document header status unchanged; D-001–D-006 statuses unchanged. |
+| 0.9 | 2026-12-07 | PROPOSED | D-007: main repository Level 2 approval by document owner, risk level by change rather than document status, issue and pull request location. Added D-008 (PROPOSED): technical document placement by repository, partially amending D-002. PR #42 review: follow-ups for unlisted document owners (D-007) and the main `CLAUDE.md` placement rule (D-008). Document header status unchanged; D-001–D-006 statuses unchanged. |
