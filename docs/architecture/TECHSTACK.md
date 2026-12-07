@@ -171,7 +171,7 @@ The backend owns the simulation calculation function and the AI endpoints (TEAM_
 | Retrieval store | **[Open]**. Candidate: `pgvector` extension in the same PostgreSQL, to avoid a separate service | After the MVP scope and DA4, before RAG work |
 | Embedding model | **[Open]**. Chosen with the LLM provider | After the MVP scope, before the related work |
 | Orchestration | Direct SDK calls with the backend's own tool functions first. A framework is added only if MVP needs one | Proposed |
-| RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | Pending DA4 (proposed decision date 2026-12-13, MVP v0.4 §5). If DA4 is open at the first demonstration, AI answers use approved analysis only |
+| RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | Pending DA4 (proposed decision date 2026-12-13, MVP v0.4 §5). If DA4 is open at the first demonstration, AI answers use approved analysis only and mark document-dependent requests as unavailable. This mode does not meet the final V7 (RAG) requirement |
 
 The LLM interprets requests and explains results. It does not create, calculate, or change numbers, grades, or simulation inputs (PTS §7.4, §9.1). Tool-call flow, evidence linking, handling of insufficient evidence, and briefing summaries are set in AI_CONTEXT and MARKETING_ANALYTICS.
 
@@ -245,7 +245,7 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 7 | Move the DataLab collector script into the data repository (data repository PR #14) | 김민지 | Done 2026-12-07 |
 | 8 | Dependency pinning method | 김민지, 김한승 | Before writing dependency files |
 | 9 | Shared Compose location and repository linking | 김민지 with component owners | Before integrated runs |
-| 10 | Report storage and output scope; whether authentication is needed | MVP and PRD owner (김한승), with backend and frontend | After the MVP scope, before the related work |
+| 10 | Report storage and output scope; whether authentication is needed | PRD (김한승), with backend and frontend | After the MVP scope, before the related work |
 | 11 | Frontend test tools and code quality tools | Each owner | After the related runtime is set |
 
 ## 7. Approval
@@ -260,4 +260,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | 김민지 | Initial draft: stack overview, layers (language, collection, processing, storage, backend, AI, frontend, runtime and deployment, collaboration), not-adopted list, open items |
 | 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 agreed by the team (all members installed). Frontend React + TypeScript + Vite, runtime Node.js 24 LTS with npm, and chart library Apache ECharts proposed (issue #44); API base URL variable `VITE_API_BASE_URL`; frontend test tools kept [Open]. Review fixes: LLM data-transfer source corrected to proposal v3.4 §5-7; 정산정보 AI use confirmed (DA3); DataLab collector move (data PR #14); D-008 and conventions v0.4 added to sources; BS01 runtime dependencies (`requests`, `python-dotenv`) stated; BS02 heatmap named as the ECharts heatmap use |
-| 0.3 | 2026-12-07 | 김민지 | MVP v0.4 (DRAFT) added as reference: simulation result storage, LLM input limits and spending limit, DA4 date, Reports and proposal scope. DataLab collector move done (data PR #14) |
+| 0.3 | 2026-12-07 | 김민지 | MVP v0.4 (DRAFT) added as reference: simulation result storage, LLM input limits and spending limit, DA4 date, Reports and proposal scope. DataLab collector move done (data PR #14). Review fixes (김한승): DA4 analytics-only mode marks document-dependent requests unavailable and does not meet V7; §6 item 10 decided in PRD |
