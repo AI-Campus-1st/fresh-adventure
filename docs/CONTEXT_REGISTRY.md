@@ -3,10 +3,10 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-07 |
-| As of | Main repository `origin/main` after the PR #39 merge (base `3c4315c`) |
+| As of | Main repository `origin/main` after the D-008 proposal merge (base `eded9e5`) |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Ownership source | TEAM_ROLES v0.8 §5–§6 (APPROVED 2026-12-02); v0.9 (PROPOSED) does not change §5–§6; v0.10 (PROPOSED) adds repository owners in §6 and does not change §5 |
 | Related | [Document Index](README.md) — per-document version and status |
@@ -36,9 +36,9 @@
 | Governance | CLAUDE.md / AGENTS.md (root) | [CLAUDE.md](../CLAUDE.md), [AGENTS.md](../AGENTS.md) | 김한승 | — | — (D-001) |
 | Governance | README | [README.md](../README.md) | 김한승 | — | — |
 | Governance | conventions | [conventions.md](conventions.md) | 김한승 (header) | 0.4 | PROPOSED (v0.3 APPROVED 2026-12-03 in force) |
-| Governance | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.8 | APPROVED (v0.7, 2026-12-03); D-001–D-006 approved; D-007 PROPOSED |
+| Governance | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.9 | APPROVED (v0.7, 2026-12-03); D-001–D-006 approved; D-007, D-008 PROPOSED |
 | Governance | Document Index | [README.md](README.md) | 김한승 | — | — |
-| Governance | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.2 | Reference |
+| Governance | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.3 | Reference |
 | Team | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.10 | PROPOSED (includes v0.9; v0.8 APPROVED baseline) |
 | Strategy | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) |
 | Strategy | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
@@ -57,6 +57,8 @@
 ---
 
 ## 3. Planned Context Documents (not yet created)
+
+Locations follow D-002, which remains in force. D-008 (PROPOSED) would place DATA_FEASIBILITY, DATA_SPEC, ERD, AI_CONTEXT, AI_EVALUATION, DESIGN, and USER_TEST in the code repositories; this table is updated only after D-008 is approved.
 
 | Document | Owner | Phase (TEAM_ROLES §5.1) | Location (D-002) |
 | --- | --- | --- | --- |
@@ -111,3 +113,4 @@ Global context owner: 김한승 — updates `SHARED_CONTEXT.md` by pull request;
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-03 | Reference | Initial registry: owners by member, existing and planned context documents, repository context files, open gaps |
 | 0.2 | 2026-12-07 | Reference | Refreshed to current documents; repository owners (D-007, PROPOSED) |
+| 0.3 | 2026-12-07 | Reference | DECISION_LOG 0.9 (D-008 PROPOSED); §3 notes the proposed placement without changing locations (D-002 in force) |
