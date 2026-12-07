@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS_EVIDENCE.md |
 | Status | DRAFT |
-| Version | 0.2 |
+| Version | 0.3 |
 | Date | 2026-12-07 |
 | Document owner | 지혜인 |
 | Reviewer | 김한승 (indicator standards), 이선진 (BS01; MK04 growth-with-interest signal) |
@@ -207,6 +207,7 @@ Alternatives considered: at least 8 of 16 (shift up to 10 pp; the boundary item 
 | 4. Values depend on the 16-item set | Low | Rules ① and ② (§4, §4.1) |
 | 5. One more concept to explain | Low | This document serves as the explanation |
 | 6. The previous-3-months indicator is not adjusted | Low | Decide together with the signal that uses it (interest surge) |
+| 7. The last week of the latest period (week of 2026-10-26) has only 6 days of data (collection ends 2026-10-31) | Low | Kept in October by its start date (MARKETING_ANALYTICS §2) and marked `partial_week = 1` in the collected data. All 16 items share the same week, so the effect on relative growth is expected to be small. Whether DataLab reports lower values for weeks shorter than 7 days is not yet checked |
 
 ---
 
@@ -401,8 +402,9 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 
 ## 10. Reproduction
 
-- Calculation script: data repository `scripts/datalab/make_mk01_interest.py` (YoY and previous-3-months growth). Relative and age-adjusted growth will be added to the same script.
+- Calculation script: data repository `scripts/datalab/make_mk01_interest.py` (data PR #15: YoY, previous-3-months, relative, and age-adjusted growth).
 - Inputs: DataLab Shopping Insight weekly and age responses (collected by 김민지 on 2026-11-26) and category statistics (web, 2026-12-07). **Raw responses are kept locally and are not committed to any repository.**
+- From the next collection, the script reads `data/processed/datalab/shop_weekly.csv` written by the data repository collector `scripts/datalab/fetch_datalab.py` (data PR #14). Age-adjusted growth needs the age responses (`--age-dir`) until the collector also collects them.
 - KOSIS and NAVER IR are public sources.
 
 ## Sources
@@ -420,3 +422,4 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | 지혜인 | Initial draft: all-negative YoY problem; cause check (KOSIS, NAVER IR, DataLab category statistics); relative interest growth decision and minimum-item rule; issues and responses; age-adjusted validation; MK04 growth-with-interest criteria and missing-input rule (proposals); decision summary. PR #49 review (이선진): §3.4 category ratios and index resolution figures removed (DataLab redistribution); BUSINESS_ANALYTICS v0.3 noted |
 | 0.2 | 2026-12-07 | 지혜인 | §7 and §7.7 decided with 이선진 (no longer proposals); §7.8 boundary-item label added (below +3 pp, [근거 보기] only) with the basis for 3 pp; §8 decision 6 added |
+| 0.3 | 2026-12-07 | 지혜인 | §5 issue 7 added: the last week of the latest period has 6 days of data (data PR #15 review, 김민지). §10 updated: script scope and collector output as input (data PR #14, #15) |
