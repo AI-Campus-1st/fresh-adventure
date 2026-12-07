@@ -3,11 +3,11 @@
 | Item | Value |
 | --- | --- |
 | Document | TECHSTACK.md |
-| Status | **DRAFT** |
+| Status | **APPROVED** |
 | Version | 0.3 |
 | Date | 2026-12-07 |
-| Approved by | - |
-| Approval date | - |
+| Approved by | Project lead (김한승) |
+| Approval date | 2026-12-07 |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, AI), 지혜인 (frontend), 이선진 (KOSIS·KAMIS collectors, BS03 formulas) |
 | Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5; [MVP](../planning/MVP.md) v0.4 (DRAFT, reference) |
@@ -261,3 +261,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.1 | 2026-12-07 | 김민지 | Initial draft: stack overview, layers (language, collection, processing, storage, backend, AI, frontend, runtime and deployment, collaboration), not-adopted list, open items |
 | 0.2 | 2026-12-07 | 김민지 | Decision timing made specific; tools added (psycopg, Uvicorn, ETL CLI and logging, Pydantic response validation, Vitest and Playwright candidates, Ruff and ESLint); frontend and chart candidates; DataLab status corrected; LLM data transfer aligned with the existing rule (derived indicators only); simulation and report technologies; Compose location, deployment candidate, cost control. Procedures and verification criteria linked to their owner documents (ARCHITECTURE, DATA_SPEC, AI_CONTEXT, TEST_PLAN, PRD); Python 3.13 agreed by the team (all members installed). Frontend React + TypeScript + Vite, runtime Node.js 24 LTS with npm, and chart library Apache ECharts proposed (issue #44); API base URL variable `VITE_API_BASE_URL`; frontend test tools kept [Open]. Review fixes: LLM data-transfer source corrected to proposal v3.4 §5-7; 정산정보 AI use confirmed (DA3); DataLab collector move (data PR #14); D-008 and conventions v0.4 added to sources; BS01 runtime dependencies (`requests`, `python-dotenv`) stated; BS02 heatmap named as the ECharts heatmap use |
 | 0.3 | 2026-12-07 | 김민지 | MVP v0.4 (DRAFT) added as reference: simulation result storage, LLM input limits and spending limit, DA4 date, Reports and proposal scope. DataLab collector move done (data PR #14). Review fixes (김한승): DA4 analytics-only mode marks document-dependent requests unavailable and does not meet V7; §6 item 10 decided in PRD |
+| 0.3 approval | 2026-12-07 | 김한승 (project lead) | Approved by the project lead (PR #55, commit `f7bd121`); GitHub Approve by the main repository owner (이선진). Scope: Proposed items only; [Open] items excluded. No content change. |
