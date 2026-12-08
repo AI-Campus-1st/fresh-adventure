@@ -4,13 +4,14 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS_EVIDENCE.md |
 | Status | DRAFT |
-| Version | 0.3 |
-| Date | 2026-12-07 |
+| Version | 0.4 |
+| Date | 2026-12-08 |
 | Document owner | 지혜인 |
 | Reviewer | 김한승 (indicator standards), 이선진 (BS01; MK04 growth-with-interest signal) |
 | Approved by | — |
 | Approval date | — |
 | Parent | [MARKETING_ANALYTICS.md](MARKETING_ANALYTICS.md) v0.4 §2 (MK01), §5.1 (MK04) |
+| Item labels | [MVP.md](../planning/MVP.md) §2.1 |
 
 > This document collects the evidence behind the MK01 and MK04 decisions recorded in MARKETING_ANALYTICS v0.3. MARKETING_ANALYTICS remains the canonical source for indicator definitions; this document does not redefine them.
 >
@@ -39,21 +40,21 @@
 | 고추 Dried red pepper | −22.3% | +305.7% |
 | 단감 Sweet persimmon | −24.2% | +1136.2% |
 | 마늘 Garlic | −25.5% | −38.6% |
-| 배추 Napa cabbage | −31.7% | +164.9% |
-| 미나리 Water parsley | −33.1% | −10.1% |
+| 배추 Cabbage | −31.7% | +164.9% |
+| 미나리 Water dropwort | −33.1% | −10.1% |
 | 무 Radish | −34.9% | +67.9% |
 | 감자 Potato | −36.1% | −63.6% |
 | 포도 Grape (+ Shine Muscat) | −37.7% | +41.4% |
-| 감귤 Mandarin (+ 귤) | −41.1% | +218.3% |
+| 감귤 Tangerine (+ 귤) | −41.1% | +218.3% |
 | 사과 Apple | −45.9% | +38.7% |
 | 복숭아 Peach | −47.0% | −26.6% |
-| 대파 Green onion | −48.3% | +1.1% |
+| 대파 Korean leek | −48.3% | +1.1% |
 | 참외 Korean melon | −49.4% | −79.6% |
 | 수박 Watermelon | −49.9% | −67.1% |
 | 딸기 Strawberry | −50.4% | +13.8% |
 
 - Indicator names follow the 2026-12-07 decision (§8, decision 0): "YoY interest growth" (작년 대비 관심 증가율; v0.2 "interest growth") and "interest growth vs. previous 3 months" (직전 3개월 대비 관심 증가율; v0.2 "momentum").
-- The previous-3-months indicator shows season starts and ends directly (persimmon, mandarin, Korean melon). This matches the issue #17 decision not to use it in the growth-with-interest signal.
+- The previous-3-months indicator shows season starts and ends directly (persimmon, tangerine, Korean melon). This matches the issue #17 decision not to use it in the growth-with-interest signal.
 
 ### 2.2 Is it repeated every year? (median of 16 items, Aug–Oct YoY)
 
@@ -74,7 +75,7 @@
 |---|---|
 | Search Trend (same 16 items) | All 16 negative, median −26%. Reference keyword 양배추 −38% |
 | Shopping vs. search | Shopping clicks (−37%) fell more than search (−26%) |
-| Device (Shopping Insight) | For 12 of 16 items, mobile fell more than PC (e.g., mandarin mobile −63% / PC −9%) |
+| Device (Shopping Insight) | For 12 of 16 items, mobile fell more than PC (e.g., tangerine mobile −63% / PC −9%) |
 
 ### 3.2 KOSIS online shopping transaction value (agricultural, livestock, and fishery products; Aug–Oct YoY)
 
@@ -248,9 +249,9 @@ Relative growth is computed for each age group (20s–60s) and weighted by the i
 | 감귤 | −6.7% | 10 | −20.5% | 15 | ↓5 |
 | 대파 | −18.1% | 13 | −22.4% | 16 | ↓3 |
 
-- The top four are unchanged. Lower ranks move (fruit with younger buyers such as watermelon and strawberry rise; mandarin, which fell evenly across ages, drops).
+- The top four are unchanged. Lower ranks move (fruit with younger buyers such as watermelon and strawberry rise; tangerine, which fell evenly across ages, drops).
 - **Decision:** screens and briefings use relative growth. The age-adjusted value is computed for validation only; **if an item whose two ranks differ widely becomes a signal candidate, it is flagged** (none in 2026-08–10).
-- Limits: age-data keywords differ slightly from MK01 (grape is '포도' only, mandarin '감귤' only, pepper '건고추'). Age reflects app migration only indirectly. With 16 items, ranks move easily.
+- Limits: age-data keywords differ slightly from MK01 (grape is '포도' only, tangerine '감귤' only, pepper '건고추'). Age reflects app migration only indirectly. With 16 items, ranks move easily.
 
 ---
 
@@ -300,28 +301,28 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 | 단감 | −10.1% | +20.1% | Market ✗ | +13.1% |
 | 고추 | `-` | +23.1% | Cannot be judged (§7.7) | +19.7% |
 
-- Result: **onion, water parsley, radish** (3 items, equal to the display limit).
+- Result: **onion, water dropwort, radish** (3 items, equal to the display limit).
 - Items with growing markets (fruit) and items with high interest (kimchi vegetables) mostly differ.
 
 ### 7.4 Why these criteria
 
 1. **Easy to explain.** The card can say "wholesale volume grew over the past year, and recent interest is higher than other items".
 2. **It offsets issue 2 (half positive every year).** Market growth is absolute, so in a year when markets actually shrink, candidates fall away on their own even though interest is relative.
-3. **Age-adjusted interest gives the same result** (onion, water parsley, radish). No item triggers the §6.2 flag.
+3. **Age-adjusted interest gives the same result** (onion, water dropwort, radish). No item triggers the §6.2 flag.
 4. **The display limit** keeps cards from overflowing in years with many candidates. Ordering by interest fits an MK04 (marketing) signal; market growth is shown in the card evidence.
 
 ### 7.5 Alternatives considered
 
 | Option | Criteria | 2026-08–10 result | Reason not adopted |
 |---|---|---|---|
-| Both in top n | Top 8 of 16 for each | Onion, water parsley | Weak basis for n; in a year when all markets shrink, shrinking items still count as "top" |
+| Both in top n | Top 8 of 16 for each | Onion, water dropwort | Weak basis for n; in a year when all markets shrink, shrinking items still count as "top" |
 | Both above a minimum | Both ≥ +5% | Onion | No basis for 5%; too few candidates |
 | Interest only (reference) | Top 3 relative interest | Onion, pepper, persimmon | Loses the meaning of "growth with interest"; pepper and persimmon have `-` or negative market growth |
 
 ### 7.6 Notes
 
-- **Boundary items:** radish (+2.5% / +3.2%) is close to zero on both and carries the boundary-item note (§7.8). On the other side, potato (−0.1% / +1.3%) and napa cabbage (−0.9% / +8.2%) miss by the market condition; non-card items get no note.
-- **Why mandarin is excluded:** its market grew the most (+24.0%), but interest is lower than other items (−6.7%; age-adjusted −20.5%). It declined evenly across age groups (§6).
+- **Boundary items:** radish (+2.5% / +3.2%) is close to zero on both and carries the boundary-item note (§7.8). On the other side, potato (−0.1% / +1.3%) and cabbage (−0.9% / +8.2%) miss by the market condition; non-card items get no note.
+- **Why tangerine is excluded:** its market grew the most (+24.0%), but interest is lower than other items (−6.7%; age-adjusted −20.5%). It declined evenly across age groups (§6).
 - **If BS01 is recalculated**, the signal follows the updated table (MARKETING_ANALYTICS §5.1).
 - Card and no-candidate wording go to PRD; the number of cards shown goes to DESIGN.
 
@@ -364,7 +365,7 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 
 A value within about 3 pp of zero can change sign from these effects alone.
 
-**2026-08–10:** radish (market +2.5%) carries the label; onion and water parsley do not.
+**2026-08–10:** radish (market +2.5%) carries the label; onion and water dropwort do not.
 
 | Card item | Market growth | Relative interest | Label |
 |---|---|---|---|
@@ -423,3 +424,4 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 | 0.1 | 2026-12-07 | 지혜인 | Initial draft: all-negative YoY problem; cause check (KOSIS, NAVER IR, DataLab category statistics); relative interest growth decision and minimum-item rule; issues and responses; age-adjusted validation; MK04 growth-with-interest criteria and missing-input rule (proposals); decision summary. PR #49 review (이선진): §3.4 category ratios and index resolution figures removed (DataLab redistribution); BUSINESS_ANALYTICS v0.3 noted |
 | 0.2 | 2026-12-07 | 지혜인 | §7 and §7.7 decided with 이선진 (no longer proposals); §7.8 boundary-item label added (below +3 pp, [근거 보기] only) with the basis for 3 pp; §8 decision 6 added |
 | 0.3 | 2026-12-07 | 지혜인 | §5 issue 7 added: the last week of the latest period has 6 days of data (data PR #15 review, 김민지). §10 updated: script scope and collector output as input (data PR #14, #15); age output `age_monthly.csv` noted (PR #53 review, 김민지) |
+| 0.4 | 2026-12-08 | 김한승 | Item labels aligned with MVP v0.5 §2.1 (Cabbage, Water dropwort, Tangerine, Korean leek) and linked in the header; no rule or value changed |

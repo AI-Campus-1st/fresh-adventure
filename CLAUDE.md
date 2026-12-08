@@ -36,6 +36,7 @@ Read the documents relevant to the task. Do not load everything by default.
 ## Repository-Specific Rules
 
 - Place documents according to D-002 (Document Placement) as amended by D-008: detailed technical documents created from now on belong in the implementing repository; shared contracts and common definitions stay in this repository. Create a document only when its phase begins. Do not create empty placeholder documents.
+- Item names: use the canonical labels in [docs/planning/MVP.md](docs/planning/MVP.md) §2.1 (for example 배추 Cabbage, 대파 Korean leek) in documents, data files, code, prompts, and screens. Do not introduce other English names for the 16 items.
 - Use English for new technical and governance documents. Keep the root `README.md` and existing Korean documents in Korean.
 - Governance and specification documents carry a metadata table (Version, Status, Approved by, Approval Date) and a Revision History.
 - Never modify historical proposals in `docs/proposal/`. Add new versions as new files and update `docs/proposal/README.md`.
