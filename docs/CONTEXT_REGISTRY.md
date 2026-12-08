@@ -3,10 +3,10 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-08 |
-| As of | Main repository `origin/main` at `3834923` plus MVP v0.6; data, be, fe SHARED_CONTEXT v0.4 merged |
+| As of | Main repository `origin/main` at `963d917` plus the context drafts v0.1 (PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN in main; DATA_FEASIBILITY in data; AI_CONTEXT, AI_EVALUATION in be) |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
 | Related | [Document Index](README.md) (main repository documents), [TEAM_ROLES.md](planning/TEAM_ROLES.md) §5–§6 (ownership), [DECISION_LOG.md](DECISION_LOG.md) D-002 as amended by D-008 (placement) |
@@ -25,7 +25,7 @@
 | `fresh-adventure` | conventions | [conventions.md](conventions.md) | 김한승 | 0.4 | APPROVED (2026-12-07) |
 | `fresh-adventure` | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.9 | APPROVED (2026-12-07) |
 | `fresh-adventure` | Document Index | [README.md](README.md) | 김한승 | — | — |
-| `fresh-adventure` | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.5 | Reference |
+| `fresh-adventure` | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.8 | Reference |
 | `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.11 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) |
 | `fresh-adventure` | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) |
 | `fresh-adventure` | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
@@ -50,6 +50,14 @@
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
 | `fresh-adventure-fe` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
+| `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.1 | DRAFT |
+| `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.1 | DRAFT |
+| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.1 | DRAFT |
+| `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.1 | DRAFT |
+| `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.1 | DRAFT |
+| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.1 | DRAFT |
+| `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 김한승 (DA4 section: 이선진, TEAM_ROLES v0.11 PROPOSED) | 0.1 | DRAFT |
+| `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION | `docs/AI_CONTEXT.md`, `docs/AI_EVALUATION.md` | 김한승 | 0.1 | DRAFT |
 
 ---
 
@@ -57,18 +65,11 @@
 
 | Repository | Document | Path | Owner | Version | Status |
 | --- | --- | --- | --- | --- | --- |
-| `fresh-adventure` | PRD | `docs/planning/` | 김한승 | — | Planned |
 | `fresh-adventure` | ARCHITECTURE (system level) | `docs/architecture/` | 김민지 | — | Planned |
-| `fresh-adventure` | DATA_CONTRACT | `docs/contracts/` | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | — | Planned |
-| `fresh-adventure` | API_SPEC | `docs/contracts/` | 김한승 | — | Planned |
-| `fresh-adventure` | ANALYTICS (common definitions, validation criteria) | `docs/analytics/` | 김한승 | — | Planned |
-| `fresh-adventure` | TEST_PLAN (project-wide) | `docs/testing/` | 김한승 | — | Planned |
 | `fresh-adventure` | Security guide | `docs/` (name open, D-002) | 김한승 | — | Planned |
-| `fresh-adventure-data` | DATA_FEASIBILITY | `docs/` | 김한승 | — | Planned |
-| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary), ERD | `docs/` | 김민지 | — | Planned |
-| `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION | `docs/` | 김한승 | — | Planned |
 | `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/` | 지혜인 | — | Planned |
 | `fresh-adventure-fe` | USER_TEST (publishable materials) | `docs/` | 지혜인 | — | Planned |
+| `fresh-adventure-data` | ERD | `docs/` | 김민지 | — | Planned |
 
 Other detailed technical documents (collection, preprocessing, pipeline, LLM and RAG design, screen specifications, repository architecture and testing) are created in the implementing repository when needed (D-008) and listed here when created.
 
@@ -85,3 +86,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.5 | 2026-12-08 | Reference | TECHSTACK moved from Planned to Existing (v0.4 APPROVED, 2026-12-08). data, be, fe SHARED_CONTEXT 0.3 (#58) |
 | 0.6 | 2026-12-08 | Reference | MVP 0.5, BUSINESS_ANALYTICS 0.4, MARKETING_ANALYTICS_EVIDENCE 0.4 (item labels aligned with MVP §2.1) |
 | 0.7 | 2026-12-08 | Reference | MVP 0.6; data, be, fe SHARED_CONTEXT 0.4 (TECHSTACK v0.4 synced, #58) |
+| 0.8 | 2026-12-08 | Reference | PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN (main), DATA_SPEC and DATA_FEASIBILITY (data), AI_CONTEXT and AI_EVALUATION (be) moved from Planned to Existing; ERD stays planned; this file's own row corrected |

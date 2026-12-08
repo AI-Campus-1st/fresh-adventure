@@ -29,7 +29,12 @@ Index of project documents. Each document's own header is authoritative for vers
 | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 (current) | APPROVED (2026-12-03) | D-006. Earlier versions are records; v4.5 is a non-binding reference. v5.2 Master (submission version) listed in the folder README |
 | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.5 | DRAFT | Project schedule |
 | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.4 | APPROVED | Common technology stack; [Open] items after MVP (#44) |
-| Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.4 | Reference | Repository, path, owner, version, and status of context documents in all four repositories |
+| Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.8 | Reference | Repository, path, owner, version, and status of context documents in all four repositories |
+| PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.1 | DRAFT | Functional behavior, acceptance, and briefing copy by MVP feature |
+| ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.1 | DRAFT | Common analytical rules and Sourcing Grade (SG01); links indicator owners |
+| DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.1 | DRAFT | DATA–BE handoff objects and semantics |
+| API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.1 | DRAFT | Proposed HTTP API; absorbs issue #14 |
+| TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.1 | DRAFT | V1–V9, PV1, S1, MVP acceptance mapping, release evidence |
 
 ## Planned documents (not yet created)
 
@@ -37,18 +42,9 @@ Locations follow D-002 as amended by D-008; detailed technical documents go to t
 
 | Document | Owner (per TEAM_ROLES §5) |
 | --- | --- |
-| DATA_FEASIBILITY | 김한승 |
-| PRD | 김한승 |
-| ANALYTICS | 김한승 |
-| API_SPEC | 김한승 |
-| AI_CONTEXT | 김한승 |
-| AI_EVALUATION | 김한승 |
-| TEST_PLAN | 김한승 |
 | ARCHITECTURE | 김민지 |
-| DATA_SPEC | 김민지 |
 | ERD | 김민지 |
-| DATA_CONTRACT | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) |
 | DESIGN | 지혜인 |
 | USER_TEST | 지혜인 |
 
-As of commit `0b04535` with the changes in the pull request that records the D-007 and D-008 approvals, 2026-12-07. Update this index in the same PR whenever a document's version or status changes.
+Documents in the data, backend, and frontend repositories (for example DATA_SPEC, DATA_FEASIBILITY, AI_CONTEXT, AI_EVALUATION) are listed in [CONTEXT_REGISTRY](CONTEXT_REGISTRY.md) §1. As of commit `963d917` with the context drafts v0.1 (PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN), 2026-12-08. Update this index in the same PR whenever a document's version or status changes.
