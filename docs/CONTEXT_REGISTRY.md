@@ -46,6 +46,7 @@
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
+| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.1 | DRAFT |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
@@ -65,7 +66,7 @@
 | `fresh-adventure` | TEST_PLAN (project-wide) | `docs/testing/` | 김한승 | — | Planned |
 | `fresh-adventure` | Security guide | `docs/` (name open, D-002) | 김한승 | — | Planned |
 | `fresh-adventure-data` | DATA_FEASIBILITY | `docs/` | 김한승 | — | Planned |
-| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary), ERD | `docs/` | 김민지 | — | Planned |
+| `fresh-adventure-data` | ERD | `docs/` | 김민지 | — | Planned |
 | `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION | `docs/` | 김한승 | — | Planned |
 | `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/` | 지혜인 | — | Planned |
 | `fresh-adventure-fe` | USER_TEST (publishable materials) | `docs/` | 지혜인 | — | Planned |
