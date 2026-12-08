@@ -14,7 +14,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.9 | APPROVED (2026-12-07) | D-001–D-008 |
 | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) | Product strategy baseline (D-003) |
 | PTS v0.3 | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (header) | Review record of the draft approved as PTS v1.0; not a baseline |
-| TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.10 | APPROVED (2026-12-07) | Includes v0.9; repository owners (D-007); document placement (D-008) |
+| TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.11 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) | v0.11: DA4 and simulation function ownership (#60) |
 | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.5 | DRAFT | |
 | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.5 | DRAFT | MVP scope and acceptance criteria |
 | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.1 | DRAFT | |
