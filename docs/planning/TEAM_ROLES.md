@@ -29,7 +29,7 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 7. **Context ownership (v0.8):** documents are assigned in pairs. 이선진 owns **PERSONA and USER_SCENARIO** (user definition); 지혜인 owns **MARKET_RESEARCH and COMPETITOR_ANALYSIS** (market and competitor research) (R32).
 8. **Data sources and items (v0.9):** the 16 representative items are confirmed (2026-12-01); aT wholesale settlement data (정산정보) is the source for market size and growth (BS01); KOSIS online shopping is market background only; customs trade statistics are excluded (2026-12-02). Collector and responsibility tables are updated accordingly (D-005, R33). No member assignment changes.
 9. **Repository ownership and PR approval (v0.10):** each repository has one repository owner who runs it and approves other members' pull requests: main 이선진, data 김민지, be 김한승, fe 지혜인 (§6). The main repository owner changes from 김한승 to 이선진; global context and document ownership are unchanged. The Repository Administrator role is replaced by repository owners (R4). Merge conditions are in `docs/conventions.md` §3 (D-007); in the main repository, Level 2 changes are approved by document owner (§5). Technical document placement by repository follows D-008.
-10. **DA4 and simulation function ownership (v0.11):** 이선진 becomes accountable for the RAG document corpus and usage rights (DA4) and for the Introduction Simulation calculation function (SIM), at 이선진's request (issue #60). 김한승 reviews both and wires the simulation function into the API. The function stays a single backend implementation in `fresh-adventure-be` (I-50), merged by the be repository owner. 이선진 writes the DA4 section of DATA_FEASIBILITY; 김한승 remains the document owner and reviews it.
+10. **DA4 and simulation function ownership (v0.11):** 이선진 becomes accountable for the RAG document corpus and usage rights (DA4) and for the Introduction Simulation calculation function (SIM), at 이선진's request (issue #60). 김한승 reviews both and wires the simulation function into the API. The function stays a single backend implementation in `fresh-adventure-be` (I-50), merged by the be repository owner. 이선진 also becomes the DATA_FEASIBILITY document owner (DA3 source terms and DA4), at 이선진's request (issue #60); 김한승 reviews it. The v0.1 draft is data repository PR #23.
 
 ### 1.1 Evidence Inspected (2026-12-01)
 
@@ -93,7 +93,7 @@ Governance: major strategic decisions and scope changes require team agreement, 
 | Proposal | 김민지 | v4.3 proposed | Proposal Owner review and team agreement |
 | TEAM_ROLES | 김한승 | v0.8 approved (this document) | Re-estimation (R27); open decisions R30, R31 |
 | RULES.md, root CLAUDE/AGENTS, DECISION_LOG | 김한승 | Proposed | Approval; shared-context snapshots |
-| DATA_FEASIBILITY | 김한승 | Not started (items and market sources decided in [대표품목_16개_확정안](../analytics/대표품목_16개_확정안.md)) | Record the decided items and sources; source terms (DA3, incl. 정산정보), RAG rights (DA4), coverage |
+| DATA_FEASIBILITY | 이선진 (v0.11; 김한승 until v0.10) | Not started (items and market sources decided in [대표품목_16개_확정안](../analytics/대표품목_16개_확정안.md)) | Record the decided items and sources; source terms (DA3, incl. 정산정보), RAG rights (DA4), coverage |
 | MVP, PRD | 김한승 | Not started | Screen and feature scope from proposal v4.1 |
 | MARKET_RESEARCH | 지혜인 | Draft (PTS v1.0) | Complete against PTS v1.0 |
 | COMPETITOR_ANALYSIS | 지혜인 | Draft (PTS v1.0) | Complete against PTS v1.0 |
@@ -135,10 +135,10 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 | AI01 AI Sourcing Assistant | Can natural-language requests be turned into an attributed research workflow? | Intent understanding, Tool Calling over approved functions, controlled SQL/Python retrieval, RAG over permitted documents | Result tables; permitted documents (DA4) | V6 factual correctness, V7 retrieval relevance and grounding | AI_CONTEXT, tool definitions, retrieval pipeline |
 | AI02 Evidence trace and sourcing report | Is every report statement traceable to a result, a source, or an MD-entered assumption? | Evidence linking, report generation with source attribution, insufficient-evidence handling | AI01 outputs, grade evidence, simulation inputs | V5 evidence traceability, V8 end-to-end task completion | Report generator, evidence-trace data, AI_EVALUATION |
 
-- **Planning and context (existing):** PTS, DATA_FEASIBILITY, MVP, PRD, RULES, root CLAUDE/AGENTS, shared context, README, TEAM_ROLES, DECISION_LOG.
+- **Planning and context (existing):** PTS, MVP, PRD, RULES, root CLAUDE/AGENTS, shared context, README, TEAM_ROLES, DECISION_LOG.
 - **Backend:** API_SPEC; analytical-output contracts; backend APIs, data access, runtime; review of the Introduction Simulation calculation function and its API wiring (v0.11).
 - **Validation coordination:** TEST_PLAN covering V1–V8 and PV1 with owners in §11.
-- **Methodology review:** reviews indicator handoffs into SG01 (definitions, units, misuse risks). Domain owners validate their own indicators.
+- **Methodology review:** reviews indicator handoffs into SG01 (definitions, units, misuse risks). Domain owners validate their own indicators. Reviews DATA_FEASIBILITY (v0.11).
 
 ### 4.3 이선진 — Business Strategy Lead, Team Leader
 
@@ -153,8 +153,9 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 - **Suspended:** BA02–BA04 (PTS §19.2). BA01 cost-data quality rules carry over only as price data quality inside BS02.
 - **Moved out:** BS04 competitor and benchmark analysis (COMPETITOR_ANALYSIS) moves to 지혜인 as MK06.
 - **Implementation (v0.11):** Introduction Simulation calculation function (SIM) in `fresh-adventure-be` (`app/services/simulation.py`, unit tests), implementing the BS03 formulas; submitted by pull request and merged by the be repository owner. 김한승 reviews and wires it into the API.
-- **RAG document corpus and usage rights (DA4, v0.11):** candidate documents, storage, AI-input, and citation conditions per document, and source attribution; written as the DA4 section of DATA_FEASIBILITY (reviewed by 김한승).
-- **Contexts:** PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions; DATA_FEASIBILITY DA4 section.
+- **RAG document corpus and usage rights (DA4, v0.11):** candidate documents, storage, AI-input, and citation conditions per document, and source attribution; recorded in DATA_FEASIBILITY (reviewed by 김한승).
+- **DATA_FEASIBILITY (v0.11):** document owner; source inventory, DA3 source terms (incl. 정산정보, BUSINESS_ANALYTICS §3.2), and DA4. 김한승 reviews.
+- **Contexts:** PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions; DATA_FEASIBILITY.
 - **Portfolio focus:** market growth and price analytics, and a verified decision-support calculation model.
 
 ### 4.4 지혜인 — Marketing & Product Experience Lead, Project Manager
@@ -181,8 +182,8 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 | Member | Contexts owned |
 | --- | --- |
 | 김민지 | Proposal; TECHSTACK; ARCHITECTURE; DATA_SPEC; ERD; DATA_CONTRACT (source, mart); BI visualization section; `fresh-adventure-data` local context |
-| 김한승 | PTS; DATA_FEASIBILITY; MVP; PRD; RULES; root CLAUDE/AGENTS; global context; ANALYTICS (incl. Sourcing Grade specification); TEST_PLAN; API_SPEC; DATA_CONTRACT (analytical output, API, consolidation); AI_CONTEXT; AI_EVALUATION; README; TEAM_ROLES; DECISION_LOG; `fresh-adventure` and `fresh-adventure-be` local context |
-| 이선진 | PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions |
+| 김한승 | PTS; MVP; PRD; RULES; root CLAUDE/AGENTS; global context; ANALYTICS (incl. Sourcing Grade specification); TEST_PLAN; API_SPEC; DATA_CONTRACT (analytical output, API, consolidation); AI_CONTEXT; AI_EVALUATION; README; TEAM_ROLES; DECISION_LOG; `fresh-adventure` and `fresh-adventure-be` local context |
+| 이선진 | PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions; DATA_FEASIBILITY (v0.11) |
 | 지혜인 | MARKET_RESEARCH; COMPETITOR_ANALYSIS; DESIGN; MARKETING_ANALYTICS (MK01–MK04); USER_TEST; ROADMAP; weekly logs; Notion kanban; `fresh-adventure-fe` local context |
 
 ### 5.1 Phase Matrix
@@ -191,7 +192,7 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 | --- | --- | --- | --- |
 | 1 | PTS | 김한승 | v1.0 approved |
 | 1 | Proposal | 김민지 | v4.3 proposed |
-| 1 | DATA_FEASIBILITY | 김한승 | Not started |
+| 1 | DATA_FEASIBILITY | 이선진 | Draft v0.1 (data PR #23) |
 | 1 | MARKET_RESEARCH | 지혜인 | Draft |
 | 1 | COMPETITOR_ANALYSIS | 지혜인 | Draft |
 | 2 | RULES, root CLAUDE/AGENTS, DECISION_LOG | 김한승 | Proposed |
@@ -349,7 +350,8 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 | README, TEAM_ROLES, DECISION_LOG | C | A/R | C | C |
 | Repository operation and PR approval (conventions §3) | A/R (data) | A/R (be) | A/R (main) | A/R (fe) |
 | Proposal | A/R | C | C | C |
-| PTS maintenance, DATA_FEASIBILITY, MVP, PRD | C | A/R | C | C |
+| PTS maintenance, MVP, PRD | C | A/R | C | C |
+| DATA_FEASIBILITY, incl. DA3 source terms and DA4 RAG corpus and usage rights | C | C | A/R | I |
 | Global context engineering (RULES, root CLAUDE/AGENTS, snapshots) | C | A/R | I | C |
 | Market research | I | C | C | A/R |
 | Competitor analysis | I | C | C | A/R |
@@ -372,7 +374,7 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 | MK03 segment interest (optional) | C | C | I | A/R |
 | MK04 briefing signals | C | C | C | A/R |
 | SG01 Sourcing Grade | C | A/R | C | C |
-| AI01 AI Sourcing Assistant, RAG corpus | I | A/R | C | C |
+| AI01 AI Sourcing Assistant, retrieval | I | A/R | C | C |
 | AI02 evidence trace and sourcing report | C | A/R | I | C |
 | ANALYTICS, TEST_PLAN, API_SPEC, AI_CONTEXT, AI_EVALUATION | C | A/R | C | C |
 | Backend APIs, data access, runtime | C | A/R | I | C |
@@ -394,8 +396,8 @@ Document ownership, AI-generated code, screenshots, or presentation materials al
 | Member | Analytical and technical evidence | Other deliverables |
 | --- | --- | --- |
 | 김민지 | DQ01 evidence-status model; BI01 EDA; BI02 candidate comparison model; chart components; BI03 evidence visualization; BI04 reconciliation tests | Proposal; TECHSTACK; ARCHITECTURE; DATA_SPEC; ERD; source/mart contracts; collectors and integration; shared Compose |
-| 김한승 | SG01 grading module with sensitivity report; AI01 assistant with tool calling and retrieval; AI02 evidence trace and report generator; V5–V8 evaluation | PTS, DATA_FEASIBILITY, MVP, PRD; context set; ANALYTICS; TEST_PLAN; API_SPEC; backend APIs; simulation calculation function |
-| 이선진 | BS01 growth indicators; BS02 price trend, volatility, and price quality rules; BS03 simulation formula specification with test cases | PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS; KOSIS, KAMIS (and FIS, 참가격 if approved) collectors |
+| 김한승 | SG01 grading module with sensitivity report; AI01 assistant with tool calling and retrieval; AI02 evidence trace and report generator; V5–V8 evaluation | PTS, MVP, PRD; context set; ANALYTICS; TEST_PLAN; API_SPEC; backend APIs; simulation API wiring and review |
+| 이선진 | BS01 growth indicators; BS02 price trend, volatility, and price quality rules; BS03 simulation formula specification with test cases | PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS; DATA_FEASIBILITY; simulation calculation function (SIM); KOSIS, KAMIS (and FIS, 참가격 if approved) collectors |
 | 지혜인 | MK01 interest indicators; MK02 seasonal and event profiles; MK04 briefing signal module; MK03 if adopted | MARKET_RESEARCH; COMPETITOR_ANALYSIS; DESIGN; frontend application; USER_TEST and PV1 results; ROADMAP; Notion; weekly logs; holiday collector |
 
 ---
@@ -515,7 +517,7 @@ Re-estimation for the PTS v1.0 task set is open (R27). Until it is done, no memb
 
 | ID | Task | Owner | Weeks (proposed) | Priority |
 | --- | --- | --- | --- | --- |
-| P02 | DATA_FEASIBILITY (category, evaluation unit, DA1–DA4) | 김한승 | W1 | P0 |
+| P02 | DATA_FEASIBILITY (category, evaluation unit, DA1–DA4) | 이선진 | W1 | P0 |
 | P03, P04 | MVP, PRD | 김한승 | W1–W3 | P0 |
 | P06 | Context set and snapshots | 김한승 | W1 | P0 |
 | SG01 | Sourcing Grade specification and module | 김한승 | W2–W4 | P0 |
@@ -627,7 +629,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | T7 | Task set and milestones without hour estimates (§14) |
 | T8 | Open decisions R27–R33 |
 | T9 | Repository ownership and PR approval (§2, §6, §9, §11, §13; conventions §3, D-007) |
-| T10 | DA4 and simulation function ownership (§1.0 item 10, §4.2, §4.3, §8.1, §9, §12.3, §14.2; issue #60) |
+| T10 | DA4, DATA_FEASIBILITY, and simulation function ownership (§1.0 item 10, §3, §4.2, §4.3, §5, §5.1, §8.1, §9, §10, §12.3, §14.2; issue #60) |
 
 | Member | Agreement | Date |
 | --- | --- | --- |
@@ -640,7 +642,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
-| 0.11 | PROPOSED | — | — | DA4 and simulation function ownership to 이선진 (issue #60) |
+| 0.11 | PROPOSED | — | — | DA4, DATA_FEASIBILITY, and simulation function ownership to 이선진 (issue #60) |
 | 0.10 | APPROVED | Project lead | 2026-12-07 | Current baseline. Includes v0.9; repository ownership and PR approval (D-007); document placement reference (D-008) |
 | 0.9 | PROPOSED → included in v0.10 | — | — | Data sources and items (D-005, R33); no assignment changes |
 | 0.8 | APPROVED → superseded by v0.10 | Project lead | 2026-12-02 | Includes v0.7 plus the paired context-ownership change (R32) |
@@ -665,4 +667,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.8 (approved) | 2026-12-02 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인; handoffs from BS05 to DESIGN and PV1 added; RACI, deliverables, and task set updated; R32 added. Metadata, proposal reference (v4.3), and document status updated; R28, R29, R32 approved; v0.6 `SUPERSEDED`. Approved by the project lead on 2026-12-02 |
 | 0.9 | 2026-12-02 | Recorded the confirmed 16 representative items and market data sources: 정산정보 for BS01 (size and growth, collected 2021-01–2026-10), KOSIS online shopping as background only, customs trade statistics excluded; collector table, responsibility baseline, evidence, and R7 updated; R33 added; BS01 item-code scope wording corrected to match 대표품목_16개_확정안 §4 (2026-12-03). No member assignment changes. Status PROPOSED |
 | 0.10 (approved) | 2026-12-07 | Repository ownership: each repository has one owner who operates it and approves other members' pull requests (main 이선진, data 김민지, be 김한승, fe 지혜인); the main repository owner changes from 김한승 to 이선진; Repository Administrator role replaced (R4 superseded); PR review rules in §11.1 and §13 point to conventions §3; repository ownership separated from global context and document ownership (D-007); main repository Level 2 approval by document owner (D-007); main repository as documentation hub and technical document placement by repository in §6 (D-008, proposed). Includes v0.9 changes. No changes to analytical roles or document ownership. Approved by the project lead on 2026-12-07 |
-| 0.11 | 2026-12-08 | DA4 (RAG document corpus and usage rights) and the Introduction Simulation calculation function (SIM) move to 이선진 as accountable owner at 이선진's request (issue #60); 김한승 reviews both and wires the function into the API. The function stays one backend implementation in `fresh-adventure-be` (I-50). 이선진 writes the DATA_FEASIBILITY DA4 section; 김한승 remains its document owner. Updated §1.0, §4.2, §4.3, §8.1, §9, §12.3 (I-52), §14.2 (SIM), §17 (T10). Status PROPOSED |
+| 0.11 | 2026-12-08 | DA4 (RAG document corpus and usage rights) and the Introduction Simulation calculation function (SIM) move to 이선진 as accountable owner at 이선진's request (issue #60); 김한승 reviews both and wires the function into the API. The function stays one backend implementation in `fresh-adventure-be` (I-50). Revision 2 (issue #60): DATA_FEASIBILITY document ownership also moves to 이선진 (김한승 reviews; v0.1 draft in data PR #23); RACI adds a DATA_FEASIBILITY row with DA3 and DA4 (이선진 A/R) and renames the AI01 row to retrieval; §10 deliverables moved accordingly (including the simulation function missed in the first revision). Updated §1.0, §3, §4.2, §4.3, §5, §5.1, §8.1, §9, §10, §12.3 (I-52), §14.2 (P02, SIM), §17 (T10). Status PROPOSED |
