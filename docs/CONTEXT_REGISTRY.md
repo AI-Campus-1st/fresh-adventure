@@ -26,7 +26,7 @@
 | `fresh-adventure` | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.9 | APPROVED (2026-12-07) |
 | `fresh-adventure` | Document Index | [README.md](README.md) | 김한승 | — | — |
 | `fresh-adventure` | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.5 | Reference |
-| `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.10 | APPROVED (2026-12-07) |
+| `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.11 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) |
 | `fresh-adventure` | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) |
 | `fresh-adventure` | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
 | `fresh-adventure` | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 | APPROVED (2026-12-03, D-006) |
