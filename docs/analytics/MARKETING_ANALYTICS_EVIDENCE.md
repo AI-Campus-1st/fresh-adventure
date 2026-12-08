@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS_EVIDENCE.md |
 | Status | DRAFT |
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-08 |
 | Document owner | 지혜인 |
 | Reviewer | 김한승 (indicator standards), 이선진 (BS01; MK04 growth-with-interest signal) |
@@ -404,7 +404,7 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 ## 10. Reproduction
 
 - Calculation script: data repository `scripts/datalab/make_mk01_interest.py` (data PR #15: YoY, previous-3-months, relative, and age-adjusted growth).
-- Inputs: DataLab Shopping Insight weekly and age responses (collected by 김민지 on 2026-11-26) and category statistics (web, 2026-12-07). **Raw responses are kept locally and are not committed to any repository.**
+- Inputs: DataLab Shopping Insight weekly data (collected 2026-12-07 by the data repository collector; MK01 values identical to the 2026-11-26 collection, checked 2026-12-08, data PR #23), age responses (collected by 김민지 on 2026-11-26; the age-adjusted validation values in §6 come from these), and category statistics (web, 2026-12-07). **Raw responses are kept locally and are not committed to any repository.**
 - From the next collection, the script reads `data/processed/datalab/shop_weekly.csv` written by the data repository collector `scripts/datalab/fetch_datalab.py` (data PR #14). The collector also writes `data/processed/datalab/age_monthly.csv` (monthly age-group share per Shopping Insight keyword, latest 24 months; data PR #14). Until the script reads it (follow-up to data PR #15), age-adjusted growth uses the age responses via `--age-dir`.
 - KOSIS and NAVER IR are public sources.
 
@@ -425,3 +425,4 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 | 0.2 | 2026-12-07 | 지혜인 | §7 and §7.7 decided with 이선진 (no longer proposals); §7.8 boundary-item label added (below +3 pp, [근거 보기] only) with the basis for 3 pp; §8 decision 6 added |
 | 0.3 | 2026-12-07 | 지혜인 | §5 issue 7 added: the last week of the latest period has 6 days of data (data PR #15 review, 김민지). §10 updated: script scope and collector output as input (data PR #14, #15); age output `age_monthly.csv` noted (PR #53 review, 김민지) |
 | 0.4 | 2026-12-08 | 김한승 | Item labels aligned with MVP v0.5 §2.1 (Cabbage, Water dropwort, Tangerine, Korean leek) and linked in the header; no rule or value changed |
+| 0.5 | 2026-12-08 | 지혜인 | §10 inputs: weekly DataLab collection date set to 2026-12-07 with MK01 values checked identical to the 2026-11-26 collection; age responses stay 2026-11-26 (source of the §6 validation values) (data PR #23 review, 김민지). No rule or value changed |
