@@ -4,13 +4,13 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-08 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
 | Reviewers | 김한승 (grade consumer, simulation implementation), 김민지 (data pipeline), 지혜인 (screen wording) |
-| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21; data repository PRs #2, #5, and #10 |
+| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63; data repository PRs #2, #5, and #10 |
 | Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth) and BS02 (market price trend and volatility). BS03 (Introduction Simulation formulas) is listed with its scope only and will be specified in a later version. |
 
 > This is a draft analytical specification. It records rules the team has agreed in issues and in 대표품목_16개_확정안 §4; it does not make them approved by itself. Where this document and 대표품목_16개_확정안 differ, report the difference to the document owner.
@@ -270,7 +270,7 @@ All 16 items are `available`. Input file SHA-256 prefix: `a430fec26cbd`.
 | Monthly index output (heatmap) | `data/processed/kamis/bs02_price_index_monthly_2024-12_2026-11.csv` (not in Git), written by the same script: one row per item and window month (16 × 24). `index_pct` is the same monthly index used for the CV (100 = normal) |
 | Monthly index columns | `item, ym, month, shipping_month, status, index_pct, na_reason` |
 | Monthly index null rules | `index_pct` is empty with `status: na` when the month is outside the shipping months (`출하 기간 아님`), has no survey price (`조사 가격 없음`), or has no 2021–2025 normal for its variety (`평년(2021~2025) 기준 없음`). Screens show these cells as `-` or grey, never as 100 or 0 |
-| Heatmap use | Item × month price index heatmap: rows are the 16 items, columns the 24 months, colour around 100. It shows when each item was above or below its normal and how much it swung; it is a display of BS02, not a new indicator, and it is not a grade input |
+| Heatmap use | Item × month price index heatmap: columns are the 24 months, colour around 100. Rows are only the items the user selected: **Product Intelligence** shows one row for the selected item; **Candidate Comparison** shows one row per selected candidate, up to four (MVP F8: two candidates P0, up to four P1). The output file keeps all 16 items; screens select rows by item. It shows when each item was above or below its normal and how much it swung; it is a display of BS02, not a new indicator, and it is not a grade input |
 | API | API_SPEC draft endpoint 4.6 (issue #14) |
 | Tests run | Monthly index output (2026-12-07, test data): the volatility table is byte-identical to the previous script; each item's monthly `index_pct` range equals its `idx_min`–`idx_max`; a missing shipping month gives `조사 가격 없음`. Real data (2026-12-07, 김민지, data repository PR #11): volatility table byte-identical before and after the change and to the 12/2 result; 384 rows (294 with values; 86 `출하 기간 아님`, matching `shipping_month=false`; 4 `조사 가격 없음`: 단감 2026-01·02, 딸기 2025-05·2026-05; 0 `평년(2021~2025) 기준 없음`); no row where `status`, `index_pct`, and `na_reason` disagree; per-item min/max equal `idx_min`/`idx_max` and shipping and observed month counts equal `shipping_in_24m`/`observed` for all 16 items; index range 57.6–189.2. Volatility table: real data reproduces the table; peach without 2025-08 → `na` ("관측 5개월 (6개월 미만)"); grape with the recent 24 months removed → `na` with two reasons and empty index and reference fields |
 
@@ -307,7 +307,7 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-13 |
 | 7 | ~~Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A`~~ **Done** in data repository PR #10 (`b7b8f6b`); 김민지 verified on the full cache that only the pepper cells changed | 이선진 | Done 2026-12-07 |
 | 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
-| 9 | BS02 monthly index heatmap: real-data run done (data repository PR #11, 김민지 2026-12-07); next, screen design (DESIGN) and chart component | 김민지 (run, chart), 지혜인 (DESIGN) | Before 2026-12-18 if used in the presentation |
+| 9 | BS02 monthly index heatmap: real-data run done (data repository PR #11, 김민지 2026-12-07); screen placement set (2026-12-08, 이선진): Product Intelligence (selected item) and Candidate Comparison (up to four selected items), proposal update requested (issue #63); next, screen design (DESIGN) and chart component | 김민지 (run, chart), 지혜인 (DESIGN) | Before 2026-12-18 if used in the presentation |
 
 ---
 
@@ -319,3 +319,4 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 0.2 | 2026-12-07 | 이선진 | §3.8 BS01 key columns: `status` and `na_reason` added, pepper growth empty (data repository PR #10); §6 item 7 marked done; source list updated |
 | 0.3 | 2026-12-07 | 이선진 | §3.2 정산정보 terms checked (DA3): storage, processing, publication, and AI use permitted; attribution wording; §6 item 1 marked done; §4.8 BS02 monthly index output for a heatmap (columns, null rules, use) and §6 item 9 |
 | 0.4 | 2026-12-08 | 김한승 | Item labels aligned with MVP v0.5 §2.1 (Cabbage, Korean leek, Korean melon, Tangerine) and §3.3 links to it; no rule or value changed |
+| 0.5 | 2026-12-08 | 이선진 | §4.8 heatmap use: rows are the selected items only (Product Intelligence one item, Candidate Comparison up to four); §6 item 9 screen placement and proposal request (issue #63) |
