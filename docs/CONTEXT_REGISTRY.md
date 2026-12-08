@@ -6,7 +6,7 @@
 | Version | 0.8 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-08 |
-| As of | Main repository `origin/main` at `963d917` plus the context drafts v0.1 (PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN in main; DATA_FEASIBILITY in data; AI_CONTEXT, AI_EVALUATION in be) |
+| As of | Main repository `origin/main` at `edb2857` (TEAM_ROLES v0.11 revision 2, #70) plus the context drafts v0.1 (PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN in main; DATA_FEASIBILITY in data; AI_CONTEXT, AI_EVALUATION in be) |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
 | Related | [Document Index](README.md) (main repository documents), [TEAM_ROLES.md](planning/TEAM_ROLES.md) §5–§6 (ownership), [DECISION_LOG.md](DECISION_LOG.md) D-002 as amended by D-008 (placement) |
@@ -37,8 +37,8 @@
 | `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT |
 | `fresh-adventure` | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.5 | DRAFT |
-| `fresh-adventure` | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.4 | DRAFT |
-| `fresh-adventure` | MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 | 0.4 | DRAFT |
+| `fresh-adventure` | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.5 | DRAFT |
+| `fresh-adventure` | MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 | 0.5 | DRAFT |
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.4 | APPROVED (2026-12-08) |
@@ -46,6 +46,7 @@
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
+| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.1 | DRAFT |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
@@ -55,8 +56,7 @@
 | `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.1 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.1 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.1 | DRAFT |
-| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.1 | DRAFT |
-| `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 김한승 (DA4 section: 이선진, TEAM_ROLES v0.11 PROPOSED) | 0.1 | DRAFT |
+| `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 이선진 (TEAM_ROLES v0.11, PROPOSED; 김한승 under the approved v0.10) | 0.1 | DRAFT |
 | `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION | `docs/AI_CONTEXT.md`, `docs/AI_EVALUATION.md` | 김한승 | 0.1 | DRAFT |
 
 ---
@@ -86,4 +86,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.5 | 2026-12-08 | Reference | TECHSTACK moved from Planned to Existing (v0.4 APPROVED, 2026-12-08). data, be, fe SHARED_CONTEXT 0.3 (#58) |
 | 0.6 | 2026-12-08 | Reference | MVP 0.5, BUSINESS_ANALYTICS 0.4, MARKETING_ANALYTICS_EVIDENCE 0.4 (item labels aligned with MVP §2.1) |
 | 0.7 | 2026-12-08 | Reference | MVP 0.6; data, be, fe SHARED_CONTEXT 0.4 (TECHSTACK v0.4 synced, #58) |
-| 0.8 | 2026-12-08 | Reference | PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN (main), DATA_SPEC and DATA_FEASIBILITY (data), AI_CONTEXT and AI_EVALUATION (be) moved from Planned to Existing; ERD stays planned; this file's own row corrected |
+| 0.8 | 2026-12-08 | Reference | PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN (main), DATA_SPEC and DATA_FEASIBILITY (data), AI_CONTEXT and AI_EVALUATION (be) moved from Planned to Existing; ERD stays planned; this file's own row corrected. DATA_SPEC row from #68 kept once; DATA_FEASIBILITY owner per TEAM_ROLES v0.11 (data PR #23 merged) |
