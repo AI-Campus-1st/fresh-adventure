@@ -3,10 +3,10 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-08 |
-| As of | Main repository `origin/main` at `5783400` plus the item-label alignment (MVP v0.5) |
+| As of | Main repository `origin/main` at `3834923` plus MVP v0.6; data, be, fe SHARED_CONTEXT v0.4 merged |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
 | Related | [Document Index](README.md) (main repository documents), [TEAM_ROLES.md](planning/TEAM_ROLES.md) §5–§6 (ownership), [DECISION_LOG.md](DECISION_LOG.md) D-002 as amended by D-008 (placement) |
@@ -31,7 +31,7 @@
 | `fresh-adventure` | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
 | `fresh-adventure` | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 | APPROVED (2026-12-03, D-006) |
 | `fresh-adventure` | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.5 | DRAFT |
-| `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.5 | DRAFT |
+| `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.6 | DRAFT |
 | `fresh-adventure` | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.1 | DRAFT |
 | `fresh-adventure` | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT |
 | `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT |
@@ -45,11 +45,11 @@
 | `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.5 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
-| `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.3 | PROPOSED |
+| `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
-| `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.3 | PROPOSED |
+| `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
-| `fresh-adventure-fe` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.3 | PROPOSED |
+| `fresh-adventure-fe` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 
 ---
 
@@ -84,3 +84,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.4 | 2026-12-07 | Reference | Limited to repository, path, owner, version, and status. Removed owners-by-member and open-gap sections (gaps tracked in DECISION_LOG follow-ups, repository issues, or the Notion kanban). Planned locations per D-008; conventions v0.4, TEAM_ROLES v0.10, D-007, D-008 approved (2026-12-07) |
 | 0.5 | 2026-12-08 | Reference | TECHSTACK moved from Planned to Existing (v0.4 APPROVED, 2026-12-08). data, be, fe SHARED_CONTEXT 0.3 (#58) |
 | 0.6 | 2026-12-08 | Reference | MVP 0.5, BUSINESS_ANALYTICS 0.4, MARKETING_ANALYTICS_EVIDENCE 0.4 (item labels aligned with MVP §2.1) |
+| 0.7 | 2026-12-08 | Reference | MVP 0.6; data, be, fe SHARED_CONTEXT 0.4 (TECHSTACK v0.4 synced, #58) |
