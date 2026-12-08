@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.5 |
+| Version | 0.6 |
 | Date | 2026-12-08 |
 | Approved by | — |
 | Approval date | — |
@@ -13,7 +13,7 @@
 | Evidence | [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md) (MK01 adjustment and MK04 criteria) |
 | Scope | Consumer interest indicators (MK01), seasonality and event interest (MK02), customer segment interest (MK03, optional), and sourcing briefing signals (MK04), as assigned in [TEAM_ROLES §4.4](../planning/TEAM_ROLES.md) |
 
-> This draft records decisions made so far (issues #17 and #23; MK01 result review, 2026-12-07) and marks open items as **TBD**. v0.3 adds relative interest growth (§2.1) after the MK01 result table showed negative YoY growth for all 16 items; the evidence is in [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md). v0.4 records the §5.1 selection criteria, missing-input handling, and boundary-item label as decided with 이선진.
+> This draft records decisions made so far (issues #17 and #23; MK01 result review, 2026-12-07) and marks open items as **TBD**. v0.3 adds relative interest growth (§2.1) after the MK01 result table showed negative YoY growth for all 16 items; the evidence is in [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md). v0.4 records the §5.1 selection criteria, missing-input handling, and boundary-item label as decided with 이선진. v0.6 records the MK04a decisions in issue #65 (2026-12-08): the low-volume rule (§2), the rising start week and upcoming season (§3), the remaining three briefing signals (§5.2), and the removal of the top keyword buttons (§6).
 >
 > Market growth (BS01) and price volatility (BS02) are defined in BUSINESS_ANALYTICS (owner 이선진). This document only references them.
 
@@ -57,7 +57,16 @@ Indicator names were changed on 2026-12-07 so that each name states its comparis
 
 **Comparability (DA1).** DataLab scales each request to its own maximum. Both periods of a ratio must come from the same request so that they share one scale.
 
-**Low-volume rule (TBD).** When the prior-year baseline index is very small, the ratio swings widely (for example, 2 → 6 is +200%). Candidate rule: below a baseline threshold, treat interest growth as missing (`-`) or flag `caution`. In the 2026-08–10 result table no item showed such swings (3-month means), so the threshold remains open.
+**Low-volume rule** (decided 2026-12-08, issue #65; 지혜인, confirmed by 이선진). When the comparison base is very small, a growth ratio swings widely (for example, 2 → 6 is +200%).
+
+| Item | Rule |
+| --- | --- |
+| Condition | The mean index of a growth indicator's **base period** (3 months) is below **25% of the same item's mean over the 12 months before the base period**. Checked separately for each indicator (YoY and vs. previous 3 months) |
+| Effect | The value gets `caution` (low volume). The value is **kept**, and selection in §5.1 does not change. The interest surge signal (§5.2) excludes `caution` items |
+| Display | Only in [근거 보기], for example: 관심도가 평소보다 낮은 시기와 비교해서 값이 크게 흔들릴 수 있어요 (wording in PRD) |
+| Why relative to the item | DataLab sets each item's highest week to 100, so current values of all items are small. An absolute threshold would drop close to half of the 16 items |
+
+2026-08–10 result: YoY — 참외 (autumn off-season; not a card candidate); vs. previous 3 months — 단감, 감귤. Ratios between index values are not published (§1); only the rule and the flagged items are recorded.
 
 ### 2.1 Relative interest growth
 
@@ -77,7 +86,19 @@ Decided 2026-12-07 (지혜인) after the MK01 result table. Evidence: [MARKETING
 
 ## 3. MK02 Seasonality and Event Interest
 
-Not yet specified (W2).
+The seasonal index and holiday (event) alignment are not yet specified (W2–W3). This section records the **rising start week**, which the upcoming-season signal (§5.2) and the Product Intelligence timing display share.
+
+| Item | Rule |
+| --- | --- |
+| Definition | The first week in which the weekly seasonal index exceeds 100 and stays above 100 for **two consecutive weeks** ([대표품목_키워드_v2.md](대표품목_키워드_v2.md) §6, decided 2026-12-01). Weekly seasonal index = weekly Shopping Insight clicks ÷ the 53-week mean centered on that week × 100 |
+| Basis | Shopping Insight by default. The search-lead rule and anomaly periods follow [대표품목_키워드_v2.md](대표품목_키워드_v2.md) §6 |
+| Typical start week | **Median** of the rising start weeks of past years (ISO week) |
+| Items without a stable start | If fewer than half of the past years fall within ±3 weeks of the median, the item has no typical start week and is excluded from the upcoming-season signal. Currently 무, 양파, 대파 (eaten year-round) |
+| Same value | The Product Intelligence timing display uses the same typical start week |
+
+Current typical start weeks are in [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md) §11.3.
+
+**Interest season vs. shipping season.** The rising start week is a **demand-side** value (when consumers start looking for the item). The shipping season and its last month (the "제철" and "제철 끝물" badges, §5.2.1) are **supply-side** values from BS02 (`bs02_shipping_season.csv`, BUSINESS_ANALYTICS; owner 이선진). The two are kept separate on screens (§6).
 
 ## 4. MK03 Customer Segment Interest (optional)
 
@@ -113,22 +134,67 @@ Decided 2026-12-02 in issue #17 (proposal by 지혜인; agreed by 이선진 and 
 
 2026-08–10 result: 양파, 미나리, 무 (same with age-adjusted interest); 무 carries the boundary-item note (market +2.5%); 고추 is listed as an item that cannot be judged.
 
-**Open item:** low-volume rule for interest growth (§2).
-
 ### 5.2 Other signals
 
-The briefing detail tab lists four signals ([proposal v4.5 §4-1](../proposal/proposal_v4.5.md)). Their indicator composition was not fixed at the 2026-12-02 meeting, so only growth with interest (§5.1) is specified here.
+The briefing detail tab lists four signals ([proposal v5.2 §4-2](../proposal/proposal_v5.2.md)). The other three were decided on 2026-12-08 in issue #65 (proposal by 지혜인; confirmed by 이선진; DQ01 handling and publication of derived figures confirmed by 김민지). Evidence: [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md) §11.
 
-| Signal | Selection basis (example, proposal v4.5) | Indicators | Status |
-| --- | --- | --- | --- |
-| Interest surge (관심 급상승) | Top interest growth vs. previous 3 months | MK01 (previous 3 months) | Not yet specified. Showing about 3 items is under discussion |
-| Upcoming season (다가오는 시즌) | Top seasonal index for the next 3 months | MK02 | Not yet specified |
-| Growth with interest (성장·관심 동반 상승) | Market growth > 0 and relative interest growth > 0 | BS01, MK01 (§2.1) | Specified (§5.1) |
-| Evidence gap (근거 보강 필요) | No grade (N/A) or partly missing evidence | DQ01 | Not yet specified. Reason for four signals and display criteria to be rechecked |
+| Signal | Indicators | Section |
+| --- | --- | --- |
+| Interest surge (관심 급상승) | Weekly interest vs. usual years, relative to the 16 items (MK01 data) | §5.2.1 |
+| Upcoming season (다가오는 시즌) | Typical rising start week (MK02, §3) | §5.2.2 |
+| Growth with interest (성장·관심 동반 상승) | BS01, MK01 (§2.1) | §5.1 |
+| Evidence gap (근거 보강 필요) | DQ01, other signals, Sourcing Grade | §5.2.3 |
+
+The proposal examples (top interest growth vs. previous 3 months; top seasonal index for the next 3 months; all items with missing evidence) are not used. Each picks up yearly repeated season starts, items already in season, or the same items every week ([evidence §11.1](MARKETING_ANALYTICS_EVIDENCE.md)).
+
+#### 5.2.1 Interest surge (관심 급상승)
+
+| Step | Rule |
+| --- | --- |
+| 1. Against usual years | Each item's weekly interest ÷ its mean in the **same ISO week of the past 3 years** (including the weeks before and after). Anomaly periods and issue weeks are excluded ([대표품목_키워드_v2.md](대표품목_키워드_v2.md) §6) |
+| 2. Against other items | Step 1 ÷ the **median of the 16 items** for that week. All items are below their usual years because of the platform effect (§1) |
+| 3. Sudden change | **Mean of the latest 2 weeks ÷ mean of the preceding 12 weeks ≥ 1.6** |
+| Display | Up to 3 items, highest step-3 value first. `caution` items (§2) are excluded. If none qualify: "이번 주 해당 품목이 없어요" (wording in PRD) |
+| Shipping-season badge | Each card gets a badge from the BS02 shipping season (`bs02_shipping_season.csv`) for the current month: **"제철"** within the shipping season, **"제철 끝물"** in its last month. Items outside their season and year-round items get no badge; no "season ended" label is shown (agreed verbally by 이선진, 2026-12-08). Badges do not change selection, except that if more than 3 items qualify, items without "제철 끝물" are filled first. Shipping seasons are defined in BUSINESS_ANALYTICS (BS02; rules decided in issue #72 on 2026-12-08: KAMIS shipping months for the six seasonal fruits; settlement monthly volume for year-round KAMIS items, currently giving 수박 only). Until `bs02_shipping_season.csv` is published, only the six seasonal fruits can carry a badge |
+
+- Step 3 is needed because step 2 alone keeps picking items that **declined less** (for example, 무 and 마늘) for months, which overlaps with growth with interest.
+- Screens must not say "n times usual years": the step-1 values of all items are below 1. Copy states the relative basis (for example, 다른 품목보다 갑자기 늘었어요).
+- The threshold 1.6 and each item's step-3 multiple (for example, 1.9배) are derived indicators and may be published (김민지, 2026-12-08). Weekly raw values, past-year same-week means, and other intermediate values are not published in documents, screens, or logs. Publishing an item's weekly series as a chart needs a separate decision.
+- 2026-10 result (weeks of 10/12–10/26): 미나리; 양파 in the week of 10/19.
+- **Boundary item** (decided 2026-12-08 by 지혜인 and 이선진). Selection uses 1.6 as is. A card item with a step-3 value **from 1.6 to below 1.7** gets a "boundary item" note in [근거 보기] only, as in §5.1 (for example: 경계 품목 · 기준(1.6배)에 가까워 다음 주 계산에서 빠질 수 있어요; wording in PRD). Results are computed once per week and fixed for that week, so an item can only enter or leave at the weekly update. Many weeks fall in this band (weeks with a signal drop from 51% at 1.6 to 32% at 1.7; [evidence §11.2](MARKETING_ANALYTICS_EVIDENCE.md)).
+- **Recheck:** how often items enter and leave week to week has not been measured. When the signal script is written in the data repository, count these changes over the evaluation weeks. If they are frequent, reconsider separate entry and exit thresholds (for example, enter at 1.6 and stay until below 1.4).
+
+#### 5.2.2 Upcoming season (다가오는 시즌)
+
+| Item | Rule |
+| --- | --- |
+| Condition | The item's typical rising start week (§3) is **1–12 weeks ahead** of the current week |
+| Display | Up to 3 items, nearest first. Within 4 weeks: "지금 준비"; later: "n주 뒤 시작" (wording in PRD) |
+| Excluded | Items without a stable start week (§3; currently 무, 양파, 대파) |
+| [근거 보기] | The typical rising start week and the **shipping months** (shipping start–end, BS02 `bs02_shipping_season.csv`). This shows the preparation time between interest and shipping. The product-search "shipping period" filter uses the same BS02 values |
+
+- The card is based on **interest**, not shipping (이선진, 2026-12-08): interest rising before shipping gives the MD time to prepare.
+- **No shipping-season badge** on this card (decided 2026-12-08 by 지혜인 and 이선진). Most items are before their shipping season, and a "제철" badge on an item whose interest has not yet risen would conflict with the card copy. Shipping information appears only as the shipping months in [근거 보기].
+- The 12-week range matches [대표품목_키워드_v2.md](대표품목_키워드_v2.md) §6, where leads longer than 4 weeks are left to this signal.
+- Result as of 2026-12-08: 미나리 (about 6 weeks ahead), 참외 (about 11 weeks ahead).
+
+#### 5.2.3 Evidence gap (근거 보강 필요)
+
+An item is listed if any of the following apply. Each item shows one line saying what is missing.
+
+1. The item is in another signal this week, and the DQ01 status of an indicator that signal uses is `partial` or `insufficient`.
+2. Another signal lists the item as an **item that cannot be judged** (for example, 고추 in growth with interest: market growth is `-`).
+3. The item's Sourcing Grade is N/A ([PTS §8](../planning/PTS.md)).
+
+- Shown in the briefing detail tab only. No limit on the number of items.
+- Off-season KAMIS gaps of seasonal fruit are **normal missing values** (`not_applicable`) and do not lower the evidence status (김민지, DQ01 draft due 2026-12-13). This follows BS02, which separates "출하 기간 아님" from "조사 가격 없음" and "평년 기준 없음".
+- Until DQ01 and SG01 are available, only rule 2 applies. Current result: 고추.
 
 ## 6. Briefing Copy (input to PRD and DESIGN)
 
-Screen layout follows [proposal v4.5 §4-1](../proposal/proposal_v4.5.md) [회의 결정]: the top of the AI Sourcing screen shows a one-line "이번 주 AI 요약" and three keyword buttons inside the question box, **without a separate "소싱 브리핑" guidance line**. Signals are listed in the **briefing detail tab** below. Final wording is decided in PRD and layout in DESIGN; this section records the copy and principles that MK04 hands over.
+Screen layout follows [proposal v5.2 §4-2](../proposal/proposal_v5.2.md) [회의 결정]: the top of the AI Sourcing screen shows a one-line "이번 주 AI 요약", **without a separate "소싱 브리핑" guidance line**. Signals are listed in the **briefing detail tab** below. Final wording is decided in PRD and layout in DESIGN; this section records the copy and principles that MK04 hands over.
+
+**Top keyword buttons removed** (decided 2026-12-08, issue #65; agreed by 김민지, 김한승, 이선진). The three keyword buttons in the question box are not shown. The item name on each signal card opens its detailed analysis screen, so the same item no longer appears three times (buttons, cards, detail tab), and the card shows why the item was selected. This differs from approved proposal v5.2 §4-2 ("Show three key keywords as buttons"); a new proposal version (v5.3) and the master version are requested from the proposal owner (김민지) in issue #73.
 
 The tab header, ⓘ detail, and [근거 보기] link were accepted by 김한승 (2026-12-02) as meeting the TEAM_ROLES "review signal — not a purchase recommendation" requirement. The signal card text is a proposal.
 
@@ -142,7 +208,23 @@ The tab header, ⓘ detail, and [근거 보기] link were accepted by 김한승 
 
 - **Relative interest on screens (decided 2026-12-07).** Cards and briefings use relative interest growth and state the comparison basis ("다른 품목보다"); they do not say interest "grew" from the prior year. The original YoY value appears only in [근거 보기]. The API returns both values (API_SPEC, issue #14). The card copy above changed from v0.2 ("작년 같은 때보다 높아요") for this reason.
 
-- **Same principle for the top area.** "검토 신호 — 구매 추천 아님" also applies to the AI summary line and the keyword buttons (proposal v4.5 §4-1). The AI summary only restates signal and indicator results and does not create numbers.
+- **Same principle for the top area.** "검토 신호 — 구매 추천 아님" also applies to the AI summary line (proposal v5.2 §4-2). The AI summary only restates signal and indicator results and does not create numbers.
+- **Interest vs. shipping words (decided 2026-12-08, issue #65).** Signal cards (interest surge, upcoming season) are based on interest (demand). "제철" and "끝물" refer only to the BS02 shipping season (supply) and appear only as the shipping-season badges (§5.2.1) and the shipping months in [근거 보기]. Card copy does not use "제철"; for example, "곧 제철이 시작돼요" becomes "곧 찾는 사람이 늘어나는 시기예요" (final wording in PRD).
+- **Badge explanation (proposal).** Each badge explains itself on request (ⓘ or tooltip; layout in DESIGN, final wording in PRD), so the badge is not read as an interest result:
+
+| Badge | Explanation (proposal) | Shown when |
+| --- | --- | --- |
+| 제철 | 지금이 이 품목이 많이 출하되는 시기예요. 도매시장 출하 기록으로 정했고, 관심도와는 따로 봐요. | The current month is within the item's shipping season |
+| 제철 끝물 | 이번 달이 출하 시기의 마지막 달이에요. 다음 달부터 출하가 크게 줄어요. | The current month is the last month of the shipping season |
+
+The [근거 보기] of a badged card shows the shipping months (for example, 출하 시기: 6–9월) and the source (KAMIS shipping months, or settlement monthly volume for year-round KAMIS items).
+
+| Screen wording | Indicator | Data | Meaning |
+| --- | --- | --- | --- |
+| Upcoming season card ("n주 뒤 시작") | Typical rising start week (MK02, §3) | NAVER Shopping clicks | When consumers start looking for the item |
+| Interest surge card | Interest vs. usual years (§5.2.1) | NAVER Shopping clicks | Consumer interest rose suddenly |
+| "제철" and "제철 끝물" badges; shipping months in [근거 보기] | Shipping season (BS02) | KAMIS shipping months and settlement monthly volume | When the item is shipped, and its last month |
+
 - **Periods.** The evidence view states that the two indicators cover **different periods** (market growth 12 months; interest growth latest 3 months). Screen dates are shown in 3-month units (meeting action item); the format is decided in PRD.
 - **Avoid:** 예측 (signals are past trends); 보장, 책임, 참고용일 뿐 (disclaimer tone); 추천 품목, 유망, 지금 사야 할 (reads as a purchase recommendation); 수요, 판매 증가 (indices and wholesale volume are not sales); a growth figure without what grew and over which period.
 
@@ -157,3 +239,4 @@ The tab header, ⓘ detail, and [근거 보기] link were accepted by 김한승 
 | 0.3 | 2026-12-07 | 지혜인 | After the MK01 result table (all 16 items negative YoY): indicator names state their comparison period (§2); §2.1 adds YoY relative interest growth, the minimum-item rule (three quarters of fruit and of vegetables), and age-adjusted relative growth for validation; §1 adds three interpretation limits (online users only, NAVER usage shift, younger users); §5.1 uses relative interest and records proposals for open items 1 and 2 (to be confirmed with 이선진 on 2026-12-09); §5.2 and §6 follow the new names; §6 card copy says "다른 품목보다" and the original value moves to [근거 보기]. Evidence in new [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md) |
 | 0.4 | 2026-12-07 | 지혜인 | §5.1 open items 1 and 2 decided with 이선진 (selection condition, display limit, missing-input handling) and recorded as a rules table; boundary-item label added (below +3 pp, shown only in [근거 보기]; suggested in the #49 review); §5.2 status updated. Low-volume rule remains open |
 | 0.5 | 2026-12-08 | 지혜인 | §2 data handling: weekly DataLab collection date set to 2026-12-07 (data repository collector); MK01 values checked identical to the 2026-11-26 collection (data PR #23 review, 김민지). No rule or value changed |
+| 0.6 | 2026-12-08 | 지혜인 | MK04a decisions (issue #65; confirmed by 이선진, 김민지; keyword-button removal agreed by 김민지, 김한승, 이선진): §2 low-volume rule (`caution` below 25% of the item's prior 12-month mean; value kept); §3 rising start week and typical start week (MK02 seasonal index still open); §5.2 interest surge (1.6×; "제철" and "제철 끝물" badges from the BS02 shipping season, no badge after the season, agreed verbally with 이선진), upcoming season (1–12 weeks), evidence gap (three rules; off-season KAMIS gaps are normal missing values); §5.1 open item closed; §5.2.1 boundary-item note (1.6 to below 1.7) and recheck of week-to-week changes; §5.2.2 no badge on upcoming-season cards; §6 top keyword buttons removed (proposal v5.3 requested in issue #73) and interest vs. shipping wording; proposal references updated from v4.5 to v5.2. Evidence in [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md) §11 |

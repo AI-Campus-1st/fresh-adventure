@@ -1,16 +1,16 @@
-# fresh-adventure — Marketing Analytics Evidence: MK01 Interest Adjustment and MK04 Growth-with-Interest Criteria
+# fresh-adventure — Marketing Analytics Evidence: MK01 Interest Adjustment and MK04 Signal Criteria
 
 | Item | Value |
 | --- | --- |
 | Document | MARKETING_ANALYTICS_EVIDENCE.md |
 | Status | DRAFT |
-| Version | 0.5 |
+| Version | 0.6 |
 | Date | 2026-12-08 |
 | Document owner | 지혜인 |
 | Reviewer | 김한승 (indicator standards), 이선진 (BS01; MK04 growth-with-interest signal) |
 | Approved by | — |
 | Approval date | — |
-| Parent | [MARKETING_ANALYTICS.md](MARKETING_ANALYTICS.md) v0.4 §2 (MK01), §5.1 (MK04) |
+| Parent | [MARKETING_ANALYTICS.md](MARKETING_ANALYTICS.md) v0.6 §2 (MK01), §3 (MK02), §5 (MK04) |
 | Item labels | [MVP.md](../planning/MVP.md) §2.1 |
 
 > This document collects the evidence behind the MK01 and MK04 decisions recorded in MARKETING_ANALYTICS v0.3. MARKETING_ANALYTICS remains the canonical source for indicator definitions; this document does not redefine them.
@@ -408,6 +408,50 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 - From the next collection, the script reads `data/processed/datalab/shop_weekly.csv` written by the data repository collector `scripts/datalab/fetch_datalab.py` (data PR #14). The collector also writes `data/processed/datalab/age_monthly.csv` (monthly age-group share per Shopping Insight keyword, latest 24 months; data PR #14). Until the script reads it (follow-up to data PR #15), age-adjusted growth uses the age responses via `--age-dir`.
 - KOSIS and NAVER IR are public sources.
 
+## 11. MK04 Other Briefing Signals and the Low-Volume Rule (issue #65)
+
+Decided 2026-12-08 (proposal by 지혜인; confirmed by 이선진 and 김민지). Rules are in MARKETING_ANALYTICS v0.6 §2, §3, and §5.2. Figures below are growth rates, multiples of derived values, and counts of weeks; no index values or ratios between index values are included.
+
+### 11.1 Why the proposal examples are not used
+
+| Signal | Proposal example | Problem |
+| --- | --- | --- |
+| Interest surge | Top interest growth vs. previous 3 months | The top three in 2026-08–10 were 단감 (+1136%), 고추 (+306%), and 감귤 (+218%): all are yearly season starts, and 단감 and 감귤 rose **less** than in usual years. J07a decision 2-2 (2026-12-07) already set the direction of removing the seasonal effect |
+| Upcoming season | Top seasonal index for the next 3 months | Picks items already in season. As of October it selects 단감 and 감귤, which are at their peak |
+| Evidence gap | All items with missing evidence | KAMIS prices of the six seasonal fruits exist only in season, and 고추 never has a market value, so the same list repeats every week |
+
+The low-volume rule (MARKETING_ANALYTICS §2) addresses the same problem for interest growth vs. previous 3 months: off-season base periods make the ratio swing. YoY growth compares the same season, so it is rarely flagged (currently 참외 only).
+
+### 11.2 Interest surge threshold (2025-02 to 2026-10, 90 weeks)
+
+| Threshold | Weeks with a signal | Longest empty run | Weeks with 4 or more items |
+| --- | --- | --- | --- |
+| 1.5 | 66% | 7 weeks | 2 |
+| **1.6** | **51%** | **11 weeks** | **0** |
+| 1.7 | 32% | 14 weeks | 0 |
+| 2.0 | 11% | 32 weeks | 0 |
+
+- 2.0 is too rare: the top card could stay empty for more than half a year. 1.5 fires in two thirds of weeks, which weakens "surge".
+- At 1.6 no week has more than 3 items, so the "fill items not at the end of season first" rule (이선진, 2026-12-08) rarely applies.
+- Without step 3 (latest 2 weeks vs. preceding 12 weeks), items that declined less than others (무, 마늘) stay selected for months and overlap with growth with interest.
+
+### 11.3 Typical rising start weeks (ISO week, median of past years)
+
+| Item | Week | Item | Week |
+| --- | --- | --- | --- |
+| 미나리 | about 4 | 포도, 고추 | 31 |
+| 참외 | 9 | 배추 | 32 |
+| 감자 | 11 | 사과 | 35 |
+| 수박 | 17–18 | 단감 | 39 |
+| 마늘 | 20 | 감귤 | 40 |
+| 복숭아 | 22 | 딸기 | 43 |
+
+무, 양파, and 대파 have no stable start week (fewer than half of past years within ±3 weeks of the median). These values are from a local calculation on 2026-12-08; they are recalculated by the signal script in the data repository.
+
+### 11.4 Evidence gap scope
+
+The three rules limit the list to items that matter for this week's signals or for grading. Rule 2 keeps items such as 고추 visible, as required in issue #17. Off-season KAMIS gaps are normal missing values (`not_applicable`, DATA_CONTRACT `na_code` candidate), so the six seasonal fruits are not listed every week (김민지, 2026-12-08; BS02 heatmap: 86 of 384 cells are "출하 기간 아님", 4 are "조사 가격 없음").
+
 ## Sources
 
 - Statistics Korea (국가데이터처) online shopping survey press releases: [2026-10-01](https://mods.go.kr/boardDownload.es?bid=241&list_no=447300&seq=1), [2026-01-02](https://mods.go.kr/boardDownload.es?bid=241&list_no=442890&seq=1)
@@ -426,3 +470,4 @@ The added formulas (decisions 1 and 5) are reviewed by 김한승 (indicator stan
 | 0.3 | 2026-12-07 | 지혜인 | §5 issue 7 added: the last week of the latest period has 6 days of data (data PR #15 review, 김민지). §10 updated: script scope and collector output as input (data PR #14, #15); age output `age_monthly.csv` noted (PR #53 review, 김민지) |
 | 0.4 | 2026-12-08 | 김한승 | Item labels aligned with MVP v0.5 §2.1 (Cabbage, Water dropwort, Tangerine, Korean leek) and linked in the header; no rule or value changed |
 | 0.5 | 2026-12-08 | 지혜인 | §10 inputs: weekly DataLab collection date set to 2026-12-07 with MK01 values checked identical to the 2026-11-26 collection; age responses stay 2026-11-26 (source of the §6 validation values) (data PR #23 review, 김민지). No rule or value changed |
+| 0.6 | 2026-12-08 | 지혜인 | §11 added: evidence for the MK04 interest surge, upcoming season, and evidence gap signals and the low-volume rule (issue #65): why the proposal examples are not used, threshold comparison for 1.6, typical rising start weeks, evidence-gap scope |
