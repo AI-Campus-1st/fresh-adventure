@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.3 |
-| Date | 2026-12-07 |
+| Version | 0.4 |
+| Date | 2026-12-08 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
@@ -70,24 +70,26 @@
 
 ### 3.3 Item Scope (code lists)
 
+Item names follow the canonical labels in [MVP.md](../planning/MVP.md) §2.1.
+
 General rule: **mid-category code minus excluded sub-codes**, except garlic, which uses an **include list**. Any sub-code whose name contains "수입" (import) is **excluded automatically for every item**.
 
 | Item | Mid-category | Excluded sub-codes (besides automatic import exclusion) |
 | --- | --- | --- |
 | 딸기 Strawberry | 0804 | 산딸기 09 |
 | 수박 Watermelon | 0801 | - |
-| 참외 Oriental melon | 0802 | - |
+| 참외 Korean melon | 0802 | - |
 | 사과 Apple | 0601 | - |
 | 포도 Grape | 0603 | - |
-| 감귤 Mandarin | 0614 | - |
+| 감귤 Tangerine | 0614 | - |
 | 복숭아 Peach | 0604 | - |
 | 단감 Sweet persimmon | 0605 | - |
-| 배추 Napa cabbage | 1001 | 쌈배추 08, 절임배추 11 |
+| 배추 Cabbage | 1001 | 쌈배추 08, 절임배추 11 |
 | 미나리 Water dropwort | 1009 | - |
 | 무 Radish | 1101 | 다발무 06 (세척무 18 is **kept**: washed fresh radish) |
 | 감자 Potato | 0501 | - |
 | 양파 Onion | 1201 | 깐양파 04 |
-| 대파 Green onion | 1202 | 깐대파 02 |
+| 대파 Korean leek | 1202 | 깐대파 02 |
 | 마늘 Garlic | 1209 | Include list only (below) |
 | 고추 Dried red pepper | 1207 (건고추) | Market size and growth not computed, shown as `-` (§3.6) |
 
@@ -141,18 +143,18 @@ Recent 12 months 2025-11 to 2026-10 vs previous 12 months 2024-11 to 2025-10, af
 
 | Rank | Item | Recent 12-month volume (t) | Previous 12-month volume (t) | Growth (%) |
 | --- | --- | ---: | ---: | ---: |
-| 1 | 감귤 Mandarin | 199,624 | 161,030 | +24.0 |
+| 1 | 감귤 Tangerine | 199,624 | 161,030 | +24.0 |
 | 2 | 수박 Watermelon | 235,025 | 198,319 | +18.5 |
 | 3 | 사과 Apple | 338,404 | 291,902 | +15.9 |
 | 4 | 복숭아 Peach | 97,624 | 86,185 | +13.3 |
 | 5 | 양파 Onion | 515,995 | 471,346 | +9.5 |
 | 6 | 딸기 Strawberry | 67,114 | 62,634 | +7.2 |
-| 7 | 참외 Oriental melon | 90,791 | 84,714 | +7.2 |
+| 7 | 참외 Korean melon | 90,791 | 84,714 | +7.2 |
 | 8 | 미나리 Water dropwort | 24,775 | 23,928 | +3.5 |
 | 9 | 무 Radish | 390,540 | 381,030 | +2.5 |
-| 10 | 대파 Green onion | 210,685 | 209,402 | +0.6 |
+| 10 | 대파 Korean leek | 210,685 | 209,402 | +0.6 |
 | 11 | 감자 Potato | 201,279 | 201,409 | −0.1 |
-| 12 | 배추 Napa cabbage | 293,575 | 296,278 | −0.9 |
+| 12 | 배추 Cabbage | 293,575 | 296,278 | −0.9 |
 | 13 | 마늘 Garlic | 29,981 | 32,057 | −6.5 |
 | 14 | 포도 Grape | 105,737 | 116,091 | −8.9 |
 | 15 | 단감 Sweet persimmon | 51,441 | 57,202 | −10.1 |
@@ -239,17 +241,17 @@ The 36-month reference (2023-12 to 2026-11, same rules) is for interpretation on
 | Rank | Item | Shipping months | Observed | Obs. rate | Seasons | CV (%) | Label |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | 1 | 무 Radish | Year-round | 24 | 100% | 2 | **36.1** | Volume-weighted reference 37.3 |
-| 2 | 배추 Napa cabbage | Year-round | 24 | 100% | 2 | **28.5** | Volume-weighted reference 29.8 |
+| 2 | 배추 Cabbage | Year-round | 24 | 100% | 2 | **28.5** | Volume-weighted reference 29.8 |
 | 3 | 양파 Onion | Year-round | 24 | 100% | 2 | 18.2 | |
 | 4 | 감자 Potato | Year-round | 24 | 100% | 2 | 17.2 | |
-| 5 | 대파 Green onion | Year-round | 24 | 100% | 2 | 17.0 | |
+| 5 | 대파 Korean leek | Year-round | 24 | 100% | 2 | 17.0 | |
 | 6 | 복숭아 Peach | Jul–Sep | 6 | 100% | 2 | 15.5 | Seasonal; caution (36 months 12.8) |
 | 7 | 사과 Apple | Year-round | 24 | 100% | 2 | 13.7 | |
-| 8 | 감귤 Mandarin | Oct–Feb | 10 | 100% | 2 | 12.9 | Seasonal |
+| 8 | 감귤 Tangerine | Oct–Feb | 10 | 100% | 2 | 12.9 | Seasonal |
 | 9 | 미나리 Water dropwort | Year-round | 24 | 100% | 2 | 12.5 | |
 | 10 | 단감 Sweet persimmon | Oct–Feb | 8 | 80% | 2 | 10.4 | Seasonal; caution (36 months 17.3) |
 | 11 | 수박 Watermelon | Year-round | 24 | 100% | 2 | 10.3 | |
-| 12 | 참외 Oriental melon | Mar–Aug | 12 | 100% | 2 | 9.8 | Seasonal |
+| 12 | 참외 Korean melon | Mar–Aug | 12 | 100% | 2 | 9.8 | Seasonal |
 | 13 | 포도 Grape | Jul–Oct | 8 | 100% | 2 | 8.2 | Seasonal; caution (36 months 17.4) |
 | 14 | 마늘 Garlic | Year-round | 24 | 100% | 2 | 7.1 | |
 | 15 | 딸기 Strawberry | Dec–May | 10 | 83% | 2 | 5.6 | Seasonal |
@@ -316,3 +318,4 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 0.1 | 2026-12-02 | 이선진 | Initial draft: BS01 and BS02 definitions, data rules, result tables, output contracts, and interpretation limits; BS03 scope |
 | 0.2 | 2026-12-07 | 이선진 | §3.8 BS01 key columns: `status` and `na_reason` added, pepper growth empty (data repository PR #10); §6 item 7 marked done; source list updated |
 | 0.3 | 2026-12-07 | 이선진 | §3.2 정산정보 terms checked (DA3): storage, processing, publication, and AI use permitted; attribution wording; §6 item 1 marked done; §4.8 BS02 monthly index output for a heatmap (columns, null rules, use) and §6 item 9 |
+| 0.4 | 2026-12-08 | 김한승 | Item labels aligned with MVP v0.5 §2.1 (Cabbage, Korean leek, Korean melon, Tangerine) and §3.3 links to it; no rule or value changed |

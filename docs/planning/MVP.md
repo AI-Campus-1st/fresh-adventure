@@ -3,16 +3,16 @@
 | Field | Value |
 | --- | --- |
 | Document | MVP |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/planning/MVP.md` |
-| Last Updated | 2026-12-07 |
+| Last Updated | 2026-12-08 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
-The scope follows PTS v1.0, DECISION_LOG D-005 and D-006, and the official English Proposal v5.2. BUSINESS_ANALYTICS (DRAFT) and MARKETING_ANALYTICS (DRAFT) are the current references for analytical coverage; DATA_SPEC will define the canonical item IDs and bilingual labels. ROADMAP v0.5 (DRAFT) is the reference for demonstration milestones. None of these drafts is a governing source for this document. The source reconciliation in §10 records the findings from the review of main at `8c3276d`.
+The scope follows PTS v1.0, DECISION_LOG D-005 and D-006, and the official English Proposal v5.2. BUSINESS_ANALYTICS (DRAFT) and MARKETING_ANALYTICS (DRAFT) are the current references for analytical coverage; MVP §2.1 fixes the canonical English item labels; DATA_SPEC will add the canonical item IDs and use those labels unchanged. ROADMAP v0.5 (DRAFT) is the reference for demonstration milestones. None of these drafts is a governing source for this document. The source reconciliation in §10 records the findings from the review of main at `8c3276d`.
 
 ## 1. Objective and users
 
@@ -24,18 +24,37 @@ An MD can start with a briefing signal, a natural-language question, or an item 
 
 ## 2. Item scope
 
-D-005 defines the initial scope as 16 representative items evaluated at item level. The following labels use Korean names first. For 감귤, 미나리, 참외, and 고추, the English labels follow the current BUSINESS_ANALYTICS draft. DATA_SPEC will define the canonical item IDs and bilingual labels used by the data mart, interface, and evaluation fixtures.
+D-005 defines the initial scope as 16 representative items evaluated at item level.
 
-| Fruit | Vegetables |
-| --- | --- |
-| 딸기 (Strawberry) | 배추 (Napa cabbage) |
-| 수박 (Watermelon) | 미나리 (Water dropwort) |
-| 참외 (Oriental melon) | 무 (Radish) |
-| 사과 (Apple) | 감자 (Potato) |
-| 포도 (Grape) | 양파 (Onion) |
-| 감귤 (Mandarin) | 대파 (Green onion) |
-| 복숭아 (Peach) | 마늘 (Garlic) |
-| 단감 (Sweet persimmon) | 고추 (Dried red pepper) |
+### 2.1 Canonical item labels
+
+**This table is the single source for item names in the project.** Documents, data files, code, prompts, evaluation fixtures, and screens link to this section and do not define their own labels (CLAUDE.md, Essential Rule 7). DATA_SPEC adds item IDs and code identifiers and uses these labels unchanged. A label changes only through an MVP revision.
+
+| Group | Korean | English label | Not to be confused with |
+| --- | --- | --- | --- |
+| Fruit | 딸기 | Strawberry | |
+| Fruit | 수박 | Watermelon | |
+| Fruit | 참외 | Korean melon | |
+| Fruit | 사과 | Apple | |
+| Fruit | 포도 | Grape | |
+| Fruit | 감귤 | Tangerine | |
+| Fruit | 복숭아 | Peach | |
+| Fruit | 단감 | Sweet persimmon | |
+| Vegetable | 배추 | Cabbage | 양배추 (not in scope) |
+| Vegetable | 미나리 | Water dropwort | |
+| Vegetable | 무 | Radish | |
+| Vegetable | 감자 | Potato | |
+| Vegetable | 양파 | Onion | |
+| Vegetable | 대파 | Korean leek | 부추, 쪽파 (not in scope) |
+| Vegetable | 마늘 | Garlic | |
+| Vegetable | 고추 | Dried red pepper | Fresh green or red pepper (not in scope) |
+
+Usage rules:
+
+1. **First mention.** Write the Korean name with the English label, for example 배추 (Cabbage) or 배추 Cabbage in tables. Later mentions may use either name alone.
+2. **Spelling.** Use the English label exactly as written. Capitalize the first word in table cells and at the start of a sentence; elsewhere use lowercase, keeping *Korean* capitalized (for example "cabbage", "Korean leek").
+3. **Retired labels.** Do not use *Napa cabbage*, *Chinese cabbage*, *Green onion*, *Welsh onion*, *Oriental melon*, *Mandarin*, *Chili pepper*, *Water parsley*, or *Minari* for these items. Historical documents that use them (for example `docs/proposal/`) are not edited; read them through this table.
+4. **Scope boundary.** Item scope (which sub-products belong to an item) is defined in BUSINESS_ANALYTICS and DATA_SPEC, not by the English label.
 
 Additional items, processed foods, and SKU-level evaluation require separately approved feasibility and scope.
 
@@ -122,7 +141,7 @@ Final acceptance requires passing all P0 criteria, documenting V1–V8 and PV1, 
 
 | Specification | Required handoff |
 | --- | --- |
-| DATA_FEASIBILITY, DATA_SPEC, ERD, DATA_CONTRACT | Permissions, canonical item labels, source mappings, coverage, persistence, and the data-to-backend contract |
+| DATA_FEASIBILITY, DATA_SPEC, ERD, DATA_CONTRACT | Permissions, item IDs (labels from §2.1), source mappings, coverage, persistence, and the data-to-backend contract |
 | ANALYTICS, API_SPEC | Indicator windows, units, grade rules and PTS §17 criteria, simulation formulas, provenance, and N/A behavior |
 | PRD, DESIGN | Supported sourcing intents, discovery filters, briefing behavior, comparison, progress states, Reports visibility, and proposal interactions |
 | AI_CONTEXT, AI_EVALUATION | Approved tool calls, corpus and citation rules, output validation, fallback behavior, and evaluation fixtures |
@@ -133,7 +152,7 @@ Document locations follow D-002 as amended by D-008.
 ## 10. Source reconciliation and approval follow-up
 
 - **Proposal v5.2.** The official English version, Korean review version, and submission Master agree on the core scope. The Master gives candidate comparison and introduction simulation dedicated sections, identifies the post-December 18 decision point for the Introduction Review Record, and presents general-purpose LLM comparison as planned work. The MVP retains that comparison as optional, following the official English version’s proposed status. The final presentation must make the actual execution status clear.
-- **Item labels.** Use 감귤 (Mandarin) and 미나리 (Water dropwort) in the MVP and canonical DATA_SPEC labels. Proposal v5.2 uses *tangerine* and *water parsley*. Align those labels in a future proposal revision.
+- **Item labels.** §2.1 is the canonical source. Proposal v5.2 uses *napa cabbage*, *water parsley*, *green onion*, and *chili pepper*; read those through §2.1 and align them in a future proposal revision. BUSINESS_ANALYTICS and MARKETING_ANALYTICS_EVIDENCE were aligned to §2.1 with MVP v0.5.
 - **Data coverage.** The current BUSINESS_ANALYTICS draft reports the BS01 and BS02 source ranges in §5. Use per-metric observation periods in product and evaluation outputs. Keep dried red pepper discoverable when individual indicators are unavailable.
 - **ROADMAP follow-up.** Include this action in the MVP approval PR body: “After MVP approval, 지혜인 will update the ROADMAP priority column to reflect P0 for Introduction Simulation, the core Weekly AI Summary and Sourcing Briefing, and two-candidate comparison. The ROADMAP v0.5 demonstration milestones remain in effect.”
 - **Approval.** The MVP fixes product scope, which requires team agreement (TEAM_ROLES §2.1). Review by the team precedes the project lead's approval. On approval, record the scope decision in DECISION_LOG.
@@ -157,3 +176,4 @@ Document locations follow D-002 as amended by D-008.
 | 0.2 | 2026-12-07 | DRAFT | Aligned P0 scope and validation with the approved baseline. Incorporated the main `8c3276d` review of Proposal v5.2 variants, bilingual labels, source coverage, and demo milestones. Added the DA4 release blocker, capstone deployment and evaluation requirements, and ROADMAP approval follow-up. |
 | 0.3 | 2026-12-07 | DRAFT | Referenced BUSINESS_ANALYTICS and ROADMAP as drafts rather than governing sources; filled owner references from TEAM_ROLES v0.10 §7.1 and §8.1; allowed the simplest approved visibility rule for Reports; recorded KOSIS as market background only; used '탐험 중' (Exploring); added the team-review and DECISION_LOG approval step. |
 | 0.4 | 2026-12-07 | DRAFT | Review of PR #51 (이선진, 지혜인): F7 briefing signal list (cards, evidence, and the not-a-purchase-recommendation notice) moved to P0, keyword buttons placed in the question input box at the top of the AI Sourcing screen and linked to analysis screens, AI01 weekly summary owner added; unavailable metrics distinguished from grade N/A in F2 AC-01; 참외 and 고추 English labels aligned with BUSINESS_ANALYTICS; DA3 records the confirmed BS01 terms; MARKETING_ANALYTICS added as an analytical-coverage reference. |
+| 0.5 | 2026-12-08 | DRAFT | §2.1 canonical item labels added as the single source for item names: 배추 Cabbage, 대파 Korean leek, 참외 Korean melon, 고추 Dried red pepper, 감귤 Tangerine, 미나리 Water dropwort (other ten unchanged); usage rules and retired labels; DATA_SPEC now adds IDs and uses these labels. §10 item-label note updated. |
