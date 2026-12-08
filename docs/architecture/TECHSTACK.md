@@ -7,7 +7,7 @@
 | Version | 0.4 |
 | Date | 2026-12-07 |
 | Approved by | Project lead (김한승) |
-| Approval date | 2026-12-07 |
+| Approval date | 2026-12-08 |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, AI), 지혜인 (frontend), 이선진 (KOSIS·KAMIS collectors, BS03 formulas) |
 | Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5; [MVP](../planning/MVP.md) v0.4 (DRAFT, reference) |
@@ -268,3 +268,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.3 | 2026-12-07 | 김민지 | MVP v0.4 (DRAFT) added as reference: simulation result storage, LLM input limits and spending limit, DA4 date, Reports and proposal scope. DataLab collector move done (data PR #14). Review fixes (김한승): DA4 analytics-only mode marks document-dependent requests unavailable and does not meet V7; §6 item 10 decided in PRD |
 | 0.3 approval | 2026-12-07 | 김한승 (project lead) | Approved by the project lead (PR #55, commit `f7bd121`); GitHub Approve by the main repository owner (이선진). Scope: Proposed items only; [Open] items excluded. No content change. |
 | 0.4 | 2026-12-07 | 김민지 | Dependency pinning (issue #56, agreed with 김한승): `requirements.in` and a full `pip freeze` list built in a `python:3.13` container; dev files separate; updates by the repository owner; pip-tools as the fallback. Wording updated after the v0.3 approval. |
+| 0.4 approval | 2026-12-08 | 김한승 (project lead) | Approved by the project lead (PR #57, through commit `c9a171a`); GitHub Approve by the main repository owner (이선진). Scope: §3 dependency management, §4.1 Dependencies, §6 item 8 (issue #56), wording after the v0.3 approval; [Open] items excluded. No content change. |
