@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.4 |
-| Date | 2026-12-07 |
+| Version | 0.5 |
+| Date | 2026-12-08 |
 | Approved by | — |
 | Approval date | — |
 | Document owner | 지혜인 |
@@ -51,7 +51,7 @@ Indicator names were changed on 2026-12-07 so that each name states its comparis
 | Comparison periods | YoY interest growth: 2025-08 to 2025-10. Interest growth vs. previous 3 months: 2026-05 to 2026-07 |
 | Unit | Existing weekly series aggregated to months. A week that spans two months belongs to the **month of its start date** (for example, the week of 10/26–11/1 is October). The monthly value is the mean of its weekly values |
 | Two-keyword items | Items with two Shopping Insight keywords in one request (포도: 포도 + 샤인머스캣; 감귤: 감귤 + 귤) are **summed per week** before monthly aggregation, as in [대표품목_키워드_v2.md](대표품목_키워드_v2.md) §2. Both keywords share one scale because they come from the same request. 샤인머스캣 is also kept as a separate reference trend. 고추 uses 건고추 only |
-| Data handling | Weekly data collected 2026-11-26 (2017-07-31 to 2026-10-26 weeks), delivered by 김민지 on 2026-12-03 without new calls. Raw values are kept locally, not in any repository; only the calculation script and derived indicators are shared |
+| Data handling | Weekly data collected 2026-12-07 by the data repository collector (data PR #14; 2017-07-31 to 2026-10-26 weeks). The MK01 values are identical to the earlier 2026-11-26 collection (delivered by 김민지 on 2026-12-03), checked on 2026-12-08 (data PR #23). Raw values are kept locally, not in any repository; only the calculation script and derived indicators are shared |
 
 **Why interest growth uses the prior year.** A prior-period comparison rises whenever a season starts (for example, strawberry search in December is always higher than in September–November). Comparing with the same months one year earlier removes this seasonal effect.
 
@@ -156,3 +156,4 @@ The tab header, ⓘ detail, and [근거 보기] link were accepted by 김한승 
 | 0.2 | 2026-12-03 | 지혜인 | §2 data and period (issue #23): Shopping Insight primary and Search Trend reference; latest 3 months 2026-08 to 2026-10 aligned with BS01; weekly-to-monthly rule by week start date; two-keyword items summed per week (포도, 감귤); data handling. Missing-value notation changed from N/A to `-` to match BUSINESS_ANALYTICS (§1, §2, §5.1); screen and API display left to DESIGN and API_SPEC. Aligned with proposal v4.5 §4-1: §5.2 lists the four briefing signals; §6 moves the header copy to the briefing detail tab, applies the review-signal principle to the AI summary and keyword buttons, and leaves final wording to PRD and layout to DESIGN |
 | 0.3 | 2026-12-07 | 지혜인 | After the MK01 result table (all 16 items negative YoY): indicator names state their comparison period (§2); §2.1 adds YoY relative interest growth, the minimum-item rule (three quarters of fruit and of vegetables), and age-adjusted relative growth for validation; §1 adds three interpretation limits (online users only, NAVER usage shift, younger users); §5.1 uses relative interest and records proposals for open items 1 and 2 (to be confirmed with 이선진 on 2026-12-09); §5.2 and §6 follow the new names; §6 card copy says "다른 품목보다" and the original value moves to [근거 보기]. Evidence in new [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md) |
 | 0.4 | 2026-12-07 | 지혜인 | §5.1 open items 1 and 2 decided with 이선진 (selection condition, display limit, missing-input handling) and recorded as a rules table; boundary-item label added (below +3 pp, shown only in [근거 보기]; suggested in the #49 review); §5.2 status updated. Low-volume rule remains open |
+| 0.5 | 2026-12-08 | 지혜인 | §2 data handling: weekly DataLab collection date set to 2026-12-07 (data repository collector); MK01 values checked identical to the 2026-11-26 collection (data PR #23 review, 김민지). No rule or value changed |
