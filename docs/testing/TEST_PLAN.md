@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | TEST_PLAN |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/testing/TEST_PLAN.md` |
-| Last Updated | 2026-12-08 |
+| Last Updated | 2026-12-09 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -49,9 +49,9 @@ Scope follows [MVP](../planning/MVP.md) v0.6 §3 and §7 and PTS v1.0 §16–§1
 
 - Each case records the environment, fixture or task version, expected and actual result, evidence location, pass status, reviewer, and defect or retest reference.
 - **2026-12-18 first demonstration:** real-data discovery and Product Intelligence, the briefing layout, and prototype or limited AI. Identify and rehearse the demo environment (MVP §6). Label synthetic and analytics-only outputs.
-- **2026-12-27 feature completion** (ROADMAP v0.5): sourcing grade v1, AI sourcing and Reports, briefing signals, simulation. **W5 (12/28–1/3):** V1–V8, PV1, and RAG evaluation. **2027-01-08:** competition. The final submission date is still open (ROADMAP R8).
+- **2026-12-24 feature completion** (ROADMAP v0.6): sourcing grade v1, AI sourcing and Reports, briefing signals, simulation. **W5 (12/28–12/31):** V1–V8, PV1, and RAG evaluation. **2027-01-08:** competition. The final submission date is still open (ROADMAP R8).
 - **Final acceptance:** all P0 criteria; V1–V8 and PV1 evidence; the core flow verified on Docker and AWS EC2 (TECHSTACK v0.4); DA3 records and the DA4 corpus; the PRD visibility rule enforced; secret handling and public-output limits; configured LLM spend limits; progress and timeout behavior in the target environment.
-- **Release blockers to track:** DA4 corpus (proposed decision 2026-12-13); AWS deployment owner (R21) and integration owner (R22) unassigned.
+- **Release blockers to track:** DA4 corpus (proposed decision 2026-12-14); AWS deployment owner (R21) and integration owner (R22) unassigned.
 - **Task sets:** PV1 and V8 tasks come from USER_SCENARIO §4 (T1–T3). P0 comparison tasks use two candidates; tasks with three or more candidates (for example SC2 and T2) need the P1 comparison and run only after it is built.
 - Agree on sample sizes, tolerated deviations, performance and budget thresholds, participant recruitment, and release reviewers. The optional general-purpose LLM comparison is tracked separately from V9 and V6/V7, and the final summary records whether it ran.
 
@@ -60,3 +60,4 @@ Scope follows [MVP](../planning/MVP.md) v0.6 §3 and §7 and PTS v1.0 §16–§1
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-08 | DRAFT | Initial validation matrix and deployment acceptance checks. Cross-review against main `f2289c8`: MVP acceptance mapping; V1 freshness; PV1 feedback and misreading checks; V9 conditions; schedule and release blockers; dried red pepper label. Pre-PR review against main `963d917`: MVP v0.6; heatmap checks for F3 and F8; F7 signal rules; two-candidate P0 task note. Review in issue #75 (main `897e5b0`): BI04 row; V1 quality report linked to DQ01 and existing checks; F4 off-season gaps (김민지); F9 boundary cases; shipping months matched between F7 and F2 (이선진); F7 without keyword buttons, badges, and boundary notes; three briefing checks in PV1 (지혜인, 김민지). |
+| 0.2 | 2026-12-09 | DRAFT | Schedule dates aligned with ROADMAP v0.6 (working days); no scope change. |

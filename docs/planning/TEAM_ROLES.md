@@ -547,15 +547,15 @@ Re-estimation for the PTS v1.0 task set is open (R27). Until it is done, no memb
 | J11, J12 | PM, ROADMAP | 지혜인 | Recurring | P0 |
 | D22, D23 | End-to-end integration, AWS deployment | TBD | W3, W5 | P0 |
 
-### 14.3 Milestones (dates unchanged)
+### 14.3 Milestones (working days, ROADMAP v0.6)
 
 | Week | Milestone | Focus |
 | --- | --- | --- |
-| W1 11/30–12/6 | **12/6** data, contracts, interfaces | DATA_FEASIBILITY; collectors; DATA_SPEC; contracts; chart interface; PERSONA, DESIGN start |
-| W2 12/7–12/13 | **12/13** result tables | Marts; DQ01; BS01–BS02; MK01–MK02; grade specification draft; APIs; pages on mock data |
-| W3 12/14–12/20 | **12/18** first demo | Product exploration and Product Intelligence on real data; AI sourcing as prototype or limited real flow |
-| W4 12/21–12/27 | **12/27** feature completion | SG01 v1; AI01–AI02; briefing signals; simulation (if adopted) |
-| W5 12/28–1/3 | **1/3** freeze | V1–V8 results; PV1 user testing and fixes; deployment |
+| W1 11/30–12/4 | **12/4** data, contracts, interfaces | DATA_FEASIBILITY; collectors; DATA_SPEC; contracts; chart interface; PERSONA, DESIGN start |
+| W2 12/7–12/11 | **12/11** result tables | Marts; DQ01; BS01–BS02; MK01–MK02; grade specification draft; APIs; pages on mock data |
+| W3 12/14–12/18 | **12/18** first demo | Product exploration and Product Intelligence on real data; AI sourcing as prototype or limited real flow |
+| W4 12/21–12/24 | **12/24** feature completion | SG01 v1; AI01–AI02; briefing signals; simulation (if adopted) |
+| W5 12/28–12/31 | **12/31** freeze | V1–V8 results; PV1 user testing and fixes; deployment |
 | W6 1/4–1/6 | Final (date R8) | Bug fixes; documentation consistency; rehearsal |
 
 ### 14.4 Reduction Order
@@ -667,4 +667,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.8 (approved) | 2026-12-02 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진 (BS05); MARKET_RESEARCH (MK05) and COMPETITOR_ANALYSIS (MK06, formerly BS04) to 지혜인; handoffs from BS05 to DESIGN and PV1 added; RACI, deliverables, and task set updated; R32 added. Metadata, proposal reference (v4.3), and document status updated; R28, R29, R32 approved; v0.6 `SUPERSEDED`. Approved by the project lead on 2026-12-02 |
 | 0.9 | 2026-12-02 | Recorded the confirmed 16 representative items and market data sources: 정산정보 for BS01 (size and growth, collected 2021-01–2026-10), KOSIS online shopping as background only, customs trade statistics excluded; collector table, responsibility baseline, evidence, and R7 updated; R33 added; BS01 item-code scope wording corrected to match 대표품목_16개_확정안 §4 (2026-12-03). No member assignment changes. Status PROPOSED |
 | 0.10 (approved) | 2026-12-07 | Repository ownership: each repository has one owner who operates it and approves other members' pull requests (main 이선진, data 김민지, be 김한승, fe 지혜인); the main repository owner changes from 김한승 to 이선진; Repository Administrator role replaced (R4 superseded); PR review rules in §11.1 and §13 point to conventions §3; repository ownership separated from global context and document ownership (D-007); main repository Level 2 approval by document owner (D-007); main repository as documentation hub and technical document placement by repository in §6 (D-008, proposed). Includes v0.9 changes. No changes to analytical roles or document ownership. Approved by the project lead on 2026-12-07 |
-| 0.11 | 2026-12-08 | DA4 (RAG document corpus and usage rights) and the Introduction Simulation calculation function (SIM) move to 이선진 as accountable owner at 이선진's request (issue #60); 김한승 reviews both and wires the function into the API. The function stays one backend implementation in `fresh-adventure-be` (I-50). Revision 2 (issue #60): DATA_FEASIBILITY document ownership also moves to 이선진 (김한승 reviews; v0.1 draft in data PR #23); RACI adds a DATA_FEASIBILITY row with DA3 and DA4 (이선진 A/R) and renames the AI01 row to retrieval; §10 deliverables moved accordingly (including the simulation function missed in the first revision). Updated §1.0, §3, §4.2, §4.3, §5, §5.1, §8.1, §9, §10, §12.3 (I-52), §14.2 (P02, SIM), §17 (T10). Status PROPOSED |
+| 0.11 | 2026-12-08 | DA4 (RAG document corpus and usage rights) and the Introduction Simulation calculation function (SIM) move to 이선진 as accountable owner at 이선진's request (issue #60); 김한승 reviews both and wires the function into the API. The function stays one backend implementation in `fresh-adventure-be` (I-50). Revision 2 (issue #60): DATA_FEASIBILITY document ownership also moves to 이선진 (김한승 reviews; v0.1 draft in data PR #23); RACI adds a DATA_FEASIBILITY row with DA3 and DA4 (이선진 A/R) and renames the AI01 row to retrieval; §10 deliverables moved accordingly (including the simulation function missed in the first revision). Updated §1.0, §3, §4.2, §4.3, §5, §5.1, §8.1, §9, §10, §12.3 (I-52), §14.2 (P02, SIM), §17 (T10). Revision 3: §14.3 milestone dates aligned with ROADMAP v0.6 (working days); no assignment changes. Status PROPOSED |

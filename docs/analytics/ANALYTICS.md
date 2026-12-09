@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | ANALYTICS |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/analytics/ANALYTICS.md` |
-| Last Updated | 2026-12-08 |
+| Last Updated | 2026-12-09 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -24,7 +24,7 @@ Baseline: PTS v1.0 §8 and §17, D-005, and [MVP](../planning/MVP.md) v0.6; [MAR
 | Consumer interest (MK01) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §2 | 지혜인 | Specified; relative interest growth decided 2026-12-07 (§2.1); low-volume `caution` rule decided 2026-12-08 (§2) | [TBD] |
 | Seasonality and event interest (MK02) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §3 | 지혜인 | Rising start week and typical start week decided 2026-12-08 (§3); seasonal index still open | [TBD] |
 | Briefing signals (MK04) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §5 | 지혜인 | All four signals specified 2026-12-08 (§5.1–§5.2); evidence gap applies only rule 2 until DQ01 and SG01 are available | Not a grade input |
-| Evidence status (DQ01) | DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) | 김민지 | Draft due 2026-12-13; status `sufficient`, `partial`, or `insufficient` per candidate and indicator; off-season KAMIS gaps are normal missing values | Not a grade input; used to judge the evidence threshold (§2 step 3). Input to SG01 and MK04 (TEAM_ROLES) |
+| Evidence status (DQ01) | DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) | 김민지 | Draft due 2026-12-11; status `sufficient`, `partial`, or `insufficient` per candidate and indicator; off-season KAMIS gaps are normal missing values | Not a grade input; used to judge the evidence threshold (§2 step 3). Input to SG01 and MK04 (TEAM_ROLES) |
 
 Common rules for every delivered indicator value:
 
@@ -36,7 +36,7 @@ Common rules for every delivered indicator value:
 ## 2. Grade method for review
 
 1. Freeze the item set, indicator versions, and reference period. Decide which indicators are grade inputs and which evidence is eligible and comparable.
-2. Apply an approved directional transformation and aggregation. Agree on normalization, mandatory indicators, weights, treatment of partially available inputs, and minimum coverage before use. Grade handling when one of several inputs is N/A is due about 2026-12-13 (BUSINESS_ANALYTICS §6 item 6, 김한승).
+2. Apply an approved directional transformation and aggregation. Agree on normalization, mandatory indicators, weights, treatment of partially available inputs, and minimum coverage before use. Grade handling when one of several inputs is N/A is due about 2026-12-11 (BUSINESS_ANALYTICS §6 item 6, 김한승).
 3. Map the reproducible relative position to approved grade bands. Fix tie handling and version the grade method. A candidate below the evidence threshold receives N/A with a reason; the threshold is judged from the DQ01 evidence status (`sufficient`, `partial`, `insufficient`). Alternative grading follows PTS §17.
 4. Return the components used, omitted evidence, cohort, version, and traceable source references. Reports keep the grade version originally used.
 
@@ -60,3 +60,4 @@ The grade expresses review priority within the evaluated candidate set and data 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-08 | DRAFT | Initial grade and simulation handoff draft. Cross-review against main `f2289c8`: indicator registry links BUSINESS_ANALYTICS and MARKETING_ANALYTICS instead of redefining; per-indicator scope and reference-only values; BS03 and SIM owners per TEAM_ROLES v0.11; V9 conditions. Pre-PR review against main `963d917`: MVP v0.6; MK01, MK02, MK04 status corrected. Review in issue #75 (main `897e5b0`): DQ01 row and its link to the evidence threshold; common rules follow the DATA_CONTRACT §1 API value (김민지); BS02 shipping-season row; reference initial order amount and BS03 review-point thresholds (이선진); MK01, MK02, MK04 status per MARKETING_ANALYTICS v0.6. PR #78 review: shipping season linked to BUSINESS_ANALYTICS §4.10 (#79); MARKETING_ANALYTICS v0.8. |
+| 0.2 | 2026-12-09 | DRAFT | Schedule dates aligned with ROADMAP v0.6 (working days); no scope change. |
