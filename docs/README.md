@@ -22,8 +22,8 @@ Index of project documents. Each document's own header is authoritative for vers
 | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT | |
 | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 (COMPETITOR_ANALYSIS) | 0.1 | DRAFT | Source records for COMPETITOR_ANALYSIS |
 | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.5 | DRAFT | BS01–BS03 |
-| MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.7 | DRAFT | MK01–MK04 |
-| MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 (MARKETING_ANALYTICS) | 0.6 | DRAFT | Evidence for MK01 relative interest growth and MK04 briefing-signal criteria |
+| MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.8 | DRAFT | MK01–MK04 |
+| MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 (MARKETING_ANALYTICS) | 0.7 | DRAFT | Evidence for MK01 relative interest growth and MK04 briefing-signal criteria |
 | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not listed in §5 (author: 지혜인) | — | 확정 (team decision, 2026-12-01) | Decision record for D-005 |
 | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author: 지혜인) | v2 (file name) | 팀 검토 전 | Keyword and category list for DataLab requests |
 | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 (current) | APPROVED (2026-12-03) | D-006. Earlier versions are records; v4.5 is a non-binding reference. v5.2 Master (submission version) listed in the folder README |
