@@ -618,7 +618,7 @@ fresh-adventure는 온라인 커머스 MD가 신규 상품을 발굴하고 도�
 | 기획안 v4.5 | 세부 컨텍스트 문서 승인 전까지의 참고 기준 |
 | TEAM_ROLES v0.10 | 승인된 역할 분담 기준 (v0.11 제안 및 검토 중) |
 | TECHSTACK v0.4 | 승인된 기술 스택 기준 |
-| BUSINESS_ANALYTICS v0.5 | 작성 중(DRAFT) |
+| BUSINESS_ANALYTICS v0.6 | 작성 중(DRAFT) |
 | MARKETING_ANALYTICS v0.8 | 작성 중(DRAFT) |
 | MVP v0.6 및 PRD v0.1 | 세부 기능 및 요구사항 관리, 작성 중(DRAFT) |
 | ANALYTICS v0.1 | 공통 분석 규칙 및 소싱 등급 명세, 작성 중(DRAFT) |

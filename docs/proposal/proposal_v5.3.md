@@ -25,8 +25,9 @@
 Changes from v5.1 to v5.2 are listed in [proposal v5.2](proposal_v5.2.md).
 
 1. **Briefing (4-2):** the three keyword buttons in the question box are removed (issue #65 item 5, decided 2026-12-08; requested in issue #73). Selecting an item on a signal card opens its detailed analysis screen, and the separate tab provides the briefing signals (signal cards). The briefing principles refer to signal items instead of keywords.
-2. **Remaining decisions (10):** the briefing row no longer asks how keywords are selected; the signal rules are in MARKETING_ANALYTICS §5.
-3. **Team (9-1) and References:** TEAM_ROLES reference updated to v0.10 (approved 2026-12-07; v0.11 PROPOSED); proposal v5.2 and issues #65 and #73 added to the references.
+2. **Price-index heatmap (4-1, 4-3):** Product Intelligence shows a monthly price-index heatmap for the selected item (latest 24 months; 100 = usual price), and Candidate Comparison shows the candidates' heatmaps side by side (two items by default, up to four) (issue #63).
+3. **Remaining decisions (10):** the briefing row no longer asks how keywords are selected; the signal rules are in MARKETING_ANALYTICS §5.
+4. **Team (9-1) and References:** TEAM_ROLES reference updated to v0.10 (approved 2026-12-07; v0.11 PROPOSED); proposal v5.2 and issues #63, #65, and #73 added to the references.
 
 ## 1. Project Overview
 
@@ -107,7 +108,7 @@ Actual sales volume and revenue forecasting, optimal order quantity calculation,
 | Feature | Description |
 | --- | --- |
 | **AI Sourcing Assistant** | Interprets the user's sourcing goal and provides sourcing candidates and review evidence using related data and document evidence. |
-| **Product Intelligence** | Analyzes market size and growth, consumer interest, seasonality, and price trends by item, and provides a Sourcing Grade with its evidence. It includes **Introduction Simulation** [Confirmed] (PTS v1.0 §7.2): a deterministic what-if calculation of revenue, margin rate, break-even quantity, and reference initial-order amount from MD-entered assumptions (selling price, purchase cost, expected quantity, fixed cost). |
+| **Product Intelligence** | Analyzes market size and growth, consumer interest, seasonality, and price trends by item, with a monthly price-index heatmap for the selected item (latest 24 months; 100 = usual price), and provides a Sourcing Grade with its evidence. It includes **Introduction Simulation** [Confirmed] (PTS v1.0 §7.2): a deterministic what-if calculation of revenue, margin rate, break-even quantity, and reference initial-order amount from MD-entered assumptions (selling price, purchase cost, expected quantity, fixed cost). |
 
 The two features use shared data and analysis results and connect into a single product-sourcing workflow.
 
@@ -130,7 +131,7 @@ Briefing principles:
 
 ### 4-3. Product Search and Candidate Comparison
 
-The service lets users check market analysis results and Sourcing Grades by item, and compare key indicators and decision evidence across sourcing candidates.
+The service lets users check market analysis results and Sourcing Grades by item, and compare key indicators and decision evidence across sourcing candidates. Candidates are compared side by side with their monthly price-index heatmaps: two items by default, up to four.
 
 How product search and AI questions connect in detail will be reviewed further.
 
@@ -326,3 +327,4 @@ Detailed feature requirements, analysis criteria, AI implementation methods, and
 - [Proposal v4.5](proposal_v4.5.md) — detail reference until the context documents are approved
 - Minutes of the 2026-12-02 meeting on AI sourcing and the sourcing briefing
 - Issue #65 (briefing signal decisions; item 5 removes the keyword buttons) and issue #73 (proposal update request)
+- Issue #63 (monthly price-index heatmap in Product Intelligence and Candidate Comparison)
