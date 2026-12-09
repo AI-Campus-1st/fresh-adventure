@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | ROADMAP.md |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | DRAFT |
 | Last Updated | 2026-12-09 |
 | Approved by | Pending |
@@ -17,7 +17,7 @@
 - 프로젝트 전체 일정을 주차·마일스톤 단위로 보여 주는 문서다. 일감 단위 진행은 Notion WBS가 기준이다.
 - 마일스톤과 작업 목록은 **승인된 PTS v1.0, TEAM_ROLES v0.8 §14, 기획안 v5.2**를 따른다. 제안·초안 문서에서 온 내용(v4.5 우선순위 등)은 [Proposed]로 표시한다.
 - 기획안 기준은 **v5.2 (2026-12-03 승인, PR #24·#30, 검토 이슈 #25 종료)** 다. v5.2는 세부 요구사항과 결정 1~33을 컨텍스트 문서(MVP, PRD, DATA_FEASIBILITY, ANALYTICS, AI 평가)가 승인될 때까지 **v4.5**를 기준으로 한다고 정했다. 그래서 우선순위(P0·P1·P2), 회의 액션 아이템, 결정 1~33은 v4.5를 참고로 쓴다.
-- **일정은 평일 기준이다.** 주말과 공휴일(12/25, 1/1)에는 일하지 않으므로, 주말에 끝나던 마일스톤·주차를 그 주 금요일(공휴일이면 목요일)로 당겼다(2026-12-09, Notion WBS 50개 카드와 같은 날짜).
+- **일정은 평일 기준이다.** 주말과 공휴일(12/25, 1/1)에는 일하지 않으므로, 주말에 끝나던 마일스톤·주차를 그 주 금요일(공휴일이면 목요일)로 당겼다(2026-12-09, Notion WBS 50개 카드와 같은 날짜). **12/24(목)는 팀 전원 휴가**라 기능 완성을 12/23(수)로 당겼다.
 - 일정: 12/18 1차 발표·주요 기능 시연, **1/8 경진대회(발표) 확정**(2026-12-03 PM 확인). **최종 결과물 제출일은 [미정]**(TEAM_ROLES R8)이다. PTS §18은 1/7을 제약 조건으로 적었지만 팀 확정 일정은 아니다. 제출일이 정해지면 W6을 다시 확인한다.
 - 기능: 핵심 기능은 AI 소싱 어시스턴트와 상품 인텔리전스 두 가지다. 브리핑은 AI 소싱 화면 안에 있고(키워드는 질문 입력창과 같은 박스, 대표 품목 16개 안에서만), 상품 탐색과 후보 비교가 하나로 묶였고, 리포트에 '제안서 생성'(요청 시에만)이 붙었다.
 - **도입 시뮬레이션은 v5.2에서 상품 인텔리전스의 일부로 [확정]됐다**(PTS §7.2, D6). 결과는 MD 가정에 따른 계산이고 등급과 분리된다. 채택 여부가 남은 추가 기능은 도입 검토 기록뿐이며, 기록 안에서 시뮬레이션을 실행할 수 있다(화면 배치는 MVP·PRD).
@@ -45,14 +45,14 @@ Status markers: items without a marker follow PTS v1.0, TEAM_ROLES v0.8, proposa
 
 ## 2. Milestones
 
-Milestone dates are working days. On 2026-12-09 milestones that ended on a weekend moved to that week's Friday, or to Thursday when Friday is a holiday (12/25, 1/1), matching the Notion WBS. Content follows TEAM_ROLES v0.8 §14.3, whose weekly table still shows the earlier dates (update requested). The project competition (presentation) on 1/8 is confirmed (PM, 2026-12-03). The final deliverable submission date is still [미정] (TEAM_ROLES R8); PTS v1.0 §18 lists 1/7 as a schedule constraint, and proposal v5.2 §9-2 marks both dates [미정].
+Milestone dates are working days. On 2026-12-09 milestones that ended on a weekend moved to that week's Friday, or to Thursday when Friday is a holiday (12/25, 1/1), matching the Notion WBS. 12/24 is a team-wide day off, so feature completion is 12/23. Content follows TEAM_ROLES v0.8 §14.3, whose weekly table still shows the earlier dates (update requested). The project competition (presentation) on 1/8 is confirmed (PM, 2026-12-03). The final deliverable submission date is still [미정] (TEAM_ROLES R8); PTS v1.0 §18 lists 1/7 as a schedule constraint, and proposal v5.2 §9-2 marks both dates [미정].
 
 | Date | Milestone | Exit criteria |
 | --- | --- | --- |
 | 12/4 (Fri) | Data, contracts, interfaces | DATA_FEASIBILITY started; collectors delivered; TECHSTACK draft started with MVP and PRD; chart component interface agreed; PERSONA and DESIGN started. DATA_SPEC, ERD, and DATA_CONTRACT follow MVP and PRD in W2–W3 (TEAM_ROLES §5.1 phase 4; issue #36) |
 | 12/11 (Fri) | Result tables | TECHSTACK approved before page implementation; data marts; evidence status (DQ01); indicator result tables BS01–BS02 and MK01–MK02 with their schemas agreed (interim contract for APIs and charts); grade specification draft; APIs; pages running on mock data |
 | **12/18 (Fri)** | **First presentation and demo of key features** | Product search and Product Intelligence on real data; AI sourcing as prototype or limited real flow. The actual data and AI demo scope is decided by implementation progress (R30) |
-| 12/24 (Thu) | Feature completion | Sourcing Grade v1 (SG01); AI sourcing and reports (AI01–AI02); briefing signals (MK04); Introduction Simulation (SIM); Introduction Review Record stage 1 if adopted |
+| 12/23 (Wed) | Feature completion | Sourcing Grade v1 (SG01); AI sourcing and reports (AI01–AI02); briefing signals (MK04); Introduction Simulation (SIM); Introduction Review Record stage 1 if adopted |
 | 12/31 (Thu) | Feature freeze | V1–V8 results; PV1 user testing and fixes; deployment |
 | [미정] | **Final deliverable submission** | Date not decided (R8 open). PTS §18 lists 1/7 (Thu) as a constraint; proposal v5.2 §9-2 marks it [미정] |
 | **1/8 (Fri)** | **Project competition (presentation)** | Confirmed (PM, 2026-12-03); matches PTS §18 |
@@ -61,7 +61,7 @@ Milestone dates are working days. On 2026-12-09 milestones that ended on a weeke
 
 Features follow proposal v5.2 §4 (approved). v5.2 does not assign priorities or milestones; the priority column is the v4.5 §4 discussion proposal (P0 = MVP required, P1 = recommended, P2 = later) and milestone placement follows v4.5 §14. Both are **[Proposed]** until MVP and PRD confirm them.
 
-| Feature (proposal v5.2 §4) | v4.5 priority [Proposed] | 12/18 first demo | 12/24 feature completion | W5 |
+| Feature (proposal v5.2 §4) | v4.5 priority [Proposed] | 12/18 first demo | 12/23 feature completion | W5 |
 | --- | --- | --- | --- | --- |
 | AI Sourcing Assistant (4-1) | P0 | Prototype or limited real flow | Tool calling and reports | RAG document evidence (sources and rights [미정], DA4) |
 | Product Intelligence: market size and growth, interest, seasonality, price (4-1, 6-2) | P0 | Real data | Grade evidence added | — |
@@ -110,7 +110,7 @@ Owners follow TEAM_ROLES v0.8 §14.2.
 | Contracts | DATA_SPEC, ERD, ARCHITECTURE, and DATA_CONTRACT completed by 12/17 (김민지; DATA_CONTRACT with 김한승) |
 | Build | Chart components integrated into pages; demo scenario; TEST_PLAN; MK04 growth-with-interest signal implemented on BS01 and MK01 result tables; other briefing signals specified |
 
-### W4 — 12/21 to 12/24 (12/25 holiday)
+### W4 — 12/21 to 12/23 (12/24 team day off, 12/25 holiday)
 
 | Area | Goals |
 | --- | --- |
@@ -207,3 +207,4 @@ If the schedule slips, reduce scope in the order defined in TEAM_ROLES v0.8 §14
 | 0.4 | 2026-12-03 | DRAFT | Schedule: the project competition (presentation) on 1/8 is confirmed (PM, 2026-12-03); the final deliverable submission date remains [미정] under R8 (PTS §18 lists 1/7). Updated the Korean summary, §2 note and milestone table, W6, and the R8 row. |
 | 0.5 | 2026-12-03 | DRAFT | Document phase order per TEAM_ROLES §5.1 (issue #36): added TECHSTACK to W1–W2 with MVP and PRD (approved before page work); moved DATA_SPEC, ERD, ARCHITECTURE, and DATA_CONTRACT to W2–W3 after MVP and PRD, with collected-source sections and BS01–BS02 and MK01–MK02 result-table schemas first in W2 as an interim contract. Updated the Korean summary, §1 (TEAM_ROLES §5.1; Notion date), §2 12/6 and 12/13 exit criteria, §3 W1 Contracts, W2 Technology stack and Contracts, W3 Contracts, §4 dependencies, §5 Notion WBS (12/3 alignment), and §6 (§5.1 vs §14.3 gap). |
 | 0.6 | 2026-12-09 | DRAFT | Working days only (weekends and the 12/25 and 1/1 holidays excluded), matching the Notion WBS reschedule of 2026-12-09: milestones 12/6 → 12/4, 12/13 → 12/11, 12/27 → 12/24, 1/3 → 12/31 (feature freeze; bug fixes 1/4–1/6); weeks W1–W5 end on Friday (W4 on 12/24, W5 on 12/31); contracts by 12/17; first-presentation follow-up on 12/21; dependency dates 12/11 and 12/4. No scope change |
+| 0.7 | 2026-12-09 | DRAFT | 12/24 is a team-wide day off: feature completion 12/24 → 12/23 (Wed); W4 is 12/21–12/23. Matches the Notion WBS. No scope change |
