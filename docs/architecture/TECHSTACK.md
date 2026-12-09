@@ -3,16 +3,16 @@
 | Item | Value |
 | --- | --- |
 | Document | TECHSTACK.md |
-| Status | **APPROVED** (v0.4) · v0.5 **PROPOSED** |
+| Status | **APPROVED** (v0.5) |
 | Version | 0.5 |
 | Date | 2026-12-09 |
 | Approved by | Project lead (김한승) |
-| Approval date | 2026-12-08 |
+| Approval date | 2026-12-09 |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, AI), 지혜인 (frontend), 이선진 (KOSIS·KAMIS collectors, BS03 formulas) |
 | Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5; [MVP](../planning/MVP.md) v0.4 (DRAFT, reference) |
 
-> This document records the technologies for each layer. Proposed items were approved in v0.3 (2026-12-07). [Open] items and items proposed after v0.3 are not installed or initialized until their own approval (§7).
+> This document records the technologies for each layer. Proposed items were approved in v0.3 (2026-12-07), and the items proposed in v0.4 and v0.5 with those versions (2026-12-08, 2026-12-09). [Open] items are not installed or initialized until their own approval (§7).
 >
 > TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. MVP v0.4 (DRAFT) is the current reference; [Open] items that depend on it stay open until MVP approval. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided by the deployment owner (R21) in W3–W5. The capstone guide's deployment requirement was confirmed by 김한승 on 2026-12-07. ROADMAP v0.5 sets approval before page implementation (by 12/13).
 >
@@ -22,9 +22,9 @@
 
 ## Korean Summary
 
-- 이 문서는 레이어별 기술 선택을 기록한다. Proposed 항목은 v0.3에서 승인됐다(2026-12-07). [Open] 항목과 이후 새로 제안된 항목은 승인 전에 설치·초기화하지 않는다.
+- 이 문서는 레이어별 기술 선택을 기록한다. Proposed 항목은 v0.3에서 승인됐고(2026-12-07), v0.4·v0.5에서 제안된 항목은 각 버전과 함께 승인됐다(2026-12-08, 2026-12-09). [Open] 항목은 승인 전에 설치·초기화하지 않는다.
 - **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인됨: 김한승, 2026-12-07).
-- **로컬 실행(v0.5 제안, 2026-12-09 회의):** 공유 Compose는 data 저장소에 두고, 4개 저장소를 한 폴더에 나란히 clone해 상대경로로 연결한다. DB 하나(`fresh_adventure`)를 같이 쓰고, 마트 테이블은 data 저장소 `sql/schema/`, 백엔드 앱 테이블은 be 저장소 `migrations/`에서 관리하고 서로의 테이블은 바꾸지 않는다. 백엔드는 마트를 읽기만 하고 앱 테이블은 읽기·쓰기 한다. 이는 DB 사용자를 나눠 권한(GRANT)으로 지킨다. 통합 실행은 Compose 파일 옆 `.env` 하나를 쓰고, 저장소별로 따로 실행할 때는 각 저장소의 `.env`를 쓴다(키 이름은 같음). DB 접속 주소는 Compose 안에서는 `db:5432`, 노트북에서는 `localhost:5433`으로 다르다. 커밋은 `.env.example`(변수 이름만)만 한다. 백엔드·프런트엔드 서비스는 각 담당이 추가·테스트하고 김민지가 리뷰한다.
+- **로컬 실행(v0.5, 2026-12-09 회의·승인):** 공유 Compose는 data 저장소에 두고, 4개 저장소를 한 폴더에 나란히 clone해 상대경로로 연결한다. DB 하나(`fresh_adventure`)를 같이 쓰고, 마트 테이블은 data 저장소 `sql/schema/`, 백엔드 앱 테이블은 be 저장소 `migrations/`에서 관리하고 서로의 테이블은 바꾸지 않는다. 백엔드는 마트를 읽기만 하고 앱 테이블은 읽기·쓰기 한다. 이는 DB 사용자를 나눠 권한(GRANT)으로 지킨다. 통합 실행은 Compose 파일 옆 `.env` 하나를 쓰고, 저장소별로 따로 실행할 때는 각 저장소의 `.env`를 쓴다(키 이름은 같음). DB 접속 주소는 Compose 안에서는 `db:5432`, 노트북에서는 `localhost:5433`으로 다르다. 커밋은 `.env.example`(변수 이름만)만 한다. 백엔드·프런트엔드 서비스는 각 담당이 추가·테스트하고 김민지가 리뷰한다.
 - **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 배포 담당(R21)이 W3–W5에 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
@@ -272,3 +272,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.4 | 2026-12-07 | 김민지 | Dependency pinning (issue #56, agreed with 김한승): `requirements.in` and a full `pip freeze` list built in a `python:3.13` container; dev files separate; updates by the repository owner; pip-tools as the fallback. Wording updated after the v0.3 approval. |
 | 0.4 approval | 2026-12-08 | 김한승 (project lead) | Approved by the project lead (PR #57, through commit `c9a171a`); GitHub Approve by the main repository owner (이선진). Scope: §3 dependency management, §4.1 Dependencies, §6 item 8 (issue #56), wording after the v0.3 approval; [Open] items excluded. No content change. |
 | 0.5 | 2026-12-09 | 김민지 | Team meeting decisions (2026-12-09): shared Compose file in the data repository with side-by-side clones and relative paths (§4.8, §6 item 9); one `.env` next to it, only `.env.example` committed; one shared database, mart tables in the data repository `sql/schema/`, backend application tables in `fresh-adventure-be/migrations/`, each side changes only its own tables, backend read-only on marts and read-write on its tables (§4.4, §4.5); backend and frontend Compose services added by their owners and reviewed by 김민지, backend from its own Dockerfile, frontend in Compose (Nginx) for integrated runs (§4.8). Review fixes (이선진): `.env` for integrated runs versus a repository run on its own (§4.8); mart read-only access enforced by separate database users and `GRANT` (§4.4); Alembic autogenerate limited to application tables with `include_object` (§4.5). Mart load step in Compose (`mart-load`, data PR #40) and mart loading with psycopg `COPY` (§4.3, §4.8). Review fixes (김한승): database address inside Compose (`db:5432`) versus the host (`localhost:5433`) (§4.8); user and grant setup location left to ARCHITECTURE (§4.4); header shows v0.4 approved and v0.5 proposed. |
+| 0.5 approval | 2026-12-09 | 김한승 (project lead) | Approved by the project lead (PR #83, through commit `9380557`); GitHub Approve by the main repository owner (이선진, through `d0258c5`). Scope: v0.5 changes (§4.3 mart loading, §4.4 Database layout, §4.5 Migrations, §4.8 Local orchestration and Compose location, §6 item 9); [Open] items excluded. No content change. |
