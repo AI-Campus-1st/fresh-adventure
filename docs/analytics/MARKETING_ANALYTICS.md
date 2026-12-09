@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.6 |
-| Date | 2026-12-08 |
+| Version | 0.7 |
+| Date | 2026-12-09 |
 | Approved by | — |
 | Approval date | — |
 | Document owner | 지혜인 |
@@ -95,7 +95,7 @@ The seasonal index and holiday (event) alignment are not yet specified (W2–W3)
 | Basis | Shopping Insight by default. The search-lead rule and anomaly periods follow [대표품목_키워드_v2.md](대표품목_키워드_v2.md) §6 |
 | Past years only | The centered 53-week mean cannot be computed for the latest 26 weeks, so typical start weeks use **past years only** (currently 9 years) |
 | Main season | Some items have several rising starts in a year. The main season is the ±3-week window (continuing across the year end) that contains a rising start in the **most years**. Each year counts once, with its first start in the window |
-| Typical start week | **Median** of the rising start weeks in the main-season window (ISO week) |
+| Typical start week | **Median** of the rising start weeks in the main-season window, as an integer ISO week. If the median falls between two weeks (even number of years), the **earlier** week is used (for example, 수박 17–18 → 17): the upcoming-season signal gives preparation time, so it errs early (decided 2026-12-09 by 지혜인, data PR #27) |
 | Items without a stable start | If fewer than half of the years have a rising start in the main-season window, the item has no typical start week and is excluded from the upcoming-season signal. Currently 무 and 양파 (4 of 9 years each). 대파 (5 of 9 years) was excluded in issue #65 and is included under this rule (PR #74 review, 2026-12-08) |
 | Same value | The Product Intelligence timing display uses the same typical start week |
 
@@ -245,3 +245,4 @@ The [근거 보기] of a badged card shows the shipping months (for example, 출
 | 0.4 | 2026-12-07 | 지혜인 | §5.1 open items 1 and 2 decided with 이선진 (selection condition, display limit, missing-input handling) and recorded as a rules table; boundary-item label added (below +3 pp, shown only in [근거 보기]; suggested in the #49 review); §5.2 status updated. Low-volume rule remains open |
 | 0.5 | 2026-12-08 | 지혜인 | §2 data handling: weekly DataLab collection date set to 2026-12-07 (data repository collector); MK01 values checked identical to the 2026-11-26 collection (data PR #23 review, 김민지). No rule or value changed |
 | 0.6 | 2026-12-08 | 지혜인 | MK04a decisions (issue #65; confirmed by 이선진, 김민지; keyword-button removal agreed by 김민지, 김한승, 이선진): §2 low-volume rule (`caution` below 25% of the item's prior 12-month mean; value kept); §3 rising start week and typical start week (MK02 seasonal index still open); §5.2 interest surge (1.6×; "제철" and "제철 끝물" badges from the BS02 shipping season, no badge after the season, agreed verbally with 이선진), upcoming season (1–12 weeks), evidence gap (three rules; off-season KAMIS gaps are normal missing values); §5.1 open item closed; §5.2.1 boundary-item note (1.6 to below 1.7) and recheck of week-to-week changes; §5.2.2 no badge on upcoming-season cards; §6 top keyword buttons removed (proposal v5.3 requested in issue #73) and interest vs. shipping wording; proposal references updated from v4.5 to v5.2. Evidence in [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md) §11. PR #74 review (김한승): low-volume reference stated as the 12 months before the base period (YoY result now 미나리, 사과, 참외); YoY `caution` carries to relative growth, items stay in the median (§2.1); §3 quiet-period condition, past years only, main-season window, 대파 included; §5.2.1 reference week = latest complete week, step-1 range (±1 week across the year end, at least 4 weeks), step-2 minimum items, surge low-volume rule on the preceding 12 weeks; latest result 미나리, 수박, 양파 (week of 10/19). BS02 shipping season applied (`bs02_shipping_season.csv`, issue #72): badges for seven items (six seasonal fruits and 수박), seasons spanning the year end, "연중 출하" and `na_reason` in [근거 보기]; settlement values confirmed with the official monthly volume (data PR #24, BS01 rules applied; result unchanged) |
+| 0.7 | 2026-12-09 | 지혜인 | §3 typical start week: integer ISO week; the earlier week when the median falls between two weeks (data PR #27, `mk02_onset.csv` format). No other rule changed |
