@@ -124,6 +124,8 @@ The four repositories are cloned side by side, with the repository names as fold
 | Database | `db:5432` | `localhost:5433` (bound to 127.0.0.1) |
 | Backend, frontend | Set by their owners when the services are added | **[Open]** |
 
+- **Frontend to backend API:** the frontend calls the API at the relative path `/v1`. In Compose, Nginx forwards (proxies) `/v1` requests to `backend`; during development, the Vite dev server proxy does the same. The browser only calls the frontend's address, so the backend needs no CORS setting (지혜인, PR #88 review, 2026-12-09).
+
 ## 4. Database
 
 | Item | Decision |
@@ -169,7 +171,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 | # | Item | Who | When |
 | --- | --- | --- | --- |
 | 1 | Backend health endpoint and port; when migrations run | 김한승 | With the backend service, before 2026-12-11 |
-| 2 | Frontend service in Compose (Nginx) and its port | 지혜인 | Before the integrated run with the frontend |
+| 2 | Frontend service in Compose (Nginx) and its port (API connection decided: §3.4) | 지혜인 | Before the integrated run with the frontend |
 | 3 | Database users and grants: location (§4.1 [Proposed]) and implementation | 김민지 with 김한승 | Follow-up issue (김한승), before deployment |
 | 4 | Dataset manifest and snapshot activation | 김민지 with 김한승 (DATA_CONTRACT) | W3 |
 | 5 | Deployed database, frontend hosting, deployment owner | Deployment owner (R21) | W3–W5 |
@@ -178,4 +180,4 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
-| 0.1 | 2026-12-09 | DRAFT | Initial system architecture: repositories and roles, data flow and ETL order, shared Compose layout and run order (db → mart-load → backend → frontend), mart data for a run, ports, shared database and table ownership, no foreign keys from application tables to marts, database users and grants ([Proposed] setup in the data repository; separation after 2026-12-11), configuration, deployment candidate, open items. |
+| 0.1 | 2026-12-09 | DRAFT | Initial system architecture: repositories and roles, data flow and ETL order, shared Compose layout and run order (db → mart-load → backend → frontend), mart data for a run, ports, shared database and table ownership, no foreign keys from application tables to marts, database users and grants ([Proposed] setup in the data repository; separation after 2026-12-11), configuration, deployment candidate, open items. Frontend-to-backend API through the `/v1` proxy, no backend CORS (PR #88 review). |
