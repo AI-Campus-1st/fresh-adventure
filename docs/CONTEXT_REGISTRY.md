@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.9 |
+| Version | 0.10 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-09 |
 | As of | Main repository `origin/main` at `edb2857` (TEAM_ROLES v0.11 revision 2, #70) plus the context drafts v0.1 (PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN in main; DATA_FEASIBILITY in data; AI_CONTEXT, AI_EVALUATION in be) |
@@ -53,7 +53,7 @@
 | `fresh-adventure-fe` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.1 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.1 | DRAFT |
-| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.1 | DRAFT |
+| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.2 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.2 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.2 | DRAFT |
 | `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 이선진 (TEAM_ROLES v0.11, PROPOSED; 김한승 under the approved v0.10) | 0.2 | DRAFT |
@@ -88,3 +88,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.7 | 2026-12-08 | Reference | MVP 0.6; data, be, fe SHARED_CONTEXT 0.4 (TECHSTACK v0.4 synced, #58) |
 | 0.8 | 2026-12-08 | Reference | PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN (main), DATA_SPEC and DATA_FEASIBILITY (data), AI_CONTEXT and AI_EVALUATION (be) moved from Planned to Existing; ERD stays planned; this file's own row corrected. DATA_SPEC row from #68 kept once; DATA_FEASIBILITY owner per TEAM_ROLES v0.11 (data PR #23 merged) |
 | 0.9 | 2026-12-09 | Reference | MVP 0.7, ANALYTICS 0.2, TEST_PLAN 0.2 (main), AI_EVALUATION 0.2 (be): schedule dates aligned with ROADMAP v0.6 (working days); ROADMAP 0.6 |
+| 0.10 | 2026-12-09 | Reference | API_SPEC 0.2 (aligned with be #9, #10) |
