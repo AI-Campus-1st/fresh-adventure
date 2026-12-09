@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | TECHSTACK.md |
 | Status | **APPROVED** |
-| Version | 0.4 |
-| Date | 2026-12-07 |
+| Version | 0.5 |
+| Date | 2026-12-09 |
 | Approved by | Project lead (김한승) |
 | Approval date | 2026-12-08 |
 | Document owner | 김민지 (TEAM_ROLES §5) |
@@ -24,6 +24,7 @@
 
 - 이 문서는 레이어별 기술 선택을 기록한다. Proposed 항목은 v0.3에서 승인됐다(2026-12-07). [Open] 항목과 이후 새로 제안된 항목은 승인 전에 설치·초기화하지 않는다.
 - **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인됨: 김한승, 2026-12-07).
+- **로컬 실행(v0.5 제안, 2026-12-09 회의):** 공유 Compose는 data 저장소에 두고, 4개 저장소를 한 폴더에 나란히 clone해 상대경로로 연결한다. DB 하나(`fresh_adventure`)를 같이 쓰고, 마트 테이블은 data 저장소 `sql/schema/`, 백엔드 앱 테이블은 be 저장소 `migrations/`에서 관리하고 서로의 테이블은 바꾸지 않는다. 백엔드는 마트를 읽기만 하고 앱 테이블은 읽기·쓰기 한다. `.env`는 Compose 파일 옆에 하나 두고 `.env.example`(변수 이름만)만 커밋한다. 백엔드·프런트엔드 서비스는 각 담당이 추가·테스트하고 김민지가 리뷰한다.
 - **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 배포 담당(R21)이 W3–W5에 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
@@ -136,6 +137,7 @@ Sources and their usage terms are decided in DATA_FEASIBILITY, not here.
 | DB driver | psycopg | Proposed |
 | Data marts | PostgreSQL relational tables and SQL queries | Proposed |
 | Local database | PostgreSQL container in the shared Docker Compose (D21), data kept in a Docker volume | Proposed |
+| Database layout | One database (`fresh_adventure`) shared by the pipeline and the backend. Mart tables are defined in the data repository (`sql/schema/`) and loaded by its load step; backend application tables are defined in `fresh-adventure-be/migrations/` (§4.5). Each side changes only its own tables. The backend has read-only access to mart tables and read-write access to its application tables (team meeting, 2026-12-09) | Proposed |
 | Deployed database | AWS RDS for PostgreSQL, or PostgreSQL on the EC2 host; backup and restore decided with it | **[Open]** — decided with the deployment owner (R21) |
 | Raw files (deployment) | AWS S3 (`S3_RAW_BUCKET` in `.env.example`), only for data whose storage is permitted | Proposed; to be reviewed with the deployment design |
 
@@ -151,7 +153,7 @@ Where raw and processed data are stored after deployment is decided with ARCHITE
 | ASGI server | Uvicorn | Proposed |
 | Validation | Pydantic (with FastAPI) | Proposed |
 | DB access | SQLAlchemy, psycopg | Proposed |
-| Migrations | Alembic (`fresh-adventure-be/migrations/` exists) | Proposed |
+| Migrations | Alembic (`fresh-adventure-be/migrations/` exists), for backend application tables only; mart tables are defined in the data repository (§4.4) | Proposed |
 | Tests | `pytest`, FastAPI TestClient (`tests/unit`, `tests/integration`, `tests/api` exist) | Proposed |
 | CORS | Allow only `FRONTEND_ORIGIN` | Proposed |
 
@@ -198,8 +200,8 @@ Screens show the values returned by the backend API and do not recalculate grade
 | Item | Decision | Status |
 | --- | --- | --- |
 | Containers | Docker | Proposed (PTS §18) |
-| Local orchestration | **Docker Compose**, one shared file (D21, 김민지): PostgreSQL and pipeline services first; backend and frontend services added by their owners | Proposed |
-| Compose location | Which repository holds it and how other repositories are linked: **[Open]**. The four independent repositories stay; no parent Git repository is created | Before integrated runs |
+| Local orchestration | **Docker Compose**, one shared file (D21, 김민지): PostgreSQL and pipeline services first; backend and frontend services added and tested by their owners and reviewed by 김민지. The backend runs from its own Dockerfile; the frontend runs locally during development and in Compose (behind Nginx) for integrated runs (team meeting, 2026-12-09) | Proposed |
+| Compose location | The data repository (`fresh-adventure-data/compose.yaml`). The four repositories are cloned side by side in one folder, and Compose refers to the others by relative paths (for example `../fresh-adventure-be`). The four independent repositories stay; no parent Git repository is created. One `.env` sits next to the Compose file; only `.env.example` (key names) is committed (team meeting, 2026-12-09) | Proposed |
 | Deployment | AWS EC2 with Docker. Candidate: a single EC2 host with Docker Compose, with Nginx and HTTPS if needed | Proposed (PTS §18; capstone guide confirmed by 김한승, 2026-12-07); owner TBD (R21) |
 | Frontend hosting | **[Open]**. Same EC2 host, or static hosting (for example S3 with CloudFront, as in proposal v3.4). The frontend owner prefers the same EC2 host behind Nginx (issue #44) | With deployment owner |
 | Database access | The deployed database is not exposed publicly | Proposed |
@@ -249,7 +251,7 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 6 | Confirm the capstone guide's deployment requirement (Docker, AWS EC2) | 김한승 (PTS owner) | Confirmed 2026-12-07 (Docker required, AWS EC2 specified, no frontend constraint; #45) |
 | 7 | Move the DataLab collector script into the data repository (data repository PR #14) | 김민지 | Done 2026-12-07 |
 | 8 | Dependency pinning method: proposed in §4.1 — `requirements.in` plus a full `pip freeze` list built on Linux, dev files separate (issue #56) | 김민지, 김한승 | Proposed 2026-12-07 (binding on approval) |
-| 9 | Shared Compose location and repository linking | 김민지 with component owners | Before integrated runs |
+| 9 | Shared Compose location and repository linking: proposed in §4.8 — data repository, side-by-side clones with relative paths (team meeting, 2026-12-09) | 김민지 with component owners | Proposed 2026-12-09 (binding on approval) |
 | 10 | Report storage and output scope; whether authentication is needed | PRD (김한승), with backend and frontend | After the MVP scope, before the related work |
 | 11 | Frontend test tools and code quality tools | Each owner | After the related runtime is set |
 
@@ -269,3 +271,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.3 approval | 2026-12-07 | 김한승 (project lead) | Approved by the project lead (PR #55, commit `f7bd121`); GitHub Approve by the main repository owner (이선진). Scope: Proposed items only; [Open] items excluded. No content change. |
 | 0.4 | 2026-12-07 | 김민지 | Dependency pinning (issue #56, agreed with 김한승): `requirements.in` and a full `pip freeze` list built in a `python:3.13` container; dev files separate; updates by the repository owner; pip-tools as the fallback. Wording updated after the v0.3 approval. |
 | 0.4 approval | 2026-12-08 | 김한승 (project lead) | Approved by the project lead (PR #57, through commit `c9a171a`); GitHub Approve by the main repository owner (이선진). Scope: §3 dependency management, §4.1 Dependencies, §6 item 8 (issue #56), wording after the v0.3 approval; [Open] items excluded. No content change. |
+| 0.5 | 2026-12-09 | 김민지 | Team meeting decisions (2026-12-09): shared Compose file in the data repository with side-by-side clones and relative paths (§4.8, §6 item 9); one `.env` next to it, only `.env.example` committed; one shared database, mart tables in the data repository `sql/schema/`, backend application tables in `fresh-adventure-be/migrations/`, each side changes only its own tables, backend read-only on marts and read-write on its tables (§4.4, §4.5); backend and frontend Compose services added by their owners and reviewed by 김민지, backend from its own Dockerfile, frontend in Compose (Nginx) for integrated runs (§4.8). |
