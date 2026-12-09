@@ -3,16 +3,16 @@
 | Item | Details |
 | --- | --- |
 | Version | 5.3 |
-| Status | DRAFT |
-| Approved by | Pending (project lead 김한승) |
-| Approval date | — |
+| Status | **APPROVED** |
+| Approved by | Project lead (김한승), with team review (GitHub Approve: 이선진, 지혜인; PR #81) |
+| Approval date | 2026-12-09 |
 | Date | 2026-12-09 |
 | Proposal owner | 김민지 |
 | Restructuring | Restructured by 김한승 (v5.0–v5.2); v5.3 revised by the proposal owner (issues #63, #73) |
 | Product strategy baseline | PTS v1.0 · Approved 2026-12-01 |
 | Korean review copy | [proposal_v5.3_ko.md](proposal_v5.3_ko.md) — Korean copy is for review only; the English file is authoritative. |
 | Detail reference | [Proposal v4.5](proposal_v4.5.md) |
-| Approved baseline | [Proposal v5.2](proposal_v5.2.md) (approved 2026-12-03) remains the approved baseline until v5.3 is approved |
+| Previous version | [Proposal v5.2](proposal_v5.2.md) (approved 2026-12-03) |
 
 > **[Confirmed]** marks approved documents or team decisions. **[Meeting Decision]** marks items agreed at the December 2 meeting; detailed requirements are defined in the MVP and PRD. **[Proposed]** marks items under consideration for adoption, and **[Open]** marks items that need further discussion.
 >
