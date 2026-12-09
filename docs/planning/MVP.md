@@ -3,16 +3,16 @@
 | Field | Value |
 | --- | --- |
 | Document | MVP |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/planning/MVP.md` |
-| Last Updated | 2026-12-08 |
+| Last Updated | 2026-12-09 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
-The scope follows PTS v1.0, DECISION_LOG D-005 and D-006, and the official English Proposal v5.2. BUSINESS_ANALYTICS (DRAFT) and MARKETING_ANALYTICS (DRAFT) are the current references for analytical coverage; MVP §2.1 fixes the canonical English item labels; DATA_SPEC will add the canonical item IDs and use those labels unchanged. ROADMAP v0.5 (DRAFT) is the reference for demonstration milestones. None of these drafts is a governing source for this document. The source reconciliation in §10 records the findings from the review of main at `8c3276d`.
+The scope follows PTS v1.0, DECISION_LOG D-005 and D-006, and the official English Proposal v5.2. BUSINESS_ANALYTICS (DRAFT) and MARKETING_ANALYTICS (DRAFT) are the current references for analytical coverage; MVP §2.1 fixes the canonical English item labels; DATA_SPEC will add the canonical item IDs and use those labels unchanged. ROADMAP v0.6 (DRAFT) is the reference for demonstration milestones. None of these drafts is a governing source for this document. The source reconciliation in §10 records the findings from the review of main at `8c3276d`.
 
 ## 1. Objective and users
 
@@ -96,7 +96,7 @@ Simulation outputs are calculations under MD-entered assumptions. Sourcing grade
 | KOSIS online shopping statistics | Market background only (D-005, Proposal v5.2 §6-2). Not a P0 Product Intelligence metric or grade input; may appear as labeled context text. |
 | MD-entered assumptions | Required for simulation. Record provenance for each input and define its permitted retention and visibility before persistence. |
 | DA3 · Source-use conditions | Verify each source’s permitted collection, storage, transformation, disclosure, and AI use. Exclude unavailable or prohibited evidence and show the resulting limitation. BS01 settlement data was checked on 2026-12-07: storage, processing, publication of results, and AI use are permitted (BUSINESS_ANALYTICS §3.2). |
-| DA4 · Permitted RAG corpus | **Blocks final MVP acceptance.** Approve the documents and their retrieval and citation conditions in time to implement and evaluate RAG. The proposed decision date is **2026-12-13**, ahead of W5 implementation. If DA4 is unresolved for the first demonstration, F1 can use approved analysis and cite it directly. In this mode, explicitly mark document-dependent requests as unavailable. The analytics-only path cannot satisfy the final V7 or capstone RAG requirement. |
+| DA4 · Permitted RAG corpus | **Blocks final MVP acceptance.** Approve the documents and their retrieval and citation conditions in time to implement and evaluate RAG. The proposed decision date is **2026-12-14**, ahead of W5 implementation. If DA4 is unresolved for the first demonstration, F1 can use approved analysis and cite it directly. In this mode, explicitly mark document-dependent requests as unavailable. The analytics-only path cannot satisfy the final V7 or capstone RAG requirement. |
 
 This draft proposes keeping absolute supplier amounts and unrestricted commercial free text out of external LLM inputs. These additional limits take effect upon MVP approval.
 
@@ -135,7 +135,7 @@ Final acceptance requires passing all P0 criteria, documenting V1–V8 and PV1, 
 
 | First demonstration · 2026-12-18 | Final MVP · 2027-01-08 competition |
 | --- | --- |
-| Show real-data Product Discovery and Product Intelligence. Demonstrate AI Sourcing through a prototype or limited live flow. Use the analytics-only path if DA4 is still open and label prototype output. Show the briefing layout. ROADMAP v0.5 schedules sourcing grade v1, simulation, and candidate comparison for December 27. Keep the Introduction Review Record outside the first demonstration. | Demonstrate the accepted P0 workflow, including the working briefing, sourcing grades, two-candidate comparison, simulation, Reports, and user-triggered proposal generation. Complete deployment, RAG evaluation, and documented user testing before MVP acceptance. The competition date is confirmed. The final submission date remains open. |
+| Show real-data Product Discovery and Product Intelligence. Demonstrate AI Sourcing through a prototype or limited live flow. Use the analytics-only path if DA4 is still open and label prototype output. Show the briefing layout. ROADMAP v0.6 schedules sourcing grade v1, simulation, and candidate comparison for December 24. Keep the Introduction Review Record outside the first demonstration. | Demonstrate the accepted P0 workflow, including the working briefing, sourcing grades, two-candidate comparison, simulation, Reports, and user-triggered proposal generation. Complete deployment, RAG evaluation, and documented user testing before MVP acceptance. The competition date is confirmed. The final submission date remains open. |
 
 ## 9. Implementation dependencies
 
@@ -154,14 +154,14 @@ Document locations follow D-002 as amended by D-008.
 - **Proposal v5.2.** The official English version, Korean review version, and submission Master agree on the core scope. The Master gives candidate comparison and introduction simulation dedicated sections, identifies the post-December 18 decision point for the Introduction Review Record, and presents general-purpose LLM comparison as planned work. The MVP retains that comparison as optional, following the official English version’s proposed status. The final presentation must make the actual execution status clear.
 - **Item labels.** §2.1 is the canonical source. Proposal v5.2 uses *napa cabbage*, *water parsley*, *green onion*, and *chili pepper*; read those through §2.1 and align them in a future proposal revision. BUSINESS_ANALYTICS and MARKETING_ANALYTICS_EVIDENCE were aligned to §2.1 with MVP v0.5.
 - **Data coverage.** The current BUSINESS_ANALYTICS draft reports the BS01 and BS02 source ranges in §5. Use per-metric observation periods in product and evaluation outputs. Keep dried red pepper discoverable when individual indicators are unavailable.
-- **ROADMAP follow-up.** Include this action in the MVP approval PR body: “After MVP approval, 지혜인 will update the ROADMAP priority column to reflect P0 for Introduction Simulation, the core Weekly AI Summary and Sourcing Briefing, and two-candidate comparison. The ROADMAP v0.5 demonstration milestones remain in effect.”
+- **ROADMAP follow-up.** Include this action in the MVP approval PR body: “After MVP approval, 지혜인 will update the ROADMAP priority column to reflect P0 for Introduction Simulation, the core Weekly AI Summary and Sourcing Briefing, and two-candidate comparison. The ROADMAP v0.6 demonstration milestones remain in effect.”
 - **Approval.** The MVP fixes product scope, which requires team agreement (TEAM_ROLES §2.1). Review by the team precedes the project lead's approval. On approval, record the scope decision in DECISION_LOG.
 
 ## 11. Open decisions
 
 | Decision | Resolve in |
 | --- | --- |
-| Confirm the proposed December 13 DA4 decision date, approve the corpus, and confirm the evaluation set. | DATA_FEASIBILITY, AI_EVALUATION |
+| Confirm the proposed December 14 DA4 decision date, approve the corpus, and confirm the evaluation set. | DATA_FEASIBILITY, AI_EVALUATION |
 | Agree on indicator definitions, grade thresholds and fallback applicability, simulation formulas, and source mappings. | ANALYTICS, DATA_SPEC |
 | Confirm initial discovery filters, record selection, the Reports-to-proposal workflow, export, retention, record visibility, and sharing. | PRD, DATA_SPEC |
 | Set measurable latency, availability, spend, and validation thresholds. Confirm the provider and deployment configuration. | PRD, AI_CONTEXT, ARCHITECTURE, TEST_PLAN |
@@ -178,3 +178,4 @@ Document locations follow D-002 as amended by D-008.
 | 0.4 | 2026-12-07 | DRAFT | Review of PR #51 (이선진, 지혜인): F7 briefing signal list (cards, evidence, and the not-a-purchase-recommendation notice) moved to P0, keyword buttons placed in the question input box at the top of the AI Sourcing screen and linked to analysis screens, AI01 weekly summary owner added; unavailable metrics distinguished from grade N/A in F2 AC-01; 참외 and 고추 English labels aligned with BUSINESS_ANALYTICS; DA3 records the confirmed BS01 terms; MARKETING_ANALYTICS added as an analytical-coverage reference. |
 | 0.5 | 2026-12-08 | DRAFT | §2.1 canonical item labels added as the single source for item names: 배추 Cabbage, 대파 Korean leek, 참외 Korean melon, 고추 Dried red pepper, 감귤 Tangerine, 미나리 Water dropwort (other ten unchanged); usage rules and retired labels; DATA_SPEC now adds IDs and uses these labels. §10 item-label note updated. |
 | 0.6 | 2026-12-08 | DRAFT | F8 comparison data logic owner confirmed as 김민지 (BI02, TEAM_ROLES §4.1) and removed from §11 open decisions (issue #54). BS02 monthly price index heatmap added as the display of price trend and volatility: F3 selected item, F8 one row per selected candidate (BUSINESS_ANALYTICS §4.8; issue #63, proposal unchanged). |
+| 0.7 | 2026-12-09 | DRAFT | Schedule dates aligned with ROADMAP v0.6 (working days); no scope change. |
