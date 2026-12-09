@@ -356,11 +356,12 @@ The months in which each item is mainly shipped to public wholesale markets, and
 
 Specification starts after the first presentation (2026-12-18). Scope fixed by TEAM_ROLES §4.3 and R28:
 
-- Formulas for revenue, margin, break-even, and a **reference** initial order quantity from MD-entered assumptions.
+- Formulas for revenue, margin, break-even sales rate, and a **reference** initial order amount (참고 초도 발주 금액, proposal v5.2) from MD-entered assumptions.
+- Review-point thresholds: break-even sales rate 70%, KAMIS difference ±30%, and checked date within 30 days (issue #75; ANALYTICS).
 - Rounding rules, fixed-cost treatment, and KAMIS reference-value unit conversion.
-- Test cases with known inputs and expected outputs (V2).
-- Constraints: one backend implementation (김한승); the frontend only displays results; outputs are labelled as calculations under MD assumptions, not forecasts (PTS §12.2); KAMIS values are never auto-filled into inputs (TEAM_ROLES I-53); simulation results are not grade inputs (PTS §8.3 item 7).
-- Screen placement: inside the 도입 검토 기록 record as the "내 가정으로 계산하기" cell (team discussion; to be confirmed in MVP and PRD).
+- Test cases with known inputs and expected outputs (V2), including the boundary cases in TEST_PLAN F9: selling price ≤ purchase price, break-even sales rate above 100%, empty fixed cost treated as 0, and break-even rounded up.
+- Constraints: one backend implementation (SIM function, 이선진 per TEAM_ROLES v0.11 PROPOSED; 김한승 reviews and wires it in); the frontend only displays results; outputs are labelled as calculations under MD assumptions, not forecasts (PTS §12.2); KAMIS values are never auto-filled into inputs (TEAM_ROLES I-53); simulation results are not grade inputs (PTS §8.3 item 7).
+- Screen placement [Proposed]: "내 가정으로 계산하기" in Product Intelligence opens the calculation; calculation and saving happen inside the 도입 검토 기록 record (PRD PR-06; to be confirmed with MVP F9).
 
 ## 6. Open Items
 
@@ -388,4 +389,4 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 0.3 | 2026-12-07 | 이선진 | §3.2 정산정보 terms checked (DA3): storage, processing, publication, and AI use permitted; attribution wording; §6 item 1 marked done; §4.8 BS02 monthly index output for a heatmap (columns, null rules, use) and §6 item 9 |
 | 0.4 | 2026-12-08 | 김한승 | Item labels aligned with MVP v0.5 §2.1 (Cabbage, Korean leek, Korean melon, Tangerine) and §3.3 links to it; no rule or value changed |
 | 0.5 | 2026-12-08 | 이선진 | §4.8 heatmap use: rows are the selected items only (Product Intelligence one item, Candidate Comparison up to four); §6 item 9 screen placement and proposal request (issue #63) |
-| 0.6 | 2026-12-09 | 이선진 | §4.10 shipping season added (issue #72): KAMIS months for six fruits, 정산정보 monthly volume for KAMIS year-round items (10% seasonal and 50% season-month thresholds), 고추 `na`; results with data repository PR #24 volume (seven badge items; 수박 May–Jul); output contract and mart (data repository PR #27); heatmap stays on the KAMIS basis while badges use §4.10 (issue #76); §2 rule 5 exception list includes the shipping season for 고추; §6 item 10 |
+| 0.6 | 2026-12-09 | 이선진 | §4.10 shipping season added (issue #72): KAMIS months for six fruits, 정산정보 monthly volume for KAMIS year-round items (10% seasonal and 50% season-month thresholds), 고추 `na`; results with data repository PR #24 volume (seven badge items; 수박 May–Jul); output contract and mart (data repository PR #27); heatmap stays on the KAMIS basis while badges use §4.10 (issue #76); §2 rule 5 exception list includes the shipping season for 고추; §6 item 10; §5 BS03 scope aligned with ANALYTICS and PRD (reference initial order amount, review-point thresholds, F9 boundary cases, SIM owner, entry point; issue #75) |
