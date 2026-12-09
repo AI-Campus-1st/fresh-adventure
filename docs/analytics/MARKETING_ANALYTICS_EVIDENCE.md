@@ -4,13 +4,13 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS_EVIDENCE.md |
 | Status | DRAFT |
-| Version | 0.6 |
-| Date | 2026-12-08 |
+| Version | 0.7 |
+| Date | 2026-12-09 |
 | Document owner | 지혜인 |
 | Reviewer | 김한승 (indicator standards), 이선진 (BS01; MK04 growth-with-interest signal) |
 | Approved by | — |
 | Approval date | — |
-| Parent | [MARKETING_ANALYTICS.md](MARKETING_ANALYTICS.md) v0.6 §2 (MK01), §3 (MK02), §5 (MK04) |
+| Parent | [MARKETING_ANALYTICS.md](MARKETING_ANALYTICS.md) v0.8 §2 (MK01), §3 (MK02), §5 (MK04) |
 | Item labels | [MVP.md](../planning/MVP.md) §2.1 |
 
 > This document collects the evidence behind the MK01 and MK04 decisions recorded in MARKETING_ANALYTICS v0.3. MARKETING_ANALYTICS remains the canonical source for indicator definitions; this document does not redefine them.
@@ -443,11 +443,11 @@ The low-volume rule (MARKETING_ANALYTICS §2) addresses the same problem for int
 | 미나리 | about 4 | 포도, 고추 | 31 |
 | 참외 | 9 | 배추 | 32 |
 | 감자 | 11 | 사과 | 35 |
-| 수박 | 17–18 | 단감 | 39 |
-| 마늘 | 20 | 감귤 | 40 |
+| 수박 | 17–18 (→ 17) | 단감 | 39 → **37** (search) |
+| 마늘 | 20 → **18** (search) | 감귤 | 40 |
 | 복숭아 | 22 | 딸기 | 43 |
 
-Rule: rising starts after a quiet period; for each item, the ±3-week window with a start in the most years (each year once) is the main season, and the typical week is the median of the starts in it (MARKETING_ANALYTICS §3). 무 and 양파 have a start in the main window in only 4 of 9 years and have no typical week. 대파 has 5 of 9 years (typical week 41); it was excluded in issue #65, where the main-window rule was not written down, and is included from v0.6. Under this rule all other typical weeks match issue #65. These values are from a local calculation on 2026-12-08; they are recalculated by the signal script in the data repository.
+Rule: rising starts after a quiet period; for each item, the ±3-week window with a start in the most years (each year once) is the main season, and the typical week is the median of the starts in it (MARKETING_ANALYTICS §3). 무 and 양파 have a start in the main window in only 4 of 9 years and have no typical week. 대파 has 5 of 9 years (typical week 41); it was excluded in issue #65, where the main-window rule was not written down, and is included from v0.6. Under this rule all other typical weeks match issue #65. These values are from a local calculation on 2026-12-08. The data repository script `make_mk02_onset.py` (2026-12-09) reproduces all of them on Shopping; with the search basis (§11.6), 단감 moves to week 37 and 마늘 to week 18. 미나리 is week 4 under the tie rule in MARKETING_ANALYTICS §3.
 
 ### 11.4 Evidence gap scope
 
@@ -465,6 +465,23 @@ Items flagged `caution` at each threshold (base period against the 12 months bef
 - Previous 3 months: 감귤 and 단감 (season starts) are flagged at every threshold. Above 25% the rule also starts to flag 사과.
 - YoY: nothing is flagged at 20%, so the rule would not act. 25% flags the items whose base period is clearly off-season.
 - Issue #65 used the 12 months including the base period and reported 참외 only for YoY. The rule was set to the 12 months before the base period in the PR #74 review (2026-12-08), in line with the interest surge rule.
+
+### 11.6 Search basis for the rising start week (2026-12-09)
+
+MARKETING_ANALYTICS §3 uses search where search rises earlier and the [대표품목_키워드_v2.md](대표품목_키워드_v2.md) §6 conditions hold. 단감 met the conditions on 2026-12-01. 마늘 was a boundary item (+0.04 over the same-week correlation) to be judged by a backtest.
+
+**Backtest** (§6: typical week from 2017–2023 starts; hit if the 2024 and 2025 starts fall within ±2 weeks). A leave-one-year-out check over all years is added for reference, because the test has only two years.
+
+| Item | Basis | Typical week (2017–2023) | 2024 / 2025 hits | Leave-one-year-out | Typical week (all years) |
+| --- | --- | --- | --- | --- | --- |
+| 단감 | Shopping | 39 | 2 / 2 | 7 / 7 | 39 |
+| 단감 | **Search** | 37 | 2 / 2 | 8 / 8 | **37** |
+| 마늘 | Shopping | 20 | 2 / 2 | 6 / 7 | 20 |
+| 마늘 | **Search** | 18 | 2 / 2 | 6 / 8 | **18** |
+
+- Both bases hit both test years for both items. Under the speed-first rule (MARKETING_ANALYTICS §3), the earlier basis is used when reliability is similar: both items move 2 weeks earlier.
+- 고추 uses the '햇고춧가루' season signal (§6). The 2026-11-26 data does not include it; the item stays on Shopping (week 31) until the 2026-12-10 collection.
+- Other items are not moved to search. Their search start weeks are within ±2 weeks of Shopping, except 무 and 대파, where search-term noise dominates. 포도 search starts 2 weeks earlier, but its same-week correlation is the highest (2026-11-26 cross-correlation), so the §6 conditions are not met; it can be rechecked with the §6 conditions if needed. These values are shown only as the reference line in [근거 보기].
 
 ## Sources
 
@@ -485,3 +502,4 @@ Items flagged `caution` at each threshold (base period against the 12 months bef
 | 0.4 | 2026-12-08 | 김한승 | Item labels aligned with MVP v0.5 §2.1 (Cabbage, Water dropwort, Tangerine, Korean leek) and linked in the header; no rule or value changed |
 | 0.5 | 2026-12-08 | 지혜인 | §10 inputs: weekly DataLab collection date set to 2026-12-07 with MK01 values checked identical to the 2026-11-26 collection; age responses stay 2026-11-26 (source of the §6 validation values) (data PR #23 review, 김민지). No rule or value changed |
 | 0.6 | 2026-12-08 | 지혜인 | §11 added: evidence for the MK04 interest surge, upcoming season, and evidence gap signals and the low-volume rule (issue #65): why the proposal examples are not used, threshold comparison for 1.6, typical rising start weeks, evidence-gap scope. PR #74 review (김한승): §11.2 counts under the surge low-volume rule (1.5 row changed); §11.3 main-season rule and 대파 included; §11.5 threshold sensitivity; low-volume reference is the 12 months before the base period (YoY adds 미나리, 사과) |
+| 0.7 | 2026-12-09 | 지혜인 | §11.3 updated for the data repository script and the search basis (단감 37, 마늘 18; 수박 17; 미나리 4 under the tie rule); §11.6 added: search-basis backtest for 단감 and 마늘 |
