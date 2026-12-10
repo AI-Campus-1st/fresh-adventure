@@ -4,14 +4,14 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.7 |
+| Version | 0.8 |
 | Date | 2026-12-10 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
-| Reviewers | 김한승 (grade consumer, simulation implementation), 김민지 (data pipeline), 지혜인 (screen wording) |
-| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #76, #82; data repository PRs #2, #5, #10, #24, #30, and #38 |
-| Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth) and BS02 (market price trend and volatility, and the shipping season used by badges and Product Intelligence, §4.10). BS03 (Introduction Simulation formulas) is listed with its scope only and will be specified in a later version. |
+| Reviewers | 김한승 (grade consumer, simulation function review), 김민지 (data pipeline), 지혜인 (screen wording) |
+| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #75, #76, #82, #98; data repository PRs #2, #5, #10, #24, #30, and #38 |
+| Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth), BS02 (market price trend and volatility, and the shipping season used by badges and Product Intelligence, §4.10), and BS03 (Introduction Simulation formulas and test cases, §5). |
 
 > This is a draft analytical specification. It records rules the team has agreed in issues and in 대표품목_16개_확정안 §4; it does not make them approved by itself. Where this document and 대표품목_16개_확정안 differ, report the difference to the document owner.
 >
@@ -25,7 +25,7 @@
 | --- | --- | --- |
 | BS01 | How large is each item's wholesale market, and is it growing? | Result table fixed (2026-12-02) |
 | BS02 | How have market prices moved, and how volatile are they? | Result table fixed (2026-12-02) |
-| BS03 | Do the Introduction Simulation formulas (revenue, margin, break-even, reference initial order) behave correctly on known inputs? | Not started (after 2026-12-18) |
+| BS03 | Do the Introduction Simulation formulas (revenue, margin, break-even, profit, ROI, reference initial order) behave correctly on known inputs? | Formulas and test cases written (§5, 2026-12-10); calculation function due 2026-12-23 |
 
 - **Items:** the 16 representative items in 대표품목_16개_확정안 §1 (fruit 8, vegetables 8).
 - **Consumers:** BS01 and BS02 result tables feed the Sourcing Grade (SG01, 김한승) and briefing signals (MK04, 지혜인). Consumers use the values as delivered; they do not recalculate them (TEAM_ROLES handoffs).
@@ -353,16 +353,197 @@ The months in which each item is mainly shipped to public wholesale markets, and
 
 ---
 
-## 5. BS03 Introduction Simulation Formulas (planned)
+## 5. BS03 Introduction Simulation Formulas
 
-Specification starts after the first presentation (2026-12-18). Scope fixed by TEAM_ROLES §4.3 and R28:
+The MD enters assumptions and the service calculates the result. Results are calculations under the MD's assumptions, not forecasts or recommendations (PTS §12.2), and are never grade inputs (PTS §8.3 item 7). Additions beyond the proposal (profit, ROI, purchase-price variation) and the role split were agreed by the team in issue #98 (2026-12-10).
 
-- Formulas for revenue, margin, break-even sales rate, and a **reference** initial order amount (참고 초도 발주 금액, proposal v5.2) from MD-entered assumptions.
-- Review-point thresholds: break-even sales rate 70%, KAMIS difference ±30%, and checked date within 30 days (issue #75; ANALYTICS).
-- Rounding rules, fixed-cost treatment, and KAMIS reference-value unit conversion.
-- Test cases with known inputs and expected outputs (V2), including the boundary cases in TEST_PLAN F9: selling price ≤ purchase price, break-even sales rate above 100%, empty fixed cost treated as 0, and break-even rounded up.
-- Constraints: one backend implementation (SIM function, 이선진 per TEAM_ROLES v0.11 PROPOSED; 김한승 reviews and wires it in); the frontend only displays results; outputs are labelled as calculations under MD assumptions, not forecasts (PTS §12.2); KAMIS values are never auto-filled into inputs (TEAM_ROLES I-53); simulation results are not grade inputs (PTS §8.3 item 7).
-- Screen placement [Proposed]: "내 가정으로 계산하기" in Product Intelligence opens the calculation; calculation and saving happen inside the 도입 검토 기록 record (PRD PR-06; to be confirmed with MVP F9).
+### 5.1 Inputs
+
+| Symbol | Input | Unit | Required | Validation |
+| --- | --- | --- | --- | --- |
+| P | Selling price | KRW per base unit | Yes | Integer ≥ 1 |
+| C | Purchase price | KRW per base unit | Yes | Integer ≥ 1 |
+| Q | Expected sales quantity (= reference initial order quantity) | Base unit | Yes | Integer ≥ 1 |
+| F | Fixed cost (for example detail page, photography, listing fee) | KRW | No | Integer ≥ 0 |
+
+- **Base unit:** kg for every item except 수박 Watermelon, which uses **pieces (개)** because KAMIS surveys it per piece.
+- **Empty fixed cost** is calculated as 0 and shown as "고정비 미반영". An entered 0 does not show this label.
+- **Empty required input:** nothing is calculated; the result is `na` with the missing inputs named.
+- **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, or Q, give `invalid`. If one input is empty and another is invalid, `invalid` comes first.
+- Each input also takes a **source** (for example competitor survey, supplier quote, "내 추정") and a **checked date**, used by P1 and P7 (§5.4). Dates follow Korean time; a future date is invalid.
+- KAMIS values are never auto-filled into inputs (TEAM_ROLES I-53).
+
+### 5.2 Formulas
+
+| Output | Formula | Meaning |
+| --- | --- | --- |
+| Reference initial order amount A (참고 초도 발주 금액) | Q × C | Cost of buying the assumed quantity; not a confirmed order |
+| Expected revenue R (예상 매출) | Q × P | If the **whole** assumed quantity is sold |
+| Margin rate (마진율) | (P − C) ÷ P | Based on the **selling price**; fixed cost is not deducted |
+| Break-even quantity (손익분기 판매량) | ⌈(A + F) ÷ P⌉ | Smallest quantity whose sales recover the order amount and fixed cost |
+| Break-even sales rate (손익분기 판매율) | (A + F) ÷ R | Share of the order that must be sold to recover the cost. Uses the exact value, not the rounded-up quantity |
+| Expected profit V (예상 이익) | R − A − F | What remains if the **whole** assumed quantity is sold |
+| Return on investment (투자 수익률) | V ÷ (A + F) | Profit relative to the money spent |
+
+- **Break-even basis (direct purchase):** the order amount is already spent when the order is placed. Break-even is therefore the point where sales recover **order amount + fixed cost**, not the usual F ÷ (P − C). Screens state this basis.
+- **Not included:** sales commission, shipping, packaging, advertising, disposal and return losses, and VAT. Actual profit can be lower.
+- **Checks (unit tests):** (1) ROI = 1 ÷ break-even sales rate − 1; (2) V ≥ 0 exactly when the break-even sales rate ≤ 100%; (3) if F = 0, break-even sales rate = C ÷ P = 1 − margin rate. All three hold before rounding.
+
+### 5.3 Rounding
+
+| Value | Rule |
+| --- | --- |
+| A, R, V | Always whole KRW because the inputs are integers; no rounding |
+| Break-even quantity | Rounded **up** to a whole base unit (TEST_PLAN F9). The exact value is also returned to two decimals |
+| Margin rate, ROI, break-even sales rate | Calculated without rounding; shown in % to one decimal, **half up** (ROUND_HALF_UP) |
+| Comparison with thresholds (0%, 70%, 100%, ±30%) | Uses values before rounding |
+
+- Round once, at the end. A rounded value is never used in another calculation.
+- Use `Decimal`, not float or Python's `round()`: `round()` turns 12.25% into 12.2%, while half up gives 12.3% (T8). Negative values round by absolute value (−16.67% → −16.7%).
+
+### 5.4 Review Points
+
+Review points tell the MD what to check again. They do not affect the result or the grade. Display order: P4, P3, P6, P2, P5, P1, P7.
+
+| ID | Condition | Note |
+| --- | --- | --- |
+| P1 | The source of P, C, or Q is "내 추정" | |
+| P2 | 70% ≤ break-even sales rate ≤ 100% | |
+| P3 | P ≤ C (margin rate 0% or lower) | The calculation still runs |
+| P4 | Break-even sales rate > 100% | The cost is not recovered even if everything is sold |
+| P5 | \|C − K\| ÷ K ≥ 30% | K = KAMIS wholesale price per base unit (§5.5) |
+| P6 | The item's sourcing grade is N/A | |
+| P7 | An input was checked **30 or more days** ago | 29 days: not shown; 30 days: shown. An empty fixed cost and an input without a date are skipped |
+
+### 5.5 KAMIS Reference Price K
+
+K = monthly average ÷ KAMIS unit (kg), from the wholesale prices of the cost varieties (§4.2).
+
+- **Month:** the latest month in the KAMIS data (now 2026-11). If the item has no survey price in that month (off-season), K and P5 are shown as "-". An older price is not used, because comparing it with today's quote would mislead.
+- **Two varieties in that month** (배추, 무): average weighted by survey days, as in §4.5.
+- K is for reference: "시장 가격 ≠ 매입 원가".
+
+| KAMIS unit | Items |
+| --- | --- |
+| 1kg | 대파 |
+| 2kg | 딸기 |
+| 3kg | 포도 |
+| 4kg | 복숭아 |
+| 5kg | 감귤 |
+| 8kg | 미나리 |
+| 10kg | 참외, 사과, 단감, 배추 (net of three heads) |
+| 15kg | 양파 |
+| 20kg | 무, 감자, 마늘 |
+| 30kg | 고추 |
+| 1 piece | 수박 (no conversion; KRW per piece) |
+
+A unit that is not in this table is not converted; K and P5 are shown as "-".
+
+### 5.6 Purchase-Price Variation (reference)
+
+A reference table showing how the result changes if the MD's purchase price moved as much as the KAMIS wholesale price did. It needs no extra input and uses BS02 `idx_min` and `idx_max` (§4.8).
+
+| Item | Rule |
+| --- | --- |
+| Low purchase price | C × `idx_min` ÷ 100, rounded half up to whole KRW |
+| High purchase price | C × `idx_max` ÷ 100, rounded half up to whole KRW |
+| Calculation | The new price replaces C in §5.2; P, Q, and F stay the same |
+| Values shown | Purchase price, margin rate, break-even quantity, break-even sales rate |
+| Assumption | The entered purchase price is treated as the **usual price (index 100)** |
+| BS02 `na` | The table is **not shown**; the reason is shown instead. No 0 or estimate |
+| BS02 `caution` (now 복숭아, 단감, 포도) | The BS02 caution text is shown with the table |
+| Not used in | The basic result (§5.2), review points, and the sourcing grade |
+
+Example with made-up index values 88 and 118 (P 5,000, C 3,000, Q 1,000, F 500,000):
+
+| Purchase price | KRW/kg | Margin rate | Break-even quantity | Break-even sales rate |
+| --- | ---: | ---: | ---: | ---: |
+| Low (index 88) | 2,640 | 47.2% | 628 kg | 62.8% |
+| **Entered** | **3,000** | **40.0%** | **700 kg** | **70.0%** |
+| High (index 118) | 3,540 | 29.2% | 808 kg | 80.8% |
+
+**Limit:** if the quote was received when market prices were already high, the "high" row is larger than it would really be. The fixed wording in §5.7 says so. The table differs from the removed "cost risk" topic: it does not rate or screen items.
+
+### 5.7 Fixed Wording
+
+Screens, saved records, and reports that show the result also show these sentences. Display position is set with the screen.
+
+| Where | Wording |
+| --- | --- |
+| Whole result | "MD가 입력한 가정에 따른 계산이에요. 예측이나 추천이 아니에요." |
+| Expected revenue, profit, ROI | "가정한 수량을 모두 판매할 때" |
+| Expected profit, ROI | "수수료·배송비·폐기 손실은 반영하지 않은 계산이에요." |
+| Break-even | "매입 금액과 고정비를 판매 매출로 회수하는 기준이에요." |
+| Reference initial order | "확정 발주량이 아니에요." |
+| KAMIS reference price | "시장 가격 ≠ 매입 원가" |
+| Purchase-price variation | "입력한 매입가를 평소 가격으로 보고, 최근 24개월 도매가 변동 폭을 적용한 참고 계산이에요. 매입가를 예측한 값이 아니에요. 시세가 이미 높을 때 받은 견적이면 '높을 때' 값이 실제보다 크게 나올 수 있어요." |
+
+### 5.8 Output Contract
+
+One backend function calculates everything (`app/services/simulation.py`, `POST /v1/simulations`); the frontend only shows the values. Names below are **[Proposed]** until the API_SPEC entry is agreed with 김한승. They follow API_SPEC v0.2: values under their own names, units in `data.units`, fixed sentences in `meta.notes`.
+
+| Name | Value | Unit |
+| --- | --- | --- |
+| `status`, `na_reason` | `available`, or `na` with the reason. Invalid input returns HTTP 422 `validation_error` | - |
+| `formula_version` | `BS03-0.1` | - |
+| `revenue`, `order_amount`, `profit` | R, A, V | `krw` |
+| `margin_pct`, `roi_pct`, `break_even_rate_pct` | Margin rate, ROI, break-even sales rate | `pct` |
+| `break_even_qty`, `break_even_qty_exact` | Rounded-up and exact break-even quantity | `kg`; 수박 `count` |
+| `review_points` | IDs that apply, in display order | - |
+| `cost_range` | Low and high rows of §5.6, or `status: na` with `na_reason` | As above |
+
+BS02 and KAMIS values are read through the existing read-only queries (`app/repositories/marts.py`).
+
+| Work | Owner (issue #98) |
+| --- | --- |
+| Formulas, test cases, calculation function, unit tests, API wiring | 이선진 (be pull request, reviewed and merged by 김한승) |
+| Screen composition and wording | 이선진 |
+| React implementation | 지혜인 |
+
+Screen placement [Proposed]: "내 가정으로 계산하기" in Product Intelligence opens the calculation; calculation and saving happen inside the 도입 검토 기록 record (PRD PR-06; to be confirmed with MVP F9).
+
+### 5.9 Test Cases (V2, TEST_PLAN F9)
+
+KRW and kg (수박: pieces). "Points" lists only P2–P5, which depend on the numbers. In every case the sourcing grade must stay the same.
+
+| # | Checks | P | C | Q | F | A | R | Margin | V | ROI | BEQ | BE rate | Points |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| T1 | Basic | 5,000 | 3,000 | 1,000 | 200,000 | 3,000,000 | 5,000,000 | 40.0% | 1,800,000 | 56.3% | 640 | 64.0% | - |
+| T2 | Empty fixed cost = 0 | 5,000 | 3,000 | 1,000 | empty | 3,000,000 | 5,000,000 | 40.0% | 2,000,000 | 66.7% | 600 | 60.0% | - ("고정비 미반영") |
+| T3 | Exactly 70% | 5,000 | 3,000 | 1,000 | 500,000 | 3,000,000 | 5,000,000 | 40.0% | 1,500,000 | 42.9% | 700 | 70.0% | P2 |
+| T4 | P = C | 3,000 | 3,000 | 1,000 | 0 | 3,000,000 | 3,000,000 | 0.0% | 0 | 0.0% | 1,000 | 100.0% | P2, P3 |
+| T5 | P < C | 2,500 | 3,000 | 1,000 | empty | 3,000,000 | 2,500,000 | −20.0% | −500,000 | −16.7% | 1,200 | 120.0% | P3, P4 |
+| T6 | Exactly 100% | 5,000 | 4,000 | 1,000 | 1,000,000 | 4,000,000 | 5,000,000 | 20.0% | 0 | 0.0% | 1,000 | 100.0% | P2 (not P4) |
+| T7 | BEQ rounded up; rate uses the exact value | 7,000 | 4,000 | 10 | 6,370 | 40,000 | 70,000 | 42.9% | 23,630 | 51.0% | 7 (6.62 exact) | 66.2% | - |
+| T8 | Half-up rounding | 20,000 | 17,550 | 100 | empty | 1,755,000 | 2,000,000 | 12.3% (12.25) | 245,000 | 14.0% | 88 | 87.8% | P2 |
+| T9 | KAMIS difference ≥ 30% (대파, K 1,963 KRW/kg) | 3,500 | 2,600 | 500 | empty | 1,300,000 | 1,750,000 | 25.7% | 450,000 | 34.6% | 372 | 74.3% | P2, P5 (+32.5%) |
+| T10 | KAMIS conversion (사과 10kg 53,812 → K 5,381.2 KRW/kg) | 8,000 | 5,000 | 300 | empty | 1,500,000 | 2,400,000 | 37.5% | 900,000 | 60.0% | 188 | 62.5% | - (−7.1%) |
+| T11 | 수박 (pieces) | 15,000 | 12,000 | 200 | 300,000 | 2,400,000 | 3,000,000 | 20.0% | 300,000 | 11.1% | 180 | 90.0% | P2 |
+| T12 | Required input empty | 5,000 | empty | 1,000 | - | - | - | - | - | - | - | - | `na`, purchase price missing |
+| T13 | Invalid input | 0 | 3,000 | 1,000 | - | - | - | - | - | - | - | - | `invalid` |
+| T14 | Shows 70.0% but below the threshold | 5,000 | 3,000 | 1,000 | 499,999 | 3,000,000 | 5,000,000 | 40.0% | 1,500,001 | 42.9% | 700 | 70.0% (69.99998) | - (not P2) |
+
+**Purchase-price variation**
+
+| # | Checks | P / C / Q / F | Index | New C | Margin | BEQ | BE rate |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| V1 | Low | 5,000 / 3,000 / 1,000 / 500,000 | 88 | 2,640 | 47.2% | 628 | 62.8% |
+| V2 | High | 5,000 / 3,000 / 1,000 / 500,000 | 118 | 3,540 | 29.2% | 808 | 80.8% |
+| V3 | Half up to whole KRW | 4,000 / 2,777 / 333 / 123,456 | 92.3 | 2,563 (2,563.171) | 35.9% | 245 | 73.3% |
+| V4 | BS02 `na` | Any | - | - | - | - | - (no table, reason shown) |
+
+**Boundaries**
+
+| # | Condition | Expected |
+| --- | --- | --- |
+| B1 | Input checked 29 days ago | No P7 |
+| B2 | Input checked 30 days ago | P7 |
+| B3 | C 1,300, K 1,000 (exactly +30%) | P5 |
+| B4 | No KAMIS price in the latest month | P5 not judged ("-") |
+| B5 | C 1,299, K 1,000 (+29.9%) | No P5 |
+| B6 | Two varieties in the month: 1,000 KRW/kg for 10 days and 1,300 KRW/kg for 20 days | K = 1,200 KRW/kg |
+
+K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 
 ## 6. Open Items
 
@@ -372,12 +553,14 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 2 | Automate the new-code 1% check (§3.5) | 김민지 | Before the next collection |
 | 3 | Apply the k = 10 rule to the five-year trend (`aggregate()`) as required by 대표품목_16개_확정안 §4 | 김민지 | Follow-up |
 | 4 | Price data quality rules for BS02 beyond survey gaps (processed and frozen coverage, carried over from BA01) | 이선진 | W3 |
-| 5 | BS03 formula specification and test cases | 이선진 | After 2026-12-18 |
+| 5 | ~~BS03 formula specification and test cases~~ **Done**: §5 | 이선진 | Done 2026-12-10 |
 | 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-11 (ANALYTICS) |
 | 7 | ~~Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A`~~ **Done** in data repository PR #10 (`b7b8f6b`); 김민지 verified on the full cache that only the pepper cells changed | 이선진 | Done 2026-12-07 |
 | 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
 | 9 | BS02 monthly index heatmap: real-data run done (data repository PR #11, 김민지 2026-12-07); screen placement set (2026-12-08, 이선진): Product Intelligence (selected item) and Candidate Comparison (up to four selected items), proposal update requested (issue #63); next, screen design (DESIGN) and chart component | 김민지 (run, chart), 지혜인 (DESIGN) | Before 2026-12-18 if used in the presentation |
 | 10 | ~~Commit `make_bs02_shipping_season.py` (§4.10) to the data repository so the mart can rebuild the shipping season from Git~~ **Done**: script in data repository PR #30, mart table in PR #38 | 이선진 | Done 2026-12-09 |
+| 11 | BS03 calculation function, unit tests from §5.9, and `POST /v1/simulations` (be pull request); API_SPEC entry for §5.8 names | 이선진, 김한승 (review, API_SPEC) | 2026-12-23 |
+| 12 | Simulation screen composition and wording (§5.7), then React implementation | 이선진, 지혜인 (React) | 2026-12-23 |
 
 ---
 
@@ -392,3 +575,4 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 0.5 | 2026-12-08 | 이선진 | §4.8 heatmap use: rows are the selected items only (Product Intelligence one item, Candidate Comparison up to four); §6 item 9 screen placement and proposal request (issue #63) |
 | 0.6 | 2026-12-09 | 이선진 | §4.10 shipping season added (issue #72): KAMIS months for six fruits, 정산정보 monthly volume for KAMIS year-round items (10% seasonal and 50% season-month thresholds), 고추 `na`; results with data repository PR #24 volume (seven badge items; 수박 May–Jul); output contract and mart (data repository PR #27); heatmap stays on the KAMIS basis while badges use §4.10 (issue #76); §2 rule 5 exception list includes the shipping season for 고추; §6 item 10; §5 BS03 scope aligned with ANALYTICS and PRD (reference initial order amount, review-point thresholds, F9 boundary cases, SIM owner, entry point; issue #75) |
 | 0.7 | 2026-12-10 | 이선진 | §4.10 shipping season: the product-search filter is replaced by the shipping period in Product Intelligence with its display rule (issue #82); tie rule for equally long runs; `na` shown as "-"; mart and API references updated (data repository PR #38, `GET /v1/items`). §6 item 10 done; item 6 date aligned with ANALYTICS (issue #91). No result changed |
+| 0.8 | 2026-12-10 | 이선진 | §5 BS03 written: inputs and validation, formulas, rounding, review points P1–P7, KAMIS unit conversion, fixed wording, output contract, and test cases. Expected profit, ROI, and the purchase-price variation table added by team agreement (issue #98), with the conditions from 김한승 (usual-price wording, no table when BS02 is `na`, API_SPEC v0.2 format); role split recorded. §1 status, §6 item 5 done, items 11–12 added. BS01 and BS02 unchanged |
