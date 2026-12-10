@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.9 |
-| Date | 2026-12-09 |
+| Version | 0.10 |
+| Date | 2026-12-10 |
 | Approved by | — |
 | Approval date | — |
 | Document owner | 지혜인 |
@@ -87,7 +87,7 @@ Decided 2026-12-07 (지혜인) after the MK01 result table. Evidence: [MARKETING
 
 ## 3. MK02 Seasonality and Event Interest
 
-The seasonal index and holiday (event) alignment are not yet specified (W2–W3). This section records the **rising start week**, which the upcoming-season signal (§5.2) and the Product Intelligence timing display share.
+The seasonal index and holiday (event) alignment are not yet specified. The alignment method is decided after the first demonstration (12/18); its input, the special-day date table with the 21 days before 설날 and 추석 (`dim_date.csv`), is in the data repository (`scripts/kasi/`, DATA_SPEC §4.6; data PR #54, issue #49). This section records the **rising start week**, which the upcoming-season signal (§5.2) and the Product Intelligence timing display share.
 
 | Item | Rule |
 | --- | --- |
@@ -194,8 +194,8 @@ An item is listed if any of the following apply. Each item shows one line saying
 3. The item's Sourcing Grade is N/A ([PTS §8](../planning/PTS.md)).
 
 - Shown in the briefing detail tab only. No limit on the number of items.
-- Off-season KAMIS gaps of seasonal fruit are **normal missing values** (`not_applicable`) and do not lower the evidence status (김민지, DQ01 draft due 2026-12-13). This follows BS02, which separates "출하 기간 아님" from "조사 가격 없음" and "평년 기준 없음".
-- Rule 1 applies once DQ01 is available (data DATA_SPEC v0.2, planned 2026-12-13) and rule 3 once SG01 grades are available; until then only rule 2 applies. Current result: 고추. With DQ01, 미나리 (growth with interest, `mk01_rel` `partial` from the low-volume rule) is expected under rule 1 (DQ01 draft, data PR #27).
+- Off-season KAMIS gaps of seasonal fruit are **normal missing values** (`not_applicable`) and do not lower the evidence status (김민지; DATA_SPEC v0.2 §7, `not_applicable`). This follows BS02, which separates "출하 기간 아님" from "조사 가격 없음" and "평년 기준 없음".
+- Rule 1 applies from DQ01 (data PR #43 merged 2026-12-10; DATA_SPEC v0.2 §7, `dq01_evidence_status`) and rule 3 once SG01 grades are available; until then rules 1 and 2 apply. Current result (DQ01 `--as-of 2026-12-09`, cards in §5.1–§5.2.2): 고추 (rule 2: growth with interest, market growth `-`) and 미나리 (rule 1: growth with interest, `mk01_rel` `partial` from the low-volume rule). No other card item has a `partial` or `insufficient` indicator that its signal uses (interest surge `mk_weekly`, upcoming season `mk02_onset`: all `sufficient`).
 
 ## 6. Briefing Copy (input to PRD and DESIGN)
 
@@ -250,3 +250,4 @@ The [근거 보기] of a badged card shows the shipping months (for example, 출
 | 0.7 | 2026-12-09 | 지혜인 | §3 typical start week: integer ISO week; the earlier week when the median falls between two weeks (data PR #27, `mk02_onset.csv` format). No other rule changed |
 | 0.8 | 2026-12-09 | 지혜인 | §3 basis: earlier signal first where supported; search basis for 단감, 마늘 (backtest), and 고추 ('햇고춧가루', after collection); search start week as a reference for every item; exclusions applied as fixed lists of decided weeks; tie rule for the main-season window. Typical start weeks: 단감 39 → 37, 마늘 20 → 18; others unchanged. Evidence §11.3 and §11.6 |
 | 0.9 | 2026-12-09 | 지혜인 | Follow-ups from issue #75 and main #82: empty-signal and surge-not-computed notices follow PRD §3 (§5.1, §5.2.1); §5.2.3 rule 1 starts with DQ01 and rule 3 with SG01; links to BUSINESS_ANALYTICS §4.10 (§3, §5.2.1); output files `mk02_onset.csv` (data PR #31) and `mk_weekly_surge_<reference week>.csv` (data PR #35) with data DATA_SPEC §5.5–§5.6; §5.2.2 shipping months shown in Product Intelligence instead of a product-search filter (main #82). No rule or value changed |
+| 0.10 | 2026-12-10 | 지혜인 | Dates after the schedule change (main #91): §5.2.3 rule 1 now applies with DQ01 (data PR #43, DATA_SPEC v0.2 §7); current result 고추 (rule 2) and 미나리 (rule 1), checked against `dq01_evidence_status`. §3: holiday alignment decided after the first demonstration; input in data `scripts/kasi/` (data PR #54). No rule changed |
