@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | ARCHITECTURE.md (system level) |
 | Status | **DRAFT** |
-| Version | 0.1 |
-| Date | 2026-12-09 |
+| Version | 0.2 |
+| Date | 2026-12-10 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 김민지 (TEAM_ROLES §5) |
@@ -106,11 +106,11 @@ The four repositories are cloned side by side, with the repository names as fold
 | --- | --- | --- | --- | --- |
 | 1 | `db` (PostgreSQL 17, volume `pgdata`) | — | `pg_isready` healthcheck passes | In `compose.yaml` |
 | 2 | `mart-load` (`python:3.13-slim`, runs `load_marts.py` once) | `db` healthy | Exits with code 0 | In `compose.yaml` (data PR #40) |
-| 3 | `backend` (own Dockerfile in `fresh-adventure-be`) | `mart-load` completed successfully | Backend healthcheck passes | To be added by 김한승; health endpoint **[Open]** |
+| 3 | `backend` (own Dockerfile in `fresh-adventure-be`) | `mart-load` completed successfully | Image `HEALTHCHECK` passes: it calls `GET /health` (process liveness, no database check; be #9) | In `compose.yaml` (data PR #50) |
 | 4 | `frontend` (local dev server during development; in Compose behind Nginx for integrated runs) | `backend` healthy | — | To be added by 지혜인 |
 
 - If the mart load fails, the backend does not start (`depends_on: condition: service_completed_successfully`).
-- Backend migrations: Alembic manages application tables only and excludes mart tables (TECHSTACK §4.5). When migrations run (container start or a separate step) is **[Open]** (김한승).
+- Backend migrations: Alembic manages application tables only and excludes mart tables (TECHSTACK §4.5). When migrations run is **[Open]**: the answer in the PR #88 review is at container start (`alembic upgrade head`, then the server), but the backend `Dockerfile` starts only `uvicorn` now; 김한승 decides in be #11.
 - Each owner adds and tests their service; 김민지 reviews changes to `compose.yaml` (team meeting 2026-12-09).
 
 ### 3.3 Mart Data for a Run
@@ -122,7 +122,8 @@ The four repositories are cloned side by side, with the repository names as fold
 | What | Inside Compose | From this computer |
 | --- | --- | --- |
 | Database | `db:5432` | `localhost:5433` (bound to 127.0.0.1) |
-| Backend, frontend | Set by their owners when the services are added | **[Open]** |
+| Backend | `backend:8000` | `localhost:8000` (bound to 127.0.0.1; data PR #50) |
+| Frontend | Set by 지혜인 when the service is added | **[Open]** (§7 item 2) |
 
 - **Frontend to backend API:** the frontend calls the API at the relative path `/v1`. In Compose, Nginx forwards (proxies) `/v1` requests to `backend`; during development, the Vite dev server proxy does the same. The browser only calls the frontend's address, so CORS is not needed when the proxy is used (지혜인, PR #88 review, 2026-12-09). The backend keeps its CORS setting that allows only `FRONTEND_ORIGIN` (TECHSTACK v0.5 §4.5) for cases where the frontend calls the API directly.
 
@@ -170,7 +171,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | # | Item | Who | When |
 | --- | --- | --- | --- |
-| 1 | Backend health endpoint and port; when migrations run | 김한승 | With the backend service, before 2026-12-11 |
+| 1 | When backend migrations run (§3.2). Health endpoint and port are done (be #9, data PR #50; issue #96) | 김한승 | be #11 |
 | 2 | Frontend service in Compose (Nginx) and its port (API connection decided: §3.4) | 지혜인 | Before the integrated run with the frontend |
 | 3 | Database users and grants: location (§4.1 [Proposed]) and implementation | 김민지 with 김한승 | Follow-up issue (김한승), before deployment |
 | 4 | Dataset manifest and snapshot activation | 김민지 with 김한승 (DATA_CONTRACT) | W3 |
@@ -180,4 +181,5 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
+| 0.2 | 2026-12-10 | DRAFT | Implemented items from issue #96: backend service in `compose.yaml` (data PR #50) with the image `HEALTHCHECK` on `GET /health` (be #9, no database check) (§3.2); backend port `backend:8000`, `localhost:8000` bound to 127.0.0.1 (§3.4); open item 1 narrowed to when migrations run, decided in be #11 (§3.2, §7). |
 | 0.1 | 2026-12-09 | DRAFT | Initial system architecture: repositories and roles, data flow and ETL order, shared Compose layout and run order (db → mart-load → backend → frontend), mart data for a run, ports, shared database and table ownership, no foreign keys from application tables to marts, database users and grants ([Proposed] setup in the data repository; separation after 2026-12-11), configuration, deployment candidate, open items. Frontend-to-backend API through the `/v1` proxy, no CORS needed with the proxy; backend `FRONTEND_ORIGIN` CORS kept per TECHSTACK §4.5 (PR #88 review). |
