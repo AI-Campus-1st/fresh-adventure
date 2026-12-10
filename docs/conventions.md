@@ -3,11 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | conventions.md |
-| Version | 0.4 |
-| Status | **APPROVED** |
-| Last Updated | 2026-12-07 |
-| Approved by | Project lead (김한승) |
-| Approval Date | 2026-12-07 |
+| Version | 0.5 |
+| Status | **PROPOSED** |
+| Last Updated | 2026-12-10 |
+| Approved by | Pending |
+| Approval Date | Pending |
+| Previous approved version | v0.4 (2026-12-07 승인, v0.5 승인 전까지 기준) |
 | Document Owner | 김한승 |
 | Scope | 4개 레포(메인·data·fe·be) 공통 Git·협업·비밀값·데이터 파일 규칙 |
 
@@ -132,9 +133,9 @@
 | --- | --- | --- |
 | PR 작성자 | 위험도 분류 제안, 자체 검증, 승인 기록, 병합 | 자기 PR 승인 |
 | 저장소 책임자 (3-1) | 자기 레포 운영·설정·승인·병합 | 전략·공통 정책·분석 방법·공유 계약의 단독 변경 |
-| 문서 담당 (TEAM_ROLES §5) | 담당 문서의 작성·유지·버전 관리, 메인 레포에서 담당 문서의 Level 2 승인(3-3) | 문서 상태(APPROVED) 결정 |
+| 문서 담당 (TEAM_ROLES §5) | 담당 문서의 작성·유지·버전 관리, 담당 문서의 수정 승인과 승인 결과 기록, 메인 레포에서 담당 문서의 Level 2 승인(3-3) | 문서 상태(APPROVED) 단독 결정 |
 | 도메인 담당 (TEAM_ROLES §2.3) | 해당 분야의 정확성. 여러 도메인에 걸친 변경은 작성자가 미리 협의 (RULES §3) | — |
-| Project lead | 전략·기획·거버넌스 문서의 APPROVED 상태 승인 (각 문서의 변경 통제) | — |
+| 팀 (조장 이선진) | 전략·범위 결정과 문서 상태(APPROVED) 결정: 팀 합의, 합의가 안 되면 조장이 결정 (TEAM_ROLES §2.1, D-009) | — |
 
 **다른 사람의 도메인을 바꾸는 PR:** 다른 사람이 담당하는 지표·산식·결과표를 바꾸는 PR은 승인과 별도로 해당 도메인 담당의 확인 댓글을 받은 뒤 병합합니다(RULES §3).
 
@@ -190,3 +191,4 @@ Level 1 직접 push와 본인 레포 셀프 병합을 허용하므로, `main`에
 | 0.3 approval | 2026-12-03 | APPROVED | Approved by the project lead; no content change. |
 | 0.4 | 2026-12-07 | PROPOSED | §3을 저장소 책임자 중심으로 정리 (D-007): 저장소 책임자(§3-1), 위험도별 병합 조건과 본인 레포 셀프 병합(§3-2), 레포별 승인자와 부재 시 규칙(§3-3), 승인 기록(§3-4), 책임 구분(§3-5), 확인용 알림 일반화(§3-6), GitHub 설정과 팀 규칙 구분(§3-7). Level 1 저위험 문서의 `main` 직접 push 허용, "팀원 1명 이상 리뷰" 규칙 대체. PR #39 1차안(김한승 중앙 승인)을 대체. PR #39 2차안 리뷰 반영: 루트 `README.md` 명시, 코드 레포의 책임자·로컬 컨텍스트 담당 겸임 명시. 3차안(2026-12-07): 메인 Level 2를 문서 담당 기준으로 승인(§3-3), Level은 문서 상태가 아닌 변경 위험도로 판단(§3-2), 셀프 병합과 문서 승인 구분(§3-5), 이슈·PR 관리 위치(§3-6) (D-007, D-008). PR #42 리뷰 반영: 분석 산식 작성과 변경의 Level 구분. §2·§4·§5 변경 없음. |
 | 0.4 approval | 2026-12-07 | APPROVED | Approved by the project lead; PR #39 and PR #42 approved by the main repository owner (이선진) by GitHub Review. No content change. |
+| 0.5 | 2026-12-10 | PROPOSED | §3-5: 'Project lead' 행을 '팀 (조장 이선진)'으로 교체(전략·범위·문서 상태 결정은 팀 합의, 합의가 안 되면 조장 결정), 문서 담당에 담당 문서의 수정 승인과 승인 결과 기록 추가 (이슈 #104, D-009). 지난 승인 기록은 그대로 둠. |

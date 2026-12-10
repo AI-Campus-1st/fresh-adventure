@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | MVP |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/planning/MVP.md` |
-| Last Updated | 2026-12-09 |
+| Last Updated | 2026-12-10 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -155,7 +155,7 @@ Document locations follow D-002 as amended by D-008.
 - **Item labels.** §2.1 is the canonical source. Proposal v5.2 uses *napa cabbage*, *water parsley*, *green onion*, and *chili pepper*; read those through §2.1 and align them in a future proposal revision. BUSINESS_ANALYTICS and MARKETING_ANALYTICS_EVIDENCE were aligned to §2.1 with MVP v0.5.
 - **Data coverage.** The current BUSINESS_ANALYTICS draft reports the BS01 and BS02 source ranges in §5. Use per-metric observation periods in product and evaluation outputs. Keep dried red pepper discoverable when individual indicators are unavailable.
 - **ROADMAP follow-up.** Include this action in the MVP approval PR body: “After MVP approval, 지혜인 will update the ROADMAP priority column to reflect P0 for Introduction Simulation, the core Weekly AI Summary and Sourcing Briefing, and two-candidate comparison. The ROADMAP v0.6 demonstration milestones remain in effect.”
-- **Approval.** The MVP fixes product scope, which requires team agreement (TEAM_ROLES §2.1). Review by the team precedes the project lead's approval. On approval, record the scope decision in DECISION_LOG.
+- **Approval.** The MVP fixes product scope, which requires team agreement (TEAM_ROLES §2.1). The team approves it by agreement (D-009). On approval, record the scope decision in DECISION_LOG.
 
 ## 11. Open decisions
 
@@ -179,3 +179,4 @@ Document locations follow D-002 as amended by D-008.
 | 0.5 | 2026-12-08 | DRAFT | §2.1 canonical item labels added as the single source for item names: 배추 Cabbage, 대파 Korean leek, 참외 Korean melon, 고추 Dried red pepper, 감귤 Tangerine, 미나리 Water dropwort (other ten unchanged); usage rules and retired labels; DATA_SPEC now adds IDs and uses these labels. §10 item-label note updated. |
 | 0.6 | 2026-12-08 | DRAFT | F8 comparison data logic owner confirmed as 김민지 (BI02, TEAM_ROLES §4.1) and removed from §11 open decisions (issue #54). BS02 monthly price index heatmap added as the display of price trend and volatility: F3 selected item, F8 one row per selected candidate (BUSINESS_ANALYTICS §4.8; issue #63, proposal unchanged). |
 | 0.7 | 2026-12-09 | DRAFT | Schedule dates aligned with ROADMAP v0.6 (working days); no scope change. |
+| 0.8 | 2026-12-10 | DRAFT | §10 approval note: approval by team agreement instead of the project lead (issue #104, D-009); no scope change. |

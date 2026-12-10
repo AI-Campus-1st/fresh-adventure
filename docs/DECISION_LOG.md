@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Document | DECISION_LOG.md |
-| Version | 0.9 |
+| Version | 0.10 |
 | Status | **APPROVED** |
-| Last Updated | 2026-12-07 |
+| Last Updated | 2026-12-10 |
 | Approved by | Project lead (김한승) |
 | Approval Date | 2026-12-07 |
 | Document Owner | 김한승 |
@@ -35,6 +35,7 @@ This log records significant project decisions, their rationale, impact, and app
 | D-006 | Proposal v5.2 Approval and Detail Reference Status | 2026-12-03 | APPROVED | [proposal v5.2](proposal/proposal_v5.2.md), [proposal v4.5](proposal/proposal_v4.5.md), [PTS.md](planning/PTS.md) v1.0 |
 | D-007 | Repository Ownership and Risk-Based Merge Approval | 2026-12-07 | APPROVED (2026-12-07) | [conventions.md](conventions.md) v0.4 §3, [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §4, §10, §11.3 |
 | D-008 | Technical Document Placement by Repository | 2026-12-07 | APPROVED (2026-12-07) | D-002 (partial amendment), [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §7, §11 |
+| D-009 | Role and Approval Wording — No Project Lead Role | 2026-12-10 | PROPOSED (team agreement in issue #104) | [RULES.md](../RULES.md) v0.8 §3, [conventions.md](conventions.md) v0.5 §3-5, [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.11 §2.1 |
 
 ## 3. Decisions
 
@@ -462,6 +463,54 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 
 ---
 
+### D-009 — Role and Approval Wording — No Project Lead Role
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-10 |
+| Status | PROPOSED |
+| Proposed by | 김한승 (issue #104) |
+| Team agreement | 이선진, 지혜인, 김민지 agreed in issue #104 (2026-12-10) |
+| Approved by | Pending |
+| Approval Date | Pending |
+| Amends | Current rule wording in RULES §3 and §9.5, conventions §3-5, TEAM_ROLES §2.1 and §17, MVP §10. Past approval records are not modified |
+
+#### Decision
+
+- **Roles:** the Team Leader is 이선진 and the Project Manager is 지혜인 (TEAM_ROLES §2.1). There is no project lead role. The label "Project lead (김한승)" was added while the documents were being organized; it was never a role defined by the team.
+- **Decisions:** strategy, scope, and document approval (`APPROVED` status) decisions are made by team agreement. If the team cannot reach agreement, the Team Leader decides.
+- **Change approval:** each document owner approves changes to the documents they own (TEAM_ROLES §5). 김한승 approves changes only to the context documents assigned to 김한승: PTS, MVP, PRD, RULES, conventions, TEAM_ROLES, DECISION_LOG, CONTEXT_REGISTRY, SHARED_CONTEXT, CLAUDE.md and AGENTS.md, ANALYTICS, API_SPEC, TEST_PLAN, AI_CONTEXT and AI_EVALUATION.
+- **Records and merges:** each document owner records approval results in their own documents. Pull request merges follow conventions §3 (the repository owner merges; Level 3 in the main repository needs the GitHub Approve of the main repository owner, 이선진).
+- **Past records:** documents already approved remain valid. Earlier records that say "project lead" (approval rows, document metadata, earlier proposals in `docs/proposal/`, and other documents not yet revised) are not modified. Read them under this decision; they do not create a project lead role or approval authority.
+
+#### Rationale
+
+- Removes confusion between the "project lead" label and the Team Leader and Project Manager roles.
+- Matches the existing TEAM_ROLES §2.1 rule: team agreement first, Team Leader only when agreement cannot be reached.
+- Keeping past records unchanged preserves who approved what (issue #104, 이선진).
+
+#### Alternatives Considered
+
+| Alternative | Outcome |
+| --- | --- |
+| Rewrite past approval records as "Recorded by 김한승 (document owner)" | Not adopted — removes who approved each version (issue #104). |
+| Keep the "project lead" wording | Not adopted — the role was never defined by the team and conflicts with the Team Leader and Project Manager roles. |
+
+#### Impact
+
+- RULES v0.8 §3 and §9.5, conventions v0.5 §3-5, TEAM_ROLES v0.11 §1.0, §2.1, §17, and MVP v0.8 §10 use the new wording.
+- Documents owned by others are revised by their owners: TECHSTACK in v0.6 and DATA_SPEC in v0.3 (김민지). ROADMAP (지혜인) and PTS are not changed; their "project lead" records are read under this decision.
+- No change to repository ownership, document ownership, or analytical roles.
+
+#### Follow-up
+
+- [x] Proposal v5.4 approver wording changed to team agreement (김민지, #105).
+- [ ] TECHSTACK wording in v0.6 (김민지, #103).
+- [ ] DATA_SPEC wording in v0.3 (김민지, data #57).
+- [ ] CONTEXT_REGISTRY versions for RULES, conventions, DECISION_LOG, and MVP.
+
+---
+
 ## Revision History
 
 | Version | Date | Status at Revision | Description |
@@ -476,3 +525,4 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | 0.8 | 2026-12-07 | PROPOSED | Added D-007 (PROPOSED): repository ownership and risk-based merge approval (conventions v0.4 §3, TEAM_ROLES v0.10). Document header status unchanged; D-001–D-006 statuses unchanged. |
 | 0.9 | 2026-12-07 | PROPOSED | D-007: main repository Level 2 approval by document owner, risk level by change rather than document status, issue and pull request location. Added D-008 (PROPOSED): technical document placement by repository, partially amending D-002. PR #42 review: follow-ups for unlisted document owners (D-007) and the main `CLAUDE.md` placement rule (D-008). Document header status unchanged; D-001–D-006 statuses unchanged. |
 | 0.9 approval | 2026-12-07 | APPROVED | Approved D-007 and D-008 and this document by the project lead (PR #39 and PR #42 approved by the main repository owner, 이선진); no content change to the decisions. D-002 remains approved as amended by D-008. |
+| 0.10 | 2026-12-10 | PROPOSED | Added D-009 (PROPOSED; team agreement in issue #104): no project lead role; strategy, scope, and document approval decisions by team agreement (Team Leader decides if the team cannot agree); document owners approve changes to their own documents; past records unchanged and read under D-009. Document header status unchanged; D-001–D-008 statuses unchanged. |
