@@ -24,7 +24,7 @@ Baseline: PTS v1.0 §8 and §17, D-005, and [MVP](../planning/MVP.md) v0.6; [MAR
 | Consumer interest (MK01) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §2 | 지혜인 | Specified; relative interest growth decided 2026-12-07 (§2.1); low-volume `caution` rule decided 2026-12-08 (§2) | [TBD] |
 | Seasonality and event interest (MK02) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §3 | 지혜인 | Rising start week and typical start week decided 2026-12-08 (§3); seasonal index still open | [TBD] |
 | Briefing signals (MK04) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §5 | 지혜인 | All four signals specified 2026-12-08 (§5.1–§5.2); evidence gap applies only rule 2 until DQ01 and SG01 are available | Not a grade input |
-| Evidence status (DQ01) | DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) | 김민지 | Draft due 2026-12-11; status `sufficient`, `partial`, or `insufficient` per candidate and indicator; off-season KAMIS gaps are normal missing values | Not a grade input; used to judge the evidence threshold (§2.5). Input to SG01 and MK04 (TEAM_ROLES) |
+| Evidence status (DQ01) | DATA_SPEC v0.3 (`fresh-adventure-data/docs/DATA_SPEC.md`) §7 | 김민지 | Draft due 2026-12-11; status `sufficient`, `partial`, or `insufficient` per candidate and indicator; off-season KAMIS gaps are normal missing values | Not a grade input; used to judge the evidence threshold (§2.5). Input to SG01 and MK04 (TEAM_ROLES) |
 
 Common rules for every delivered indicator value:
 
@@ -61,7 +61,7 @@ S(i) = w_1 × P_BS01(i) + w_2 × P_BS02(i) + w_3 × P_MK01(i), with w_1 + w_2 + 
 Baseline weights are equal (1/3 each). This is a neutral starting point, not an empirically validated optimum. Weights are not tuned to produce preferred item rankings; any change follows V4 (§4) and team agreement.
 
 ### 2.5 N/A, DQ01 eligibility, and flags
-- DQ01 is checked only for the rows that correspond to the three inputs: `bs01`, `bs02`, `mk01_rel` (DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) §7.1).
+- DQ01 is checked only for the rows that correspond to the three inputs: `bs01`, `bs02`, `mk01_rel` (DATA_SPEC v0.3 (`fresh-adventure-data/docs/DATA_SPEC.md`) §7.1).
 - An item receives **N/A with a reason** if any input is `na`; if any of those three DQ01 rows is `insufficient` or `not_applicable`; or if a DQ01 row is missing or its status is unknown. No imputation and no reweighting over the remaining inputs (PTS §8.3 item 4).
 - `partial` evidence on an input: the grade is issued with a **partial-evidence flag** naming the input.
 - BS02 `caution` and MK01 `rel_caution`: the value is used and a **caution flag** names the input.
