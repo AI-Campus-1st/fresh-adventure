@@ -3,10 +3,10 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.13 |
+| Version | 0.14 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-10 |
-| As of | Main repository `origin/main` at `edb2857` (TEAM_ROLES v0.11 revision 2, #70) plus the context drafts v0.1 (PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN in main; DATA_FEASIBILITY in data; AI_CONTEXT, AI_EVALUATION in be) |
+| As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
 | Related | [Document Index](README.md) (main repository documents), [TEAM_ROLES.md](planning/TEAM_ROLES.md) §5–§6 (ownership), [DECISION_LOG.md](DECISION_LOG.md) D-002 as amended by D-008 (placement) |
@@ -19,25 +19,25 @@
 
 | Repository | Document | Path | Owner | Version | Status |
 | --- | --- | --- | --- | --- | --- |
-| `fresh-adventure` | RULES | [RULES.md](../RULES.md) | 김한승 | 0.7 | APPROVED (2026-12-03) |
+| `fresh-adventure` | RULES | [RULES.md](../RULES.md) | 김한승 | 0.8 | PROPOSED (v0.7 APPROVED 2026-12-03 is the baseline) |
 | `fresh-adventure` | CLAUDE.md, AGENTS.md (root) | [CLAUDE.md](../CLAUDE.md), [AGENTS.md](../AGENTS.md) | 김한승 | — | — (D-001) |
 | `fresh-adventure` | README (root) | [README.md](../README.md) | 김한승 | — | — |
-| `fresh-adventure` | conventions | [conventions.md](conventions.md) | 김한승 | 0.4 | APPROVED (2026-12-07) |
-| `fresh-adventure` | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.9 | APPROVED (2026-12-07) |
+| `fresh-adventure` | conventions | [conventions.md](conventions.md) | 김한승 | 0.5 | PROPOSED (v0.4 APPROVED 2026-12-07 is the baseline) |
+| `fresh-adventure` | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.10 | APPROVED (2026-12-07); D-009 PROPOSED |
 | `fresh-adventure` | Document Index | [README.md](README.md) | 김한승 | — | — |
-| `fresh-adventure` | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.11 | Reference |
+| `fresh-adventure` | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.14 | Reference |
 | `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.11 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) |
 | `fresh-adventure` | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) |
 | `fresh-adventure` | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
 | `fresh-adventure` | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.4 | APPROVED (2026-12-10, #87, record #97) |
 | `fresh-adventure` | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.5 | DRAFT |
-| `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.7 | DRAFT |
+| `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.8 | DRAFT |
 | `fresh-adventure` | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.2 | DRAFT |
 | `fresh-adventure` | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT |
 | `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT |
 | `fresh-adventure` | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.8 | DRAFT |
-| `fresh-adventure` | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.10 | DRAFT |
+| `fresh-adventure` | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.11 | DRAFT |
 | `fresh-adventure` | MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 | 0.7 | DRAFT |
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
@@ -92,3 +92,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.11 | 2026-12-10 | Reference | 김민지 documents: proposal 5.4 APPROVED (2026-12-10; #87, record #97), TECHSTACK 0.5 APPROVED (2026-12-09), DATA_SPEC 0.2 APPROVED (2026-12-10; data #48, record data #53), DATA_CONTRACT 0.2 (#89); ARCHITECTURE 0.1 (main #88) and ERD 0.2 (data #42, #43) moved from Planned to Existing; this file's own row corrected |
 | 0.12 | 2026-12-10 | Reference | DATA_CONTRACT 0.3 (units form agreed in #94; PR #101) |
 | 0.13 | 2026-12-10 | Reference | 김민지 documents: ARCHITECTURE 0.2 (#100), DATA_CONTRACT 0.4 (§1.1 ten marts), DATA_SPEC 0.3 DRAFT (data #57; 0.2 stays APPROVED), TECHSTACK 0.6 APPROVED (2026-12-10; #103, record #111) |
+| 0.14 | 2026-12-10 | Reference | 김한승 documents after D-009 (#104, PR #109): RULES 0.8 PROPOSED, conventions 0.5 PROPOSED (v0.7 and v0.4 APPROVED stay the baselines), DECISION_LOG 0.10 (D-009 PROPOSED), MVP 0.8. MARKETING_ANALYTICS 0.11 (#108). This file's own row and As of corrected; main repository rows checked against document headers |
