@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.8 |
+| Version | 0.9 |
 | Date | 2026-12-10 |
 | Approved by | - |
 | Approval date | - |
@@ -472,6 +472,7 @@ Screens, saved records, and reports that show the result also show these sentenc
 | --- | --- |
 | Whole result | "MD가 입력한 가정에 따른 계산이에요. 예측이나 추천이 아니에요." |
 | Expected revenue, profit, ROI | "가정한 수량을 모두 판매할 때" |
+| Margin rate (§5.2, §5.6) | "고정비 반영 전" (next to the label) |
 | Expected profit, ROI | "수수료·배송비·폐기 손실은 반영하지 않은 계산이에요." |
 | Break-even | "매입 금액과 고정비를 판매 매출로 회수하는 기준이에요." |
 | Reference initial order | "확정 발주량이 아니에요." |
@@ -576,3 +577,4 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | 0.6 | 2026-12-09 | 이선진 | §4.10 shipping season added (issue #72): KAMIS months for six fruits, 정산정보 monthly volume for KAMIS year-round items (10% seasonal and 50% season-month thresholds), 고추 `na`; results with data repository PR #24 volume (seven badge items; 수박 May–Jul); output contract and mart (data repository PR #27); heatmap stays on the KAMIS basis while badges use §4.10 (issue #76); §2 rule 5 exception list includes the shipping season for 고추; §6 item 10; §5 BS03 scope aligned with ANALYTICS and PRD (reference initial order amount, review-point thresholds, F9 boundary cases, SIM owner, entry point; issue #75) |
 | 0.7 | 2026-12-10 | 이선진 | §4.10 shipping season: the product-search filter is replaced by the shipping period in Product Intelligence with its display rule (issue #82); tie rule for equally long runs; `na` shown as "-"; mart and API references updated (data repository PR #38, `GET /v1/items`). §6 item 10 done; item 6 date aligned with ANALYTICS (issue #91). No result changed |
 | 0.8 | 2026-12-10 | 이선진 | §5 BS03 written: inputs and validation, formulas, rounding, review points P1–P7, KAMIS unit conversion, fixed wording, output contract, and test cases. Expected profit, ROI, and the purchase-price variation table added by team agreement (issue #98), with the conditions from 김한승 (usual-price wording, no table when BS02 is `na`, API_SPEC v0.2 format); role split recorded. §1 status, §6 item 5 done, items 11–12 added. BS01 and BS02 unchanged |
+| 0.9 | 2026-12-10 | 이선진 | §5.7 fixed wording: "고정비 반영 전" added next to the margin rate, because a high fixed cost can give a loss at the same margin rate. No formula or result changed |
