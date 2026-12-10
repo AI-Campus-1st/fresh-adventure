@@ -124,7 +124,7 @@ The four repositories are cloned side by side, with the repository names as fold
 | Database | `db:5432` | `localhost:5433` (bound to 127.0.0.1) |
 | Backend, frontend | Set by their owners when the services are added | **[Open]** |
 
-- **Frontend to backend API:** the frontend calls the API at the relative path `/v1`. In Compose, Nginx forwards (proxies) `/v1` requests to `backend`; during development, the Vite dev server proxy does the same. The browser only calls the frontend's address, so the backend needs no CORS setting (지혜인, PR #88 review, 2026-12-09).
+- **Frontend to backend API:** the frontend calls the API at the relative path `/v1`. In Compose, Nginx forwards (proxies) `/v1` requests to `backend`; during development, the Vite dev server proxy does the same. The browser only calls the frontend's address, so CORS is not needed when the proxy is used (지혜인, PR #88 review, 2026-12-09). The backend keeps its CORS setting that allows only `FRONTEND_ORIGIN` (TECHSTACK v0.5 §4.5) for cases where the frontend calls the API directly.
 
 ## 4. Database
 
@@ -180,4 +180,4 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
-| 0.1 | 2026-12-09 | DRAFT | Initial system architecture: repositories and roles, data flow and ETL order, shared Compose layout and run order (db → mart-load → backend → frontend), mart data for a run, ports, shared database and table ownership, no foreign keys from application tables to marts, database users and grants ([Proposed] setup in the data repository; separation after 2026-12-11), configuration, deployment candidate, open items. Frontend-to-backend API through the `/v1` proxy, no backend CORS (PR #88 review). |
+| 0.1 | 2026-12-09 | DRAFT | Initial system architecture: repositories and roles, data flow and ETL order, shared Compose layout and run order (db → mart-load → backend → frontend), mart data for a run, ports, shared database and table ownership, no foreign keys from application tables to marts, database users and grants ([Proposed] setup in the data repository; separation after 2026-12-11), configuration, deployment candidate, open items. Frontend-to-backend API through the `/v1` proxy, no CORS needed with the proxy; backend `FRONTEND_ORIGIN` CORS kept per TECHSTACK §4.5 (PR #88 review). |
