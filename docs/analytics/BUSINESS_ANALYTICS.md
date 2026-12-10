@@ -4,14 +4,14 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.6 |
-| Date | 2026-12-09 |
+| Version | 0.7 |
+| Date | 2026-12-10 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
 | Reviewers | 김한승 (grade consumer, simulation implementation), 김민지 (data pipeline), 지혜인 (screen wording) |
-| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #76; data repository PRs #2, #5, #10, #24, and #27 |
-| Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth) and BS02 (market price trend and volatility, and the shipping season used by badges and filters, §4.10). BS03 (Introduction Simulation formulas) is listed with its scope only and will be specified in a later version. |
+| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #76, #82; data repository PRs #2, #5, #10, #24, #30, and #38 |
+| Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth) and BS02 (market price trend and volatility, and the shipping season used by badges and Product Intelligence, §4.10). BS03 (Introduction Simulation formulas) is listed with its scope only and will be specified in a later version. |
 
 > This is a draft analytical specification. It records rules the team has agreed in issues and in 대표품목_16개_확정안 §4; it does not make them approved by itself. Where this document and 대표품목_16개_확정안 differ, report the difference to the document owner.
 >
@@ -289,7 +289,8 @@ The months in which each item is mainly shipped to public wholesale markets, and
 
 | Item | Value |
 | --- | --- |
-| Used by | Briefing badges **"제철"** (current month within the season) and **"제철 끝물"** (current month = last month), [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §5.2.1; shipping months in [근거 보기] of the interest-surge and upcoming-season cards; the product-search shipping-period filter. All read the same file, so they show the same months |
+| Used by | Briefing badges **"제철"** (current month within the season) and **"제철 끝물"** (current month = last month), [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §5.2.1; shipping months in [근거 보기] of the interest-surge and upcoming-season cards; the **shipping period in Product Intelligence** (issue #82; the product-search screen and its shipping-period filter were removed). All read the same file, so they show the same months |
+| Product Intelligence display | Season months plus the badge judgement for the current month: for example "출하 시기: 7–9월 · 지금 제철", or "지금 제철 끝물" in the last month; outside the season, the months only. Year-round items: "연중 출하". 고추 (`na`): "-". "지금 제철" and "지금 제철 끝물" follow the same rule as the briefing badges |
 | Not | A grade input, or a demand season. The interest (demand) season is MARKETING_ANALYTICS §3; screens keep the two apart |
 
 **Rules**
@@ -297,7 +298,7 @@ The months in which each item is mainly shipped to public wholesale markets, and
 | Items | Basis (`basis`) | Rule |
 | --- | --- | --- |
 | Six fruits whose KAMIS shipping months are not year-round: 딸기, 참외, 포도, 감귤, 복숭아, 단감 | `kamis` | The KAMIS shipping-month run of §4.3 and §4.7. Start = first month, last month = end |
-| KAMIS year-round items except 고추: 수박, 사과, 배추, 미나리, 무, 감자, 양파, 대파, 마늘 | `settlement` | 정산정보 monthly volume, mean per calendar month over 2021–2025 (a month without trade counts as 0). **Seasonal** if the lowest month is below **10%** of the peak month; otherwise **year-round**. Season months are the months at or above **50%** of the peak; if they are not contiguous, the longest contiguous run (across the year end) is the season |
+| KAMIS year-round items except 고추: 수박, 사과, 배추, 미나리, 무, 감자, 양파, 대파, 마늘 | `settlement` | 정산정보 monthly volume, mean per calendar month over 2021–2025 (a month without trade counts as 0). **Seasonal** if the lowest month is below **10%** of the peak month; otherwise **year-round**. Season months are the months at or above **50%** of the peak; if they are not contiguous, the longest contiguous run (across the year end) is the season. If two runs are equally long, the one that starts in the earlier calendar month is used (no current item is affected) |
 | 고추 Dried red pepper | - | `status: na`: dried and stored, with few public wholesale trades (the same reason as §3.6) |
 
 **Why two bases.** KAMIS has a survey price in every month for items grown under cover or stored (수박, 사과, and the vegetables), so KAMIS months cannot show when most of the volume is shipped. Wholesale volume can. For the six fruits, KAMIS months already show a clear season and match §4.7.
@@ -336,10 +337,10 @@ The months in which each item is mainly shipped to public wholesale markets, and
 | Input | `settlement_monthly_volume_2021-01_2025-12.csv` (김민지, data repository PR #24; columns `item, ym, volume_kg`); KAMIS months from §4.7 |
 | Output | `data/processed/kamis/bs02_shipping_season.csv` (not in Git), 16 rows |
 | Columns | `item_id, item, season_type, basis, season_start_month, season_end_month, min_to_peak_pct, status, na_reason, input_note, fetched_at` |
-| Null rules | Year-round: start and end months empty. `kamis` basis: `min_to_peak_pct` empty. `na`: all season fields empty, reason in `na_reason`. Screens show "연중 출하" for year-round items and `na_reason` for `na`; never 0 |
+| Null rules | Year-round: start and end months empty. `kamis` basis: `min_to_peak_pct` empty. `na`: all season fields empty, reason in `na_reason`. Screens show "연중 출하" for year-round items and "-" for `na`, with `na_reason` where the evidence is shown; never 0 |
 | Year-end seasons | Start month later than end month (딸기 12–5, 감귤 and 단감 10–2) |
 | `fetched_at` | 2026-12-02, the fetch date of the KAMIS and 정산정보 source data |
-| Mart and API | Mart table `bs02_shipping_season` (김민지, data repository PR #27): `kamis`-basis months are checked against `shipping_months` in the BS02 volatility output. API endpoint requested in issue #75 (API_SPEC to be updated) |
+| Mart and API | Mart table `bs02_shipping_season` (김민지, data repository PR #38): `kamis`-basis months are checked against `shipping_months` in the BS02 volatility output. API: `GET /v1/items` (API_SPEC §2) |
 
 **Heatmap vs. badge (issue #76, 2026-12-09).** The heatmap's `shipping_month` (§4.8) stays on the KAMIS basis: it marks the months that have a comparable price. The badge uses this section: it marks the months with most of the volume. So 수박 shows a price in all 24 heatmap months but a badge only in May–July. This is expected. Moving the heatmap to settlement months would hide 수박 prices from August to April and change its CV in §4.7. Screens label the two: heatmap legend "회색 = 가격 조사 없음 (KAMIS)"; badge [근거 보기] "도매시장 출하 물량 기준".
 
@@ -372,11 +373,11 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 3 | Apply the k = 10 rule to the five-year trend (`aggregate()`) as required by 대표품목_16개_확정안 §4 | 김민지 | Follow-up |
 | 4 | Price data quality rules for BS02 beyond survey gaps (processed and frozen coverage, carried over from BA01) | 이선진 | W3 |
 | 5 | BS03 formula specification and test cases | 이선진 | After 2026-12-18 |
-| 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-13 |
+| 6 | Grade handling when one of several inputs is N/A | 김한승 (analysis specification) | About 2026-12-11 (ANALYTICS) |
 | 7 | ~~Change `make_bs01_k10.py` to write pepper growth as empty with `status: na` and `na_reason` (§2 rule 1) instead of the string `N/A`~~ **Done** in data repository PR #10 (`b7b8f6b`); 김민지 verified on the full cache that only the pepper cells changed | 이선진 | Done 2026-12-07 |
 | 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
 | 9 | BS02 monthly index heatmap: real-data run done (data repository PR #11, 김민지 2026-12-07); screen placement set (2026-12-08, 이선진): Product Intelligence (selected item) and Candidate Comparison (up to four selected items), proposal update requested (issue #63); next, screen design (DESIGN) and chart component | 김민지 (run, chart), 지혜인 (DESIGN) | Before 2026-12-18 if used in the presentation |
-| 10 | Commit `make_bs02_shipping_season.py` (§4.10) to the data repository so the mart (data repository PR #27) can rebuild the shipping season from Git | 이선진 | 2026-12-13 |
+| 10 | ~~Commit `make_bs02_shipping_season.py` (§4.10) to the data repository so the mart can rebuild the shipping season from Git~~ **Done**: script in data repository PR #30, mart table in PR #38 | 이선진 | Done 2026-12-09 |
 
 ---
 
@@ -390,3 +391,4 @@ Specification starts after the first presentation (2026-12-18). Scope fixed by T
 | 0.4 | 2026-12-08 | 김한승 | Item labels aligned with MVP v0.5 §2.1 (Cabbage, Korean leek, Korean melon, Tangerine) and §3.3 links to it; no rule or value changed |
 | 0.5 | 2026-12-08 | 이선진 | §4.8 heatmap use: rows are the selected items only (Product Intelligence one item, Candidate Comparison up to four); §6 item 9 screen placement and proposal request (issue #63) |
 | 0.6 | 2026-12-09 | 이선진 | §4.10 shipping season added (issue #72): KAMIS months for six fruits, 정산정보 monthly volume for KAMIS year-round items (10% seasonal and 50% season-month thresholds), 고추 `na`; results with data repository PR #24 volume (seven badge items; 수박 May–Jul); output contract and mart (data repository PR #27); heatmap stays on the KAMIS basis while badges use §4.10 (issue #76); §2 rule 5 exception list includes the shipping season for 고추; §6 item 10; §5 BS03 scope aligned with ANALYTICS and PRD (reference initial order amount, review-point thresholds, F9 boundary cases, SIM owner, entry point; issue #75) |
+| 0.7 | 2026-12-10 | 이선진 | §4.10 shipping season: the product-search filter is replaced by the shipping period in Product Intelligence with its display rule (issue #82); tie rule for equally long runs; `na` shown as "-"; mart and API references updated (data repository PR #38, `GET /v1/items`). §6 item 10 done; item 6 date aligned with ANALYTICS (issue #91). No result changed |
