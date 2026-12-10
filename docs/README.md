@@ -26,13 +26,14 @@ Index of project documents. Each document's own header is authoritative for vers
 | MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 (MARKETING_ANALYTICS) | 0.7 | DRAFT | Evidence for MK01 relative interest growth and MK04 briefing-signal criteria |
 | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not listed in §5 (author: 지혜인) | — | 확정 (team decision, 2026-12-01) | Decision record for D-005 |
 | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author: 지혜인) | v2 (file name) | 팀 검토 전 | Keyword and category list for DataLab requests |
-| Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.2 (current) | APPROVED (2026-12-03) | D-006. Earlier versions are records; v4.5 is a non-binding reference. v5.2 Master (submission version) listed in the folder README |
+| Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.4 (current) | APPROVED (2026-12-10, #87, record #97) | D-006. Earlier versions are records; v4.5 is a non-binding reference. Versions listed in the folder README |
 | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.7 | DRAFT | Project schedule |
 | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.7 | APPROVED | Common technology stack; [Open] items after MVP (#44) |
+| ARCHITECTURE | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.3 | DRAFT | System level: repositories, data flow and ETL order, shared Compose, database |
 | Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.8 | Reference | Repository, path, owner, version, and status of context documents in all four repositories |
 | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.1 | DRAFT | Functional behavior, acceptance, and briefing copy by MVP feature |
 | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.1 | DRAFT | Common analytical rules and Sourcing Grade (SG01); links indicator owners |
-| DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.1 | DRAFT | DATA–BE handoff objects and semantics |
+| DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | DRAFT | DATA–BE handoff objects and semantics |
 | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.1 | DRAFT | Proposed HTTP API; absorbs issue #14 |
 | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.1 | DRAFT | V1–V9, PV1, S1, MVP acceptance mapping, release evidence |
 
@@ -42,8 +43,6 @@ Locations follow D-002 as amended by D-008; detailed technical documents go to t
 
 | Document | Owner (per TEAM_ROLES §5) |
 | --- | --- |
-| ARCHITECTURE | 김민지 |
-| ERD | 김민지 |
 | DESIGN | 지혜인 |
 | USER_TEST | 지혜인 |
 

@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | ARCHITECTURE.md (system level) |
 | Status | **DRAFT** |
-| Version | 0.2 |
+| Version | 0.3 |
 | Date | 2026-12-10 |
 | Approved by | - |
 | Approval date | - |
@@ -77,11 +77,11 @@ The pipeline is a set of Python command-line scripts run by hand (TECHSTACK §4.
 | --- | --- | --- | --- | --- |
 | 1 | Collect from each source | `scripts/{source}/fetch*.py` | `data/raw/{source}/` | Script owner; DataLab only by the key holder (김민지) |
 | 2 | Process and compute indicators | `scripts/settlement/`, `scripts/kamis/`, `scripts/datalab/` | `data/processed/{source}/` result files (DATA_SPEC §5) | Indicator owners (BS 이선진, MK 지혜인) |
-| 3 | Build marts: check and reshape result files | `scripts/mart/build_marts.py` | `data/mart/*.csv`, 8 tables | 김민지 |
+| 3 | Build marts: check and reshape result files | `scripts/mart/build_marts.py` | `data/mart/*.csv`: 10 tables; `build_dq01.py` adds the 2 DQ01 tables (12 in all) | 김민지 |
 | 4 | Load marts in one transaction | `scripts/mart/load_marts.py` (Compose `mart-load`) | PostgreSQL mart tables | 김민지 |
 | 5 | Serve | Backend `/v1` | API responses (API_SPEC) | 김한승 |
 
-- **Snapshot.** One set of the eight mart CSV files plus the schema commit is one data snapshot. Each indicator row keeps its own `fetched_at` and `source`. A dataset manifest with a `dataset_version` is **[Proposed]** for W3 (DATA_CONTRACT §1).
+- **Snapshot.** One set of the twelve mart CSV files plus the schema commit is one data snapshot (shared as `mart_csv_2026-12-10_v3.zip`, data issue #41). Each indicator row keeps its own `fetched_at` and `source`. A dataset manifest with a `dataset_version` is **[Proposed]** for W3 (DATA_CONTRACT §1).
 - **Failure handling.** `build_marts.py` writes nothing if any check fails; `load_marts.py` rolls back on any error, so the previous snapshot stays loaded (DATA_CONTRACT §1.1).
 - **Refresh.** Data is fetched again by hand, for example before a presentation or demo. The mart files are then rebuilt, shared, and reloaded (§3.3).
 - **Files outside Git.** `data/**` is never committed. DataLab raw files stay with the key holder; only derived indicators leave the data repository (DATA_SPEC §2).
@@ -181,6 +181,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
+| 0.3 | 2026-12-10 | DRAFT | Mart count updated after data PR #59 (MK02 and MK04 marts, `003_mk.sql`): twelve tables in the ETL order and the snapshot (§2) |
 | 0.2 wording | 2026-12-10 | DRAFT | Removed the Korean sentences in §3.2 and §7 item 1 that repeated the English text (김한승, PR #106 review). No content change. |
 | 0.2 | 2026-12-10 | DRAFT | Implemented items from issue #96: backend service in `compose.yaml` (data PR #50) with the image `HEALTHCHECK` on `GET /health` (be #9, no database check) (§3.2); backend port `backend:8000`, `localhost:8000` bound to 127.0.0.1 (§3.4); open item 1 narrowed to when migrations run, decided in be #11 (§3.2, §7). Migration timing decided in be #11 (김한승): `alembic upgrade head` is added to the start command with the first application table (§3.2, §7 item 1) |
 | 0.1 | 2026-12-09 | DRAFT | Initial system architecture: repositories and roles, data flow and ETL order, shared Compose layout and run order (db → mart-load → backend → frontend), mart data for a run, ports, shared database and table ownership, no foreign keys from application tables to marts, database users and grants ([Proposed] setup in the data repository; separation after 2026-12-11), configuration, deployment candidate, open items. Frontend-to-backend API through the `/v1` proxy, no CORS needed with the proxy; backend `FRONTEND_ORIGIN` CORS kept per TECHSTACK §4.5 (PR #88 review). |
