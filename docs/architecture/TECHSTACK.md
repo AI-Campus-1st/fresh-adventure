@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | TECHSTACK.md |
-| Status | **APPROVED** (v0.5) |
-| Version | 0.5 |
-| Date | 2026-12-09 |
+| Status | **APPROVED** (v0.5); v0.6 proposed |
+| Version | 0.6 |
+| Date | 2026-12-10 |
 | Approved by | Project lead (김한승) |
 | Approval date | 2026-12-09 |
 | Document owner | 김민지 (TEAM_ROLES §5) |
@@ -25,6 +25,7 @@
 - 이 문서는 레이어별 기술 선택을 기록한다. Proposed 항목은 v0.3에서 승인됐고(2026-12-07), v0.4·v0.5에서 제안된 항목은 각 버전과 함께 승인됐다(2026-12-08, 2026-12-09). [Open] 항목은 승인 전에 설치·초기화하지 않는다.
 - **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인됨: 김한승, 2026-12-07).
 - **로컬 실행(v0.5, 2026-12-09 회의·승인):** 공유 Compose는 data 저장소에 두고, 4개 저장소를 한 폴더에 나란히 clone해 상대경로로 연결한다. DB 하나(`fresh_adventure`)를 같이 쓰고, 마트 테이블은 data 저장소 `sql/schema/`, 백엔드 앱 테이블은 be 저장소 `migrations/`에서 관리하고 서로의 테이블은 바꾸지 않는다. 백엔드는 마트를 읽기만 하고 앱 테이블은 읽기·쓰기 한다. 이는 DB 사용자를 나눠 권한(GRANT)으로 지킨다. 통합 실행은 Compose 파일 옆 `.env` 하나를 쓰고, 저장소별로 따로 실행할 때는 각 저장소의 `.env`를 쓴다(키 이름은 같음). DB 접속 주소는 Compose 안에서는 `db:5432`, 노트북에서는 `localhost:5433`으로 다르다. 커밋은 `.env.example`(변수 이름만)만 한다. 백엔드·프런트엔드 서비스는 각 담당이 추가·테스트하고 김민지가 리뷰한다.
+- **프런트엔드 단위 테스트(v0.6 제안, 2026-12-10):** Vitest. 차트 어댑터(API 응답 → 차트 props)를 단위 테스트로 확인하기 위해 앱 골격과 함께 넣는다(fe #20, #22). 사용자 흐름 테스트(Playwright 후보)와 코드 품질 도구는 계속 [Open].
 - **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 배포 담당(R21)이 W3–W5에 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
@@ -88,7 +89,7 @@ The choices follow these constraints.
 | Retrieval store (RAG) | **[Open]** — candidate: `pgvector` in the same PostgreSQL | After the MVP scope and DA4, before RAG work | 김한승 |
 | Frontend framework | React, Vite | Proposed (issue #44) | 지혜인 |
 | Chart library | Apache ECharts | Proposed (issue #44) | 김민지 |
-| Test tools | pytest, FastAPI TestClient (Python); frontend: **[Open]**, candidates Vitest, Playwright (§4.7) | Proposed (Python); frontend [Open] | Each owner |
+| Test tools | pytest, FastAPI TestClient (Python); frontend unit: Vitest (§4.7); frontend user flows: **[Open]**, candidate Playwright | Proposed (Python); frontend unit proposed in v0.6; user flows [Open] | Each owner |
 | Local runtime | Docker and Docker Compose | Proposed | 김민지 (shared Compose), component owners |
 | Deployment | AWS EC2 with Docker | Proposed; owner TBD (R21) | TBD |
 | Collaboration | GitHub (Issues, PRs), Claude Code, Notion (WBS) | **In use** | All |
@@ -178,7 +179,7 @@ The backend owns the simulation calculation function and the AI endpoints (TEAM_
 | Retrieval store | **[Open]**. Candidate: `pgvector` extension in the same PostgreSQL, to avoid a separate service | After the MVP scope and DA4, before RAG work |
 | Embedding model | **[Open]**. Chosen with the LLM provider | After the MVP scope, before the related work |
 | Orchestration | Direct SDK calls with the backend's own tool functions first. A framework is added only if MVP needs one | Proposed |
-| RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | Pending DA4 (proposed decision date 2026-12-13, MVP v0.4 §5). If DA4 is open at the first demonstration, AI answers use approved analysis only and mark document-dependent requests as unavailable. This mode does not meet the final V7 (RAG) requirement |
+| RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | Pending DA4 (proposed decision date 2026-12-14, MVP v0.7 §5; working days, ROADMAP v0.7). If DA4 is open at the first demonstration, AI answers use approved analysis only and mark document-dependent requests as unavailable. This mode does not meet the final V7 (RAG) requirement |
 
 The LLM interprets requests and explains results. It does not create, calculate, or change numbers, grades, or simulation inputs (PTS §7.4, §9.1). Tool-call flow, evidence linking, handling of insufficient evidence, and briefing summaries are set in AI_CONTEXT and MARKETING_ANALYTICS.
 
@@ -189,7 +190,8 @@ The LLM interprets requests and explains results. It does not create, calculate,
 | Framework | **React with Vite** (single-page app). Chosen by 지혜인 (issue #44): the `fresh-adventure-fe/src/` layout (`app`, `pages`, `components`, `hooks`, `services/api`) is already component-based; `vite build` produces static files that can be served from the same EC2 host. Not chosen: Next.js (no server rendering needed; adds a Node server), Streamlit (does not fit the separate FastAPI backend or the planned screen layouts), Vue and vanilla JS (no advantage over React for this repository) | Proposed |
 | Language | **TypeScript**, so that screen types follow the API_SPEC responses | Proposed |
 | Chart library | **Apache ECharts** (Apache License 2.0). Chosen by 김민지 with 지혜인 (issue #44): line, bar, and heatmap charts (planned use: the BS02 item × month price index heatmap, [BUSINESS_ANALYTICS](../analytics/BUSINESS_ANALYTICS.md) §4.8, output added in data PR #11); zoom over long weekly series such as MK01 (2017–2026) with several items overlaid; accessible labels (`aria`). Only the needed chart modules are imported to keep the bundle small. Not chosen: Recharts (basic charts; a heatmap would need another library) | Proposed |
-| Test tools | Decided with the framework. Candidates: Vitest (unit), Playwright (user flows) | [Open] |
+| Unit tests | **Vitest**. Chosen by 지혜인 (fe #22): it reuses the Vite configuration and TypeScript handling, so no separate test build is set up; first use is the chart adapter unit tests in `tests/unit/` (API response → chart props, fe #20; verification criteria in TEST_PLAN). Added as a development dependency with the app skeleton. A browser-like test environment (for example jsdom) and component testing libraries are added only when a test needs them. Not chosen: Jest (needs its own TypeScript and module transform setup alongside Vite) | Proposed (v0.6) |
+| User-flow tests | Candidate: Playwright. Decided when user-flow tests are planned in TEST_PLAN | [Open] |
 | API base URL | `VITE_API_BASE_URL` (Vite exposes only `VITE_`-prefixed variables to the client). The fe `.env.example` currently uses `API_BASE_URL` and is renamed after approval. No keys in the frontend | Proposed |
 | Prototype | `prototype/` (HTML, CSS, vanilla JS, synthetic data) stays as a reference only | In place |
 
@@ -253,7 +255,7 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 8 | Dependency pinning method: proposed in §4.1 — `requirements.in` plus a full `pip freeze` list built on Linux, dev files separate (issue #56) | 김민지, 김한승 | Proposed 2026-12-07 (binding on approval) |
 | 9 | Shared Compose location and repository linking: proposed in §4.8 — data repository, side-by-side clones with relative paths (team meeting, 2026-12-09) | 김민지 with component owners | Proposed 2026-12-09 (binding on approval) |
 | 10 | Report storage and output scope; whether authentication is needed | PRD (김한승), with backend and frontend | After the MVP scope, before the related work |
-| 11 | Frontend test tools and code quality tools | Each owner | After the related runtime is set |
+| 11 | Frontend test tools and code quality tools. Unit tests: proposed in §4.7 — Vitest (fe #22). User-flow tests and code quality tools remain open | 지혜인 (frontend); each owner | Unit tests proposed 2026-12-10 (binding on approval); the rest after the related need is set |
 
 ## 7. Approval
 
@@ -273,3 +275,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.4 approval | 2026-12-08 | 김한승 (project lead) | Approved by the project lead (PR #57, through commit `c9a171a`); GitHub Approve by the main repository owner (이선진). Scope: §3 dependency management, §4.1 Dependencies, §6 item 8 (issue #56), wording after the v0.3 approval; [Open] items excluded. No content change. |
 | 0.5 | 2026-12-09 | 김민지 | Team meeting decisions (2026-12-09): shared Compose file in the data repository with side-by-side clones and relative paths (§4.8, §6 item 9); one `.env` next to it, only `.env.example` committed; one shared database, mart tables in the data repository `sql/schema/`, backend application tables in `fresh-adventure-be/migrations/`, each side changes only its own tables, backend read-only on marts and read-write on its tables (§4.4, §4.5); backend and frontend Compose services added by their owners and reviewed by 김민지, backend from its own Dockerfile, frontend in Compose (Nginx) for integrated runs (§4.8). Review fixes (이선진): `.env` for integrated runs versus a repository run on its own (§4.8); mart read-only access enforced by separate database users and `GRANT` (§4.4); Alembic autogenerate limited to application tables with `include_object` (§4.5). Mart load step in Compose (`mart-load`, data PR #40) and mart loading with psycopg `COPY` (§4.3, §4.8). Review fixes (김한승): database address inside Compose (`db:5432`) versus the host (`localhost:5433`) (§4.8); user and grant setup location left to ARCHITECTURE (§4.4); header shows v0.4 approved and v0.5 proposed. |
 | 0.5 approval | 2026-12-09 | 김한승 (project lead) | Approved by the project lead (PR #83, through commit `9380557`); GitHub Approve by the main repository owner (이선진, through `d0258c5`). Scope: v0.5 changes (§4.3 mart loading, §4.4 Database layout, §4.5 Migrations, §4.8 Local orchestration and Compose location, §6 item 9); [Open] items excluded. No content change. |
+| 0.6 | 2026-12-10 | 지혜인; 김민지 | Frontend unit test tool proposed: Vitest (§3, §4.7, §6 item 11; fe #22), for the chart adapter unit tests (fe #20); added with the fe app skeleton after approval. Frontend user-flow tests (Playwright candidate) and code quality tools stay [Open]. Header shows v0.5 approved and v0.6 proposed. DA4 proposed decision date 2026-12-13 → 2026-12-14 in §4.6 RAG documents (MVP v0.7, ROADMAP v0.7 working days; issue #91; 김민지). |
