@@ -3,16 +3,16 @@
 | Item | Value |
 | --- | --- |
 | Document | TECHSTACK.md |
-| Status | **APPROVED** (v0.6) |
-| Version | 0.6 |
+| Status | **APPROVED** (v0.7) |
+| Version | 0.7 |
 | Date | 2026-12-10 |
-| Approved by | v0.6: team agreement (main issue #104); GitHub Approve on PR #103 by 이선진, 김민지, 김한승; recorded by 김민지 (document owner). Earlier versions: revision history |
-| Approval date | 2026-12-10 (v0.6) |
+| Approved by | v0.7: team agreement (main issue #104); agreed in data issue #58 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). v0.6: GitHub Approve on PR #103 by 이선진, 김민지, 김한승. Earlier versions: revision history |
+| Approval date | 2026-12-10 (v0.7; v0.6 also 2026-12-10) |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, AI), 지혜인 (frontend), 이선진 (KOSIS·KAMIS collectors, BS03 formulas) |
 | Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5; [MVP](../planning/MVP.md) v0.4 (DRAFT, reference) |
 
-> This document records the technologies for each layer. Proposed items were approved in v0.3 (2026-12-07), and the items proposed in v0.4, v0.5, and v0.6 with those versions (2026-12-08, 2026-12-09, 2026-12-10). [Open] items are not installed or initialized until their own approval (§7).
+> This document records the technologies for each layer. Proposed items were approved in v0.3 (2026-12-07), and the items proposed in v0.4, v0.5, v0.6, and v0.7 with those versions (2026-12-08, 2026-12-09, 2026-12-10, 2026-12-10). [Open] items are not installed or initialized until their own approval (§7).
 >
 > TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. MVP v0.4 (DRAFT) is the current reference; [Open] items that depend on it stay open until MVP approval. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided by the deployment owner (R21) in W3–W5. The capstone guide's deployment requirement was confirmed by 김한승 on 2026-12-07. ROADMAP v0.5 sets approval before page implementation (by 12/13).
 >
@@ -22,10 +22,11 @@
 
 ## Korean Summary
 
-- 이 문서는 레이어별 기술 선택을 기록한다. Proposed 항목은 v0.3에서 승인됐고(2026-12-07), v0.4·v0.5·v0.6에서 제안된 항목은 각 버전과 함께 승인됐다(2026-12-08, 2026-12-09, 2026-12-10). [Open] 항목은 승인 전에 설치·초기화하지 않는다.
+- 이 문서는 레이어별 기술 선택을 기록한다. Proposed 항목은 v0.3에서 승인됐고(2026-12-07), v0.4·v0.5·v0.6·v0.7에서 제안된 항목은 각 버전과 함께 승인됐다(2026-12-08, 2026-12-09, 2026-12-10, 2026-12-10). [Open] 항목은 승인 전에 설치·초기화하지 않는다.
 - **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인됨: 김한승, 2026-12-07).
 - **로컬 실행(v0.5, 2026-12-09 회의·승인):** 공유 Compose는 data 저장소에 두고, 4개 저장소를 한 폴더에 나란히 clone해 상대경로로 연결한다. DB 하나(`fresh_adventure`)를 같이 쓰고, 마트 테이블은 data 저장소 `sql/schema/`, 백엔드 앱 테이블은 be 저장소 `migrations/`에서 관리하고 서로의 테이블은 바꾸지 않는다. 백엔드는 마트를 읽기만 하고 앱 테이블은 읽기·쓰기 한다. 이는 DB 사용자를 나눠 권한(GRANT)으로 지킨다. 통합 실행은 Compose 파일 옆 `.env` 하나를 쓰고, 저장소별로 따로 실행할 때는 각 저장소의 `.env`를 쓴다(키 이름은 같음). DB 접속 주소는 Compose 안에서는 `db:5432`, 노트북에서는 `localhost:5433`으로 다르다. 커밋은 `.env.example`(변수 이름만)만 한다. 백엔드·프런트엔드 서비스는 각 담당이 추가·테스트하고 김민지가 리뷰한다.
 - **프런트엔드 단위 테스트(v0.6, 2026-12-10 승인):** Vitest. 차트 어댑터(API 응답 → 차트 props)를 단위 테스트로 확인하기 위해 앱 골격과 함께 넣는다(fe #20, #22). 사용자 흐름 테스트(Playwright 후보)와 코드 품질 도구는 계속 [Open].
+- **EDA 개발 도구(v0.7, 2026-12-10 승인, data #58):** `ipykernel`, `matplotlib`. BI01 노트북용으로 data 저장소 `requirements-dev`에만 넣고, 배포·`mart-load` 이미지에는 넣지 않는다. `jupyterlab`은 넣지 않는다.
 - **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 배포 담당(R21)이 W3–W5에 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
@@ -80,6 +81,7 @@ The choices follow these constraints.
 | Dependency management (Python) | pip; `requirements.in` (direct) and `requirements.txt` (full pinned list); dev tools in `requirements-dev.in` / `requirements-dev.txt` | Proposed (issue #56) | Repository owners |
 | Data collection | Python scripts with `requests`; standard library where possible | **In use** (data repository `scripts/`) | Collector owners |
 | Data processing and analysis | Python; `pandas` for preprocessing and marts | Proposed | 김민지, analytical owners |
+| EDA (development only) | `ipykernel`, `matplotlib` in the data repository `requirements-dev` (§4.3) | Approved in v0.7 (data issue #58) | 김민지 |
 | ETL runs | Python CLI, `logging` | Proposed | 김민지 |
 | Raw data storage | Local files under `data/raw/` (not in Git); object storage for deployment | In use (local); deployment storage Proposed | 김민지 |
 | Database | PostgreSQL | Proposed | 김민지 (schema), 김한승 (data access) |
@@ -129,6 +131,7 @@ Sources and their usage terms are decided in DATA_FEASIBILITY, not here.
 - Database loading uses psycopg and SQLAlchemy. Mart loading (data repository `scripts/mart/load_marts.py`) uses psycopg with PostgreSQL `COPY` in one transaction.
 - Code moves from `scripts/` into the package `src/fresh_adventure_data/` when the structure is approved (data repository README).
 - ETL order, deduplication keys, transaction scope, and data quality rules are set in ARCHITECTURE and DATA_SPEC.
+- **EDA development tools (v0.7, data issue #58):** `ipykernel` and `matplotlib`, in the data repository `requirements-dev` only, for the BI01 notebooks in `notebooks/exploration/`. They are not installed in deployment or `mart-load` images, and `jupyterlab` is not added. For EDA, `pandas` is also a development dependency until processing code uses it.
 
 ### 4.4 Storage
 
@@ -277,3 +280,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.5 approval | 2026-12-09 | 김한승 (project lead) | Approved by the project lead (PR #83, through commit `9380557`); GitHub Approve by the main repository owner (이선진, through `d0258c5`). Scope: v0.5 changes (§4.3 mart loading, §4.4 Database layout, §4.5 Migrations, §4.8 Local orchestration and Compose location, §6 item 9); [Open] items excluded. No content change. |
 | 0.6 | 2026-12-10 | 지혜인; 김민지 | Frontend unit test tool proposed: Vitest (§3, §4.7, §6 item 11; fe #22), for the chart adapter unit tests (fe #20); added with the fe app skeleton after approval. Frontend user-flow tests (Playwright candidate) and code quality tools stay [Open]. Header shows v0.5 approved and v0.6 proposed. DA4 proposed decision date 2026-12-13 → 2026-12-14 in §4.6 RAG documents (MVP v0.7, ROADMAP v0.7 working days; issue #91; 김민지). |
 | 0.6 approval | 2026-12-10 | 김민지 (record) | Approved by team agreement (main issue #104): GitHub Approve on PR #103 by 이선진, 김민지, and 김한승 (through `9cfa2c4`); merged by 지혜인 at `49d35dc`. Scope: v0.6 changes (§3, §4.7 Vitest, §6 item 11, §4.6 DA4 date); [Open] items excluded. Header: 'Project lead' removed. The approval rows for 0.3–0.5 stay as records and are read under D-009 (main issue #104, PR #109). No content change. |
+| 0.7 | 2026-12-10 | 김민지 | EDA development tools added: `ipykernel`, `matplotlib` in the data repository `requirements-dev` only, for BI01 notebooks (§3, §4.3); not in deployment or `mart-load` images; `jupyterlab` not added. Approved by team agreement (main issue #104): agreed in data issue #58 by 이선진, 지혜인, and 김한승 (2026-12-10); recorded by 김민지 (document owner). |
