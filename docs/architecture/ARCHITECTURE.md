@@ -110,7 +110,7 @@ The four repositories are cloned side by side, with the repository names as fold
 | 4 | `frontend` (local dev server during development; in Compose behind Nginx for integrated runs) | `backend` healthy | — | To be added by 지혜인 |
 
 - If the mart load fails, the backend does not start (`depends_on: condition: service_completed_successfully`).
-- Backend migrations: Alembic manages application tables only and excludes mart tables (TECHSTACK §4.5). When migrations run is **[Open]**: the answer in the PR #88 review is at container start (`alembic upgrade head`, then the server), but the backend `Dockerfile` starts only `uvicorn` now; 김한승 decides in be #11.
+- Backend migrations: Alembic manages application tables only and excludes mart tables (TECHSTACK §4.5). When migrations run: there are no application tables yet, so the backend `Dockerfile` starts only `uvicorn`. 앱 테이블이 생길 때 시작 명령에 `alembic upgrade head` 추가 (be #11): the PR that adds the first application table changes the start command to `alembic upgrade head`, then `uvicorn` (김한승, be #11, 2026-12-10).
 - Each owner adds and tests their service; 김민지 reviews changes to `compose.yaml` (team meeting 2026-12-09).
 
 ### 3.3 Mart Data for a Run
@@ -171,7 +171,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | # | Item | Who | When |
 | --- | --- | --- | --- |
-| 1 | When backend migrations run (§3.2). Health endpoint and port are done (be #9, data PR #50; issue #96) | 김한승 | be #11 |
+| 1 | When backend migrations run (§3.2): decided. 앱 테이블이 생길 때 시작 명령에 `alembic upgrade head` 추가 (be #11). Closes with the PR that adds the first application table. Health endpoint and port are done (be #9, data PR #50; issue #96) | 김한승 | First application table PR (be #11) |
 | 2 | Frontend service in Compose (Nginx) and its port (API connection decided: §3.4) | 지혜인 | Before the integrated run with the frontend |
 | 3 | Database users and grants: location (§4.1 [Proposed]) and implementation | 김민지 with 김한승 | Follow-up issue (김한승), before deployment |
 | 4 | Dataset manifest and snapshot activation | 김민지 with 김한승 (DATA_CONTRACT) | W3 |
@@ -181,5 +181,5 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
-| 0.2 | 2026-12-10 | DRAFT | Implemented items from issue #96: backend service in `compose.yaml` (data PR #50) with the image `HEALTHCHECK` on `GET /health` (be #9, no database check) (§3.2); backend port `backend:8000`, `localhost:8000` bound to 127.0.0.1 (§3.4); open item 1 narrowed to when migrations run, decided in be #11 (§3.2, §7). |
+| 0.2 | 2026-12-10 | DRAFT | Implemented items from issue #96: backend service in `compose.yaml` (data PR #50) with the image `HEALTHCHECK` on `GET /health` (be #9, no database check) (§3.2); backend port `backend:8000`, `localhost:8000` bound to 127.0.0.1 (§3.4); open item 1 narrowed to when migrations run, decided in be #11 (§3.2, §7). Migration timing decided in be #11 (김한승): `alembic upgrade head` is added to the start command with the first application table (§3.2, §7 item 1) |
 | 0.1 | 2026-12-09 | DRAFT | Initial system architecture: repositories and roles, data flow and ETL order, shared Compose layout and run order (db → mart-load → backend → frontend), mart data for a run, ports, shared database and table ownership, no foreign keys from application tables to marts, database users and grants ([Proposed] setup in the data repository; separation after 2026-12-11), configuration, deployment candidate, open items. Frontend-to-backend API through the `/v1` proxy, no CORS needed with the proxy; backend `FRONTEND_ORIGIN` CORS kept per TECHSTACK §4.5 (PR #88 review). |
