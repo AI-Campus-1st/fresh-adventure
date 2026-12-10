@@ -41,7 +41,7 @@
 | `fresh-adventure` | MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 | 0.7 | DRAFT |
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
-| `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.6 | APPROVED (2026-12-10) |
+| `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.7 | APPROVED (2026-12-10) |
 | `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.2 | DRAFT |
 | `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.7 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
@@ -92,4 +92,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.11 | 2026-12-10 | Reference | 김민지 documents: proposal 5.4 APPROVED (2026-12-10; #87, record #97), TECHSTACK 0.5 APPROVED (2026-12-09), DATA_SPEC 0.2 APPROVED (2026-12-10; data #48, record data #53), DATA_CONTRACT 0.2 (#89); ARCHITECTURE 0.1 (main #88) and ERD 0.2 (data #42, #43) moved from Planned to Existing; this file's own row corrected |
 | 0.12 | 2026-12-10 | Reference | DATA_CONTRACT 0.3 (units form agreed in #94; PR #101) |
 | 0.13 | 2026-12-10 | Reference | 김민지 documents: ARCHITECTURE 0.2 (#100), DATA_CONTRACT 0.4 (§1.1 ten marts), DATA_SPEC 0.3 DRAFT (data #57; 0.2 stays APPROVED), TECHSTACK 0.6 APPROVED (2026-12-10; #103, record #111) |
-| 0.14 | 2026-12-10 | Reference | 김한승 documents after D-009 (#104, PR #109): RULES 0.8 PROPOSED, conventions 0.5 PROPOSED (v0.7 and v0.4 APPROVED stay the baselines), DECISION_LOG 0.10 (D-009 PROPOSED), MVP 0.8. MARKETING_ANALYTICS 0.11 (#108). This file's own row and As of corrected; main repository rows checked against document headers |
+| 0.14 | 2026-12-10 | Reference | 김한승 documents after D-009 (#104, PR #109): RULES 0.8 PROPOSED, conventions 0.5 PROPOSED (v0.7 and v0.4 APPROVED stay the baselines), DECISION_LOG 0.10 (D-009 PROPOSED), MVP 0.8. MARKETING_ANALYTICS 0.11 (#108). TECHSTACK 0.7 APPROVED (2026-12-10; data #58 team agreement, PR #114). This file's own row and As of corrected; main repository rows checked against document headers |
