@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.10 |
+| Version | 0.11 |
 | Date | 2026-12-10 |
 | Approved by | — |
 | Approval date | — |
@@ -98,11 +98,13 @@ The seasonal index and holiday (event) alignment are not yet specified. The alig
 | Main season | Some items have several rising starts in a year. The main season is the ±3-week window (continuing across the year end) that contains a rising start in the **most years**. Each year counts once, with its first start in the window. If windows tie, the window whose median start is closest to its center is used, then the earliest (for example, 미나리: windows centered on weeks 3 and 4 both have 6 years; week 4 is centered on its starts) |
 | Typical start week | **Median** of the rising start weeks in the main-season window, as an integer ISO week. If the median falls between two weeks (even number of years), the **earlier** week is used (for example, 수박 17–18 → 17): the upcoming-season signal gives preparation time, so it errs early (decided 2026-12-09 by 지혜인, data PR #27) |
 | Items without a stable start | If fewer than half of the years have a rising start in the main-season window, the item has no typical start week and is excluded from the upcoming-season signal. Currently 무 and 양파 (4 of 9 years each). 대파 (5 of 9 years) was excluded in issue #65 and is included under this rule (PR #74 review, 2026-12-08) |
-| Same value | The Product Intelligence timing display uses the same typical start week |
+| Same value | The Product Intelligence seasonality calendar uses the same typical start week (fe DESIGN §8.5). Screens show it as a month and week, for example `10월 넷째 주`, taken from the Thursday of that ISO week (display only; the value stays the ISO week) |
 
 Current typical start weeks are in [MARKETING_ANALYTICS_EVIDENCE.md](MARKETING_ANALYTICS_EVIDENCE.md) §11.3. Output: `mk02_onset.csv` from the data repository script `make_mk02_onset.py` (data PR #31; columns in data DATA_SPEC §5.5).
 
 **Interest season vs. shipping season.** The rising start week is a **demand-side** value (when consumers start looking for the item). The shipping season and its last month (the "제철" and "제철 끝물" badges, §5.2.1) are **supply-side** values from BS02 (`bs02_shipping_season.csv`, [BUSINESS_ANALYTICS §4.10](BUSINESS_ANALYTICS.md); owner 이선진). The two are kept separate on screens (§6).
+
+**Seasonality on screens in the first demonstration (decided 2026-12-10 by 지혜인, fe issue #19).** The API returns no interest time series, weekly or monthly (API_SPEC §1 Restricted data), and the seasonal index above is not yet specified. So the first demonstration (12/18) shows no interest trend line, no monthly seasonal index chart, and no sparklines. Seasonality is shown as a **seasonality calendar** in Product Intelligence (fe DESIGN §8.5): the typical start week (this section), the BS02 shipping months, and the latest 12 months of the BS02 monthly price index, all values that already exist. **Whether a monthly interest curve (seasonal index) may be published is decided after the first demonstration**, with the holiday alignment above: it needs an exception to §1 (ratios between index values are not published) and a check of the NAVER DataLab terms.
 
 ## 4. MK03 Customer Segment Interest (optional)
 
@@ -215,6 +217,8 @@ The tab header, ⓘ detail, and [근거 보기] link were accepted by 김한승 
 
 - **Relative interest on screens (decided 2026-12-07).** Cards and briefings use relative interest growth and state the comparison basis ("다른 품목보다"); they do not say interest "grew" from the prior year. The original YoY value appears only in [근거 보기]. The API returns both values (API_SPEC, issue #14). The card copy above changed from v0.2 ("작년 같은 때보다 높아요") for this reason.
 
+- **Interest names on screens (decided 2026-12-10 by 지혜인).** The two interest values are named by the question each answers, with the period in the name: **지속 관심 (3개월)** = MK01 relative interest growth (§2.1; footnote "작년 이맘때보다 · 다른 품목 대비") and **급상승 관심 (2주)** = the MK04 interest-surge multiple (§5.2.1; shown as `직전 12주의 n배` at 1.6 or more, `급상승 아님` below, `저검색량` when `caution`; footnote "직전 12주보다 · 다른 품목 대비"). Used in Product Intelligence, Candidate Comparison, and reports (fe DESIGN §14.3–§14.4, fe PR #26). Screens do not show NAVER DataLab index values (§1), and the change against the previous 3 months (`interest_growth_prev3m_pct`) is not used in screen judgments, because it rises whenever a season starts (§2); it appears only in the evidence trace.
+
 - **Same principle for the top area.** "검토 신호 — 구매 추천 아님" also applies to the AI summary line (proposal v5.2 §4-2). The AI summary only restates signal and indicator results and does not create numbers.
 - **Interest vs. shipping words (decided 2026-12-08, issue #65).** Signal cards (interest surge, upcoming season) are based on interest (demand). "제철" and "끝물" refer only to the BS02 shipping season (supply) and appear only as the shipping-season badges (§5.2.1) and the shipping months in [근거 보기]. Card copy does not use "제철"; for example, "곧 제철이 시작돼요" becomes "곧 찾는 사람이 늘어나는 시기예요" (final wording in PRD).
 - **Badge explanation (proposal).** Each badge explains itself on request (ⓘ or tooltip; layout in DESIGN, final wording in PRD), so the badge is not read as an interest result:
@@ -251,3 +255,4 @@ The [근거 보기] of a badged card shows the shipping months (for example, 출
 | 0.8 | 2026-12-09 | 지혜인 | §3 basis: earlier signal first where supported; search basis for 단감, 마늘 (backtest), and 고추 ('햇고춧가루', after collection); search start week as a reference for every item; exclusions applied as fixed lists of decided weeks; tie rule for the main-season window. Typical start weeks: 단감 39 → 37, 마늘 20 → 18; others unchanged. Evidence §11.3 and §11.6 |
 | 0.9 | 2026-12-09 | 지혜인 | Follow-ups from issue #75 and main #82: empty-signal and surge-not-computed notices follow PRD §3 (§5.1, §5.2.1); §5.2.3 rule 1 starts with DQ01 and rule 3 with SG01; links to BUSINESS_ANALYTICS §4.10 (§3, §5.2.1); output files `mk02_onset.csv` (data PR #31) and `mk_weekly_surge_<reference week>.csv` (data PR #35) with data DATA_SPEC §5.5–§5.6; §5.2.2 shipping months shown in Product Intelligence instead of a product-search filter (main #82). No rule or value changed |
 | 0.10 | 2026-12-10 | 지혜인 | Dates after the schedule change (main #91): §5.2.3 rule 1 now applies with DQ01 (data PR #43, DATA_SPEC v0.2 §7); current result 고추 (rule 2) and 미나리 (rule 1), checked against `dq01_evidence_status`. §3: holiday alignment decided after the first demonstration; input in data `scripts/kasi/` (data PR #54). No rule changed |
+| 0.11 | 2026-12-10 | 지혜인 | Screen decisions (fe issues #19, #21; fe PRs #26, #27): §3 seasonality in the first demonstration is the seasonality calendar (typical start week, BS02 shipping months, latest 12 months of the price index); no interest trend, seasonal index chart, or sparklines; publishing a monthly interest curve is decided after the first demonstration (§1 exception, DataLab terms); typical start week shown as month and week from the ISO week's Thursday. §6 screen names 지속 관심 (3개월) and 급상승 관심 (2주); no DataLab index values on screens; previous-3-month change only in the evidence trace. No rule or value changed |
