@@ -4,7 +4,7 @@
 | --- | --- |
 | Version | 5.4 |
 | Status | **APPROVED** |
-| Approved by | Project lead (김한승), with team review (GitHub Approve: 이선진, 지혜인; PR #87) |
+| Approved by | Team agreement (GitHub Approve: 김한승, 이선진, 지혜인; PR #87), recorded by 김민지 (proposal owner) |
 | Approval date | 2026-12-10 |
 | Date | 2026-12-09 |
 | Proposal owner | 김민지 |
