@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | ANALYTICS |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/analytics/ANALYTICS.md` |
-| Last Updated | 2026-12-09 |
+| Last Updated | 2026-12-11 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -24,7 +24,7 @@ Baseline: PTS v1.0 §8 and §17, D-005, and [MVP](../planning/MVP.md) v0.6; [MAR
 | Consumer interest (MK01) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §2 | 지혜인 | Specified; relative interest growth decided 2026-12-07 (§2.1); low-volume `caution` rule decided 2026-12-08 (§2) | [TBD] |
 | Seasonality and event interest (MK02) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §3 | 지혜인 | Rising start week and typical start week decided 2026-12-08 (§3); seasonal index still open | [TBD] |
 | Briefing signals (MK04) | [MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §5 | 지혜인 | All four signals specified 2026-12-08 (§5.1–§5.2); evidence gap applies only rule 2 until DQ01 and SG01 are available | Not a grade input |
-| Evidence status (DQ01) | DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) | 김민지 | Draft due 2026-12-11; status `sufficient`, `partial`, or `insufficient` per candidate and indicator; off-season KAMIS gaps are normal missing values | Not a grade input; used to judge the evidence threshold (§2 step 3). Input to SG01 and MK04 (TEAM_ROLES) |
+| Evidence status (DQ01) | DATA_SPEC v0.3 (`fresh-adventure-data/docs/DATA_SPEC.md`) §7 | 김민지 | Draft due 2026-12-11; status `sufficient`, `partial`, or `insufficient` per candidate and indicator; off-season KAMIS gaps are normal missing values | Not a grade input; used to judge the evidence threshold (§2.5). Input to SG01 and MK04 (TEAM_ROLES) |
 
 Common rules for every delivered indicator value:
 
@@ -33,14 +33,54 @@ Common rules for every delivered indicator value:
 - Reference-only values are not grade inputs: BS01 trade value (KRW) and the BS02 36-month CV.
 - Consumers use delivered values as they are and do not recalculate them (BUSINESS_ANALYTICS §1).
 
-## 2. Grade method for review
+## 2. Sourcing Grade specification (SG01 v0.1, DRAFT)
 
-1. Freeze the item set, indicator versions, and reference period. Decide which indicators are grade inputs and which evidence is eligible and comparable.
-2. Apply an approved directional transformation and aggregation. Agree on normalization, mandatory indicators, weights, treatment of partially available inputs, and minimum coverage before use. Grade handling when one of several inputs is N/A is due about 2026-12-11 (BUSINESS_ANALYTICS §6 item 6, 김한승).
-3. Map the reproducible relative position to approved grade bands. Fix tie handling and version the grade method. A candidate below the evidence threshold receives N/A with a reason; the threshold is judged from the DQ01 evidence status (`sufficient`, `partial`, `insufficient`). Alternative grading follows PTS §17.
-4. Return the components used, omitted evidence, cohort, version, and traceable source references. Reports keep the grade version originally used.
+### 2.1 Definition and scope
+SG01 is a **relative sourcing review priority index** for the evaluated candidates within one data snapshot ([PTS](../planning/PTS.md) §8.1). It orders candidates for further review. It is not a purchase recommendation, a profitability or margin prediction, a sales or demand forecast, or a measure of business success. Grades are comparable only within the same cohort and snapshot (PTS §8.3 item 6). No predictive validity is claimed; business outcomes are out of scope (PTS §2.4).
 
-The grade expresses review priority within the evaluated candidate set and data period (PTS §8.3). Simulation results, review status, LLM wording, and MD assumptions are never grade inputs.
+### 2.2 Grade inputs
+| Input | Field | What it captures | What it does not capture | Direction |
+| --- | --- | --- | --- | --- |
+| BS01 public wholesale volume growth | `bs01_market_growth.growth_pct` ([BUSINESS_ANALYTICS](BUSINESS_ANALYTICS.md) §3) | Change in public wholesale market volume, recent 12 months vs the previous 12 months | Total market size, online sales, retail demand; item scope follows BUSINESS_ANALYTICS (for example garlic, §3.9) | Higher is preferred |
+| BS02 price volatility | `bs02_price_volatility.cv_pct` ([BUSINESS_ANALYTICS](BUSINESS_ANALYTICS.md) §4) | Variability of the monthly KAMIS wholesale price index over its window | Price level, purchase cost, margin. A lower CV means the purchase price is easier to anticipate; it does not mean the item is cheaper or more profitable | Lower is preferred (D1) |
+| MK01 relative interest growth | `mk01_interest.interest_growth_yoy_rel_pct` ([MARKETING_ANALYTICS](MARKETING_ANALYTICS.md) §2.1) | Year-over-year search-interest change relative to the other items (derived indicator) | Sales, conversion, demand volume; NAVER DataLab raw values are never used. Screen label: `지속 관심 (3개월)` (DESIGN (`fresh-adventure-fe/docs/DESIGN.md`) §14.4) | Higher is preferred (D2) |
+
+Not grade inputs: BS01 trade value and BS02 36-month CV (reference only, §1), shipping season, MK02, MK04, DQ01 (eligibility only, §2.5), simulation results, MD assumptions, LLM output (PTS §8.3). No positive-growth or other mandatory threshold is applied to any input in v0.1: low growth alone does not exclude a candidate.
+
+### 2.3 Eligible cohort and normalization
+1. **Eligible cohort E:** items of the 16-item set whose three inputs are all available (`status` / `rel_status` = `available`) and pass the DQ01 check in §2.5. Items outside E receive N/A (§2.5) and are not ranked.
+2. **Minimum cohort:** if |E| < 5 [Proposed], no grades are issued for the snapshot; every item shows N/A with reason "insufficient cohort".
+3. **Percentile rank:** for each input k, order E from least to most preferred (ascending values for BS01 and MK01; descending values for BS02). Let r_k(i) be the average rank of item i in that order (1 = least preferred; tied values share the mean of their ranks). Then
+   P_k(i) = 100 × (r_k(i) − 1) / (|E| − 1).
+4. **Constant input:** if all values of input k in E are equal, set P_k(i) = 50 for every item and flag the snapshot; the input then does not change the ordering.
+5. **Precision:** compute ranks, percentiles, and composite scores exactly (rational arithmetic, or decimal with at least 12 significant digits). Ties and band membership are decided on unrounded values. Round only for display (one decimal place).
+6. **Preservation:** every output keeps the original input values, units, periods, and sources next to the percentiles.
+
+### 2.4 Composite score
+S(i) = w_1 × P_BS01(i) + w_2 × P_BS02(i) + w_3 × P_MK01(i), with w_1 + w_2 + w_3 = 1.
+Baseline weights are equal (1/3 each). This is a neutral starting point, not an empirically validated optimum. Weights are not tuned to produce preferred item rankings; any change follows V4 (§4) and team agreement.
+
+### 2.5 N/A, DQ01 eligibility, and flags
+- DQ01 is checked only for the rows that correspond to the three inputs: `bs01`, `bs02`, `mk01_rel` (DATA_SPEC v0.3 (`fresh-adventure-data/docs/DATA_SPEC.md`) §7.1).
+- An item receives **N/A with a reason** if any input is `na`; if any of those three DQ01 rows is `insufficient` or `not_applicable`; or if a DQ01 row is missing or its status is unknown. No imputation and no reweighting over the remaining inputs (PTS §8.3 item 4).
+- `partial` evidence on an input: the grade is issued with a **partial-evidence flag** naming the input (D7).
+- BS02 `caution` and MK01 `rel_caution`: the value is used and a **caution flag** names the input.
+- **One flag per input.** DQ01 raises an owner `caution` to `partial` (DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) §7.3), so when an input has both DQ01 `partial` and BS02 `caution` / MK01 `rel_caution`, only the partial-evidence flag is shown. Its reason text is the DQ01 `evidence_note`, which also covers inputs whose `partial` has another cause.
+- Flags are reported separately and never change S(i).
+
+### 2.6 Grade classification
+- Candidate schemes, compared in V4: three levels (high, medium, low) and five levels (S, A, B, C, D; PTS §8.2), each cut by (a) cohort quantiles of S or (b) fixed score boundaries.
+- (a) Quantile boundaries cut by relative position within E, so they roughly fix the number of items per grade (ties can change the counts). (b) Fixed score boundaries do not fix counts. V4 compares the two.
+- Rules for every scheme: identical unrounded scores receive the same grade, and ties at a boundary are never split to reach a target count; exact cut points stay [Open] until sensitivity validation.
+- The three-level scheme is the initial candidate under evaluation. Compressed composite scores alone are not sufficient to reduce the number of levels; the choice follows V4. Any departure from the PTS §8.2 initial scheme is proposed until approved (PTS §17).
+
+### 2.7 Output
+Per item: grade or N/A with reason; S(i) and the three percentiles; original values with units, periods, and sources; flags; method version `sg01-v0.1`; snapshot identifier (`fetched_at` of the inputs). Per snapshot: cohort size |E| and, for each input, its direction (`higher_is_preferred` or `lower_is_preferred`). Percentiles are positions within E, not across all 16 items. Reports keep the grade version originally used.
+
+Items with the same S(i) can have different profiles, so screens show the component percentiles in the sourcing grade evidence tab (DESIGN (`fresh-adventure-fe/docs/DESIGN.md`) §14.3 row 8) next to the original values, with the input direction. The candidate comparison table and chips show only the grade badge (D8).
+
+### 2.8 Dry run (2026-12-10, for method review only)
+A dry run on the loaded marts (15 eligible items; dried red pepper N/A because BS01 is `na`) gave composite scores from 28.6 to 64.3, with identical scores at several points. Two items with different profiles reached the same score: one led by wholesale growth, the other by price stability and relative interest despite verified negative growth (garlic, −6.5% in the BS01 result table). This is expected behavior of an additive index, not by itself a method error. Item-level dry-run scores and grades are not published until the specification is approved.
 
 ## 3. Simulation handoff
 
@@ -53,7 +93,30 @@ The grade expresses review priority within the evaluated candidate set and data 
 
 - V2: independent worked calculations and missing-data cases. V3: identical inputs and method version reproduce outputs. V4: vary admissible parameters and compare rank and grade movement against stability thresholds agreed before testing.
 - V9 (optional, PTS §16.3): a descriptive comparison of grade ordering with a simple frozen baseline. It is not evidence of business outcomes, and the baseline must not reuse grade inputs as ground truth (no circular validation).
-- Before grade v1 acceptance, close the grade inputs, coverage thresholds, weights, band edges, tie policy, and permissible fallback.
+
+V4 sensitivity for SG01 reports, for each scenario versus the baseline: Spearman rank correlation of the item order, rank changes per item, top-3 and top-5 retention, and grade changes under each candidate scheme.
+- Input relationships: Spearman rank correlation between the three inputs (exploratory; n ≈ 15).
+- Weights: equal (1/3 each); growth-oriented (0.50/0.25/0.25); stability-oriented (0.25/0.50/0.25); interest-oriented (0.25/0.25/0.50).
+- Leave-one-input-out: each pair of inputs with equal weights.
+- Alternative normalization: min-max scaling within E.
+- Caution exclusion: treat cautioned values as N/A.
+- Grade boundaries: three versus five levels; quantile versus fixed boundaries; shift each boundary by a small amount.
+- Cohort: exclude items with partial evidence. Report the rank changes of grape and sweet persimmon separately (few observations can understate their CV), and the fruit/vegetable mix of the remaining items.
+- Leave-one-input-out results report the rank changes without MK01 separately.
+- The thresholds for a large rank change are agreed before the runs; an item beyond them is discussed by the team before any rule change.
+
+Small-sample results are exploratory. No predictive validity is claimed without business outcome data.
+
+| # | Decision | Status | Confirm with |
+| --- | --- | --- | --- |
+| D1 | BS02 direction (lower CV preferred) | Agreed (#119, 2026-12-11) | 이선진 |
+| D2 | MK01 relative interest as a grade input | Agreed (#119, 2026-12-11) | 지혜인 |
+| D3 | Weights | Equal baseline; decide after V4 | Team |
+| D4 | Number of levels and cutting method | Decide after V4 | Team |
+| D5 | Exact cut points | Open | Team |
+| D6 | Minimum cohort size (5) | Proposed | 김한승 |
+| D7 | Include partial-evidence items in E | Agreed: included with one flag per input; compared in V4 (#119, 2026-12-11) | 김민지 |
+| D8 | Show component percentiles with the grade | Agreed: evidence tab only; comparison table shows the badge (#119, 2026-12-11) | 지혜인 |
 
 ## Revision history
 
@@ -61,3 +124,4 @@ The grade expresses review priority within the evaluated candidate set and data 
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-08 | DRAFT | Initial grade and simulation handoff draft. Cross-review against main `f2289c8`: indicator registry links BUSINESS_ANALYTICS and MARKETING_ANALYTICS instead of redefining; per-indicator scope and reference-only values; BS03 and SIM owners per TEAM_ROLES v0.11; V9 conditions. Pre-PR review against main `963d917`: MVP v0.6; MK01, MK02, MK04 status corrected. Review in issue #75 (main `897e5b0`): DQ01 row and its link to the evidence threshold; common rules follow the DATA_CONTRACT §1 API value (김민지); BS02 shipping-season row; reference initial order amount and BS03 review-point thresholds (이선진); MK01, MK02, MK04 status per MARKETING_ANALYTICS v0.6. PR #78 review: shipping season linked to BUSINESS_ANALYTICS §4.10 (#79); MARKETING_ANALYTICS v0.8. |
 | 0.2 | 2026-12-09 | DRAFT | Schedule dates aligned with ROADMAP v0.6 (working days); no scope change. |
+| 0.3 | 2026-12-10 | DRAFT | SG01 specification draft v0.1: definition and limits, three inputs and directions, eligible cohort, exact percentile formula, constant-input and minimum-cohort handling, precision, equal-weight baseline, N/A and flag rules limited to the three DQ01 rows, grade schemes compared without forced counts, output, dry-run summary without item-level results, V4 additions, open decisions D1–D8. PR #119 review (2026-12-11): D1, D2, D7, D8 agreed; BS02 meaning clarified; MK01 screen label; one flag per input; quantile boundaries and counts clarified; |E| and input direction in output; percentiles in the evidence tab; V4 reporting for grape, sweet persimmon, and MK01. |
