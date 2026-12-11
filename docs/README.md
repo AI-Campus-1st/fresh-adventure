@@ -18,8 +18,8 @@ Index of project documents. Each document's own header is authoritative for vers
 | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.5 | DRAFT | |
 | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.8 | DRAFT | MVP scope and acceptance criteria |
 | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.2 | DRAFT | |
-| MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT (뼈대) | |
-| COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT | |
+| MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.12 | DRAFT | |
+| COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.4 | DRAFT | |
 | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 (COMPETITOR_ANALYSIS) | 0.1 | DRAFT | Source records for COMPETITOR_ANALYSIS |
 | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.8 | DRAFT | BS01–BS03 |
 | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.10 | DRAFT | MK01–MK04 |
@@ -27,7 +27,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not listed in §5 (author: 지혜인) | — | 확정 (team decision, 2026-12-01) | Decision record for D-005 |
 | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author: 지혜인) | v2 (file name) | 팀 검토 전 | Keyword and category list for DataLab requests |
 | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.4 (current) | APPROVED (2026-12-10, #87, record #97) | D-006. Earlier versions are records; v4.5 is a non-binding reference. Versions listed in the folder README |
-| ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.7 | DRAFT | Project schedule |
+| ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.8 | DRAFT | Project schedule |
 | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.7 | APPROVED | Common technology stack; [Open] items after MVP (#44) |
 | ARCHITECTURE | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.3 | DRAFT | System level: repositories, data flow and ETL order, shared Compose, database |
 | Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.8 | Reference | Repository, path, owner, version, and status of context documents in all four repositories |
