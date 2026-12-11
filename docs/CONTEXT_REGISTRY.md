@@ -33,8 +33,8 @@
 | `fresh-adventure` | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.5 | DRAFT |
 | `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.8 | DRAFT |
 | `fresh-adventure` | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.2 | DRAFT |
-| `fresh-adventure` | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.11 | DRAFT |
-| `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.3 | DRAFT |
+| `fresh-adventure` | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.12 | DRAFT |
+| `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.4 | DRAFT |
 | `fresh-adventure` | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.8 | DRAFT |
 | `fresh-adventure` | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.11 | DRAFT |
@@ -43,7 +43,7 @@
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.7 | APPROVED (2026-12-10) |
 | `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.3 | DRAFT |
-| `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.7 | DRAFT |
+| `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.8 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
