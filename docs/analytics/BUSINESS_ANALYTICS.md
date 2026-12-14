@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.9 |
-| Date | 2026-12-10 |
+| Version | 0.10 |
+| Date | 2026-12-14 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
@@ -135,6 +135,7 @@ Applied in this order to each trade inside the item scope:
 - Market size and growth are **not computed** and are shown as `-`. They are not used in grading.
 - Reason: dried red pepper (1207) shows only **536 tonnes** in the recent 12 months (about 540 tonnes a year), under 1% of total pepper volume. Most dried pepper does not pass through wholesale markets; 2021–2024 shows the same pattern.
 - Screen text: "건고추는 도매시장 경유 거래가 적어(연 약 540톤) 시장 규모를 나타내지 못함".
+- The 정산정보 volumes (recent and previous 12 months) stay in the mart and the API as reference values; screens show `-` with the reason for both market size and growth (이선진, 2026-12-14).
 - Price (KAMIS 화건), interest, and seasonality for pepper are still used. Green pepper (1205) and red pepper (1208) are different products and are not included.
 
 ### 3.7 Results (fixed 2026-12-02)
@@ -578,3 +579,4 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | 0.7 | 2026-12-10 | 이선진 | §4.10 shipping season: the product-search filter is replaced by the shipping period in Product Intelligence with its display rule (issue #82); tie rule for equally long runs; `na` shown as "-"; mart and API references updated (data repository PR #38, `GET /v1/items`). §6 item 10 done; item 6 date aligned with ANALYTICS (issue #91). No result changed |
 | 0.8 | 2026-12-10 | 이선진 | §5 BS03 written: inputs and validation, formulas, rounding, review points P1–P7, KAMIS unit conversion, fixed wording, output contract, and test cases. Expected profit, ROI, and the purchase-price variation table added by team agreement (issue #98), with the conditions from 김한승 (usual-price wording, no table when BS02 is `na`, API_SPEC v0.2 format); role split recorded. §1 status, §6 item 5 done, items 11–12 added. BS01 and BS02 unchanged |
 | 0.9 | 2026-12-10 | 이선진 | §5.7 fixed wording: "고정비 반영 전" added next to the margin rate, because a high fixed cost can give a loss at the same margin rate. No formula or result changed |
+| 0.10 | 2026-12-14 | 이선진 | §3.6 dried red pepper: the recent and previous 12-month volumes stay in the mart and API as reference values, and screens show `-` with the reason for both market size and growth (found in the BS01 mart check: `previous_12m_tonnes` 499 in the mart, `-` in §3.7). No formula or result changed |
