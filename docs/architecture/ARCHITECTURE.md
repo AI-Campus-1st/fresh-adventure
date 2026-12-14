@@ -3,11 +3,11 @@
 | Item | Value |
 | --- | --- |
 | Document | ARCHITECTURE.md (system level) |
-| Status | **DRAFT** |
+| Status | **APPROVED** (v0.3) |
 | Version | 0.3 |
 | Date | 2026-12-10 |
-| Approved by | - |
-| Approval date | - |
+| Approved by | v0.3: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진; recorded by 김민지 (document owner). First approval. [Proposed] and [Open] items are not part of the approval. Details: revision history |
+| Approval date | 2026-12-14 (v0.3) |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, API, AI), 지혜인 (frontend), 이선진 (KAMIS, KOSIS, 정산정보 analysis) |
 | Source | [TECHSTACK](TECHSTACK.md) v0.5 (APPROVED); [DATA_CONTRACT](../contracts/DATA_CONTRACT.md) v0.1; [API_SPEC](../contracts/API_SPEC.md) v0.1; [TEAM_ROLES](../planning/TEAM_ROLES.md) v0.10 §5–§6; [DECISION_LOG](../DECISION_LOG.md) D-002, D-008; data repository `compose.yaml`, [DATA_SPEC](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/DATA_SPEC.md) v0.1, [ERD](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/ERD.md) v0.1; team meeting 2026-12-09 |
@@ -23,6 +23,7 @@
 - **실행 순서:** `db`(healthy) → `mart-load`(적재 후 종료, 성공해야 다음 단계) → `backend`(healthy) → `frontend`.
 - **DB:** `fresh_adventure` 하나. 마트 표는 data 레포 `sql/schema/`, 앱 테이블은 be 레포 Alembic. 앱 테이블은 마트 표를 외래키로 참조하지 않는다. 백엔드 전용 DB 사용자 분리는 후속 작업이고, 12/11 통합 실행은 공유 계정 하나로 한다.
 - **[제안]** DB 사용자·GRANT 설정은 data 레포 스크립트로 두고 `mart-load` 단계에서 적재 전에 실행한다.
+- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했다(main #125). [제안]·[미정] 항목은 승인 범위 밖이다.
 - **배포:** EC2 한 대 + Docker Compose(+ 필요하면 Nginx·HTTPS)가 후보다. 배포 DB와 프런트엔드 호스팅은 [미정]이다(배포 담당 R21).
 
 ---
@@ -181,6 +182,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
+| 0.3 approval | 2026-12-14 | APPROVED | First approval, by team agreement (main issue #104): agreed in main issue #125 by 지혜인, 김한승, and 이선진, at main `d080335` (ARCHITECTURE unchanged through `fe1e569`). [Proposed] and [Open] items stay open. Next version: §1 `backend` without "(to be added)", already in `compose.yaml` (data PR #50; 지혜인, 이선진); §4.1 database users after data PR #72 (김한승). No content change. |
 | 0.3 | 2026-12-10 | DRAFT | Mart count updated after data PR #59 (MK02 and MK04 marts, `003_mk.sql`): twelve tables in the ETL order and the snapshot (§2) |
 | 0.2 wording | 2026-12-10 | DRAFT | Removed the Korean sentences in §3.2 and §7 item 1 that repeated the English text (김한승, PR #106 review). No content change. |
 | 0.2 | 2026-12-10 | DRAFT | Implemented items from issue #96: backend service in `compose.yaml` (data PR #50) with the image `HEALTHCHECK` on `GET /health` (be #9, no database check) (§3.2); backend port `backend:8000`, `localhost:8000` bound to 127.0.0.1 (§3.4); open item 1 narrowed to when migrations run, decided in be #11 (§3.2, §7). Migration timing decided in be #11 (김한승): `alembic upgrade head` is added to the start command with the first application table (§3.2, §7 item 1) |

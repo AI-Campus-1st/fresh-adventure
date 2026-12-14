@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.18 |
+| Version | 0.19 |
 | Status | Reference — snapshot, not an authority |
-| Date | 2026-12-11 |
+| Date | 2026-12-14 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
@@ -42,19 +42,19 @@
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.7 | APPROVED (2026-12-10) |
-| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.3 | DRAFT |
+| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.3 | APPROVED (2026-12-14, main #125) |
 | `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.8 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
-| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.5 | DRAFT (0.4 APPROVED 2026-12-10, data #67, record data #68) |
-| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.4 | DRAFT |
+| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.5 | APPROVED (2026-12-14, data #73) |
+| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.4 | APPROVED (2026-12-14, data #74) |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
 | `fresh-adventure-fe` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.1 | DRAFT |
-| `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | DRAFT |
+| `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
 | `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.2 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.2 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.2 | DRAFT |
@@ -97,3 +97,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.16 | 2026-12-10 | Reference | 김민지 documents after data PR #59 (MK02 and MK04 marts): DATA_CONTRACT 0.5, ARCHITECTURE 0.3, DATA_SPEC 0.4 DRAFT (0.3 stays APPROVED), ERD 0.3 |
 | 0.17 | 2026-12-10 | Reference | 김민지 documents: DATA_SPEC 0.4 APPROVED (2026-12-10; data #67 team agreement, record data #68) |
 | 0.18 | 2026-12-11 | Reference | 김민지 documents: DATA_SPEC 0.5 DRAFT (§7.3 SG01 link, data #69; 0.4 stays APPROVED), ERD 0.4 DRAFT (`mk_weekly_surge` CHECKs, data #71) |
+| 0.19 | 2026-12-14 | Reference | 김민지 documents approved by team agreement (main issue #104) on 2026-12-14: ARCHITECTURE 0.3 and DATA_CONTRACT 0.5 (main #125), DATA_SPEC 0.5 (data #73), ERD 0.4 (data #74; first approval) |
