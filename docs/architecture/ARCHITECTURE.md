@@ -3,14 +3,14 @@
 | Item | Value |
 | --- | --- |
 | Document | ARCHITECTURE.md (system level) |
-| Status | **APPROVED** (v0.3) |
-| Version | 0.3 |
-| Date | 2026-12-10 |
-| Approved by | v0.3: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진; recorded by 김민지 (document owner). First approval. [Proposed] and [Open] items are not part of the approval. Details: revision history |
-| Approval date | 2026-12-14 (v0.3) |
+| Status | **DRAFT** (v0.4) · v0.3 **APPROVED** 2026-12-14 |
+| Version | 0.4 |
+| Date | 2026-12-14 |
+| Approved by | v0.3: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진; recorded by 김민지 (document owner). First approval. [Proposed] and [Open] items are not part of the approval. v0.4: pending (team agreement, main issue #104). Details: revision history |
+| Approval date | 2026-12-14 (v0.3). v0.4: pending |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, API, AI), 지혜인 (frontend), 이선진 (KAMIS, KOSIS, 정산정보 analysis) |
-| Source | [TECHSTACK](TECHSTACK.md) v0.5 (APPROVED); [DATA_CONTRACT](../contracts/DATA_CONTRACT.md) v0.1; [API_SPEC](../contracts/API_SPEC.md) v0.1; [TEAM_ROLES](../planning/TEAM_ROLES.md) v0.10 §5–§6; [DECISION_LOG](../DECISION_LOG.md) D-002, D-008; data repository `compose.yaml`, [DATA_SPEC](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/DATA_SPEC.md) v0.1, [ERD](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/ERD.md) v0.1; team meeting 2026-12-09 |
+| Source | [TECHSTACK](TECHSTACK.md) v0.5 (APPROVED); [DATA_CONTRACT](../contracts/DATA_CONTRACT.md) v0.1; [API_SPEC](../contracts/API_SPEC.md) v0.1; [TEAM_ROLES](../planning/TEAM_ROLES.md) v0.10 §5–§6; [DECISION_LOG](../DECISION_LOG.md) D-002, D-008; data repository `compose.yaml`, [DATA_SPEC](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/DATA_SPEC.md) v0.1, [ERD](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/ERD.md) v0.1; team meeting 2026-12-09. Version 0.4: data PR #72 (database users, data issue #52) |
 
 > This document describes how the parts of the system fit together: repositories, data flow, run order, the shared database, configuration, and the deployment candidate. Technologies are chosen in TECHSTACK; table definitions are in DATA_SPEC and ERD; handoff rules in DATA_CONTRACT; API shapes in API_SPEC. **[Proposed]** marks choices made here that need team review; **[Open]** marks items not yet decided.
 
@@ -21,9 +21,8 @@
 - **구성:** 저장소 4개(main 문서, data 파이프라인, be API, fe 화면)를 한 폴더에 나란히 clone해 쓴다. 공유 Compose는 data 레포에 있다.
 - **데이터 흐름:** 외부 API → data 레포 수집기 → `data/raw` → `data/processed`(지표 결과 파일) → `build_marts.py` → 마트 CSV → `load_marts.py` → PostgreSQL 마트 표 → 백엔드 API(`/v1`) → 프런트엔드. 데이터는 손으로 다시 받는다(자동 스케줄 없음).
 - **실행 순서:** `db`(healthy) → `mart-load`(적재 후 종료, 성공해야 다음 단계) → `backend`(healthy) → `frontend`.
-- **DB:** `fresh_adventure` 하나. 마트 표는 data 레포 `sql/schema/`, 앱 테이블은 be 레포 Alembic. 앱 테이블은 마트 표를 외래키로 참조하지 않는다. 백엔드 전용 DB 사용자 분리는 후속 작업이고, 12/11 통합 실행은 공유 계정 하나로 한다.
-- **[제안]** DB 사용자·GRANT 설정은 data 레포 스크립트로 두고 `mart-load` 단계에서 적재 전에 실행한다.
-- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했다(main #125). [제안]·[미정] 항목은 승인 범위 밖이다.
+- **DB:** `fresh_adventure` 하나. 마트 표는 data 레포 `sql/schema/`, 앱 테이블은 be 레포 Alembic. 앱 테이블은 마트 표를 외래키로 참조하지 않는다. DB 계정은 둘이다(data #72): `mart-load`는 `DB_USER`(`fresh`)로 마트 표를 적재하고, 적재 전에 백엔드 계정 `fresh_backend`를 만들거나 맞춘다. 백엔드는 `fresh_backend`로 접속해 마트 표는 읽기만 하고, 자기 앱 표(`app_`)만 만들고 쓴다.
+- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했다(main #125). [제안]·[미정] 항목은 승인 범위 밖이다. v0.4(DB 계정 분리 반영)는 승인 전이다.
 - **배포:** EC2 한 대 + Docker Compose(+ 필요하면 Nginx·HTTPS)가 후보다. 배포 DB와 프런트엔드 호스팅은 [미정]이다(배포 담당 R21).
 
 ---
@@ -34,7 +33,7 @@
 | --- | --- | --- | --- |
 | `fresh-adventure` (main) | Project documents: planning, contracts, analytics, architecture | 이선진 (repository), document owners | — |
 | `fresh-adventure-data` | Collectors, indicator scripts, marts, shared Compose file | 김민지 | `db`, `mart-load` |
-| `fresh-adventure-be` | FastAPI backend: API, simulation, AI calls | 김한승 | `backend` (to be added) |
+| `fresh-adventure-be` | FastAPI backend: API, simulation, AI calls | 김한승 | `backend` |
 | `fresh-adventure-fe` | React frontend | 지혜인 | `frontend` (to be added) |
 
 ```mermaid
@@ -106,7 +105,7 @@ The four repositories are cloned side by side, with the repository names as fold
 | Order | Service | Starts after | Ready when | Status |
 | --- | --- | --- | --- | --- |
 | 1 | `db` (PostgreSQL 17, volume `pgdata`) | — | `pg_isready` healthcheck passes | In `compose.yaml` |
-| 2 | `mart-load` (`python:3.13-slim`, runs `load_marts.py` once) | `db` healthy | Exits with code 0 | In `compose.yaml` (data PR #40) |
+| 2 | `mart-load` (`python:3.13-slim`, runs `setup_backend_user.py`, then `load_marts.py` once) | `db` healthy | Exits with code 0 | In `compose.yaml` (data PR #40) |
 | 3 | `backend` (own Dockerfile in `fresh-adventure-be`) | `mart-load` completed successfully | Image `HEALTHCHECK` passes: it calls `GET /health` (process liveness, no database check; be #9) | In `compose.yaml` (data PR #50) |
 | 4 | `frontend` (local dev server during development; in Compose behind Nginx for integrated runs) | `backend` healthy | — | To be added by 지혜인 |
 
@@ -144,11 +143,12 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | User | Rights | Status |
 | --- | --- | --- |
-| Pipeline user (`DB_USER`, today `fresh`) | Owns and loads the mart tables | In use |
-| Backend user | `SELECT` on mart tables (including tables added later); creates and writes its application tables | Not yet created |
+| Pipeline user (`DB_USER`, default `fresh`) | Owns and loads the mart tables | In use |
+| Backend user (`BACKEND_DB_USER`, default `fresh_backend`) | `SELECT` only on mart tables, including tables the pipeline user creates later; cannot insert, delete, empty, or drop them. Creates and writes its own application tables, named with the prefix `app_` | In use (data PR #72, 2026-12-14) |
 
-- **[Proposed] Location:** a setup script in the data repository, run by the `mart-load` step before loading. It creates the backend user if missing and grants rights; it is safe to run again. The backend user's password comes from the shared `.env` (a new key, added with the script).
-- **Timing:** user separation is a follow-up (김한승, data PR #40 review). The first integrated run on 2026-12-11 uses the shared `fresh` user; until separation, the backend keeps to reading marts by agreement (Alembic exclusion, no foreign keys).
+- **Location:** `scripts/mart/setup_backend_user.py` in the data repository, run by the `mart-load` service before `load_marts.py` (data PR #72, data issue #52). It creates the backend user if missing, or resets its password and grants when it exists; it is safe to run again.
+- **Password:** `BACKEND_DB_PASSWORD` in the shared `.env`, different from `DB_PASSWORD`. It is required: Compose does not start without it (announced in data issue #41).
+- **History:** the first integrated run on 2026-12-11 used the shared `fresh` user, with the read-only rule held by agreement (Alembic exclusion, no foreign keys).
 - A permission change is Level 3 and needs 김한승's GitHub Approve.
 
 ## 5. Configuration and Secrets
@@ -174,7 +174,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 | --- | --- | --- | --- |
 | 1 | When backend migrations run (§3.2): decided — `alembic upgrade head` is added to the start command with the first application table (be #11). Closes with the PR that adds the first application table. Health endpoint and port are done (be #9, data PR #50; issue #96) | 김한승 | First application table PR (be #11) |
 | 2 | Frontend service in Compose (Nginx) and its port (API connection decided: §3.4) | 지혜인 | Before the integrated run with the frontend |
-| 3 | Database users and grants: location (§4.1 [Proposed]) and implementation | 김민지 with 김한승 | Follow-up issue (김한승), before deployment |
+| 3 | Database users and grants: done — `setup_backend_user.py` in `mart-load` (§4.1; data PR #72, data issue #52). The backend README update follows (김한승) | 김민지 with 김한승 | Done 2026-12-14 |
 | 4 | Dataset manifest and snapshot activation | 김민지 with 김한승 (DATA_CONTRACT) | W3 |
 | 5 | Deployed database, frontend hosting, deployment owner | Deployment owner (R21) | W3–W5 |
 
@@ -182,6 +182,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
+| 0.4 | 2026-12-14 | DRAFT | Database users after data PR #72 (data issue #52): §4.1 backend user `fresh_backend` in use (`SELECT` only on marts, own `app_` tables), setup script location no longer [Proposed], required `BACKEND_DB_PASSWORD`; §3.2 `mart-load` runs `setup_backend_user.py` first; §7 item 3 done; Korean summary. §1: `backend` without "(to be added)", in `compose.yaml` since data PR #50 (지혜인, 이선진, main issue #125). Status DRAFT for v0.4; v0.3 stays approved (2026-12-14). |
 | 0.3 approval | 2026-12-14 | APPROVED | First approval, by team agreement (main issue #104): agreed in main issue #125 by 지혜인, 김한승, and 이선진, at main `d080335` (ARCHITECTURE unchanged through `fe1e569`). [Proposed] and [Open] items stay open. Next version: §1 `backend` without "(to be added)", already in `compose.yaml` (data PR #50; 지혜인, 이선진); §4.1 database users after data PR #72 (김한승). No content change. |
 | 0.3 | 2026-12-10 | DRAFT | Mart count updated after data PR #59 (MK02 and MK04 marts, `003_mk.sql`): twelve tables in the ETL order and the snapshot (§2) |
 | 0.2 wording | 2026-12-10 | DRAFT | Removed the Korean sentences in §3.2 and §7 item 1 that repeated the English text (김한승, PR #106 review). No content change. |
