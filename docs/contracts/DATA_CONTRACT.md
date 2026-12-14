@@ -4,13 +4,13 @@
 | --- | --- |
 | Document | DATA_CONTRACT |
 | Version | 0.5 |
-| Status | DRAFT |
+| Status | APPROVED (v0.5) |
 | Document Owner | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) — TEAM_ROLES §5 |
 | Repository | `fresh-adventure` |
 | Path | `docs/contracts/DATA_CONTRACT.md` |
 | Last Updated | 2026-12-10 |
-| Approved by | Pending |
-| Approval Date | Pending |
+| Approved by | v0.5: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진, with 김한승 also approving the co-owned parts (§1 outside §1.1, §2, §3); recorded by 김민지 (document owner). First approval. The two [Proposed] items (Dataset manifest, snapshot activation) and the §3 open list are not part of the approval |
+| Approval Date | 2026-12-14 (v0.5) |
 
 DATA publishes versioned analytical outputs. Table and column definitions live in DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) (v0.1 is the interim contract for the W2 result tables); this document adds the cross-repository handoff rules. BE validates them and serves them through [API_SPEC](API_SPEC.md). FE consumes API projections and uses the supplied units, time windows, and N/A reasons. Indicator definitions live in [BUSINESS_ANALYTICS](../analytics/BUSINESS_ANALYTICS.md) and [MARKETING_ANALYTICS](../analytics/MARKETING_ANALYTICS.md); common rules and the grade live in [ANALYTICS](../analytics/ANALYTICS.md).
 
@@ -83,3 +83,4 @@ Open: transfer and storage format, approved audience classes, retention, snapsho
 | 0.3 | 2026-12-10 | DRAFT | Response form for units (김한승; agreed with 김민지 in main PR #94): mart column names with one `units` map per response instead of a `{value, unit}` object per value; row-level units (KAMIS) in the row; monthly series as rows and `reference_only` as a column list (API_SPEC v0.2). §1 Metric row and §2 unit rule updated. §1.1 unchanged. PR #101 review (김민지): Metric series row aligned; `rank` in the unit examples; §2 `na_code` no longer [Proposed] (five codes fixed in DATA_SPEC v0.2 §7.2.3) and removed from the §3 open list. |
 | 0.4 | 2026-12-10 | DRAFT | §1.1 (김민지): ten mart tables with the two DQ01 tables (`002_dq01.sql`; schema, snapshot, coverage, loading), `na_code` mapping fixed (DATA_SPEC v0.2 §7.2.3, data PR #27, #43; [Proposed] removed), MK02 and MK04 tables noted for data PR #59. Follow-up from main PR #89 review (이선진) and #101 |
 | 0.5 | 2026-12-10 | DRAFT | §1.1 (김민지): twelve mart tables after data PR #59 — `mk02_onset` and `mk_weekly_surge` in `003_mk.sql` (sources, schema of record, snapshot, coverage, MK04 `caution`, loading). Shared zip v3 (data issue #41) |
+| 0.5 approval | 2026-12-14 | APPROVED | First approval, by team agreement (main issue #104): agreed in main issue #125 by 지혜인, 김한승, and 이선진, at main `d080335` (DATA_CONTRACT unchanged through `fe1e569`); 김한승 also approved the co-owned parts (§1 outside §1.1, §2, §3). The two [Proposed] items (Dataset manifest and `dataset_version`; snapshot activation) and the §3 open list stay open. No content change. |
