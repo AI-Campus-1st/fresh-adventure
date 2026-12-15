@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.10 |
-| Date | 2026-12-14 |
+| Version | 0.11 |
+| Date | 2026-12-15 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
@@ -482,7 +482,7 @@ Screens, saved records, and reports that show the result also show these sentenc
 
 ### 5.8 Output Contract
 
-One backend function calculates everything (`app/services/simulation.py`, `POST /v1/simulations`); the frontend only shows the values. Names below are **[Proposed]** until the API_SPEC entry is agreed with 김한승. They follow API_SPEC v0.2: values under their own names, units in `data.units`, fixed sentences in `meta.notes`.
+One backend function calculates everything (`app/services/simulation.py`, `POST /v1/simulations`); the frontend only shows the values. Names below are **[Proposed]** until the API_SPEC entry is agreed with 김한승. They follow API_SPEC v0.2: values under their own names, units in `data.units`, fixed sentences in `meta.notes`. The same sentences are also in `data.notes` with a key for their place on the screen (지혜인, be PR #17).
 
 | Name | Value | Unit |
 | --- | --- | --- |
@@ -491,14 +491,18 @@ One backend function calculates everything (`app/services/simulation.py`, `POST 
 | `revenue`, `order_amount`, `profit` | R, A, V | `krw` |
 | `margin_pct`, `roi_pct`, `break_even_rate_pct` | Margin rate, ROI, break-even sales rate | `pct` |
 | `break_even_qty`, `break_even_qty_exact` | Rounded-up and exact break-even quantity | `kg`; 수박 `count` |
-| `review_points` | IDs that apply, in display order | - |
+| `review_points` | Points that apply, in display order: `{id, inputs}`. `inputs` names the inputs P1 (own estimate) and P7 (checked 30 or more days ago) are about; empty for the other points | - |
+| `missing_inputs` | Required inputs that are empty when `status` is `na` because of them | - |
+| `kamis_reference_price`, `kamis_reference_ym` | K (§5.5) to one decimal, and its month; `null` when there is no price that month | `krw` per base unit |
+| `kamis_diff_pct` | (C − K) ÷ K, signed, one decimal half up: the value shown with P5 (§5.9 T9 "+32.5%"). P5 is judged on the exact value | `pct` |
 | `cost_range` | Low and high rows of §5.6, or `status: na` with `na_reason` | As above |
+| `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin`, `not_included`, `break_even`, `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out | - |
 
 BS02 and KAMIS values are read through the existing read-only queries (`app/repositories/marts.py`).
 
 | Work | Owner (issue #98) |
 | --- | --- |
-| Formulas, test cases, calculation function, unit tests, API wiring | 이선진 (be pull request, reviewed and merged by 김한승) |
+| Formulas, test cases, calculation function, unit tests, API wiring | 이선진 (be pull requests #13, #17; reviewed by 김한승). 김한승 was absent before be #17 was merged, so 지혜인 approved it in his place (conventions §3-3, 2026-12-15) and he reviews it after the merge |
 | Screen composition and wording | 이선진 |
 | React implementation | 지혜인 |
 
@@ -580,3 +584,4 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | 0.8 | 2026-12-10 | 이선진 | §5 BS03 written: inputs and validation, formulas, rounding, review points P1–P7, KAMIS unit conversion, fixed wording, output contract, and test cases. Expected profit, ROI, and the purchase-price variation table added by team agreement (issue #98), with the conditions from 김한승 (usual-price wording, no table when BS02 is `na`, API_SPEC v0.2 format); role split recorded. §1 status, §6 item 5 done, items 11–12 added. BS01 and BS02 unchanged |
 | 0.9 | 2026-12-10 | 이선진 | §5.7 fixed wording: "고정비 반영 전" added next to the margin rate, because a high fixed cost can give a loss at the same margin rate. No formula or result changed |
 | 0.10 | 2026-12-14 | 이선진 | §3.6 dried red pepper: the recent and previous 12-month volumes stay in the mart and API as reference values, and screens show `-` with the reason for both market size and growth (found in the BS01 mart check: `previous_12m_tonnes` 499 in the mart, `-` in §3.7). No formula or result changed |
+| 0.11 | 2026-12-15 | 이선진 | §5.8 output contract after be PR #17 and the screen requests from 지혜인: `review_points` as `{id, inputs}` (inputs for P1 and P7), `missing_inputs`, `kamis_reference_price` and `kamis_reference_ym`, `kamis_diff_pct` (signed, shown with P5), keyed `notes` alongside `meta.notes`. Owner table: be #17 approved by 지혜인 in 김한승's absence (conventions §3-3), his review after the merge. Formulas and test cases unchanged. |
