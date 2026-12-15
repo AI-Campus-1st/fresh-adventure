@@ -19,7 +19,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.8 | DRAFT | MVP scope and acceptance criteria |
 | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.3 | DRAFT | |
 | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.12 | DRAFT | |
-| COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.4 | DRAFT | |
+| COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.5 | DRAFT | |
 | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 (COMPETITOR_ANALYSIS) | 0.1 | DRAFT | Source records for COMPETITOR_ANALYSIS |
 | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.11 | DRAFT | BS01–BS03 |
 | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.10 | DRAFT | MK01–MK04 |

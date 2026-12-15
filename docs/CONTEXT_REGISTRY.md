@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.22 |
+| Version | 0.23 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-15 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -34,7 +34,7 @@
 | `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.8 | DRAFT |
 | `fresh-adventure` | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.2 | DRAFT |
 | `fresh-adventure` | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.12 | DRAFT |
-| `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.4 | DRAFT |
+| `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.5 | DRAFT |
 | `fresh-adventure` | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.8 | DRAFT |
 | `fresh-adventure` | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.11 | DRAFT |
@@ -100,4 +100,5 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.19 | 2026-12-14 | Reference | 김민지 documents approved by team agreement (main issue #104) on 2026-12-14: ARCHITECTURE 0.3 and DATA_CONTRACT 0.5 (main #125), DATA_SPEC 0.5 (data #73), ERD 0.4 (data #74; first approval) |
 | 0.20 | 2026-12-14 | Reference | 김민지 documents after data PR #72 (database users): ARCHITECTURE 0.4 DRAFT, ERD 0.5 DRAFT (0.3 and 0.4 stay APPROVED). DATA_SPEC 0.5 wording only (§7.3), stays APPROVED |
 | 0.21 | 2026-12-15 | Reference | 김민지 documents: DATA_SPEC 0.6 DRAFT (§6 monthly volume mart to 2026-10, data PR #80; 0.5 stays APPROVED) |
+| 0.23 | 2026-12-15 | Reference | 지혜인 documents: COMPETITOR_ANALYSIS 0.5 DRAFT (Agriticker, ChatGPT field test) |
 | 0.22 | 2026-12-15 | Reference | 지혜인 documents: DESIGN moved from Planned to Existing — `fresh-adventure-fe` `docs/DESIGN.md` 0.7 DRAFT (fe #35, merged 2026-12-14) |
