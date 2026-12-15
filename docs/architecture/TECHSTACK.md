@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | TECHSTACK.md |
-| Status | **APPROVED** (v0.7) |
-| Version | 0.7 |
-| Date | 2026-12-10 |
+| Status | **APPROVED** (v0.7); v0.8 **DRAFT** |
+| Version | 0.8 |
+| Date | 2026-12-15 |
 | Approved by | v0.7: team agreement (main issue #104); agreed in data issue #58 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). v0.6: GitHub Approve on PR #103 by 이선진, 김민지, 김한승. Earlier versions: revision history |
 | Approval date | 2026-12-10 (v0.7; v0.6 also 2026-12-10) |
 | Document owner | 김민지 (TEAM_ROLES §5) |
@@ -27,6 +27,7 @@
 - **로컬 실행(v0.5, 2026-12-09 회의·승인):** 공유 Compose는 data 저장소에 두고, 4개 저장소를 한 폴더에 나란히 clone해 상대경로로 연결한다. DB 하나(`fresh_adventure`)를 같이 쓰고, 마트 테이블은 data 저장소 `sql/schema/`, 백엔드 앱 테이블은 be 저장소 `migrations/`에서 관리하고 서로의 테이블은 바꾸지 않는다. 백엔드는 마트를 읽기만 하고 앱 테이블은 읽기·쓰기 한다. 이는 DB 사용자를 나눠 권한(GRANT)으로 지킨다. 통합 실행은 Compose 파일 옆 `.env` 하나를 쓰고, 저장소별로 따로 실행할 때는 각 저장소의 `.env`를 쓴다(키 이름은 같음). DB 접속 주소는 Compose 안에서는 `db:5432`, 노트북에서는 `localhost:5433`으로 다르다. 커밋은 `.env.example`(변수 이름만)만 한다. 백엔드·프런트엔드 서비스는 각 담당이 추가·테스트하고 김민지가 리뷰한다.
 - **프런트엔드 단위 테스트(v0.6, 2026-12-10 승인):** Vitest. 차트 어댑터(API 응답 → 차트 props)를 단위 테스트로 확인하기 위해 앱 골격과 함께 넣는다(fe #20, #22). 사용자 흐름 테스트(Playwright 후보)와 코드 품질 도구는 계속 [Open].
 - **EDA 개발 도구(v0.7, 2026-12-10 승인, data #58):** `ipykernel`, `matplotlib`. BI01 노트북용으로 data 저장소 `requirements-dev`에만 넣고, 배포·`mart-load` 이미지에는 넣지 않는다. `jupyterlab`은 넣지 않는다.
+- **RAG 문서(v0.8, DRAFT):** DA4 결정을 2026-12-14에 기록했다(DATA_FEASIBILITY v0.3 4.8절, data PR #75). 법령·고시 4개, 농식품부 공공누리 1유형 보도자료, 팀 지표 설명 절만 쓰고, 농안법과 4유형·표시 없는 문서는 뺀다. 김한승 리뷰나 TEAM_ROLES v0.11 승인 뒤 확정한다.
 - **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 배포 담당(R21)이 W3–W5에 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
@@ -182,7 +183,7 @@ The backend owns the simulation calculation function and the AI endpoints (TEAM_
 | Retrieval store | **[Open]**. Candidate: `pgvector` extension in the same PostgreSQL, to avoid a separate service | After the MVP scope and DA4, before RAG work |
 | Embedding model | **[Open]**. Chosen with the LLM provider | After the MVP scope, before the related work |
 | Orchestration | Direct SDK calls with the backend's own tool functions first. A framework is added only if MVP needs one | Proposed |
-| RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | Pending DA4 (proposed decision date 2026-12-14, MVP v0.7 §5; working days, ROADMAP v0.7). If DA4 is open at the first demonstration, AI answers use approved analysis only and mark document-dependent requests as unavailable. This mode does not meet the final V7 (RAG) requirement |
+| RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | DA4 decision recorded on 2026-12-14 (DATA_FEASIBILITY v0.3 §4.8, DRAFT; data PR #75): four statutes and notices (원산지표시법, 농수산물 품질관리법, 농산물 표준규격, 식품표시광고법), MAFRA KOGL type-1 press releases, and the team's indicator sections; 농수산물 유통 및 가격안정에 관한 법률 and type-4 or unmarked documents excluded. Final after 김한승's review or the approval of TEAM_ROLES v0.11 (DATA_FEASIBILITY §4.8). Collection follows the manifest and collection methods in DATA_FEASIBILITY §4.7. If the corpus is not collected at the first demonstration, AI answers use approved analysis only and mark document-dependent requests as unavailable. This mode does not meet the final V7 (RAG) requirement |
 
 The LLM interprets requests and explains results. It does not create, calculate, or change numbers, grades, or simulation inputs (PTS §7.4, §9.1). Tool-call flow, evidence linking, handling of insufficient evidence, and briefing summaries are set in AI_CONTEXT and MARKETING_ANALYTICS.
 
@@ -281,3 +282,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.6 | 2026-12-10 | 지혜인; 김민지 | Frontend unit test tool proposed: Vitest (§3, §4.7, §6 item 11; fe #22), for the chart adapter unit tests (fe #20); added with the fe app skeleton after approval. Frontend user-flow tests (Playwright candidate) and code quality tools stay [Open]. Header shows v0.5 approved and v0.6 proposed. DA4 proposed decision date 2026-12-13 → 2026-12-14 in §4.6 RAG documents (MVP v0.7, ROADMAP v0.7 working days; issue #91; 김민지). |
 | 0.6 approval | 2026-12-10 | 김민지 (record) | Approved by team agreement (main issue #104): GitHub Approve on PR #103 by 이선진, 김민지, and 김한승 (through `9cfa2c4`); merged by 지혜인 at `49d35dc`. Scope: v0.6 changes (§3, §4.7 Vitest, §6 item 11, §4.6 DA4 date); [Open] items excluded. Header: 'Project lead' removed. The approval rows for 0.3–0.5 stay as records and are read under D-009 (main issue #104, PR #109). No content change. |
 | 0.7 | 2026-12-10 | 김민지 | EDA development tools added: `ipykernel`, `matplotlib` in the data repository `requirements-dev` only, for BI01 notebooks (§3, §4.3); not in deployment or `mart-load` images; `jupyterlab` not added. Approved by team agreement (main issue #104): agreed in data issue #58 by 이선진, 지혜인, and 김한승 (2026-12-10); recorded by 김민지 (document owner). |
+| 0.8 | 2026-12-15 | 이선진 (document owner 김민지) | §4.6 RAG documents: DA4 decision recorded (DATA_FEASIBILITY v0.3 §4.8, data PR #75) — the corpus, exclusions, and when it becomes final; the analytics-only fallback now applies if the corpus is not collected by the first demonstration. Korean summary line. Status DRAFT for v0.8; v0.7 stays approved. |
