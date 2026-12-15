@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.21 |
+| Version | 0.22 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-15 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -53,6 +53,7 @@
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
 | `fresh-adventure-fe` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
+| `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/DESIGN.md` | 지혜인 | 0.7 | DRAFT |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.1 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
 | `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.2 | DRAFT |
@@ -68,7 +69,6 @@
 | Repository | Document | Path | Owner | Version | Status |
 | --- | --- | --- | --- | --- | --- |
 | `fresh-adventure` | Security guide | `docs/` (name open, D-002) | 김한승 | — | Planned |
-| `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/` | 지혜인 | — | Planned |
 | `fresh-adventure-fe` | USER_TEST (publishable materials) | `docs/` | 지혜인 | — | Planned |
 
 Other detailed technical documents (collection, preprocessing, pipeline, LLM and RAG design, screen specifications, repository architecture and testing) are created in the implementing repository when needed (D-008) and listed here when created.
@@ -100,3 +100,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.19 | 2026-12-14 | Reference | 김민지 documents approved by team agreement (main issue #104) on 2026-12-14: ARCHITECTURE 0.3 and DATA_CONTRACT 0.5 (main #125), DATA_SPEC 0.5 (data #73), ERD 0.4 (data #74; first approval) |
 | 0.20 | 2026-12-14 | Reference | 김민지 documents after data PR #72 (database users): ARCHITECTURE 0.4 DRAFT, ERD 0.5 DRAFT (0.3 and 0.4 stay APPROVED). DATA_SPEC 0.5 wording only (§7.3), stays APPROVED |
 | 0.21 | 2026-12-15 | Reference | 김민지 documents: DATA_SPEC 0.6 DRAFT (§6 monthly volume mart to 2026-10, data PR #80; 0.5 stays APPROVED) |
+| 0.22 | 2026-12-15 | Reference | 지혜인 documents: DESIGN moved from Planned to Existing — `fresh-adventure-fe` `docs/DESIGN.md` 0.7 DRAFT (fe #35, merged 2026-12-14) |
