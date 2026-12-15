@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.20 |
+| Version | 0.21 |
 | Status | Reference — snapshot, not an authority |
-| Date | 2026-12-14 |
+| Date | 2026-12-15 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
@@ -47,7 +47,7 @@
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
-| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.5 | APPROVED (2026-12-14, data #73) |
+| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.6 | DRAFT (0.5 APPROVED 2026-12-14, data #73) |
 | `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.5 | DRAFT (0.4 APPROVED 2026-12-14, data #74) |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
@@ -99,3 +99,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.18 | 2026-12-11 | Reference | 김민지 documents: DATA_SPEC 0.5 DRAFT (§7.3 SG01 link, data #69; 0.4 stays APPROVED), ERD 0.4 DRAFT (`mk_weekly_surge` CHECKs, data #71) |
 | 0.19 | 2026-12-14 | Reference | 김민지 documents approved by team agreement (main issue #104) on 2026-12-14: ARCHITECTURE 0.3 and DATA_CONTRACT 0.5 (main #125), DATA_SPEC 0.5 (data #73), ERD 0.4 (data #74; first approval) |
 | 0.20 | 2026-12-14 | Reference | 김민지 documents after data PR #72 (database users): ARCHITECTURE 0.4 DRAFT, ERD 0.5 DRAFT (0.3 and 0.4 stay APPROVED). DATA_SPEC 0.5 wording only (§7.3), stays APPROVED |
+| 0.21 | 2026-12-15 | Reference | 김민지 documents: DATA_SPEC 0.6 DRAFT (§6 monthly volume mart to 2026-10, data PR #80; 0.5 stays APPROVED) |
