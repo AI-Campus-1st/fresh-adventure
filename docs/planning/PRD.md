@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | PRD |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
@@ -47,11 +47,12 @@ MARKETING_ANALYTICS §6 hands the final briefing wording to this document; layou
 | Card: interest surge [Proposed] | Card name: **관심 급상승**. Summary sentence · basis: 관심이 갑자기 늘었어요 · 최근 2주 관심도가 직전 12주보다 다른 품목에 비해 크게 늘었어요 ({multiple}배) | Card name per card; sentence in the summary line and the expanded detail |
 | Card: upcoming season [Proposed] | Card name: **곧 찾는 시기**. Summary sentence · basis: 곧 찾는 사람이 늘어나는 시기예요 · 지금 준비 (4주 이내) / {n}주 뒤 시작 | Card name per card; sentence in the summary line and the expanded detail |
 | Card: growth with interest | Card name: **거래·관심 동시 성장**. Summary sentence · basis: 거래와 관심이 함께 늘고 있어요 · 지난 1년 도매 거래량이 작년보다 늘었고, 최근 3개월 관심도도 다른 품목보다 높아요. | Card name per card; sentence in the summary line and the expanded detail |
-| Evidence gap [Proposed] | Tab name: **확인 사항**. List: {item} · {무엇이 비었는지 한 줄} | List in the fourth tab of the expanded detail |
+| Evidence gap [Proposed] | Tab name: **확인 사항**. List: {item} · {무엇이 비었는지 한 줄}. The line names the signal and the indicator: rule 2 `{card name}: {indicator} 값이 없어 판단할 수 없어요`; rule 1 `{card name}: {indicator} 근거가 일부예요` or `근거가 부족해요`, with `(저검색량)` when the DQ01 value carries the low-volume `caution`. Indicators: 시장 성장률, 관심도, 주간 관심도, 예년 상승 시작 주. One line per item; several lines of one item are joined with ` · ` (MARKETING_ANALYTICS §5.2.3; 지혜인, be #23 review) | List in the fourth tab of the expanded detail |
 | Badge '제철' explanation [Proposed] | 지금이 이 품목이 많이 출하되는 시기예요. 도매시장 출하 기록으로 정했고, 관심도와는 따로 봐요. | On request (ⓘ or tooltip; layout in DESIGN) |
 | Badge '제철 끝물' explanation [Proposed] | 이번 달이 출하 시기의 마지막 달이에요. 다음 달부터 출하가 크게 줄어요. | On request (ⓘ or tooltip; layout in DESIGN) |
 | Shipping months [Proposed] | 출하 시기: {from}–{to}월 (source: KAMIS shipping months or settlement monthly volume); year-round items: 연중 출하; `na` items: {na_reason} | In [근거 보기] |
 | Card link | [근거 보기] — indicators, sources, and periods that triggered the signal | Per card |
+| Summary line [Proposed] | One topic sentence `{items}은/는 {sentence}.` from the first signal that has items, in this order: 관심 급상승 `관심이 갑자기 늘었어요`, 거래·관심 동시 성장 `거래와 관심이 함께 늘고 있어요`, 곧 찾는 시기 `곧 찾는 사람이 늘어나는 시기예요`. Items are joined with `·` (for example `양파·미나리·무는 거래와 관심이 함께 늘고 있어요.`); no numbers. When no signal has items: 이번 주에는 브리핑 조건에 맞는 품목이 없어요. (DESIGN v0.7 §14.1; 지혜인, be #23 review) | Briefing headline |
 | Empty signal [Proposed] | 이번 주에는 이 조건에 맞는 품목이 없어요. [근거 보기]에서 품목별 값을 확인할 수 있어요. One wording for every signal; MARKETING_ANALYTICS follows this row | When no item qualifies |
 | Surge not computed [Proposed] | 비교할 품목이 부족해 이번 주는 계산하지 않았어요 | Interest surge, when the week fails the minimum-item rule (MARKETING_ANALYTICS §5.2.1) |
 | Item that cannot be judged [Proposed] | 판단할 수 없는 품목 · {na_reason} | In [근거 보기] |
@@ -89,3 +90,4 @@ Copy rules:
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-08 | DRAFT | Initial functional behavior and acceptance. Cross-review against main `f2289c8`: MVP priorities and F-references added; F7 briefing elements; F4 as PR-09; out-of-scope handling; '탐험 중' label; BS02 heatmap rows; shared-workspace visibility proposed; simulation placement question recorded. Pre-PR review against main `963d917`: MVP v0.6; PR-01 signal rules (up to three items per signal, items that cannot be judged, boundary note, signal scope); §3 briefing copy from MARKETING_ANALYTICS §6; forecast requests routed to simulation; new decisions. Review in issue #75 against MARKETING_ANALYTICS v0.6 (main `897e5b0`): keyword buttons removed, card item name opens Product Intelligence; four signals and evidence-gap rule 2; shipping-season badges and the shared BS02 values for badges, [근거 보기], and the '출하 기간' filter (지혜인, 이선진); relative interest display and low-volume notice in PR-04; simulation entry point proposed; KAMIS wholesale only (이선진); new signal copy, unified empty-signal copy, copy rules, three-month period agreed and weekly period proposed (지혜인). PR #78 review (지혜인): weekly periods shown as the actual date span; boundary-item rule for both signals; MARKETING_ANALYTICS v0.8. |
 | 0.2 | 2026-12-16 | DRAFT | §3 briefing copy aligned with DESIGN v0.7 (fe #35; 지혜인, issue #136): card names 관심 급상승, 곧 찾는 시기, 거래·관심 동시 성장 (no '제철'); the card sentences are kept as the summary sentence and the expanded-detail basis; evidence-gap tab name 확인 사항; tab header shown on request in the ⓘ next to the briefing title, wording unchanged from the 2026-12-02 agreement. |
+| 0.3 | 2026-12-16 | DRAFT | §3: summary line row (one topic sentence by signal priority, empty-briefing sentence) and the evidence gap line forms, as implemented in be #23 and agreed by 지혜인 in its review; matches API_SPEC v0.4 §3 `/briefing`. |
