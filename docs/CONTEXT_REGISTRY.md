@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.24 |
+| Version | 0.25 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-16 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -48,7 +48,7 @@
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.6 | APPROVED (2026-12-16, data #83) |
-| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.5 | APPROVED (2026-12-16, data #78) |
+| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.6 | DRAFT (0.5 APPROVED 2026-12-16, data #78) |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
@@ -103,3 +103,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.23 | 2026-12-15 | Reference | 지혜인 documents: COMPETITOR_ANALYSIS 0.5 DRAFT (Agriticker, ChatGPT field test) |
 | 0.22 | 2026-12-15 | Reference | 지혜인 documents: DESIGN moved from Planned to Existing — `fresh-adventure-fe` `docs/DESIGN.md` 0.7 DRAFT (fe #35, merged 2026-12-14) |
 | 0.24 | 2026-12-16 | Reference | 김민지 documents approved by team agreement (main issue #104) on 2026-12-16: ARCHITECTURE 0.4 (main #129), DATA_SPEC 0.6 (data #83), ERD 0.5 (data #78) |
+| 0.25 | 2026-12-16 | Reference | 김민지 documents: ERD 0.6 DRAFT (§3 `settlement_volume_monthly` 1117 rows, data PR #86; 0.5 stays APPROVED) |
