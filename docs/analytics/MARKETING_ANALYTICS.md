@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.11 |
-| Date | 2026-12-10 |
+| Version | 0.12 |
+| Date | 2026-12-16 |
 | Approved by | — |
 | Approval date | — |
 | Document owner | 지혜인 |
@@ -114,7 +114,7 @@ Not yet specified. Adopted only if schedule allows (TEAM_ROLES P2).
 
 Signals reuse approved indicators from MK01, MK02, BS01, and DQ01. They do not recalculate those indicators and are **not grades** (Sourcing Grade is defined in [PTS §8](../planning/PTS.md) and ANALYTICS).
 
-### 5.1 Growth with interest (성장·관심 동반 상승)
+### 5.1 Growth with interest (거래 성장·관심 우위)
 
 Decided 2026-12-02 in issue #17 (proposal by 지혜인; agreed by 이선진 and 김민지; summarized by 김한승).
 
@@ -148,7 +148,7 @@ The briefing detail tab lists four signals ([proposal v5.2 §4-2](../proposal/pr
 | --- | --- | --- |
 | Interest surge (관심 급상승) | Weekly interest vs. usual years, relative to the 16 items (MK01 data) | §5.2.1 |
 | Upcoming season (다가오는 시즌) | Typical rising start week (MK02, §3) | §5.2.2 |
-| Growth with interest (성장·관심 동반 상승) | BS01, MK01 (§2.1) | §5.1 |
+| Growth with interest (거래 성장·관심 우위) | BS01, MK01 (§2.1) | §5.1 |
 | Evidence gap (근거 보강 필요) | DQ01, other signals, Sourcing Grade | §5.2.3 |
 
 The proposal examples (top interest growth vs. previous 3 months; top seasonal index for the next 3 months; all items with missing evidence) are not used. Each picks up yearly repeated season starts, items already in season, or the same items every week ([evidence §11.1](MARKETING_ANALYTICS_EVIDENCE.md)).
@@ -211,7 +211,7 @@ The tab header, ⓘ detail, and [근거 보기] link were accepted by 김한승 
 | --- | --- | --- |
 | Briefing detail tab header | 데이터를 근거로 찾은 이번 주 후보예요. 지금까지의 흐름이라, 앞으로의 판매와는 다를 수 있어요. | Always shown in the tab |
 | ⓘ detail | 검색 관심도와 도매 거래량은 판매량이 아니에요. 그래서 이 목록은 구매 추천이 아니라, 살펴볼 후보예요. | On request |
-| Signal card (growth with interest) | 거래와 관심이 함께 늘고 있어요 · 지난 1년 도매 거래량이 작년보다 늘었고, 최근 3개월 관심도도 다른 품목보다 높아요. | Per card |
+| Signal card (growth with interest) | Card name **거래 성장·관심 우위**. 거래가 늘고, 관심도 다른 품목보다 높아요 · 지난 1년 도매 거래량이 작년보다 늘었고, 최근 3개월 관심도도 다른 품목보다 높아요. | Per card |
 | Signal card link | [근거 보기] — shows the indicators, sources, and periods that triggered the signal | Per card |
 | [근거 보기] note on interest (proposal) | Shows the original YoY interest growth with a short note, for example: 16개 품목 모두 작년보다 클릭이 줄었어요(평균 −36.9%). 네이버 쇼핑 이용 방식이 바뀐 영향으로 보여, 다른 품목과 비교한 값으로 판단해요. | In [근거 보기] |
 
@@ -256,3 +256,4 @@ The [근거 보기] of a badged card shows the shipping months (for example, 출
 | 0.9 | 2026-12-09 | 지혜인 | Follow-ups from issue #75 and main #82: empty-signal and surge-not-computed notices follow PRD §3 (§5.1, §5.2.1); §5.2.3 rule 1 starts with DQ01 and rule 3 with SG01; links to BUSINESS_ANALYTICS §4.10 (§3, §5.2.1); output files `mk02_onset.csv` (data PR #31) and `mk_weekly_surge_<reference week>.csv` (data PR #35) with data DATA_SPEC §5.5–§5.6; §5.2.2 shipping months shown in Product Intelligence instead of a product-search filter (main #82). No rule or value changed |
 | 0.10 | 2026-12-10 | 지혜인 | Dates after the schedule change (main #91): §5.2.3 rule 1 now applies with DQ01 (data PR #43, DATA_SPEC v0.2 §7); current result 고추 (rule 2) and 미나리 (rule 1), checked against `dq01_evidence_status`. §3: holiday alignment decided after the first demonstration; input in data `scripts/kasi/` (data PR #54). No rule changed |
 | 0.11 | 2026-12-10 | 지혜인 | Screen decisions (fe issues #19, #21; fe PRs #26, #27): §3 seasonality in the first demonstration is the seasonality calendar (typical start week, BS02 shipping months, latest 12 months of the price index); no interest trend, seasonal index chart, or sparklines; publishing a monthly interest curve is decided after the first demonstration (§1 exception, DataLab terms); typical start week shown as month and week from the ISO week's Thursday. §6 screen names 지속 관심 (3개월) and 급상승 관심 (2주); no DataLab index values on screens; previous-3-month change only in the evidence trace. No rule or value changed |
+| 0.12 | 2026-12-16 | 지혜인 | Growth-with-interest wording (main #152; 이선진 comment, agreed by 김한승 and 지혜인): card name 거래·관심 동시 성장 → **거래 성장·관심 우위** (§5.1, §5 table), card and summary sentence 거래와 관심이 함께 늘고 있어요 → 거래가 늘고, 관심도 다른 품목보다 높아요 (§5 copy). The old wording read as interest growing from last year, against the §2.1 rule (2026-12-07): interest is relative to other items. No rule or value changed |

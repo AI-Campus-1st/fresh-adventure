@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.30 |
+| Version | 0.31 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-16 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -37,7 +37,7 @@
 | `fresh-adventure` | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.5 | DRAFT |
 | `fresh-adventure` | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | BUSINESS_ANALYTICS | [analytics/BUSINESS_ANALYTICS.md](analytics/BUSINESS_ANALYTICS.md) | 이선진 | 0.8 | DRAFT |
-| `fresh-adventure` | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.11 | DRAFT |
+| `fresh-adventure` | MARKETING_ANALYTICS | [analytics/MARKETING_ANALYTICS.md](analytics/MARKETING_ANALYTICS.md) | 지혜인 | 0.12 | DRAFT |
 | `fresh-adventure` | MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 | 0.8 | DRAFT |
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
@@ -109,3 +109,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.28 | 2026-12-16 | Reference | 김한승 documents: API_SPEC 0.4 DRAFT (0.3 `POST /v1/simulations` fields, main #149; 0.4 `/items/{item_id}/onset` and `/briefing` implemented, be #22 and #23); PRD 0.2 DRAFT (§3 briefing card names, main #147) |
 | 0.29 | 2026-12-16 | Reference | 김민지 documents: ERD 0.6 APPROVED (2026-12-16; data #87 team agreement) |
 | 0.30 | 2026-12-16 | Reference | 이선진 documents: PERSONA 0.6 APPROVED and USER_SCENARIO 0.3 APPROVED (2026-12-16; main issue #132 team agreement, recorded by 이선진). 김한승 documents: PRD 0.3 DRAFT (§3 summary line and evidence gap line wording, be #23) |
+| 0.31 | 2026-12-16 | Reference | 지혜인 documents: MARKETING_ANALYTICS 0.12 DRAFT (growth-with-interest card name 거래 성장·관심 우위 and sentence, main #152) |
