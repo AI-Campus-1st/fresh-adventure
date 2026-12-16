@@ -15,9 +15,9 @@ Index of project documents. Each document's own header is authoritative for vers
 | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) | Product strategy baseline (D-003) |
 | PTS v0.3 | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (header) | Review record of the draft approved as PTS v1.0; not a baseline |
 | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.11 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) | v0.11: DA4 and simulation function ownership (#60) |
-| PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.6 | DRAFT | |
+| PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.6 | APPROVED | |
 | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.8 | DRAFT | MVP scope and acceptance criteria |
-| USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.3 | DRAFT | |
+| USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.3 | APPROVED | |
 | MARKET_RESEARCH | [planning/MARKET_RESEARCH.md](planning/MARKET_RESEARCH.md) | 지혜인 | 0.12 | DRAFT | |
 | COMPETITOR_ANALYSIS | [planning/COMPETITOR_ANALYSIS.md](planning/COMPETITOR_ANALYSIS.md) | 지혜인 | 0.5 | DRAFT | |
 | COMPETITOR_ANALYSIS evidence | [planning/COMPETITOR_ANALYSIS_EVIDENCE.md](planning/COMPETITOR_ANALYSIS_EVIDENCE.md) | 지혜인 (COMPETITOR_ANALYSIS) | 0.1 | DRAFT | Source records for COMPETITOR_ANALYSIS |
