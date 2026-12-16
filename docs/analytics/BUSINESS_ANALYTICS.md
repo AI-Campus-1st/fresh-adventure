@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.11 |
-| Date | 2026-12-15 |
+| Version | 0.12 |
+| Date | 2026-12-16 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
@@ -482,7 +482,7 @@ Screens, saved records, and reports that show the result also show these sentenc
 
 ### 5.8 Output Contract
 
-One backend function calculates everything (`app/services/simulation.py`, `POST /v1/simulations`); the frontend only shows the values. Names below are **[Proposed]** until the API_SPEC entry is agreed with 김한승. They follow API_SPEC v0.2: values under their own names, units in `data.units`, fixed sentences in `meta.notes`. The same sentences are also in `data.notes` with a key for their place on the screen (지혜인, be PR #17).
+One backend function calculates everything (`app/services/simulation.py`, `POST /v1/simulations`); the frontend only shows the values. The names below were agreed with 김한승 (2026-12-16, main PR #149). The full request and response fields are in [API_SPEC §3.1](../contracts/API_SPEC.md#31-post-v1simulations); if the two differ, API_SPEC governs field names and types, and this section governs what the values mean. They follow the API_SPEC §1 conventions: values under their own names, units in `data.units`, fixed sentences in `meta.notes`. The same sentences are also in `data.notes` with a key for their place on the screen (지혜인, be PR #17).
 
 | Name | Value | Unit |
 | --- | --- | --- |
@@ -502,7 +502,7 @@ BS02 and KAMIS values are read through the existing read-only queries (`app/repo
 
 | Work | Owner (issue #98) |
 | --- | --- |
-| Formulas, test cases, calculation function, unit tests, API wiring | 이선진 (be pull requests #13, #17; reviewed by 김한승). 김한승 was absent before be #17 was merged, so 지혜인 approved it in his place (conventions §3-3, 2026-12-15) and he reviews it after the merge |
+| Formulas, test cases, calculation function, unit tests, API wiring | 이선진 (be pull requests #13, #17, #18). 김한승 reviewed #13. 김한승 was absent before #17 and #18 were merged, so 지혜인 approved them in his place (conventions §3-3, 2026-12-15); 김한승 then checked API_SPEC §3.1 against the merged code when approving main PR #149 (2026-12-16) |
 | Screen composition and wording | 이선진 |
 | React implementation | 지혜인 |
 
@@ -565,7 +565,7 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | 8 | Decide how screens and API responses display missing values (DESIGN, API_SPEC); if `-` becomes a team-wide rule, record it in DECISION_LOG and align 대표품목_16개_확정안 §4 and proposal v4.5 | 이선진 with 지혜인 and 김한승 | Before screen design |
 | 9 | BS02 monthly index heatmap: real-data run done (data repository PR #11, 김민지 2026-12-07); screen placement set (2026-12-08, 이선진): Product Intelligence (selected item) and Candidate Comparison (up to four selected items), proposal update requested (issue #63); next, screen design (DESIGN) and chart component | 김민지 (run, chart), 지혜인 (DESIGN) | Before 2026-12-18 if used in the presentation |
 | 10 | ~~Commit `make_bs02_shipping_season.py` (§4.10) to the data repository so the mart can rebuild the shipping season from Git~~ **Done**: script in data repository PR #30, mart table in PR #38 | 이선진 | Done 2026-12-09 |
-| 11 | BS03 calculation function, unit tests from §5.9, and `POST /v1/simulations` (be pull request); API_SPEC entry for §5.8 names | 이선진, 김한승 (review, API_SPEC) | 2026-12-23 |
+| 11 | ~~BS03 calculation function, unit tests from §5.9, and `POST /v1/simulations` (be pull request); API_SPEC entry for §5.8 names~~ **Done**: be PRs #13, #17, #18; API_SPEC §3.1 (main PR #149) | 이선진, 김한승 (review, API_SPEC) | Done 2026-12-16 |
 | 12 | Simulation screen composition and wording (§5.7), then React implementation | 이선진, 지혜인 (React) | 2026-12-23 |
 
 ---
@@ -585,3 +585,4 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | 0.9 | 2026-12-10 | 이선진 | §5.7 fixed wording: "고정비 반영 전" added next to the margin rate, because a high fixed cost can give a loss at the same margin rate. No formula or result changed |
 | 0.10 | 2026-12-14 | 이선진 | §3.6 dried red pepper: the recent and previous 12-month volumes stay in the mart and API as reference values, and screens show `-` with the reason for both market size and growth (found in the BS01 mart check: `previous_12m_tonnes` 499 in the mart, `-` in §3.7). No formula or result changed |
 | 0.11 | 2026-12-15 | 이선진 | §5.8 output contract after be PR #17 and the screen requests from 지혜인: `review_points` as `{id, inputs}` (inputs for P1 and P7), `missing_inputs`, `kamis_reference_price` and `kamis_reference_ym`, `kamis_diff_pct` (signed, shown with P5), keyed `notes` alongside `meta.notes`. Owner table: be #17 approved by 지혜인 in 김한승's absence (conventions §3-3), his review after the merge. Formulas and test cases unchanged. |
+| 0.12 | 2026-12-16 | 이선진 | §5.8 field names are no longer [Proposed]: agreed with 김한승 in API_SPEC v0.3 §3.1 (main PR #149), which §5.8 now links to. Owner table and §6 item 11 updated. Formulas, rounding, wording, and test cases unchanged. |
