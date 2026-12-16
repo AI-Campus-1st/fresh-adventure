@@ -34,7 +34,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.1 | DRAFT | Functional behavior, acceptance, and briefing copy by MVP feature |
 | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.1 | DRAFT | Common analytical rules and Sourcing Grade (SG01); links indicator owners |
 | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED | DATA–BE handoff objects and semantics |
-| API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.1 | DRAFT | Proposed HTTP API; absorbs issue #14 |
+| API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.3 | DRAFT | Proposed HTTP API; absorbs issue #14 |
 | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.1 | DRAFT | V1–V9, PV1, S1, MVP acceptance mapping, release evidence |
 
 ## Planned documents (not yet created)

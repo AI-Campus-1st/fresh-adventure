@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.27 |
+| Version | 0.28 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-16 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -56,7 +56,7 @@
 | `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/DESIGN.md` | 지혜인 | 0.7 | DRAFT |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.1 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
-| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.2 | DRAFT |
+| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.3 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.2 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.2 | DRAFT |
 | `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 이선진 (TEAM_ROLES v0.11, PROPOSED; 김한승 under the approved v0.10) | 0.2 | DRAFT |
@@ -106,3 +106,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.25 | 2026-12-16 | Reference | 김민지 documents: ERD 0.6 DRAFT (§3 `settlement_volume_monthly` 1117 rows, data PR #86; 0.5 stays APPROVED) |
 | 0.26 | 2026-12-16 | Reference | 김민지 documents: TECHSTACK 0.8 APPROVED (2026-12-16; main #139 team agreement; §4.6 RAG documents, DA4) |
 | 0.27 | 2026-12-16 | Reference | 지혜인 documents: MARKETING_ANALYTICS_EVIDENCE 0.8 DRAFT (relative interest values aligned with the MK01 mart) |
+| 0.28 | 2026-12-16 | Reference | 김한승 documents: API_SPEC 0.3 DRAFT (`/items/{item_id}/onset` and `/briefing` implemented) |
