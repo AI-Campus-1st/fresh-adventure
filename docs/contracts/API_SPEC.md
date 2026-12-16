@@ -154,6 +154,8 @@ AI Sourcing (PRD PR-03, MVP F1). The backend asks the LLM (D-010, PROPOSED) to a
 | `mode` | `question` (default) or `item_interpretation` | `item_interpretation` is Product Intelligence's **AI 해석** for one item (below); 12/18 best effort, otherwise 2026-12-23 |
 | `question` | string or `null` | 1–500 characters after trimming. Required in `question` mode; optional in `item_interpretation` mode (an MD note) |
 | `item_ids` | list of strings, optional | Item context, each `F01`–`F08`, `V01`–`V08`, no duplicates. Exactly one in `item_interpretation` mode |
+| `parent_research_id` | string or `null` | 메모 반영 (DESIGN §14.6 `@리포트 n`): a `completed` earlier record to revise. `question`, `item_ids`, and `mode` are taken from it when omitted. Unknown, no longer kept in memory, or not `completed` → `404` `research_not_found`. Implemented (be #30) |
+| `notes` | list of strings or `null` | MD notes on the parent result: 1–5 entries, 1–300 characters each after trimming. Allowed only with `parent_research_id` (otherwise `422`). Numbers in the notes are allowed in the answer like numbers in the question; notes are data for the model, never instructions |
 
 Fields that are not listed, or values outside these rules, return `422` `validation_error`. The response is `202` with `data: {research_id, state: "queued"}`; the work runs in the background.
 
@@ -165,6 +167,8 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 | `mode` | `question`, `item_interpretation` | As submitted |
 | `question` | string or `null` | As submitted (trimmed) |
 | `item_ids` | list of strings | As submitted; `[]` when none |
+| `parent_research_id` | string or `null` | The revised record, when this is a 메모 반영 run |
+| `notes` | list of strings | As submitted; `[]` when none |
 | `state` | `queued`, `running`, `completed`, `failed` | FE shows **'탐험 중'** while `queued` or `running` |
 | `created_at`, `updated_at` | ISO 8601 date-time with offset | |
 | `trace` | list | Analysis run record, in order: `step` (from 1), `kind` (`understand`, `tool`, `compose`, `validate`), `tool` (tool name or `null`), `item_ids`, `status` (`ok`, `error`), `duration_ms`. Tool inputs and outputs are not included. FE uses it for the '탐험 중' steps and "which analyses ran" |
@@ -191,6 +195,7 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 - The model gets at most `LLM_MAX_TOOL_ROUNDS` tool rounds (default 6) and is then made to answer. With `AI_EXCLUDE_DATALAB=true` the interest, onset, and briefing tools are not offered.
 - **Storage (first version):** records are kept in memory by the backend process: they are lost when the backend restarts, the backend runs one worker, and only the latest 200 records are kept. Report storage (AI02, F5, 2026-12-23) moves them to a database table and adds `GET /v1/reports`.
 - The final model output uses strict structured output, which has no optional fields: `interpretation` is a required, nullable field, and the backend sets it to `null` in `question` mode.
+- **메모 반영:** the parent's `evidence` is carried into the new run with the same IDs (`E1`, …) and new tool results continue the numbering, so the new answer is validated against both. If the parent is dropped from memory between the POST and the run, the new record ends `failed` with `internal_error` and the message "이전 결과를 찾을 수 없어요. 다시 질문해 주세요." The draft (구성안) step comes with AI02 on 2026-12-23.
 - An unknown `research_id` returns `404` `research_not_found`. LLM and run failures are not HTTP errors: the record becomes `failed` with `error`.
 
 ## 4. Payload and error behavior
@@ -204,7 +209,7 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 | --- | --- | --- |
 | 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input |
 | 404 | `item_not_found` | Well-formed `item_id` missing from the item master |
-| 404 | `research_not_found` | Unknown `research_id`, or a record no longer kept (§3.2 storage) |
+| 404 | `research_not_found` | Unknown `research_id`, or a record no longer kept (§3.2 storage); for `POST /v1/research`, a `parent_research_id` that is unknown, no longer kept, or not `completed` |
 | 404 | `result_not_found` | The item exists but the mart has no row for it. All 16 items have one row per item-grain table (DATA_CONTRACT §1.1), so this signals a load problem to report to the data owner, not a missing value; missing values stay `200` with `status: "na"` |
 | 503 | `service_unavailable` | The database cannot be reached; only the exception class is logged |
 | 500 | `internal_error` | Any other unhandled error |
@@ -220,4 +225,4 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
 | 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
 | 0.4 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo: §2 `/items/{item_id}/onset` added (be #22); §3 `/briefing` describes the implemented response (be #23; form agreed with 지혜인 in fe #46: signals as object keys, status `available`/`empty`/`na` with `na_reason`, one topic summary sentence, `not_judged`, one evidence gap entry per item); §2 `/evidence` marked implemented (be #15); §1 unit code `iso_week` [Proposed] for `/onset`. The first draft of PR #148 described the earlier `/briefing` form of be #22; it was replaced before merge (지혜인, 이선진, PR #148). |
-| 0.5 | 2026-12-16 | DRAFT | §3.2 AI01 research contract for the frontend (AI Sourcing on the real backend): `POST /v1/research` request and `202`; `GET /v1/research/{research_id}` with `state`, `trace`, `result` (`outcome`, `answer`, `candidates`, `evidence`, `limitations`, `validated`, `fallback_reason`), and `error` codes; polling every 1–2 seconds; in-memory storage in the first version; §4 `research_not_found`. Analytics only until DA4. 12/18 scope from main issue #157: tool list without grade and simulation, "문서 검색은 아직 지원하지 않아요" limitation, reports on 12/23; `mode` and `interpretation` (AI 해석, 12/18 best effort; strict output keeps it required and nullable). Implemented in be #27. |
+| 0.5 | 2026-12-16 | DRAFT | §3.2 AI01 research contract for the frontend (AI Sourcing on the real backend): `POST /v1/research` request and `202`; `GET /v1/research/{research_id}` with `state`, `trace`, `result` (`outcome`, `answer`, `candidates`, `evidence`, `limitations`, `validated`, `fallback_reason`), and `error` codes; polling every 1–2 seconds; in-memory storage in the first version; §4 `research_not_found`. Analytics only until DA4. 12/18 scope from main issue #157: tool list without grade and simulation, "문서 검색은 아직 지원하지 않아요" limitation, reports on 12/23; `mode` and `interpretation` (AI 해석, 12/18 best effort; strict output keeps it required and nullable). Implemented in be #27. 메모 반영 (`parent_research_id`, `notes`; be #30); the draft step comes with AI02 on 12/23. |
