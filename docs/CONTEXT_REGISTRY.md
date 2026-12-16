@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.34 |
+| Version | 0.35 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-16 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -56,11 +56,11 @@
 | `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/DESIGN.md` | 지혜인 | 0.7 | DRAFT |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
-| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.4 | DRAFT |
+| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.5 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.2 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.3 | DRAFT |
 | `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 이선진 (TEAM_ROLES v0.11, PROPOSED; 김한승 under the approved v0.10) | 0.2 | DRAFT |
-| `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION | `docs/AI_CONTEXT.md`, `docs/AI_EVALUATION.md` | 김한승 | AI_CONTEXT 0.1, AI_EVALUATION 0.2 | DRAFT |
+| `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION | `docs/AI_CONTEXT.md`, `docs/AI_EVALUATION.md` | 김한승 | AI_CONTEXT 0.4, AI_EVALUATION 0.4 | DRAFT |
 
 ---
 
@@ -113,3 +113,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.32 | 2026-12-16 | Reference | 김민지 documents: proposal 5.5 APPROVED (2026-12-16; GitHub Approve by 지혜인, 이선진, 김한승 on #146, team agreement main issue #104) |
 | 0.33 | 2026-12-16 | Reference | 김한승 documents: PRD 0.4 DRAFT (§3 growth-with-interest card name 거래 성장·관심 우위 and summary sentence, main #152, #153; be #26) |
 | 0.34 | 2026-12-16 | Reference | 김한승 documents: TEST_PLAN 0.3 DRAFT (scope MVP v0.8 and 기획안 v5.5; first-demonstration checklist) |
+| 0.35 | 2026-12-16 | Reference | 김한승 documents: API_SPEC 0.5 DRAFT (§3.2 AI01 research contract, 12/18 scope, AI 해석 mode, and 메모 반영 from main issue #157; implemented in be #27 and #30). be: AI_CONTEXT 0.4 and AI_EVALUATION 0.4 DRAFT (be main `076999f`; AI01 research §5, exploratory runs) |
