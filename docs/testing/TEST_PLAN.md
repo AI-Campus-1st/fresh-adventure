@@ -3,16 +3,16 @@
 | Field | Value |
 | --- | --- |
 | Document | TEST_PLAN |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/testing/TEST_PLAN.md` |
-| Last Updated | 2026-12-09 |
+| Last Updated | 2026-12-16 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
-Scope follows [MVP](../planning/MVP.md) v0.6 §3 and §7 and PTS v1.0 §16–§17. Item names follow MVP §2.1. Freeze thresholds and fixtures before evaluation, and keep planned, executed, and passed checks distinct. Report negative results as observed.
+Scope follows [MVP](../planning/MVP.md) v0.8 §3 and §7, [기획안 v5.4](../proposal/fresh-adventure_기획안_v5.4.md) §4 (the product search screen removed, #82; no keyword buttons), and PTS v1.0 §16–§17. Item names follow MVP §2.1. Freeze thresholds and fixtures before evaluation, and keep planned, executed, and passed checks distinct. Report negative results as observed.
 
 ## 1. Validation matrix
 
@@ -24,9 +24,9 @@ Scope follows [MVP](../planning/MVP.md) v0.6 §3 and §7 and PTS v1.0 §16–§1
 | V3 | Rerun the same versioned inputs and compare outputs from a fresh run. Record input hashes, method version, and differences. | Required |
 | V4 | Vary approved parameters or eligible inputs within predefined ranges. Record rank and grade movement and review it against agreed stability bounds. | Required |
 | V5 | Trace sampled material claims and metrics to approved evidence or MD-entered assumptions. Verify that actual periods stay visible in the UI, Reports, and generated proposals. | Required |
-| V6 | Evaluate intent, candidate results, numeric accuracy, and abstentions with AI_EVALUATION fixtures and kept results. | Required |
-| V7 | Evaluate citation support and correct retrieval or abstention with a DA4-approved corpus. Keep question labels and retrieved evidence references. | Required |
-| V8 | In the deployed build, run the briefing, discovery, sourcing, two-item comparison, simulation, saved Reports, and explicit proposal generation. Verify progress, access, and failure states. | Required |
+| V6 | Evaluate intent, candidate results, numeric accuracy, and abstentions with AI_EVALUATION fixtures and kept results. The question set is the 20 AI01 questions in AI_EVALUATION v0.3 (`fresh-adventure-be/docs/AI_EVALUATION.md`), each marked Ready, Pending API, or Pending DA4; a question runs only when it is Ready. | Required |
+| V7 | Evaluate citation support and correct retrieval or abstention with a DA4-approved corpus. Keep question labels and retrieved evidence references. Uses the Pending DA4 questions of the same AI01 set once DA4 is final (§3 blockers). | Required |
+| V8 | In the deployed build, run the briefing, sourcing, Product Intelligence, two-item comparison, simulation, saved Reports, and explicit proposal generation. Verify progress, access, and failure states. | Required |
 | PV1 | Observe target MDs or documented proxies on realistic sourcing tasks. Check whether participants distinguish a grade from a forecast, public wholesale evidence from total market evidence, and AI explanations from MD assumptions. For the briefing, also check whether they read the list as purchase recommendations, read the '제철' badge as an interest result (it is based on shipping), or read relative interest growth ("다른 품목보다") as growth from the prior year. Record findings, incorporate feedback, document the resulting changes, and state proxy limitations. | Required |
 | V9 | Descriptive comparison of grade ordering with a simple baseline. Not evidence of business outcomes; no circular validation (PTS §16.3). | Optional |
 | S1 | Practitioner review of grades, evidence, and reports. | Optional |
@@ -36,24 +36,52 @@ Scope follows [MVP](../planning/MVP.md) v0.6 §3 and §7 and PTS v1.0 §16–§1
 | MVP feature | Acceptance check | Evidence |
 | --- | --- | --- |
 | F1 AI Sourcing | Shortlist, no-match, and insufficient-evidence results; '탐험 중' (Exploring) shown; out-of-scope and document-dependent requests explained | V6, V7 (final), V8 |
-| F2 Discovery (AC-01) | All 16 items open in Product Intelligence, including items with `na` metrics such as dried red pepper market size; the '출하 기간' filter uses the BS02 shipping season | V8, UI check |
-| F3 Intelligence and grade | Grade or N/A with reason; BS02 heatmap row for the selected item (latest 24 months); identical versioned inputs give the same metrics and grade; alternative grading per PTS §17 | V2, V3, V4 |
+| F2 Discovery (AC-01) | The product search screen was removed (#82). All 16 items can be opened in Product Intelligence and Candidate Comparison (the items they open, 기획안 v5.4 §4.4, §4.5), including items with `na` metrics such as dried red pepper market size | V8, UI check |
+| F3 Intelligence and grade | Grade or N/A with reason; BS02 heatmap row for the selected item (latest 24 months); identical versioned inputs give the same metrics and grade; alternative grading per PTS §17. First demonstration: grade display `[R30 결정 대기]`. SG01 v1 is checked by V2–V4 as in [ANALYTICS](../analytics/ANALYTICS.md) v0.3 §2 (specification) and §4 (validation); D3 (weights) and D4 (levels and cutting method) are decided from the V4 results | V2, V3, V4 |
 | F4 Evidence and data quality | Per-metric source and period in Product Intelligence, Reports, and proposals; zero distinct from missing; off-season gaps are normal missing values (DQ01) | V1, V5 |
 | F5 Reports | Saved record reopens with question, candidates, evidence, and limitations; the PRD visibility rule is enforced | V8 |
 | F6 Proposal | Generated only on explicit action; claims traced; simulation included only if run | V5, V8 |
-| F7 Briefing | Summary line without keyword buttons; the card item name opens Product Intelligence; up to three card items per signal; '제철' and '제철 끝물' badges on interest-surge cards only; boundary-item notes per signal and items that cannot be judged in [근거 보기]; ⓘ notice; 16 items only; approved figures only; copy per PRD §3. The shipping months in [근거 보기] and the F2 '출하 기간' filter return the same BS02 values for the same item | V5, V6, BI04, UI check |
+| F7 Briefing | Summary line without keyword buttons; the card item name opens Product Intelligence; up to three card items per signal; '제철' and '제철 끝물' badges on interest-surge cards only; boundary-item notes per signal and items that cannot be judged in [근거 보기]; ⓘ notice; 16 items only; approved figures only; copy per PRD §3, including the empty-signal and surge-not-computed copy. The summary line is a rule-based topic sentence without numbers until AI01 (be #23); after AI01 it is generated by the LLM, and the rule sentence is the fallback output. The current week of the upcoming season is the briefing reference week (`ref_week` of the interest-surge mart). The shipping months in [근거 보기] are the same BS02 values as `shipping_season` in `/items` for the same item | V5, V6, BI04, UI check |
 | F8 Comparison | Two candidates with units, periods, and N/A; one heatmap row per candidate; incompatible values excluded from ordering | V2, V8 |
 | F9 Simulation | Results match BS03 test cases (이선진), including boundary cases: selling price ≤ purchase price, break-even sales rate above 100%, empty fixed cost treated as 0, and break-even rounded up; missing inputs requested; KAMIS values not auto-filled; grade unchanged after assumption changes | V2, V8 |
 
 ## 3. Execution and release evidence
 
 - Each case records the environment, fixture or task version, expected and actual result, evidence location, pass status, reviewer, and defect or retest reference.
-- **2026-12-18 first demonstration:** real-data discovery and Product Intelligence, the briefing layout, and prototype or limited AI. Identify and rehearse the demo environment (MVP §6). Label synthetic and analytics-only outputs.
-- **2026-12-24 feature completion** (ROADMAP v0.6): sourcing grade v1, AI sourcing and Reports, briefing signals, simulation. **W5 (12/28–12/31):** V1–V8, PV1, and RAG evaluation. **2027-01-08:** competition. The final submission date is still open (ROADMAP R8).
+- **2026-12-18 first demonstration:** real-data Product Intelligence and Candidate Comparison (ROADMAP v0.8 §2), the briefing on the MK04 API, and prototype AI Sourcing; checklist in §3.1. Identify and rehearse the demo environment (MVP §6). Label synthetic and analytics-only outputs.
+- **Schedule** ([ROADMAP](../management/ROADMAP.md) v0.8, working days): **12/23 feature completion** (sourcing grade v1, AI sourcing and Reports, briefing signals, simulation); 12/24 team day off; 12/25 holiday; **W5 (12/28–12/31):** V1–V8, PV1, and RAG evaluation; **12/31 feature freeze**; **2027-01-08:** competition. The final submission date is still open (ROADMAP R8).
 - **Final acceptance:** all P0 criteria; V1–V8 and PV1 evidence; the core flow verified on Docker and AWS EC2 (TECHSTACK v0.4); DA3 records and the DA4 corpus; the PRD visibility rule enforced; secret handling and public-output limits; configured LLM spend limits; progress and timeout behavior in the target environment.
-- **Release blockers to track:** DA4 corpus (proposed decision 2026-12-14); AWS deployment owner (R21) and integration owner (R22) unassigned.
+- **Release blockers to track:** DA4 corpus: decided on 2026-12-14, waiting for 김한승's review (data #75; `fresh-adventure-data/docs/DATA_FEASIBILITY.md` v0.3 §4). D-010 (OpenAI API) PROPOSED, model not chosen. R21 AWS deployment owner and R22 end-to-end integration owner: still open decisions in ROADMAP v0.8 §6 (needed in W5 and W3–W4).
 - **Task sets:** PV1 and V8 tasks come from USER_SCENARIO §4 (T1–T3). P0 comparison tasks use two candidates; tasks with three or more candidates (for example SC2 and T2) need the P1 comparison and run only after it is built.
 - Agree on sample sizes, tolerated deviations, performance and budget thresholds, participant recruitment, and release reviewers. The optional general-purpose LLM comparison is tracked separately from V9 and V6/V7, and the final summary records whether it ran.
+
+### 3.1 First demonstration (2026-12-18) checklist
+
+Expected results are the responses of the shared Compose on 2026-12-16 14:36 KST (zip v4, backend user `fresh_backend`, be main `3d96551`, fe main `f0b91c3`). They are not targets: if the marts or the backend change before 12/18, record the new response in *Actual* and the reason. Item examples use 미나리 (V02).
+
+| Item | How to check | Expected result | Actual result | Checked by |
+| --- | --- | --- | --- | --- |
+| Compose services | `docker compose ps -a` (data repository) | `db` healthy; `mart-load` Exited (0); `backend` healthy | | |
+| Backend database user | `docker inspect` of the backend container, `DB_USER` | `fresh_backend` (read-only on the marts, data #52) | | |
+| Backend image | `docker compose up -d --build --force-recreate backend`, then the creation time in `docker compose ps` | Created after the latest be main merge (a plain `up -d --build` kept an older container on 2026-12-16) | | |
+| Marts | `docker compose logs mart-load` | zip v4 (2026-12-15): 12 tables; `settlement_volume_monthly` 1117 rows; `dq01_evidence_status` 112, `mk_weekly_surge` 16 | | |
+| `GET /v1/health/db` | curl | `{"status":"ok","item_count":16}` | | |
+| `GET /v1/items` | curl | 200, 16 items | | |
+| Item indicators (V02) | `/market`, `/market/monthly`, `/prices/monthly`, `/price-volatility`, `/price-index/monthly`, `/interest` | All 200. `growth_pct` 3.5; 70 monthly volume rows; 71 price rows; `cv_pct` 12.5; 24 index rows; `interest_growth_yoy_rel_pct` 6.1 | | |
+| `GET /v1/items/V02/evidence` | curl | 200, 7 indicator rows; `meta.as_of` 2026-12-15 | | |
+| `GET /v1/items/{id}/onset` | V02, V03, V05 | V02 `available`, `onset_week` 4, `basis` `shopping`; V03 (무) and V05 (양파) `na`, `onset_week` `null`, `na_reason` 예년 시작 주가 일정하지 않음 | | |
+| `GET /v1/briefing`: header | curl | `reference_week` 2026-12-07; `meta.as_of` 2026-12-15; summary `양파·미나리·무는 거래가 늘고, 관심도 다른 품목보다 높아요.` (be #26; card name 거래 성장·관심 우위 and sentence per MARKETING_ANALYTICS 0.12, main #153) | | |
+| `/briefing`: interest surge | `interest_surge` | `empty`; `reference_weeks` 2026-11-30 to 2026-12-07 | | |
+| `/briefing`: upcoming season | `upcoming_season` | 미나리 7 weeks (`onset_week` 4; year-round shipping), 참외 12 weeks (`onset_week` 9; shipping months 3–8, KAMIS) | | |
+| `/briefing`: growth with interest | `growth_with_interest` | 양파 (market +9.5%, relative interest +34.5%), 미나리 (+3.5%, +6.1%, `caution`), 무 (+2.5%, +3.3%, `boundary`); `not_judged` 고추 (market growth `null`, relative interest +23.2%) | | |
+| `/briefing`: evidence gap | `evidence_gap` | 고추 (rule 2, market growth missing), 미나리 (rule 1, interest evidence partial, low volume) | | |
+| `POST /v1/simulations` | BUSINESS_ANALYTICS §5.9 T1 inputs on V02 (P 5,000, C 3,000, Q 1,000, F 200,000) | `formula_version` BS03-0.1; revenue 5,000,000; order 3,000,000; profit 1,800,000; margin 40.0%; ROI 56.3%; break-even 640 (64.0%), as in T1. Also review point P5: the 미나리 KAMIS reference (8,629 KRW/kg, 2026-11) differs by −65.2%; T1 lists no points because it has no item | | |
+| Screen: AI Sourcing (`#/`) | fe main, browser | Briefing from `/v1/briefing` (the recorded example with the `예시 데이터` tag appears only when the API returns 404); empty signal shows the PRD §3 copy; question sending disabled (`AI 소싱 질문은 연결 준비 중이에요.`) | | |
+| Screen: Product Intelligence (`#/intel/{id}`) | fe main, browser | KPIs and business charts including the price-index heatmap; seasonality calendar with the MK02 start week (fe #50); evidence table. The sourcing grade section shows a pending notice | | |
+| Screen: Introduction Simulation | fe main | **미구현** in the React app (`src`); a prototype exists in `prototype-v2` (label it) | | |
+| Screen: Candidate Comparison (two items) | fe main, `#/compare` | **미구현** in the React app (`비교 화면을 준비 중이에요.`); a prototype exists in `prototype-v2` (label it) | | |
+| Labels | Presentation and screens | Prototype and analytics-only outputs carry a label. AI Sourcing is a prototype; LLM responses are not demonstrated. The summary line is not written by an LLM, so the presentation does not call it AI-generated. Week counts on screen are the API values (7 and 12 weeks as of reference week 2026-12-07), not the document examples (about 6 and 11 weeks) | | |
+| Known issues | — | be `/briefing` follow-up (be #25): interest-surge `na` decision, 404 for missing item-level marts, and `meta` sources. No effect on the demo result above | | |
 
 ## Revision history
 
@@ -61,3 +89,4 @@ Scope follows [MVP](../planning/MVP.md) v0.6 §3 and §7 and PTS v1.0 §16–§1
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-08 | DRAFT | Initial validation matrix and deployment acceptance checks. Cross-review against main `f2289c8`: MVP acceptance mapping; V1 freshness; PV1 feedback and misreading checks; V9 conditions; schedule and release blockers; dried red pepper label. Pre-PR review against main `963d917`: MVP v0.6; heatmap checks for F3 and F8; F7 signal rules; two-candidate P0 task note. Review in issue #75 (main `897e5b0`): BI04 row; V1 quality report linked to DQ01 and existing checks; F4 off-season gaps (김민지); F9 boundary cases; shipping months matched between F7 and F2 (이선진); F7 without keyword buttons, badges, and boundary notes; three briefing checks in PV1 (지혜인, 김민지). |
 | 0.2 | 2026-12-09 | DRAFT | Schedule dates aligned with ROADMAP v0.6 (working days); no scope change. |
+| 0.3 | 2026-12-16 | DRAFT | Scope basis MVP v0.8 and 기획안 v5.4. F2: product search screen removed (#82), AC-01 through Product Intelligence and Candidate Comparison, '출하 기간' filter removed. F3: first-demo grade display pending R30; SG01 v1 checks per ANALYTICS v0.3. F7: shipping months matched with `/items` `shipping_season`; rule-based summary line until AI01; upcoming-season current week is the briefing reference week. §3.1 first-demonstration checklist with expected results from the shared Compose on 2026-12-16 (zip v4, be #22, #23, #26). V8 and the first-demo line without the removed discovery screen. Schedule and blockers per ROADMAP v0.8, DA4 (data #75), D-010. V6 and V7 use the AI01 question set in AI_EVALUATION v0.3. |
