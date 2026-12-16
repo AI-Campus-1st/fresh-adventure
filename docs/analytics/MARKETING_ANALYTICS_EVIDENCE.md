@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | MARKETING_ANALYTICS_EVIDENCE.md |
 | Status | DRAFT |
-| Version | 0.7 |
-| Date | 2026-12-09 |
+| Version | 0.8 |
+| Date | 2026-12-16 |
 | Document owner | 지혜인 |
 | Reviewer | 김한승 (indicator standards), 이선진 (BS01; MK04 growth-with-interest signal) |
 | Approved by | — |
@@ -142,22 +142,22 @@ Alternatives considered:
 
 | Item | YoY | Relative |
 |---|---|---|
-| 양파 | −15.2% | +34.4% |
-| 고추 | −22.3% | +23.1% |
+| 양파 | −15.2% | +34.5% |
+| 고추 | −22.3% | +23.2% |
 | 단감 | −24.2% | +20.1% |
-| 마늘 | −25.5% | +18.1% |
-| 배추 | −31.7% | +8.2% |
-| 미나리 | −33.1% | +6.0% |
-| 무 | −34.9% | +3.2% |
-| 감자 | −36.1% | +1.3% |
-| 포도 | −37.7% | −1.3% |
-| 감귤 | −41.1% | −6.7% |
-| 사과 | −45.9% | −14.3% |
-| 복숭아 | −47.0% | −16.0% |
-| 대파 | −48.3% | −18.1% |
+| 마늘 | −25.5% | +18.2% |
+| 배추 | −31.7% | +8.3% |
+| 미나리 | −33.1% | +6.1% |
+| 무 | −34.9% | +3.3% |
+| 감자 | −36.1% | +1.2% |
+| 포도 | −37.7% | −1.2% |
+| 감귤 | −41.1% | −6.6% |
+| 사과 | −45.9% | −14.1% |
+| 복숭아 | −47.0% | −15.9% |
+| 대파 | −48.3% | −18.0% |
 | 참외 | −49.4% | −19.8% |
-| 수박 | −49.9% | −20.6% |
-| 딸기 | −50.4% | −21.4% |
+| 수박 | −49.9% | −20.5% |
+| 딸기 | −50.4% | −21.3% |
 
 ### 4.1 Minimum number of items (rule ②)
 
@@ -176,7 +176,7 @@ Alternatives considered:
 | 8 | 3.3 pp | 10.7 pp | 62% | 23% |
 | 4 | 5.1 pp | 13.7 pp | 78% | 34% |
 
-"무's sign flips" checks whether the boundary item 무 (relative +3.2%) turns from positive to negative (subsets containing 무).
+"무's sign flips" checks whether the boundary item 무 (relative +3.3%) turns from positive to negative (subsets containing 무).
 
 **Evidence 2 — fruit and vegetables declined differently.** The fruit-only median is **−46.4%** and the vegetable-only median **−32.4%**. If missing items cluster in one group, the baseline is biased.
 
@@ -232,22 +232,22 @@ Relative growth is computed for each age group (20s–60s) and weighted by the i
 
 | Item | Relative | Rank | Age-adjusted | Rank | Change |
 |---|---|---|---|---|---|
-| 양파 | +34.4% | 1 | +26.0% | 1 | – |
-| 고추 | +23.1% | 2 | +19.7% | 2 | – |
+| 양파 | +34.5% | 1 | +26.0% | 1 | – |
+| 고추 | +23.2% | 2 | +19.7% | 2 | – |
 | 단감 | +20.1% | 3 | +13.1% | 3 | – |
-| 마늘 | +18.1% | 4 | +11.8% | 4 | – |
-| 미나리 | +6.0% | 6 | +7.0% | 5 | ↑1 |
-| 무 | +3.2% | 7 | +5.9% | 6 | ↑1 |
-| 배추 | +8.2% | 5 | +4.2% | 7 | ↓2 |
-| 포도 | −1.3% | 9 | +2.0% | 8 | ↑1 |
-| 감자 | +1.3% | 8 | +0.8% | 9 | ↓1 |
-| 수박 | −20.6% | 15 | −6.6% | 10 | ↑5 |
-| 복숭아 | −16.0% | 12 | −7.8% | 11 | ↑1 |
-| 딸기 | −21.4% | 16 | −10.0% | 12 | ↑4 |
+| 마늘 | +18.2% | 4 | +11.8% | 4 | – |
+| 미나리 | +6.1% | 6 | +7.0% | 5 | ↑1 |
+| 무 | +3.3% | 7 | +5.9% | 6 | ↑1 |
+| 배추 | +8.3% | 5 | +4.2% | 7 | ↓2 |
+| 포도 | −1.2% | 9 | +2.0% | 8 | ↑1 |
+| 감자 | +1.2% | 8 | +0.8% | 9 | ↓1 |
+| 수박 | −20.5% | 15 | −6.6% | 10 | ↑5 |
+| 복숭아 | −15.9% | 12 | −7.8% | 11 | ↑1 |
+| 딸기 | −21.3% | 16 | −10.0% | 12 | ↑4 |
 | 참외 | −19.8% | 14 | −15.8% | 13 | ↑1 |
-| 사과 | −14.3% | 11 | −18.7% | 14 | ↓3 |
-| 감귤 | −6.7% | 10 | −20.5% | 15 | ↓5 |
-| 대파 | −18.1% | 13 | −22.4% | 16 | ↓3 |
+| 사과 | −14.1% | 11 | −18.7% | 14 | ↓3 |
+| 감귤 | −6.6% | 10 | −20.5% | 15 | ↓5 |
+| 대파 | −18.0% | 13 | −22.4% | 16 | ↓3 |
 
 - The top four are unchanged. Lower ranks move (fruit with younger buyers such as watermelon and strawberry rise; tangerine, which fell evenly across ages, drops).
 - **Decision:** screens and briefings use relative growth. The age-adjusted value is computed for validation only; **if an item whose two ranks differ widely becomes a signal candidate, it is flagged** (none in 2026-08–10).
@@ -284,22 +284,22 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 
 | Item | Market growth | Relative interest | Condition | Age-adjusted interest |
 |---|---|---|---|---|
-| 감귤 | +24.0% | −6.7% | Interest ✗ | −20.5% |
-| 수박 | +18.5% | −20.6% | Interest ✗ | −6.6% |
-| 사과 | +15.9% | −14.3% | Interest ✗ | −18.7% |
-| 복숭아 | +13.3% | −16.0% | Interest ✗ | −7.8% |
-| **양파** | **+9.5%** | **+34.4%** | **✓ (1st)** | +26.0% |
-| 딸기 | +7.2% | −21.4% | Interest ✗ | −10.0% |
+| 감귤 | +24.0% | −6.6% | Interest ✗ | −20.5% |
+| 수박 | +18.5% | −20.5% | Interest ✗ | −6.6% |
+| 사과 | +15.9% | −14.1% | Interest ✗ | −18.7% |
+| 복숭아 | +13.3% | −15.9% | Interest ✗ | −7.8% |
+| **양파** | **+9.5%** | **+34.5%** | **✓ (1st)** | +26.0% |
+| 딸기 | +7.2% | −21.3% | Interest ✗ | −10.0% |
 | 참외 | +7.2% | −19.8% | Interest ✗ | −15.8% |
-| **미나리** | **+3.5%** | **+6.0%** | **✓ (2nd)** | +7.0% |
-| **무** | **+2.5%** | **+3.2%** | **✓ (3rd)** | +5.9% |
-| 대파 | +0.6% | −18.1% | Interest ✗ | −22.4% |
-| 감자 | −0.1% | +1.3% | Market ✗ | +0.8% |
-| 배추 | −0.9% | +8.2% | Market ✗ | +4.2% |
-| 마늘 | −6.5% | +18.1% | Market ✗ | +11.8% |
-| 포도 | −8.9% | −1.3% | Both ✗ | +2.0% |
+| **미나리** | **+3.5%** | **+6.1%** | **✓ (2nd)** | +7.0% |
+| **무** | **+2.5%** | **+3.3%** | **✓ (3rd)** | +5.9% |
+| 대파 | +0.6% | −18.0% | Interest ✗ | −22.4% |
+| 감자 | −0.1% | +1.2% | Market ✗ | +0.8% |
+| 배추 | −0.9% | +8.3% | Market ✗ | +4.2% |
+| 마늘 | −6.5% | +18.2% | Market ✗ | +11.8% |
+| 포도 | −8.9% | −1.2% | Both ✗ | +2.0% |
 | 단감 | −10.1% | +20.1% | Market ✗ | +13.1% |
-| 고추 | `-` | +23.1% | Cannot be judged (§7.7) | +19.7% |
+| 고추 | `-` | +23.2% | Cannot be judged (§7.7) | +19.7% |
 
 - Result: **onion, water dropwort, radish** (3 items, equal to the display limit).
 - Items with growing markets (fruit) and items with high interest (kimchi vegetables) mostly differ.
@@ -321,8 +321,8 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 
 ### 7.6 Notes
 
-- **Boundary items:** radish (+2.5% / +3.2%) is close to zero on both and carries the boundary-item note (§7.8). On the other side, potato (−0.1% / +1.3%) and cabbage (−0.9% / +8.2%) miss by the market condition; non-card items get no note.
-- **Why tangerine is excluded:** its market grew the most (+24.0%), but interest is lower than other items (−6.7%; age-adjusted −20.5%). It declined evenly across age groups (§6).
+- **Boundary items:** radish (+2.5% / +3.3%) is close to zero on both and carries the boundary-item note (§7.8). On the other side, potato (−0.1% / +1.2%) and cabbage (−0.9% / +8.3%) miss by the market condition; non-card items get no note.
+- **Why tangerine is excluded:** its market grew the most (+24.0%), but interest is lower than other items (−6.6%; age-adjusted −20.5%). It declined evenly across age groups (§6).
 - **If BS01 is recalculated**, the signal follows the updated table (MARKETING_ANALYTICS §5.1).
 - Card and no-candidate wording go to PRD; the number of cards shown goes to DESIGN.
 
@@ -337,8 +337,8 @@ Market growth values are the 2026-12-02 final values in issue #11 (PR #43 only c
 | Item | Value |
 |---|---|
 | Market growth | `-` — dried pepper rarely passes through wholesale markets (about 540 t a year), so wholesale volume does not represent its market size (BUSINESS_ANALYTICS, issue #11) |
-| Relative interest growth | +23.1% (2nd of 16) |
-| Handling | Not a card candidate. [근거 보기]: "Item that cannot be judged: 고추 · market growth `-` (reason) · interest higher than other items (+23.1%)" (wording in PRD) |
+| Relative interest growth | +23.2% (2nd of 16) |
+| Handling | Not a card candidate. [근거 보기]: "Item that cannot be judged: 고추 · market growth `-` (reason) · interest higher than other items (+23.2%)" (wording in PRD) |
 
 **Reasons**
 
@@ -369,9 +369,9 @@ A value within about 3 pp of zero can change sign from these effects alone.
 
 | Card item | Market growth | Relative interest | Label |
 |---|---|---|---|
-| 양파 | +9.5% | +34.4% | – |
-| 미나리 | +3.5% | +6.0% | – |
-| 무 | +2.5% | +3.2% | Boundary item (market below +3 pp) |
+| 양파 | +9.5% | +34.5% | – |
+| 미나리 | +3.5% | +6.1% | – |
+| 무 | +2.5% | +3.3% | Boundary item (market below +3 pp) |
 
 **Difference from the rejected "both ≥ +5%" rule (§7.5):** that rule changed the selection and had no basis for 5%. This label only adds information, and its threshold comes from the observed variation above.
 
@@ -503,3 +503,4 @@ MARKETING_ANALYTICS §3 uses search where search rises earlier and the [대표�
 | 0.5 | 2026-12-08 | 지혜인 | §10 inputs: weekly DataLab collection date set to 2026-12-07 with MK01 values checked identical to the 2026-11-26 collection; age responses stay 2026-11-26 (source of the §6 validation values) (data PR #23 review, 김민지). No rule or value changed |
 | 0.6 | 2026-12-08 | 지혜인 | §11 added: evidence for the MK04 interest surge, upcoming season, and evidence gap signals and the low-volume rule (issue #65): why the proposal examples are not used, threshold comparison for 1.6, typical rising start weeks, evidence-gap scope. PR #74 review (김한승): §11.2 counts under the surge low-volume rule (1.5 row changed); §11.3 main-season rule and 대파 included; §11.5 threshold sensitivity; low-volume reference is the 12 months before the base period (YoY adds 미나리, 사과) |
 | 0.7 | 2026-12-09 | 지혜인 | §11.3 updated for the data repository script and the search basis (단감 37, 마늘 18; 수박 17; 미나리 4 under the tie rule); §11.6 added: search-basis backtest for 단감 and 마늘 |
+| 0.8 | 2026-12-16 | 지혜인 | Relative interest values in §4, §6.2, §7.3, §7.6–7.8 aligned with the MK01 mart (`mk01_interest.interest_growth_yoy_rel_pct`, zip v3 and v4 identical). The earlier values were computed from the rounded median (−36.9%) and differed by 0.1–0.2 pp; signs, ranks, selections, boundary labels and conclusions are unchanged. §4.1 subset statistics were not recomputed (fe #46 review, 이선진) |
