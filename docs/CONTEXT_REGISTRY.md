@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.23 |
+| Version | 0.24 |
 | Status | Reference — snapshot, not an authority |
-| Date | 2026-12-15 |
+| Date | 2026-12-16 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
@@ -42,13 +42,13 @@
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.7 | APPROVED (2026-12-10) |
-| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.4 | DRAFT (0.3 APPROVED 2026-12-14, main #125) |
+| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.4 | APPROVED (2026-12-16, main #129) |
 | `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.8 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
-| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.6 | DRAFT (0.5 APPROVED 2026-12-14, data #73) |
-| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.5 | DRAFT (0.4 APPROVED 2026-12-14, data #74) |
+| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.6 | APPROVED (2026-12-16, data #83) |
+| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.5 | APPROVED (2026-12-16, data #78) |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
@@ -102,3 +102,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.21 | 2026-12-15 | Reference | 김민지 documents: DATA_SPEC 0.6 DRAFT (§6 monthly volume mart to 2026-10, data PR #80; 0.5 stays APPROVED) |
 | 0.23 | 2026-12-15 | Reference | 지혜인 documents: COMPETITOR_ANALYSIS 0.5 DRAFT (Agriticker, ChatGPT field test) |
 | 0.22 | 2026-12-15 | Reference | 지혜인 documents: DESIGN moved from Planned to Existing — `fresh-adventure-fe` `docs/DESIGN.md` 0.7 DRAFT (fe #35, merged 2026-12-14) |
+| 0.24 | 2026-12-16 | Reference | 김민지 documents approved by team agreement (main issue #104) on 2026-12-16: ARCHITECTURE 0.4 (main #129), DATA_SPEC 0.6 (data #83), ERD 0.5 (data #78) |
