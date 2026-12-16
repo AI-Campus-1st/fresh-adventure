@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.32 |
+| Version | 0.33 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-16 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -54,7 +54,7 @@
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
 | `fresh-adventure-fe` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/DESIGN.md` | 지혜인 | 0.7 | DRAFT |
-| `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.3 | DRAFT |
+| `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
 | `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.2 | DRAFT |
@@ -111,3 +111,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.30 | 2026-12-16 | Reference | 이선진 documents: PERSONA 0.6 APPROVED and USER_SCENARIO 0.3 APPROVED (2026-12-16; main issue #132 team agreement, recorded by 이선진). 김한승 documents: PRD 0.3 DRAFT (§3 summary line and evidence gap line wording, be #23) |
 | 0.31 | 2026-12-16 | Reference | 지혜인 documents: MARKETING_ANALYTICS 0.12 DRAFT (growth-with-interest card name 거래 성장·관심 우위 and sentence, main #152) |
 | 0.32 | 2026-12-16 | Reference | 김민지 documents: proposal 5.5 APPROVED (2026-12-16; GitHub Approve by 지혜인, 이선진, 김한승 on #146, team agreement main issue #104) |
+| 0.33 | 2026-12-16 | Reference | 김한승 documents: PRD 0.4 DRAFT (§3 growth-with-interest card name 거래 성장·관심 우위 and summary sentence, main #152, #153; be #26) |
