@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | PRD |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/planning/PRD.md` |
-| Last Updated | 2026-12-08 |
+| Last Updated | 2026-12-16 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -38,16 +38,16 @@ Upstream scope: [MVP](MVP.md) v0.6, [MARKETING_ANALYTICS](../analytics/MARKETING
 
 ## 3. Briefing copy
 
-MARKETING_ANALYTICS §6 hands the final briefing wording to this document; layout stays in DESIGN. The tab header, ⓘ detail, and [근거 보기] link were accepted on 2026-12-02; the other rows are **[Proposed]**.
+MARKETING_ANALYTICS §6 hands the final briefing wording to this document; layout stays in DESIGN. The tab header, ⓘ detail, and [근거 보기] link were accepted on 2026-12-02; the other rows are **[Proposed]**. DESIGN v0.7 (fe `docs/DESIGN.md` §6, §14.1; fe #35) shows each card with a short card name and up to three items only, so the card sentences below are used as the briefing summary sentence and, after the `·`, as the basis in the expanded detail; the tab header moved into the ⓘ next to the briefing title with the wording unchanged (issue #136).
 
 | Location | Copy | Visibility |
 | --- | --- | --- |
-| Briefing Details tab header | 데이터를 근거로 찾은 이번 주 후보예요. 지금까지의 흐름이라, 앞으로의 판매와는 다를 수 있어요. | Always in the tab |
+| Briefing Details tab header | 데이터를 근거로 찾은 이번 주 후보예요. 지금까지의 흐름이라, 앞으로의 판매와는 다를 수 있어요. | On request (ⓘ next to the briefing title `이번 주 브리핑`, together with the ⓘ detail; DESIGN v0.7 §14.1) |
 | ⓘ detail | 검색 관심도와 도매 거래량은 판매량이 아니에요. 그래서 이 목록은 구매 추천이 아니라, 살펴볼 후보예요. | On request |
-| Card: interest surge [Proposed] | 관심이 갑자기 늘었어요 · 최근 2주 관심도가 직전 12주보다 다른 품목에 비해 크게 늘었어요 ({multiple}배) | Per card |
-| Card: upcoming season [Proposed] | 곧 찾는 사람이 늘어나는 시기예요 · 지금 준비 (4주 이내) / {n}주 뒤 시작 | Per card |
-| Card: growth with interest | 거래와 관심이 함께 늘고 있어요 · 지난 1년 도매 거래량이 작년보다 늘었고, 최근 3개월 관심도도 다른 품목보다 높아요. | Per card |
-| Evidence gap [Proposed] | {item} · {무엇이 비었는지 한 줄} | List in the Briefing Details tab |
+| Card: interest surge [Proposed] | Card name: **관심 급상승**. Summary sentence · basis: 관심이 갑자기 늘었어요 · 최근 2주 관심도가 직전 12주보다 다른 품목에 비해 크게 늘었어요 ({multiple}배) | Card name per card; sentence in the summary line and the expanded detail |
+| Card: upcoming season [Proposed] | Card name: **곧 찾는 시기**. Summary sentence · basis: 곧 찾는 사람이 늘어나는 시기예요 · 지금 준비 (4주 이내) / {n}주 뒤 시작 | Card name per card; sentence in the summary line and the expanded detail |
+| Card: growth with interest | Card name: **거래·관심 동시 성장**. Summary sentence · basis: 거래와 관심이 함께 늘고 있어요 · 지난 1년 도매 거래량이 작년보다 늘었고, 최근 3개월 관심도도 다른 품목보다 높아요. | Card name per card; sentence in the summary line and the expanded detail |
+| Evidence gap [Proposed] | Tab name: **확인 사항**. List: {item} · {무엇이 비었는지 한 줄} | List in the fourth tab of the expanded detail |
 | Badge '제철' explanation [Proposed] | 지금이 이 품목이 많이 출하되는 시기예요. 도매시장 출하 기록으로 정했고, 관심도와는 따로 봐요. | On request (ⓘ or tooltip; layout in DESIGN) |
 | Badge '제철 끝물' explanation [Proposed] | 이번 달이 출하 시기의 마지막 달이에요. 다음 달부터 출하가 크게 줄어요. | On request (ⓘ or tooltip; layout in DESIGN) |
 | Shipping months [Proposed] | 출하 시기: {from}–{to}월 (source: KAMIS shipping months or settlement monthly volume); year-round items: 연중 출하; `na` items: {na_reason} | In [근거 보기] |
@@ -65,7 +65,7 @@ Copy rules:
 - **Periods.** Show monthly periods in three-month units, for example `2026년 8~10월` (agreed by 지혜인, issue #75). Weekly signals (interest surge, upcoming season) show the actual date span, from the first week's start to the last week's end, for example `10/12~10/25 (2주)`; comparison periods in [근거 보기] follow the same form, for example `직전 12주(7/20~10/11)`. The API keeps week start dates (API_SPEC §1) [Proposed]. The evidence view states that market growth covers 12 months and interest growth the latest 3 months.
 - **Relative interest.** Cards say interest is higher "다른 품목보다"; they do not say interest grew from the prior year.
 - **Multiples.** Do not say "평년의 n배": the step-1 values of all items are below 1. A multiple appears only with "다른 품목보다" (MARKETING_ANALYTICS §5.2.1).
-- **Interest vs. shipping.** Card copy does not use '제철'. '제철' and '끝물' appear only in the shipping-season badges and the shipping months in [근거 보기] (for example, "곧 제철이 시작돼요" ✕ → "곧 찾는 사람이 늘어나는 시기예요").
+- **Interest vs. shipping.** Card names and card copy do not use '제철'. '제철' and '끝물' appear only in the shipping-season badges and the shipping months in [근거 보기] (for example, "곧 제철이 시작돼요" ✕ → "곧 찾는 사람이 늘어나는 시기예요").
 - **Avoid:** 예측; 보장, 책임, 참고용일 뿐; 추천 품목, 유망, 지금 사야 할; 수요, 판매 증가; any growth figure without what grew and over which period.
 - The same "review signal, not a purchase recommendation" principle applies to the AI summary line.
 
@@ -88,3 +88,4 @@ Copy rules:
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-08 | DRAFT | Initial functional behavior and acceptance. Cross-review against main `f2289c8`: MVP priorities and F-references added; F7 briefing elements; F4 as PR-09; out-of-scope handling; '탐험 중' label; BS02 heatmap rows; shared-workspace visibility proposed; simulation placement question recorded. Pre-PR review against main `963d917`: MVP v0.6; PR-01 signal rules (up to three items per signal, items that cannot be judged, boundary note, signal scope); §3 briefing copy from MARKETING_ANALYTICS §6; forecast requests routed to simulation; new decisions. Review in issue #75 against MARKETING_ANALYTICS v0.6 (main `897e5b0`): keyword buttons removed, card item name opens Product Intelligence; four signals and evidence-gap rule 2; shipping-season badges and the shared BS02 values for badges, [근거 보기], and the '출하 기간' filter (지혜인, 이선진); relative interest display and low-volume notice in PR-04; simulation entry point proposed; KAMIS wholesale only (이선진); new signal copy, unified empty-signal copy, copy rules, three-month period agreed and weekly period proposed (지혜인). PR #78 review (지혜인): weekly periods shown as the actual date span; boundary-item rule for both signals; MARKETING_ANALYTICS v0.8. |
+| 0.2 | 2026-12-16 | DRAFT | §3 briefing copy aligned with DESIGN v0.7 (fe #35; 지혜인, issue #136): card names 관심 급상승, 곧 찾는 시기, 거래·관심 동시 성장 (no '제철'); the card sentences are kept as the summary sentence and the expanded-detail basis; evidence-gap tab name 확인 사항; tab header shown on request in the ⓘ next to the briefing title, wording unchanged from the 2026-12-02 agreement. |

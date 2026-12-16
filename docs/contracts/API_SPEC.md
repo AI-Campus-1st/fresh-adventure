@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | API_SPEC |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
@@ -21,7 +21,7 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | Format | JSON, UTF-8, prefix `/v1`. Envelope `{ "data": ..., "meta": { "as_of", "dataset_version", "sources", "notes" } }`. `meta.dataset_version` is **[Proposed], W3**, with the dataset manifest (DATA_CONTRACT §1); until then it is omitted and `as_of` is the `fetched_at` of the rows used (the latest one when rows differ) |
 | Item key | `item_id` is the neutral code in DATA_SPEC §3 (`F01`–`F08` fruit, `V01`–`V08` vegetables), replacing the English slugs proposed in issue #14. Display labels `item_name_ko` and `item_name_en` exactly as in MVP §2.1, joined from the item master by `item_id` (DATA_SPEC §5.1). Item endpoints return these four fields and `item_group` at the top of `data`. A path `item_id` that does not match `^[FV]0[1-8]$` returns `422`; a well-formed ID missing from the item master returns `404` (§4) |
 | Periods | Month `YYYY-MM`; range `{ "from": "YYYY-MM", "to": "YYYY-MM" }`. Week range for weekly signals (interest surge, upcoming season): `{ "from": "YYYY-MM-DD", "to": "YYYY-MM-DD" }`, where both dates are week start dates (`week_start` in DATA_SPEC §4.3), for example `{ "from": "2026-10-12", "to": "2026-10-19" }` for the latest two complete weeks. Screens show the actual span (the `to` week's start + 6 days), for example `10/12~10/25 (2주)` (PRD §3) [Proposed] |
-| Units | Always explicit: `ton`, `kg`, `krw`, `krw_100m` (억 원), `pct`, `index` (100 = normal), `count` (a number of things, such as trades or seasons), `month` (a number of months, 개월 수; not the calendar-month column `month` in `/price-index/monthly`), `day` (a number of days), `rank` (a rank, 1 = highest) [Proposed], `iso_week` (an ISO week number 1–53; `/onset`, `/briefing`) [Proposed], `week` (a number of weeks; `/briefing` `weeks_ahead`) [Proposed]. KAMIS prices keep the KAMIS unit string (for example `10kg`) in the row's `unit`. Each response carries one `data.units` map from column name to unit code, instead of a `{value, unit}` object per value (agreed with 김민지 in PR #94, 2026-12-10: each mart column has one unit, and units that differ by row, such as KAMIS, come in the row; DATA_CONTRACT §1 follows in its next revision). Units for the columns that DATA_SPEC v0.2 does not state, to be added to DATA_SPEC §4.2, §5.3, and §5.4 in v0.3: `shipping_in_24m` and `observed` `month`, `obs_rate_pct` `pct`, `seasons` `count` (BS02, confirmed by 이선진); `price_days` `day` (KAMIS, 김민지); `rel_rank` `rank` (MK01, [Proposed] until 지혜인 confirms). Until the backend follow-up, these columns are `null` in `units` |
+| Units | Always explicit: `ton`, `kg`, `krw`, `krw_100m` (억 원), `pct`, `index` (100 = normal), `count` (a number of things, such as trades or seasons), `month` (a number of months, 개월 수; not the calendar-month column `month` in `/price-index/monthly`), `day` (a number of days), `rank` (a rank, 1 = highest) [Proposed], `iso_week` (an ISO week number 1–53; `/onset`) [Proposed]. KAMIS prices keep the KAMIS unit string (for example `10kg`) in the row's `unit`. Each response carries one `data.units` map from column name to unit code, instead of a `{value, unit}` object per value (agreed with 김민지 in PR #94, 2026-12-10: each mart column has one unit, and units that differ by row, such as KAMIS, come in the row; DATA_CONTRACT §1 follows in its next revision). Units for the columns that DATA_SPEC v0.2 does not state, to be added to DATA_SPEC §4.2, §5.3, and §5.4 in v0.3: `shipping_in_24m` and `observed` `month`, `obs_rate_pct` `pct`, `seasons` `count` (BS02, confirmed by 이선진); `price_days` `day` (KAMIS, 김민지); `rel_rank` `rank` (MK01, [Proposed] until 지혜인 confirms). Until the backend follow-up, these columns are `null` in `units` |
 | Missing values | `null` with `status: "na"` and `na_reason`; never 0 (DATA_CONTRACT §2). Field names follow the standard result-table columns in DATA_SPEC §5 (for example `growth_pct`, `cv_pct`, `recent_from`). How screens show missing values is set in DESIGN (BUSINESS_ANALYTICS §6 item 8). Values are passed through from the marts as JSON numbers, without rounding or recalculation |
 | Limitations | `limitations: [string]` returned with indicator values so screens and reports can show them [Planned]. Implemented now (be #10): fixed sentences in `meta.notes` (for example "시장 가격 ≠ 매입 원가") and the mart's `note` column where it exists |
 | Reference values | `reference_only: [column]` lists values shown as reference only and never used as grade inputs: `recent_12m_value_100m_krw` (`/market`), `cv_36m_ref_pct` (`/price-volatility`) (ANALYTICS §1) |
@@ -50,14 +50,90 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | Method and path | Request | Success response |
 | --- | --- | --- |
 | `GET /v1/items/{item_id}/intelligence` | Optional snapshot reference | Candidate, grade, metrics, evidence, and dataset version (composes §2) |
-| `GET /v1/briefing` | Optional `as_of=YYYY-MM-DD` (default: today in Asia/Seoul), used only for the current week of the upcoming season | **Implemented** (be #22). The four MK04 signals (MARKETING_ANALYTICS v0.11 §5) in `data.signals`, in the order `growth_with_interest`, `interest_surge`, `upcoming_season`, `evidence_gap`. The weekly summary line only restates signal and indicator results and creates no new numbers; until its generator exists `data.summary` is `null` with `summary_status: "pending"`. Per signal: `signal_id`, `rule_version` (for example `MARKETING_ANALYTICS v0.11 §5.1`), `status` (`ok`, `empty`, `not_computed`), `reference_period`, and `items` in rule order (cards: up to 3). **Growth with interest (§5.1):** cards with `growth_pct`, `interest_growth_yoy_rel_pct`, their periods `recent_from`/`recent_to` and `latest_from`/`latest_to`, `boundary` (either value below +3), and `rel_caution`; `reference_period` `{ "market": {from, to}, "interest": {from, to} }`; `cannot_judge` lists items with a missing input, with the remaining value and `na_reason`. **Interest surge (§5.2.1):** `mk_weekly_surge` rows with `selected = true`, by `surge_ratio` descending, not recomputed: `multiple` (the step-3 value, publishable; 김민지, 2026-12-08), `season_badge` (`in_season`, `season_end`, or `null`), and `boundary` as delivered; `reference_period` `{ from: ref_week − 7 days, to: ref_week }`; `not_computed` with `na_reason` when the mart has too few items to compare that week. **Upcoming season (§5.2.2):** `current_week` (Monday of the ISO week containing `as_of`); cards with `weeks_ahead` (the smallest n from 1 to 12 for which the ISO week of the current week + n weeks equals `onset_week`, so 53-week years count), `prepare_now` (`weeks_ahead` ≤ 4), `onset_week`, `basis`, and the BS02 `shipping_season` object (`status`, `na_reason`, `season_type`, `season_start_month`, `season_end_month`; year-round or `na` as in `/items`); no badge; `reference_period` from the week 1 week ahead to the week 12 weeks ahead. **Evidence gap (§5.2.3):** `rules_applied: [1, 2]`; rule 3 is applied once SG01 grades exist. One entry per item (§5.2.3), listed in the order of its first reason: `item_id`, `item_name_ko`, and `reasons`, one per reason, each with `rule`, `signal_id`, `indicator_id`, `evidence_status` (rule 1: the DQ01 indicators of each signal, DATA_SPEC §7.3) or `na_reason` (rule 2), and `reason` (one line: `evidence_note` or `na_reason`). `meta.as_of` is the latest `fetched_at` of the rows used and `meta.sources` their sources. A mart without the rows the signals need returns `404` `result_not_found` |
+| `GET /v1/briefing` | None: the latest reference week only (the marts keep one week; DATA_SPEC §5.6) | **Implemented** (be #23; form agreed with 지혜인 in fe #46). `data` holds `reference_week` (`mk_weekly_surge.ref_week`, a Monday), `summary`, and the four MK04 signals (MARKETING_ANALYTICS v0.11 §5) as object keys `interest_surge`, `upcoming_season`, `growth_with_interest`, `evidence_gap`. **Summary:** one topic sentence (DESIGN v0.7 §14.1): interest surge first, else growth with interest, else upcoming season; the PRD §3 card sentence with the item names only, no numbers; when no signal has items, "이번 주에는 브리핑 조건에 맞는 품목이 없어요." **Per signal:** `signal_id`, `rule_version` (for example `MARKETING_ANALYTICS v0.11 §5.1`), `status` (`available`, `empty`, or `na`), `na_reason` (set only for `na`), and card `items` in rule order (up to 3) with `item_id`, `item_name_ko`, `rank`. **Interest surge (§5.2.1):** `reference_weeks` `{from: ref_week − 7 days, to: ref_week}`; the mart rows with `selected = true`, by `surge_ratio` descending, not recomputed: `multiple` (step-3 value, publishable; 김민지, 2026-12-08), `boundary`, `season_badge` (`in_season`, `season_end`, or `null`, from the mart's 제철 and 제철 끝물), and `caution`; `na` with the PRD §3 "Surge not computed" copy when the mart reports that the minimum-item rule fails. **Upcoming season (§5.2.2):** `reference_week`; items whose `onset_week` is 1–12 weeks after the reference week, counted on dates (53-week years count), nearest first, with `weeks_ahead`, `onset_week`, `onset_basis` (`shopping`, `search`), and `shipping` (`season_type`, `basis`, `shipping_from`, `shipping_to`, `na_reason` from BS02; year-round or `na` as in `/items`); no badge. **Growth with interest (§5.1):** `market_period` and `interest_period` (`{from, to}`, months); items with market growth > 0 and relative interest growth > 0, by relative interest descending, with `market_growth_pct`, `rel_interest_growth_pct`, `boundary` (either value below +3 pp), and `caution` (MK01 `rel_caution`); `not_judged` lists items with a missing input, with the remaining value (`null` for the missing one) and `na_reason`. **Evidence gap (§5.2.3):** rules 1 and 2 (rule 3 once SG01 grades exist); one entry per item with `rule` (the lowest that applies) and `missing`, its lines joined with " · " (wording [Proposed] for PRD §3). `meta.as_of` is the latest `fetched_at` of the rows used. When the input marts are empty: `404` `result_not_found` |
 | `POST /v1/comparisons` | Two distinct `item_ids` (P1: up to four) and optional snapshot | Aligned metrics, grade evidence, units, periods, heatmap rows, and comparability status. Comparison data logic: BI02 (김민지, MVP v0.6) |
 | `POST /v1/research` | Question and optional item context | `202` with research ID and state |
 | `GET /v1/research/{id}` | Research ID | State and, when complete, candidates, citations, and limitations |
-| `POST /v1/simulations` | Item ID and labeled MD assumptions | Validated assumptions, computed outputs, formula version, and limitations |
+| `POST /v1/simulations` | Item ID and the MD's assumptions, each with an optional source and checked date (§3.1) | Introduction Simulation result (BS03): the validated assumptions, calculated values, review points, KAMIS reference price, purchase-price variation, formula version, and fixed sentences (§3.1). Nothing is saved. **Implemented** (be #17, #18) |
 | `GET /v1/reports` / `GET /v1/reports/{id}` | Cursor or record ID | Research records in the team workspace and saved evidence references |
 | `POST /v1/reports/{id}/proposals` | Explicit request with selected inputs | `202` with proposal ID and state |
 | `GET /v1/proposals/{id}` | Proposal ID | State and reviewable output with provenance |
+
+### 3.1 `POST /v1/simulations`
+
+Formulas, rounding, review-point conditions, and fixed wording are owned by BUSINESS_ANALYTICS §5; this section defines only the request and the field names. The backend calculates every value, and the frontend shows them without recalculating. Results are calculations under the MD's assumptions: they are not forecasts and are never grade inputs.
+
+**Request**
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `item_id` | string | `F01`–`F08`, `V01`–`V08` |
+| `assumptions.selling_price`, `.purchase_price`, `.quantity` | object | Required to calculate. `value` is an integer ≥ 1, in KRW per base unit (prices) or base units (quantity) |
+| `assumptions.fixed_cost` | object | Optional. `value` is an integer ≥ 0 in KRW; empty is calculated as 0 |
+| `*.value` | integer or `null` | As entered; empty is `null`. Text such as `"3000"` is not converted |
+| `*.source` | string or `null` | Up to 100 characters. `own_estimate` means "내 추정" and triggers P1 (except on `fixed_cost`); any other text is returned as entered |
+| `*.checked_on` | `YYYY-MM-DD` or `null` | The date the MD checked the value, in Korean time; not in the future |
+
+Fields that are not listed return `422`. The base unit is kg, except 수박 Watermelon, which uses pieces.
+
+**Response (`data`)**, after the four item fields of §1
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `status`, `na_reason` | `available` or `na`; string or `null` | `na` when a required input is empty |
+| `missing_inputs` | list of input names | The empty required inputs when `status` is `na`; otherwise empty |
+| `formula_version` | string | `BS03-0.1` |
+| `base_unit` | `kg` or `count` | `count` for 수박 |
+| `assumptions` | object | The validated assumptions, in the request form |
+| `fixed_cost_entered` | boolean | `false`: show "고정비 미반영" |
+| `revenue`, `order_amount`, `profit` | integer or `null` | Expected revenue, reference initial order amount, expected profit |
+| `margin_pct`, `roi_pct`, `break_even_rate_pct` | number or `null` | Margin rate, return on investment, break-even sales rate |
+| `break_even_qty`, `break_even_qty_exact` | integer, number; or `null` | Break-even quantity rounded up, and the exact value to two decimals |
+| `review_points` | list of `{id, inputs}` | Points that apply, in display order. `id` is `P1`–`P7`; `inputs` names the inputs for P1 and P7 and is empty for the others |
+| `grade_checked` | boolean | `false` until the sourcing grade (SG01) is available; P6 is not judged until then |
+| `kamis_reference_price`, `kamis_reference_ym` | number, `YYYY-MM`; or `null` | KAMIS wholesale price per base unit to one decimal, and its month; `null` when the item has no price in the latest month |
+| `kamis_diff_pct` | number or `null` | Signed difference of the purchase price from the KAMIS price. P5 is judged on the value before rounding |
+| `cost_range` | object or `null` | Purchase-price variation: `status`, `na_reason`, `low`, `high`, `caution`, `caution_reason`. `low` and `high` each hold `purchase_price`, `margin_pct`, `break_even_qty`, `break_even_rate_pct`, and are `null` when the BS02 value is `na`. The whole object is `null` when the result is `na` |
+| `units` | map | Unit code by field name (§1) |
+| `notes` | list of `{key, text}` | The fixed sentences that apply, with their place on the screen: `whole`, `all_sold`, `margin`, `not_included`, `break_even`, `order`, `market_price`, `cost_range`. The same sentences are in `meta.notes`, in the same order |
+
+**When nothing is calculated**
+
+| Case | Response |
+| --- | --- |
+| A required input is empty | `200`, `status: "na"`, `missing_inputs`; calculated values and `cost_range` are `null` |
+| A value is 0 (except fixed cost), negative, decimal, or text, or the date is in the future | `422 validation_error` with the reason in `errors`. This comes before an empty input |
+
+**Example** (대파 Korean leek, BUSINESS_ANALYTICS §5.9 T9; some fields omitted)
+
+```json
+{
+  "item_id": "V06",
+  "assumptions": {
+    "selling_price": {"value": 3500},
+    "purchase_price": {"value": 2600, "source": "공급사 견적"},
+    "quantity": {"value": 500}
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "item_id": "V06",
+    "status": "available",
+    "base_unit": "kg",
+    "revenue": 1750000,
+    "order_amount": 1300000,
+    "profit": 450000,
+    "margin_pct": 25.7,
+    "roi_pct": 34.6,
+    "break_even_rate_pct": 74.3,
+    "break_even_qty": 372,
+    "review_points": [{"id": "P2", "inputs": []}, {"id": "P5", "inputs": []}]
+  }
+}
+```
 
 ## 4. Payload and error behavior
 
@@ -68,7 +144,7 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 
 | HTTP | `code` | When |
 | --- | --- | --- |
-| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors` |
+| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input |
 | 404 | `item_not_found` | Well-formed `item_id` missing from the item master |
 | 404 | `result_not_found` | The item exists but the mart has no row for it. All 16 items have one row per item-grain table (DATA_CONTRACT §1.1), so this signals a load problem to report to the data owner, not a missing value; missing values stay `200` with `status: "na"` |
 | 503 | `service_unavailable` | The database cannot be reached; only the exception class is logged |
@@ -83,4 +159,5 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | 0.1 | 2026-12-08 | DRAFT | Proposed endpoints, states, and cross-repository acceptance. Cross-review against main `f2289c8`: issue #14 conventions and data endpoints absorbed; item key and field names aligned with DATA_SPEC v0.1 (`F01`–`V08`, `item_name_ko`/`item_name_en`) (BUSINESS_ANALYTICS references to issue #14 §4.6 map to `price-volatility`); BS02 monthly index endpoint; status `na`; access follows the PRD visibility rule; '탐험 중' label. Close issue #14 after merge. Pre-PR review against main `963d917`: MK01 interest endpoint (both relative and original values); MK04 briefing response structure; BI02 comparison owner. Review of PR #69 (김민지): monthly volume follows data PR #24; `/interest` period names follow the mart columns. Review in issue #75 against MARKETING_ANALYTICS v0.6 (main `897e5b0`): shipping season in `/items`, `meta.dataset_version` [Proposed] W3 and `as_of` from `fetched_at`, `item_group`, KAMIS mart pending and wholesale only, `age_adj_*` excluded (김민지, 이선진); per-signal `/briefing` fields, week ranges, `caution` fields, no weekly series, summary line creates no numbers (지혜인). PR #78 review: screen form of week ranges (지혜인); `caution` fields without a reason column, MK01 `caution`, `settlement_volume_monthly`, and `kamis_wholesale_monthly` mart tables from data PR #27 (김민지). |
 | 0.2 | 2026-12-09 | DRAFT | Aligned with the backend implementation (be #9, #10; H08 first round): `/items` returns the shipping season as the nested `shipping_season` object; six item endpoints implemented with mart column names, monthly series in `data.rows`, `reference_only`, `/market` `quality`, fixed notes in `meta.notes`; `data.units` map and unit code `count` [Proposed] until the DATA_CONTRACT §1 form is agreed with 김민지; columns without a stated unit listed for DATA_SPEC §5.2; `/interest` omits `keywords` and median columns; error codes (`validation_error` 422, `item_not_found` and `result_not_found` 404, `service_unavailable` 503, `internal_error` 500) and `X-Request-ID`; `/evidence` fields from the DQ01 table (data PR #43) and `data_to` forms. Mart table references corrected: data PR #38 (shipping season, KAMIS wholesale monthly, settlement monthly), data PR #34 (MK01 caution columns). PR #94 review (2026-12-10): `data.units` map agreed with 김민지 ([Proposed] removed; DATA_CONTRACT §1 to follow); unit codes `month` (number of months), `day`, `rank` ([Proposed]) added and `count` widened; units for the six unstated columns (이선진 for BS02, 김민지 for KAMIS); `/interest` adds `keywords` and `median_yoy_pct` (지혜인). |
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
-| 0.3 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo (be #22): §2 `/items/{item_id}/onset` added; §3 `/briefing` describes the implemented response (`as_of` query, `summary: null` with `summary_status`, per-signal fields, `rules_applied`; evidence gap rule 1 now applies with DQ01 loaded; one evidence gap entry per item with its `reasons`). §2 `/evidence` marked implemented (be #15). The upcoming season carries the BS02 `shipping_season` object instead of `shipping_from`/`shipping_to`. §1 unit codes `iso_week` and `week` [Proposed]. |
+| 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
+| 0.4 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo: §2 `/items/{item_id}/onset` added (be #22); §3 `/briefing` describes the implemented response (be #23; form agreed with 지혜인 in fe #46: signals as object keys, status `available`/`empty`/`na` with `na_reason`, one topic summary sentence, `not_judged`, one evidence gap entry per item); §2 `/evidence` marked implemented (be #15); §1 unit code `iso_week` [Proposed] for `/onset`. The first draft of PR #148 described the earlier `/briefing` form of be #22; it was replaced before merge (지혜인, 이선진, PR #148). |
