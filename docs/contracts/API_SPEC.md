@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | API_SPEC |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/contracts/API_SPEC.md` |
-| Last Updated | 2026-12-15 |
+| Last Updated | 2026-12-16 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -53,10 +53,86 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | `POST /v1/comparisons` | Two distinct `item_ids` (P1: up to four) and optional snapshot | Aligned metrics, grade evidence, units, periods, heatmap rows, and comparability status. Comparison data logic: BI02 (김민지, MVP v0.6) |
 | `POST /v1/research` | Question and optional item context | `202` with research ID and state |
 | `GET /v1/research/{id}` | Research ID | State and, when complete, candidates, citations, and limitations |
-| `POST /v1/simulations` | Item ID and labeled MD assumptions | Validated assumptions, computed outputs, formula version, and limitations |
+| `POST /v1/simulations` | Item ID and the MD's assumptions, each with an optional source and checked date (§3.1) | Introduction Simulation result (BS03): the validated assumptions, calculated values, review points, KAMIS reference price, purchase-price variation, formula version, and fixed sentences (§3.1). Nothing is saved. **Implemented** (be #17, #18) |
 | `GET /v1/reports` / `GET /v1/reports/{id}` | Cursor or record ID | Research records in the team workspace and saved evidence references |
 | `POST /v1/reports/{id}/proposals` | Explicit request with selected inputs | `202` with proposal ID and state |
 | `GET /v1/proposals/{id}` | Proposal ID | State and reviewable output with provenance |
+
+### 3.1 `POST /v1/simulations`
+
+Formulas, rounding, review-point conditions, and fixed wording are owned by BUSINESS_ANALYTICS §5; this section defines only the request and the field names. The backend calculates every value, and the frontend shows them without recalculating. Results are calculations under the MD's assumptions: they are not forecasts and are never grade inputs.
+
+**Request**
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `item_id` | string | `F01`–`F08`, `V01`–`V08` |
+| `assumptions.selling_price`, `.purchase_price`, `.quantity` | object | Required to calculate. `value` is an integer ≥ 1, in KRW per base unit (prices) or base units (quantity) |
+| `assumptions.fixed_cost` | object | Optional. `value` is an integer ≥ 0 in KRW; empty is calculated as 0 |
+| `*.value` | integer or `null` | As entered; empty is `null`. Text such as `"3000"` is not converted |
+| `*.source` | string or `null` | Up to 100 characters. `own_estimate` means "내 추정" and triggers P1 (except on `fixed_cost`); any other text is returned as entered |
+| `*.checked_on` | `YYYY-MM-DD` or `null` | The date the MD checked the value, in Korean time; not in the future |
+
+Fields that are not listed return `422`. The base unit is kg, except 수박 Watermelon, which uses pieces.
+
+**Response (`data`)**, after the four item fields of §1
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `status`, `na_reason` | `available` or `na`; string or `null` | `na` when a required input is empty |
+| `missing_inputs` | list of input names | The empty required inputs when `status` is `na`; otherwise empty |
+| `formula_version` | string | `BS03-0.1` |
+| `base_unit` | `kg` or `count` | `count` for 수박 |
+| `assumptions` | object | The validated assumptions, in the request form |
+| `fixed_cost_entered` | boolean | `false`: show "고정비 미반영" |
+| `revenue`, `order_amount`, `profit` | integer or `null` | Expected revenue, reference initial order amount, expected profit |
+| `margin_pct`, `roi_pct`, `break_even_rate_pct` | number or `null` | Margin rate, return on investment, break-even sales rate |
+| `break_even_qty`, `break_even_qty_exact` | integer, number; or `null` | Break-even quantity rounded up, and the exact value to two decimals |
+| `review_points` | list of `{id, inputs}` | Points that apply, in display order. `id` is `P1`–`P7`; `inputs` names the inputs for P1 and P7 and is empty for the others |
+| `grade_checked` | boolean | `false` until the sourcing grade (SG01) is available; P6 is not judged until then |
+| `kamis_reference_price`, `kamis_reference_ym` | number, `YYYY-MM`; or `null` | KAMIS wholesale price per base unit to one decimal, and its month; `null` when the item has no price in the latest month |
+| `kamis_diff_pct` | number or `null` | Signed difference of the purchase price from the KAMIS price. P5 is judged on the value before rounding |
+| `cost_range` | object or `null` | Purchase-price variation: `status`, `na_reason`, `low`, `high`, `caution`, `caution_reason`. `low` and `high` each hold `purchase_price`, `margin_pct`, `break_even_qty`, `break_even_rate_pct`, and are `null` when the BS02 value is `na`. The whole object is `null` when the result is `na` |
+| `units` | map | Unit code by field name (§1) |
+| `notes` | list of `{key, text}` | The fixed sentences that apply, with their place on the screen: `whole`, `all_sold`, `margin`, `not_included`, `break_even`, `order`, `market_price`, `cost_range`. The same sentences are in `meta.notes`, in the same order |
+
+**When nothing is calculated**
+
+| Case | Response |
+| --- | --- |
+| A required input is empty | `200`, `status: "na"`, `missing_inputs`; calculated values and `cost_range` are `null` |
+| A value is 0 (except fixed cost), negative, decimal, or text, or the date is in the future | `422 validation_error` with the reason in `errors`. This comes before an empty input |
+
+**Example** (대파 Korean leek, BUSINESS_ANALYTICS §5.9 T9; some fields omitted)
+
+```json
+{
+  "item_id": "V06",
+  "assumptions": {
+    "selling_price": {"value": 3500},
+    "purchase_price": {"value": 2600, "source": "공급사 견적"},
+    "quantity": {"value": 500}
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "item_id": "V06",
+    "status": "available",
+    "base_unit": "kg",
+    "revenue": 1750000,
+    "order_amount": 1300000,
+    "profit": 450000,
+    "margin_pct": 25.7,
+    "roi_pct": 34.6,
+    "break_even_rate_pct": 74.3,
+    "break_even_qty": 372,
+    "review_points": [{"id": "P2", "inputs": []}, {"id": "P5", "inputs": []}]
+  }
+}
+```
 
 ## 4. Payload and error behavior
 
@@ -67,7 +143,7 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 
 | HTTP | `code` | When |
 | --- | --- | --- |
-| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors` |
+| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input |
 | 404 | `item_not_found` | Well-formed `item_id` missing from the item master |
 | 404 | `result_not_found` | The item exists but the mart has no row for it. All 16 items have one row per item-grain table (DATA_CONTRACT §1.1), so this signals a load problem to report to the data owner, not a missing value; missing values stay `200` with `status: "na"` |
 | 503 | `service_unavailable` | The database cannot be reached; only the exception class is logged |
@@ -82,3 +158,4 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | 0.1 | 2026-12-08 | DRAFT | Proposed endpoints, states, and cross-repository acceptance. Cross-review against main `f2289c8`: issue #14 conventions and data endpoints absorbed; item key and field names aligned with DATA_SPEC v0.1 (`F01`–`V08`, `item_name_ko`/`item_name_en`) (BUSINESS_ANALYTICS references to issue #14 §4.6 map to `price-volatility`); BS02 monthly index endpoint; status `na`; access follows the PRD visibility rule; '탐험 중' label. Close issue #14 after merge. Pre-PR review against main `963d917`: MK01 interest endpoint (both relative and original values); MK04 briefing response structure; BI02 comparison owner. Review of PR #69 (김민지): monthly volume follows data PR #24; `/interest` period names follow the mart columns. Review in issue #75 against MARKETING_ANALYTICS v0.6 (main `897e5b0`): shipping season in `/items`, `meta.dataset_version` [Proposed] W3 and `as_of` from `fetched_at`, `item_group`, KAMIS mart pending and wholesale only, `age_adj_*` excluded (김민지, 이선진); per-signal `/briefing` fields, week ranges, `caution` fields, no weekly series, summary line creates no numbers (지혜인). PR #78 review: screen form of week ranges (지혜인); `caution` fields without a reason column, MK01 `caution`, `settlement_volume_monthly`, and `kamis_wholesale_monthly` mart tables from data PR #27 (김민지). |
 | 0.2 | 2026-12-09 | DRAFT | Aligned with the backend implementation (be #9, #10; H08 first round): `/items` returns the shipping season as the nested `shipping_season` object; six item endpoints implemented with mart column names, monthly series in `data.rows`, `reference_only`, `/market` `quality`, fixed notes in `meta.notes`; `data.units` map and unit code `count` [Proposed] until the DATA_CONTRACT §1 form is agreed with 김민지; columns without a stated unit listed for DATA_SPEC §5.2; `/interest` omits `keywords` and median columns; error codes (`validation_error` 422, `item_not_found` and `result_not_found` 404, `service_unavailable` 503, `internal_error` 500) and `X-Request-ID`; `/evidence` fields from the DQ01 table (data PR #43) and `data_to` forms. Mart table references corrected: data PR #38 (shipping season, KAMIS wholesale monthly, settlement monthly), data PR #34 (MK01 caution columns). PR #94 review (2026-12-10): `data.units` map agreed with 김민지 ([Proposed] removed; DATA_CONTRACT §1 to follow); unit codes `month` (number of months), `day`, `rank` ([Proposed]) added and `count` widened; units for the six unstated columns (이선진 for BS02, 김민지 for KAMIS); `/interest` adds `keywords` and `median_yoy_pct` (지혜인). |
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
+| 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
