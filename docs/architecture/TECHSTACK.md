@@ -3,16 +3,16 @@
 | Item | Value |
 | --- | --- |
 | Document | TECHSTACK.md |
-| Status | **APPROVED** (v0.7); v0.8 **DRAFT** |
+| Status | **APPROVED** (v0.8) |
 | Version | 0.8 |
 | Date | 2026-12-15 |
-| Approved by | v0.7: team agreement (main issue #104); agreed in data issue #58 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). v0.6: GitHub Approve on PR #103 by 이선진, 김민지, 김한승. Earlier versions: revision history |
-| Approval date | 2026-12-10 (v0.7; v0.6 also 2026-12-10) |
+| Approved by | v0.8: team agreement (main issue #104); agreed in main issue #139 by 이선진 (change author), 지혜인, 김민지 (document owner), 김한승; recorded by 김민지. v0.7: team agreement; agreed in data issue #58 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). v0.6: GitHub Approve on PR #103 by 이선진, 김민지, 김한승. Earlier versions: revision history |
+| Approval date | 2026-12-16 (v0.8); 2026-12-10 (v0.7; v0.6 also 2026-12-10) |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, AI), 지혜인 (frontend), 이선진 (KOSIS·KAMIS collectors, BS03 formulas) |
 | Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5; [MVP](../planning/MVP.md) v0.4 (DRAFT, reference) |
 
-> This document records the technologies for each layer. Proposed items were approved in v0.3 (2026-12-07), and the items proposed in v0.4, v0.5, v0.6, and v0.7 with those versions (2026-12-08, 2026-12-09, 2026-12-10, 2026-12-10). [Open] items are not installed or initialized until their own approval (§7).
+> This document records the technologies for each layer. Proposed items were approved in v0.3 (2026-12-07), and the items proposed in v0.4, v0.5, v0.6, v0.7, and v0.8 with those versions (2026-12-08, 2026-12-09, 2026-12-10, 2026-12-10, 2026-12-16). [Open] items are not installed or initialized until their own approval (§7).
 >
 > TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. MVP v0.4 (DRAFT) is the current reference; [Open] items that depend on it stay open until MVP approval. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided by the deployment owner (R21) in W3–W5. The capstone guide's deployment requirement was confirmed by 김한승 on 2026-12-07. ROADMAP v0.5 sets approval before page implementation (by 12/13).
 >
@@ -22,12 +22,12 @@
 
 ## Korean Summary
 
-- 이 문서는 레이어별 기술 선택을 기록한다. Proposed 항목은 v0.3에서 승인됐고(2026-12-07), v0.4·v0.5·v0.6·v0.7에서 제안된 항목은 각 버전과 함께 승인됐다(2026-12-08, 2026-12-09, 2026-12-10, 2026-12-10). [Open] 항목은 승인 전에 설치·초기화하지 않는다.
+- 이 문서는 레이어별 기술 선택을 기록한다. Proposed 항목은 v0.3에서 승인됐고(2026-12-07), v0.4·v0.5·v0.6·v0.7·v0.8에서 제안된 항목은 각 버전과 함께 승인됐다(2026-12-08, 2026-12-09, 2026-12-10, 2026-12-10, 2026-12-16). [Open] 항목은 승인 전에 설치·초기화하지 않는다.
 - **제안:** Python(수집·전처리·분석), PostgreSQL + psycopg(DB), FastAPI + Uvicorn(백엔드), React + TypeScript + Vite, Node.js 24 LTS·npm(프런트엔드), Apache ECharts(차트), Docker Compose(로컬 실행), AWS EC2(배포, 가이드 확인됨: 김한승, 2026-12-07).
 - **로컬 실행(v0.5, 2026-12-09 회의·승인):** 공유 Compose는 data 저장소에 두고, 4개 저장소를 한 폴더에 나란히 clone해 상대경로로 연결한다. DB 하나(`fresh_adventure`)를 같이 쓰고, 마트 테이블은 data 저장소 `sql/schema/`, 백엔드 앱 테이블은 be 저장소 `migrations/`에서 관리하고 서로의 테이블은 바꾸지 않는다. 백엔드는 마트를 읽기만 하고 앱 테이블은 읽기·쓰기 한다. 이는 DB 사용자를 나눠 권한(GRANT)으로 지킨다. 통합 실행은 Compose 파일 옆 `.env` 하나를 쓰고, 저장소별로 따로 실행할 때는 각 저장소의 `.env`를 쓴다(키 이름은 같음). DB 접속 주소는 Compose 안에서는 `db:5432`, 노트북에서는 `localhost:5433`으로 다르다. 커밋은 `.env.example`(변수 이름만)만 한다. 백엔드·프런트엔드 서비스는 각 담당이 추가·테스트하고 김민지가 리뷰한다.
 - **프런트엔드 단위 테스트(v0.6, 2026-12-10 승인):** Vitest. 차트 어댑터(API 응답 → 차트 props)를 단위 테스트로 확인하기 위해 앱 골격과 함께 넣는다(fe #20, #22). 사용자 흐름 테스트(Playwright 후보)와 코드 품질 도구는 계속 [Open].
 - **EDA 개발 도구(v0.7, 2026-12-10 승인, data #58):** `ipykernel`, `matplotlib`. BI01 노트북용으로 data 저장소 `requirements-dev`에만 넣고, 배포·`mart-load` 이미지에는 넣지 않는다. `jupyterlab`은 넣지 않는다.
-- **RAG 문서(v0.8, DRAFT):** DA4 결정을 2026-12-14에 기록했다(DATA_FEASIBILITY v0.3 4.8절, data PR #75). 법령·고시 4개, 농식품부 공공누리 1유형 보도자료, 팀 지표 설명 절만 쓰고, 농안법과 4유형·표시 없는 문서는 뺀다. 김한승 리뷰나 TEAM_ROLES v0.11 승인 뒤 확정한다.
+- **RAG 문서(v0.8, 2026-12-16 승인):** DA4 결정을 2026-12-14에 기록했다(DATA_FEASIBILITY v0.3 4.8절, data PR #75). 법령·고시 4개, 농식품부 공공누리 1유형 보도자료, 팀 지표 설명 절만 쓰고, 농안법과 4유형·표시 없는 문서는 뺀다. 김한승 리뷰나 TEAM_ROLES v0.11 승인 뒤 확정한다.
 - **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 배포 담당(R21)이 W3–W5에 결정한다. AWS 배포 담당(R21)은 미정이다.
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
@@ -283,3 +283,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.6 approval | 2026-12-10 | 김민지 (record) | Approved by team agreement (main issue #104): GitHub Approve on PR #103 by 이선진, 김민지, and 김한승 (through `9cfa2c4`); merged by 지혜인 at `49d35dc`. Scope: v0.6 changes (§3, §4.7 Vitest, §6 item 11, §4.6 DA4 date); [Open] items excluded. Header: 'Project lead' removed. The approval rows for 0.3–0.5 stay as records and are read under D-009 (main issue #104, PR #109). No content change. |
 | 0.7 | 2026-12-10 | 김민지 | EDA development tools added: `ipykernel`, `matplotlib` in the data repository `requirements-dev` only, for BI01 notebooks (§3, §4.3); not in deployment or `mart-load` images; `jupyterlab` not added. Approved by team agreement (main issue #104): agreed in data issue #58 by 이선진, 지혜인, and 김한승 (2026-12-10); recorded by 김민지 (document owner). |
 | 0.8 | 2026-12-15 | 이선진 (document owner 김민지) | §4.6 RAG documents: DA4 decision recorded (DATA_FEASIBILITY v0.3 §4.8, data PR #75) — the corpus, exclusions, and when it becomes final; the analytics-only fallback now applies if the corpus is not collected by the first demonstration. Korean summary line. Status DRAFT for v0.8; v0.7 stays approved. |
+| 0.8 approval | 2026-12-16 | 김민지 (record) | Approved by team agreement (main issue #104): agreed in main issue #139 by 이선진 (change author), 지혜인, and 김민지 (document owner) on 2026-12-15 and 김한승 on 2026-12-16, at main `0b34ee1` (TECHSTACK unchanged through `0cc29cc`). [Open] items (LLM provider and model, retrieval store, embedding, deployment) are not part of the approval. Next version: §4.6 RAG documents — the DA4 condition "after 김한승's review" is met (data PR #75 review, 2026-12-16), so the corpus decision can read as final. No content change. |
