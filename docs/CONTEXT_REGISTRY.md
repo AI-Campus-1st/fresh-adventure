@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.28 |
+| Version | 0.29 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-16 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -48,7 +48,7 @@
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.6 | APPROVED (2026-12-16, data #83) |
-| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.6 | DRAFT (0.5 APPROVED 2026-12-16, data #78) |
+| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.6 | APPROVED (2026-12-16, data #87) |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
@@ -107,3 +107,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.26 | 2026-12-16 | Reference | 김민지 documents: TECHSTACK 0.8 APPROVED (2026-12-16; main #139 team agreement; §4.6 RAG documents, DA4) |
 | 0.27 | 2026-12-16 | Reference | 지혜인 documents: MARKETING_ANALYTICS_EVIDENCE 0.8 DRAFT (relative interest values aligned with the MK01 mart) |
 | 0.28 | 2026-12-16 | Reference | 김한승 documents: API_SPEC 0.4 DRAFT (0.3 `POST /v1/simulations` fields, main #149; 0.4 `/items/{item_id}/onset` and `/briefing` implemented, be #22 and #23); PRD 0.2 DRAFT (§3 briefing card names, main #147) |
+| 0.29 | 2026-12-16 | Reference | 김민지 documents: ERD 0.6 APPROVED (2026-12-16; data #87 team agreement) |
