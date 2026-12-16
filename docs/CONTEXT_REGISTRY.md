@@ -112,4 +112,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.31 | 2026-12-16 | Reference | 지혜인 documents: MARKETING_ANALYTICS 0.12 DRAFT (growth-with-interest card name 거래 성장·관심 우위 and sentence, main #152) |
 | 0.32 | 2026-12-16 | Reference | 김민지 documents: proposal 5.5 APPROVED (2026-12-16; GitHub Approve by 지혜인, 이선진, 김한승 on #146, team agreement main issue #104) |
 | 0.33 | 2026-12-16 | Reference | 김한승 documents: PRD 0.4 DRAFT (§3 growth-with-interest card name 거래 성장·관심 우위 and summary sentence, main #152, #153; be #26) |
-| 0.34 | 2026-12-16 | Reference | 김한승 documents: TEST_PLAN 0.3 DRAFT (scope MVP v0.8 and 기획안 v5.4; first-demonstration checklist) |
+| 0.34 | 2026-12-16 | Reference | 김한승 documents: TEST_PLAN 0.3 DRAFT (scope MVP v0.8 and 기획안 v5.5; first-demonstration checklist) |
