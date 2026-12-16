@@ -10,7 +10,8 @@
 | 핵심 컨셉 | AI-powered Product Sourcing & Workflow Automation |
 | 핵심 가치 | Intelligent Sourcing |
 | 문서 버전 | v5.5 Master |
-| 문서 상태 | DRAFT |
+| 문서 상태 | APPROVED |
+| 승인일 | 2026.12.16 |
 | 작성일 | 2026.12.16 |
 | 기획안 담당 | 김민지 |
 | 프로젝트 승인 | 김한승 및 팀 확인 |
@@ -623,17 +624,17 @@ fresh-adventure는 온라인 커머스 MD가 신규 상품을 발굴하고 도�
 | 문서 | 적용 기준 및 상태 |
 |---|---|
 | PTS v1.0 | 승인된 최상위 제품 전략 기준 |
-| 기획안 v5.5 | 영문 공식본(proposal_v5.5.md)·한글 검토본, 작성 중(DRAFT). 승인 전까지는 기획안 v5.4(2026.12.10 승인)가 승인 기준 |
-| 기획안 v5.4 | 승인된 기획안 (2026.12.10 승인, 팀 합의: GitHub Approve 김한승·이선진·지혜인, PR #87; 기록 김민지) |
+| 기획안 v5.5 | 영문 공식본(proposal_v5.5.md)·한글 검토본, 2026.12.16 승인 (팀 합의: GitHub Approve 지혜인·이선진·김한승, PR #146; 기록 김민지) |
+| 기획안 v5.4 | 이전 버전 (2026.12.10 승인, 팀 합의: GitHub Approve 김한승·이선진·지혜인, PR #87; 기록 김민지) |
 | 기획안 v4.5 | 세부 컨텍스트 문서 승인 전까지의 참고 기준 |
 | TEAM_ROLES v0.10 | 승인된 역할 분담 기준 (v0.11 제안 및 검토 중) |
 | TECHSTACK v0.8 | 승인된 기술 스택 기준 (2026.12.16 승인) |
-| BUSINESS_ANALYTICS v0.11 | 작성 중(DRAFT). 출하 시즌(§4.10)은 상품 인텔리전스 출하 시기·브리핑 제철 배지의 기준, 도입 시뮬레이션 산식(§5)은 4.6의 기준 |
-| MARKETING_ANALYTICS v0.11 | 작성 중(DRAFT) |
-| MVP v0.8 및 PRD v0.1 | 세부 기능 및 요구사항 관리, 작성 중(DRAFT) |
+| BUSINESS_ANALYTICS v0.12 | 작성 중(DRAFT). 출하 시즌(§4.10)은 상품 인텔리전스 출하 시기·브리핑 제철 배지의 기준, 도입 시뮬레이션 산식(§5)은 4.6의 기준 |
+| MARKETING_ANALYTICS v0.12 | 작성 중(DRAFT) |
+| MVP v0.8 및 PRD v0.3 | 세부 기능 및 요구사항 관리, 작성 중(DRAFT) |
 | ANALYTICS v0.3 | 공통 분석 규칙 및 소싱 등급 명세, 작성 중(DRAFT) |
 | DATA_SPEC v0.6 및 DATA_CONTRACT v0.5 | 데이터 명세 및 데이터 계약, 승인됨 (DATA_SPEC 2026.12.16, DATA_CONTRACT 2026.12.14) |
-| API_SPEC v0.2 | API 명세, 작성 중(DRAFT) |
+| API_SPEC v0.4 | API 명세, 작성 중(DRAFT) |
 | TEST_PLAN v0.2 | 검증 계획, 작성 중(DRAFT) |
 | DATA_FEASIBILITY v0.3 | 데이터 확보 및 활용 가능성 관리, 작성 중(DRAFT) |
 | AI_CONTEXT v0.1 및 AI_EVALUATION v0.3 | AI 처리 흐름 및 AI 기능 평가 기준, 작성 중(DRAFT) |

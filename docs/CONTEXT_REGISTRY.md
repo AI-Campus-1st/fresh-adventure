@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.32 |
+| Version | 0.33 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-16 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -29,7 +29,7 @@
 | `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.11 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) |
 | `fresh-adventure` | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) |
 | `fresh-adventure` | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
-| `fresh-adventure` | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.4 | APPROVED (2026-12-10, #87, record #97) |
+| `fresh-adventure` | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.5 | APPROVED (2026-12-16, #146) |
 | `fresh-adventure` | PERSONA | [planning/PERSONA.md](planning/PERSONA.md) | 이선진 | 0.6 | APPROVED |
 | `fresh-adventure` | MVP | [planning/MVP.md](planning/MVP.md) | 김한승 | 0.8 | DRAFT |
 | `fresh-adventure` | USER_SCENARIO | [planning/USER_SCENARIO.md](planning/USER_SCENARIO.md) | 이선진 | 0.3 | APPROVED |
@@ -110,4 +110,5 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.29 | 2026-12-16 | Reference | 김민지 documents: ERD 0.6 APPROVED (2026-12-16; data #87 team agreement) |
 | 0.30 | 2026-12-16 | Reference | 이선진 documents: PERSONA 0.6 APPROVED and USER_SCENARIO 0.3 APPROVED (2026-12-16; main issue #132 team agreement, recorded by 이선진). 김한승 documents: PRD 0.3 DRAFT (§3 summary line and evidence gap line wording, be #23) |
 | 0.31 | 2026-12-16 | Reference | 지혜인 documents: MARKETING_ANALYTICS 0.12 DRAFT (growth-with-interest card name 거래 성장·관심 우위 and sentence, main #152) |
-| 0.32 | 2026-12-16 | Reference | 김한승 documents: PRD 0.4 DRAFT (§3 growth-with-interest card name 거래 성장·관심 우위 and summary sentence, main #152, #153; be #26) |
+| 0.32 | 2026-12-16 | Reference | 김민지 documents: proposal 5.5 APPROVED (2026-12-16; GitHub Approve by 지혜인, 이선진, 김한승 on #146, team agreement main issue #104) |
+| 0.33 | 2026-12-16 | Reference | 김한승 documents: PRD 0.4 DRAFT (§3 growth-with-interest card name 거래 성장·관심 우위 and summary sentence, main #152, #153; be #26) |
