@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | API_SPEC |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
@@ -52,8 +52,8 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | `GET /v1/items/{item_id}/intelligence` | Optional snapshot reference | Candidate, grade, metrics, evidence, and dataset version (composes §2) |
 | `GET /v1/briefing` | None: the latest reference week only (the marts keep one week; DATA_SPEC §5.6) | **Implemented** (be #23; form agreed with 지혜인 in fe #46). `data` holds `reference_week` (`mk_weekly_surge.ref_week`, a Monday), `summary`, and the four MK04 signals (MARKETING_ANALYTICS v0.11 §5) as object keys `interest_surge`, `upcoming_season`, `growth_with_interest`, `evidence_gap`. **Summary:** one topic sentence (DESIGN v0.7 §14.1): interest surge first, else growth with interest, else upcoming season; the PRD §3 card sentence with the item names only, no numbers; when no signal has items, "이번 주에는 브리핑 조건에 맞는 품목이 없어요." **Per signal:** `signal_id`, `rule_version` (for example `MARKETING_ANALYTICS v0.11 §5.1`), `status` (`available`, `empty`, or `na`), `na_reason` (set only for `na`), and card `items` in rule order (up to 3) with `item_id`, `item_name_ko`, `rank`. **Interest surge (§5.2.1):** `reference_weeks` `{from: ref_week − 7 days, to: ref_week}`; the mart rows with `selected = true`, by `surge_ratio` descending, not recomputed: `multiple` (step-3 value, publishable; 김민지, 2026-12-08), `boundary`, `season_badge` (`in_season`, `season_end`, or `null`, from the mart's 제철 and 제철 끝물), and `caution`; `na` with the PRD §3 "Surge not computed" copy when the mart reports that the minimum-item rule fails. **Upcoming season (§5.2.2):** `reference_week`; items whose `onset_week` is 1–12 weeks after the reference week, counted on dates (53-week years count), nearest first, with `weeks_ahead`, `onset_week`, `onset_basis` (`shopping`, `search`), and `shipping` (`season_type`, `basis`, `shipping_from`, `shipping_to`, `na_reason` from BS02; year-round or `na` as in `/items`); no badge. **Growth with interest (§5.1):** `market_period` and `interest_period` (`{from, to}`, months); items with market growth > 0 and relative interest growth > 0, by relative interest descending, with `market_growth_pct`, `rel_interest_growth_pct`, `boundary` (either value below +3 pp), and `caution` (MK01 `rel_caution`); `not_judged` lists items with a missing input, with the remaining value (`null` for the missing one) and `na_reason`. **Evidence gap (§5.2.3):** rules 1 and 2 (rule 3 once SG01 grades exist); one entry per item with `rule` (the lowest that applies) and `missing`, its lines joined with " · " (wording [Proposed] for PRD §3). `meta.as_of` is the latest `fetched_at` of the rows used. When the input marts are empty: `404` `result_not_found` |
 | `POST /v1/comparisons` | Two distinct `item_ids` (P1: up to four) and optional snapshot | Aligned metrics, grade evidence, units, periods, heatmap rows, and comparability status. Comparison data logic: BI02 (김민지, MVP v0.6) |
-| `POST /v1/research` | Question and optional item context | `202` with research ID and state |
-| `GET /v1/research/{id}` | Research ID | State and, when complete, candidates, citations, and limitations |
+| `POST /v1/research` | `question` (1–500 characters) and optional `item_ids` (§3.2) | `202` with `research_id` and `state: "queued"` (§3.2). AI01, analytics only (no RAG documents until DA4) |
+| `GET /v1/research/{research_id}` | Research ID | State, analysis trace, and, when `completed`, the outcome, answer, candidates, evidence, limitations, and validation result (§3.2) |
 | `POST /v1/simulations` | Item ID and the MD's assumptions, each with an optional source and checked date (§3.1) | Introduction Simulation result (BS03): the validated assumptions, calculated values, review points, KAMIS reference price, purchase-price variation, formula version, and fixed sentences (§3.1). Nothing is saved. **Implemented** (be #17, #18) |
 | `GET /v1/reports` / `GET /v1/reports/{id}` | Cursor or record ID | Research records in the team workspace and saved evidence references |
 | `POST /v1/reports/{id}/proposals` | Explicit request with selected inputs | `202` with proposal ID and state |
@@ -135,6 +135,52 @@ Fields that are not listed return `422`. The base unit is kg, except 수박 Wate
 }
 ```
 
+### 3.2 `POST /v1/research` and `GET /v1/research/{research_id}` (AI01)
+
+AI Sourcing (PRD PR-03, MVP F1). The backend asks the LLM (D-010, PROPOSED) to answer with the analysis APIs of §2 and `/briefing` as read-only tools. The LLM does not create or change numbers, grades, or sources: every number in `answer` and `candidates` must equal a value in `evidence`, or the answer is replaced by a fixed sentence built from the evidence (MVP §4). NAVER DataLab raw values are never sent to the model or returned: the tools return the derived values of §2 only. This first version is analytics only; document evidence (RAG) follows DA4.
+
+**`POST /v1/research` request**
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `question` | string | 1–500 characters after trimming |
+| `item_ids` | list of strings, optional | Item context, each `F01`–`F08`, `V01`–`V08`, no duplicates |
+
+Fields that are not listed, or values outside these rules, return `422` `validation_error`. The response is `202` with `data: {research_id, state: "queued"}`; the work runs in the background.
+
+**`GET /v1/research/{research_id}` response (`data`)**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `research_id` | string | Returned by the POST |
+| `question` | string | As submitted (trimmed) |
+| `item_ids` | list of strings | As submitted; `[]` when none |
+| `state` | `queued`, `running`, `completed`, `failed` | FE shows **'탐험 중'** while `queued` or `running` |
+| `created_at`, `updated_at` | ISO 8601 date-time with offset | |
+| `trace` | list | Analysis run record, in order: `step` (from 1), `kind` (`understand`, `tool`, `compose`, `validate`), `tool` (tool name or `null`), `item_ids`, `status` (`ok`, `error`), `duration_ms`. Tool inputs and outputs are not included. FE uses it for the '탐험 중' steps and "which analyses ran" |
+| `result` | object or `null` | Only when `completed` (below) |
+| `error` | object or `null` | Only when `failed`: `{code, message}`, `code` one of `llm_not_configured`, `llm_timeout`, `llm_provider_error`, `internal_error` |
+
+`result`:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `outcome` | `answered`, `no_match`, `insufficient_evidence`, `out_of_scope`, `unsupported` | PRD PR-03 distinctions. Out of scope (MVP §4): sales or demand forecasts, order quantities, supplier negotiation, final adoption or purchase decisions. A sales forecast request also points to the Introduction Simulation in `answer` (USER_SCENARIO E3) |
+| `answer` | string | Korean paragraph. Numbers only from `evidence` |
+| `candidates` | list | `{item_id, item_name_ko, summary, evidence_ids}`; empty when no item applies |
+| `evidence` | list | `{evidence_id, source_api, item_id, fields, period, source, fetched_at}`. `source_api` is the API the value comes from (for example `/v1/items/F04/price-volatility`); `fields` is the `data` of that API response as returned (without `units`), so it carries `status` and `na_reason`; `get_price_index_recent` keeps the latest 12 of the 24 rows; `period` is `{from, to}` (the recent window, the `ym` range of the rows, or the reference week for `/briefing`) or `null`; `item_id` is `null` for all-item results such as `/briefing` |
+| `limitations` | list of strings | Fixed sentences by evidence source, then the model's own: "공영도매시장 거래만 포함해요(전체 시장이 아니에요)" (`/market`), "시장 가격 ≠ 매입 원가" (price APIs), "검색·쇼핑 관심도는 판매량이 아니에요" (interest, onset, briefing) |
+| `validated` | boolean | `true` when every number in `answer`, `candidates`, and `limitations` matches `evidence` (rounded half up to the precision written; be `docs/AI_CONTEXT.md` §5.3), every candidate `item_id` is in `evidence`, and every `evidence_ids` entry exists |
+| `fallback_reason` | string or `null` | When `validated` is `false`: why the LLM wording was replaced (for example `근거에 없는 숫자: 23.4`, or an unreadable answer); `answer` is then a fixed sentence naming the evidence consulted, and each candidate `summary` a fixed sentence |
+
+**Behavior**
+
+- FE polls `GET` every 1–2 seconds while `queued` or `running`.
+- `meta.as_of` is the latest `fetched_at` in `evidence` and `meta.sources` its sources (`null` and `[]` before completion).
+- The model gets at most `LLM_MAX_TOOL_ROUNDS` tool rounds (default 6) and is then made to answer. With `AI_EXCLUDE_DATALAB=true` the interest, onset, and briefing tools are not offered.
+- **Storage (first version):** records are kept in memory by the backend process: they are lost when the backend restarts, the backend runs one worker, and only the latest 200 records are kept. Report storage (AI02, F5) moves them to a database table.
+- An unknown `research_id` returns `404` `research_not_found`. LLM and run failures are not HTTP errors: the record becomes `failed` with `error`.
+
 ## 4. Payload and error behavior
 
 - Metrics and grades keep the DATA_CONTRACT status, N/A reason, versions, and allowed evidence. Expected absent evidence is a domain result, also within HTTP `200` responses.
@@ -146,6 +192,7 @@ Fields that are not listed return `422`. The base unit is kg, except 수박 Wate
 | --- | --- | --- |
 | 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input |
 | 404 | `item_not_found` | Well-formed `item_id` missing from the item master |
+| 404 | `research_not_found` | Unknown `research_id`, or a record no longer kept (§3.2 storage) |
 | 404 | `result_not_found` | The item exists but the mart has no row for it. All 16 items have one row per item-grain table (DATA_CONTRACT §1.1), so this signals a load problem to report to the data owner, not a missing value; missing values stay `200` with `status: "na"` |
 | 503 | `service_unavailable` | The database cannot be reached; only the exception class is logged |
 | 500 | `internal_error` | Any other unhandled error |
@@ -161,3 +208,4 @@ Fields that are not listed return `422`. The base unit is kg, except 수박 Wate
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
 | 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
 | 0.4 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo: §2 `/items/{item_id}/onset` added (be #22); §3 `/briefing` describes the implemented response (be #23; form agreed with 지혜인 in fe #46: signals as object keys, status `available`/`empty`/`na` with `na_reason`, one topic summary sentence, `not_judged`, one evidence gap entry per item); §2 `/evidence` marked implemented (be #15); §1 unit code `iso_week` [Proposed] for `/onset`. The first draft of PR #148 described the earlier `/briefing` form of be #22; it was replaced before merge (지혜인, 이선진, PR #148). |
+| 0.5 | 2026-12-16 | DRAFT | §3.2 AI01 research contract for the frontend (AI Sourcing on the real backend): `POST /v1/research` request and `202`; `GET /v1/research/{research_id}` with `state`, `trace`, `result` (`outcome`, `answer`, `candidates`, `evidence`, `limitations`, `validated`, `fallback_reason`), and `error` codes; polling every 1–2 seconds; in-memory storage in the first version; §4 `research_not_found`. Analytics only until DA4. |
