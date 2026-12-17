@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | ANALYTICS |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/analytics/ANALYTICS.md` |
-| Last Updated | 2026-12-11 |
+| Last Updated | 2026-12-16 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -69,10 +69,9 @@ Baseline weights are equal (1/3 each). This is a neutral starting point, not an 
 - Flags are reported separately and never change S(i).
 
 ### 2.6 Grade classification
-- Candidate schemes, compared in V4: three levels (high, medium, low) and five levels (S, A, B, C, D; PTS §8.2), each cut by (a) cohort quantiles of S or (b) fixed score boundaries.
-- (a) Quantile boundaries cut by relative position within E, so they roughly fix the number of items per grade (ties can change the counts). (b) Fixed score boundaries do not fix counts. V4 compares the two.
-- Rules for every scheme: identical unrounded scores receive the same grade, and ties at a boundary are never split to reach a target count; exact cut points stay [Open] until sensitivity validation.
-- The three-level scheme is the initial candidate under evaluation. Compressed composite scores alone are not sufficient to reduce the number of levels; the choice follows V4. Any departure from the PTS §8.2 initial scheme is proposed until approved (PTS §17).
+- **Levels:** S, A, B, C, D, and N/A for items without a grade (PTS §8.2). The three-level candidate (high, medium, low) of v0.3 is not used (김한승, 2026-12-16; main #159).
+- **Cutting method, compared in V4:** (a) cohort quantiles of S cut by relative position within E, so they roughly fix the number of items per grade (ties can change the counts); (b) fixed score boundaries on S do not fix counts. Because S averages three percentiles, it clusters around 50 (§2.8: 28.6–64.3), so fixed boundaries can leave S and A empty.
+- Rules for both methods: identical unrounded scores receive the same grade, and ties at a boundary are never split to reach a target count; exact cut points stay [Open] until sensitivity validation.
 
 ### 2.7 Output
 Per item: grade or N/A with reason; S(i) and the three percentiles; original values with units, periods, and sources; flags; method version `sg01-v0.1`; snapshot identifier (`fetched_at` of the inputs). Per snapshot: cohort size |E| and, for each input, its direction (`higher_is_preferred` or `lower_is_preferred`). Percentiles are positions within E, not across all 16 items. Reports keep the grade version originally used.
@@ -100,8 +99,8 @@ V4 sensitivity for SG01 reports, for each scenario versus the baseline: Spearman
 - Leave-one-input-out: each pair of inputs with equal weights.
 - Alternative normalization: min-max scaling within E.
 - Caution exclusion: treat cautioned values as N/A.
-- Grade boundaries: three versus five levels; quantile versus fixed boundaries; shift each boundary by a small amount.
-- Cohort: exclude items with partial evidence. Report the rank changes of grape and sweet persimmon separately (few observations can understate their CV), and the fruit/vegetable mix of the remaining items.
+- Grade boundaries: quantile versus fixed boundaries for the five levels; shift each boundary by a small amount. Stability criteria are agreed before the run in main #159.
+- Cohort: exclude items with partial evidence. Report the number of items removed and the rank changes in aggregate only (§2.8; few observations can understate CV), and the fruit/vegetable mix of the remaining items.
 - Leave-one-input-out results report the rank changes without MK01 separately.
 - The thresholds for a large rank change are agreed before the runs; an item beyond them is discussed by the team before any rule change.
 
@@ -112,7 +111,7 @@ Small-sample results are exploratory. No predictive validity is claimed without 
 | D1 | BS02 direction (lower CV preferred) | Agreed (#119, 2026-12-11) | 이선진 |
 | D2 | MK01 relative interest as a grade input | Agreed (#119, 2026-12-11) | 지혜인 |
 | D3 | Weights | Equal baseline; decide after V4 | Team |
-| D4 | Number of levels and cutting method | Decide after V4 | Team |
+| D4 | Number of levels and cutting method | Levels decided: S–D and N/A (2026-12-16, main #159). Cutting method (quantile or fixed): decide after V4 | Team |
 | D5 | Exact cut points | Open | Team |
 | D6 | Minimum cohort size (5) | Proposed | 김한승 |
 | D7 | Include partial-evidence items in E | Agreed: included with one flag per input; compared in V4 (#119, 2026-12-11) | 김민지 |
@@ -125,3 +124,4 @@ Small-sample results are exploratory. No predictive validity is claimed without 
 | 0.1 | 2026-12-08 | DRAFT | Initial grade and simulation handoff draft. Cross-review against main `f2289c8`: indicator registry links BUSINESS_ANALYTICS and MARKETING_ANALYTICS instead of redefining; per-indicator scope and reference-only values; BS03 and SIM owners per TEAM_ROLES v0.11; V9 conditions. Pre-PR review against main `963d917`: MVP v0.6; MK01, MK02, MK04 status corrected. Review in issue #75 (main `897e5b0`): DQ01 row and its link to the evidence threshold; common rules follow the DATA_CONTRACT §1 API value (김민지); BS02 shipping-season row; reference initial order amount and BS03 review-point thresholds (이선진); MK01, MK02, MK04 status per MARKETING_ANALYTICS v0.6. PR #78 review: shipping season linked to BUSINESS_ANALYTICS §4.10 (#79); MARKETING_ANALYTICS v0.8. |
 | 0.2 | 2026-12-09 | DRAFT | Schedule dates aligned with ROADMAP v0.6 (working days); no scope change. |
 | 0.3 | 2026-12-10 | DRAFT | SG01 specification draft v0.1: definition and limits, three inputs and directions, eligible cohort, exact percentile formula, constant-input and minimum-cohort handling, precision, equal-weight baseline, N/A and flag rules limited to the three DQ01 rows, grade schemes compared without forced counts, output, dry-run summary without item-level results, V4 additions, open decisions D1–D8. PR #119 review (2026-12-11): D1, D2, D7, D8 agreed; BS02 meaning clarified; MK01 screen label; one flag per input; quantile boundaries and counts clarified; |E| and input direction in output; percentiles in the evidence tab; V4 reporting for grape, sweet persimmon, and MK01. |
+| 0.4 | 2026-12-16 | DRAFT | §2.6 grade levels fixed to S, A, B, C, D and N/A (PTS §8.2); the three-level candidate (high, medium, low) is not used (김한승; main #159). D4 narrowed to the cutting method (quantile or fixed). §4 V4 grade-boundary scenario and partial-evidence cohort reported in aggregate only (§2.8); stability criteria in main #159. |
