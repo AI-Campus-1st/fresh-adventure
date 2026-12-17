@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | ANALYTICS |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
@@ -69,9 +69,14 @@ Baseline weights are equal (1/3 each). This is a neutral starting point, not an 
 - Flags are reported separately and never change S(i).
 
 ### 2.6 Grade classification
-- **Levels:** S, A, B, C, D, and N/A for items without a grade (PTS §8.2). The three-level candidate (high, medium, low) of v0.3 is not used (김한승, 2026-12-16; main #159).
-- **Cutting method, compared in V4:** (a) cohort quantiles of S cut by relative position within E, so they roughly fix the number of items per grade (ties can change the counts); (b) fixed score boundaries on S do not fix counts. Because S averages three percentiles, it clusters around 50 (§2.8: 28.6–64.3), so fixed boundaries can leave S and A empty.
-- Rules for both methods: identical unrounded scores receive the same grade, and ties at a boundary are never split to reach a target count; exact cut points stay [Open] until sensitivity validation.
+- **Levels:** S, A, B, C, D, and N/A for items without a grade is the initial plan of PTS §8.2. The backend grade API and the first demonstration (§2.8) use it. The final levels are not decided: they are set with D4 after V4 and the stability criteria in main #159 (김한승, 2026-12-17). The three-level candidate (high, medium, low) of v0.3 is not in the current API.
+- **Cutting method, compared in V4:** (a) cohort quantiles of S cut by relative position within E (the average-rank percentile of S(i) in E, with the formula of §2.3 item 3), so they roughly fix the number of items per grade (ties can change the counts); (b) fixed score boundaries on S do not fix counts. Because S averages three percentiles, it clusters around 50 (§2.8: 28.6–64.3), so fixed boundaries can leave S and A empty.
+- **Ties** [Proposed] (main #159: proposed by 이선진, agreed by 김한승 on 2026-12-17; other members by 12/21):
+  - Ties within one input: average-rank percentile (§2.3 item 3).
+  - Ties in the composite score: items with identical S(i) receive the same grade, also at a boundary. Under (a) they share one average-rank percentile, so they fall on the same side of every cut.
+  - Ties are decided on unrounded values, never on display-rounded values (§2.3 item 5).
+  - The number of items per grade is never forced: ties may make a grade larger or smaller than its share.
+- Exact cut points stay [Open] until sensitivity validation (D5). The 80/60/40/20 points in the backend configuration are placeholders.
 
 ### 2.7 Output
 Per item: grade or N/A with reason; S(i) and the three percentiles; original values with units, periods, and sources; flags; method version `sg01-v0.1`; snapshot identifier (`fetched_at` of the inputs). Per snapshot: cohort size |E| and, for each input, its direction (`higher_is_preferred` or `lower_is_preferred`). Percentiles are positions within E, not across all 16 items. Reports keep the grade version originally used.
@@ -105,7 +110,7 @@ V4 sensitivity for SG01 reports, for each scenario versus the baseline: Spearman
 - Leave-one-input-out: each pair of inputs with equal weights.
 - Alternative normalization: min-max scaling within E.
 - Caution exclusion: treat cautioned values as N/A.
-- Grade boundaries: quantile versus fixed boundaries for the five levels; shift each boundary by a small amount. Stability criteria are agreed before the run in main #159.
+- Grade boundaries: quantile versus fixed boundaries for the S–D levels; shift each boundary by a small amount. Stability criteria are agreed before the run in main #159.
 - Cohort: exclude items with partial evidence. Report the number of items removed and the rank changes in aggregate only (§2.8; few observations can understate CV), and the fruit/vegetable mix of the remaining items.
 - Leave-one-input-out results report the rank changes without MK01 separately.
 - The thresholds for a large rank change are agreed before the runs; an item beyond them is discussed by the team before any rule change.
@@ -117,7 +122,7 @@ Small-sample results are exploratory. No predictive validity is claimed without 
 | D1 | BS02 direction (lower CV preferred) | Agreed (#119, 2026-12-11) | 이선진 |
 | D2 | MK01 relative interest as a grade input | Agreed (#119, 2026-12-11) | 지혜인 |
 | D3 | Weights | Equal baseline; decide after V4 | Team |
-| D4 | Number of levels and cutting method | Levels decided: S–D and N/A (2026-12-16, main #159). Cutting method (quantile or fixed): decide after V4 | Team |
+| D4 | Number of levels and cutting method | Open: S–D and N/A is the PTS §8.2 initial plan used by the API and the first demonstration; levels and cutting method (quantile or fixed) are decided after V4 (main #159, 2026-12-17) | Team |
 | D5 | Exact cut points | Open | Team |
 | D6 | Minimum cohort size (5) | Proposed | 김한승 |
 | D7 | Include partial-evidence items in E | Agreed: included with one flag per input; compared in V4 (#119, 2026-12-11) | 김민지 |
@@ -132,3 +137,4 @@ Small-sample results are exploratory. No predictive validity is claimed without 
 | 0.3 | 2026-12-10 | DRAFT | SG01 specification draft v0.1: definition and limits, three inputs and directions, eligible cohort, exact percentile formula, constant-input and minimum-cohort handling, precision, equal-weight baseline, N/A and flag rules limited to the three DQ01 rows, grade schemes compared without forced counts, output, dry-run summary without item-level results, V4 additions, open decisions D1–D8. PR #119 review (2026-12-11): D1, D2, D7, D8 agreed; BS02 meaning clarified; MK01 screen label; one flag per input; quantile boundaries and counts clarified; |E| and input direction in output; percentiles in the evidence tab; V4 reporting for grape, sweet persimmon, and MK01. |
 | 0.4 | 2026-12-16 | DRAFT | §2.6 grade levels fixed to S, A, B, C, D and N/A (PTS §8.2); the three-level candidate (high, medium, low) is not used (김한승; main #159). D4 narrowed to the cutting method (quantile or fixed). §4 V4 grade-boundary scenario and partial-evidence cohort reported in aggregate only (§2.8); stability criteria in main #159. |
 | 0.5 | 2026-12-17 | DRAFT | §2.8 first-demonstration exception: the 12/18 screens and recording show API grades, composite scores, and percentiles with "명세 승인 전 · 경계 미확정" (beside the grade in Product Intelligence, once on the grade row in Candidate Comparison; no grades in item-pick lists). Agreed in main #157 (이선진, 김민지, 김한승) and fe #54 (지혜인); replaces R30's pending notice. Item-level results stay out of documents; D3–D5 still decided after V4. PR #161 review (이선진): label placement, scope, and agreement record. |
+| 0.6 | 2026-12-17 | DRAFT | §2.6 tie rules [Proposed] in main #159 (이선진 proposal; agreed by 김한승 2026-12-17): input ties by average-rank percentile, identical composite scores get the same grade, ties decided on unrounded values, counts per grade not forced; quantile position of S(i) uses the §2.3 average-rank percentile. Levels: S–D and N/A is the PTS §8.2 initial plan used by the API and the demo, not a final decision (corrects v0.4 "Levels decided"); D4 open for levels and cutting method. |
