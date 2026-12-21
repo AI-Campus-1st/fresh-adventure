@@ -386,6 +386,8 @@ The MD enters assumptions and the service calculates the result. Results are cal
 
 ### 5.2 Formulas
 
+r is entered in percent. In the formulas, r means the entered value ÷ 100 (10.0 → 0.10).
+
 | Output | Formula | Meaning |
 | --- | --- | --- |
 | Reference initial order amount A (참고 초도 발주 금액) | Q × C | Cost of buying the assumed quantity; not a confirmed order |
@@ -512,19 +514,21 @@ Example with made-up index values 88 and 118 (P 5,000, C 3,000, Q 1,000, F 500,0
 
 Screens, saved records, and reports that show the result also show these sentences. Display position is set with the screen.
 
+**Who holds the sentence:** sentences about a result come from the server in `notes` (keys in §5.8). The server does not send the four sentences beside the inputs, marked "screen text" below; they are screen text recorded in DESIGN §14.5 (지혜인, planned), because only the screen knows whether the MD changed a starting value.
+
 | Where | Wording |
 | --- | --- |
 | Whole result | "MD가 입력한 가정에 따른 계산이에요. 예측이나 추천이 아니에요." |
 | Expected revenue, profit, ROI | "가정한 수량을 모두 판매할 때" |
 | Margin rate (§5.2, §5.6) | "고정비까지 뺀 값" (next to the label) |
 | Margin rate before fixed cost | "고정비 반영 전" (next to the label) |
-| Expected profit, ROI | "광고비·폐기 손실·부가세는 반영하지 않은 계산이에요." If commission, shipping, or packaging is empty, its name comes first, for example "수수료·광고비·폐기 손실·부가세는 …" |
+| Expected profit, ROI | "광고비·폐기 손실·반품 손실·부가세는 반영하지 않은 계산이에요." The name of each cost left out of the calculation comes first: 수수료, 배송비, or 포장비 if that input is empty, and both 배송비 and 포장비 if only units per box is empty. Examples: "수수료·광고비·…", "배송비·포장비·광고비·…" |
 | Break-even | "매입 금액과 고정비를, 수수료와 배송·포장비를 빼고 받는 돈으로 회수하는 기준이에요." |
 | Break-even selling price | "모두 팔렸을 때 기준이에요." |
-| Cost inputs | "시작값이에요. 우리 회사 값으로 바꿔요." |
-| Cost inputs: explanation | "수수료 평균에는 물류비가 일부 들어 있어 배송비와 겹칠 수 있어요." |
-| Units per box, until the MD changes it | "상자 크기에 따라 배송·포장비가 크게 달라져요. 실제 상자 양으로 바꿔 주세요." |
-| Units per box empty, also on the result card | "배송비·포장비 미반영" |
+| Cost inputs (screen text) | "시작값이에요. 우리 회사 값으로 바꿔요." |
+| Cost inputs: explanation (screen text) | "수수료 평균에는 물류비가 일부 들어 있어 배송비와 겹칠 수 있어요." |
+| Units per box, until the MD changes it (screen text) | "상자 크기에 따라 배송·포장비가 크게 달라져요. 실제 상자 양으로 바꿔 주세요." |
+| Units per box empty: result card (`delivery_missing`), and beside the input (screen text) | "배송비·포장비 미반영" |
 | Reference initial order | "확정 발주량이 아니에요." |
 | KAMIS reference price | "시장 가격 ≠ 매입 원가" |
 | KAMIS retail reference price: label | "대형마트 등 유통업체 판매가 (KAMIS, 2026년 11월)", with the month of the value |
@@ -554,7 +558,7 @@ One backend function calculates everything (`app/services/simulation.py`, `POST 
 | `kamis_diff_pct` | (C − K) ÷ K, signed, one decimal half up: the value shown with P5 (§5.9 T9 "+32.5%"). P5 is judged on the exact value | `pct` |
 | `kamis_retail_reference_price`, `kamis_retail_reference_unit`, `kamis_retail_reference_ym` | Retail reference price (§5.5.1) to one decimal, its unit (`kg`, or the KAMIS unit such as `1포기`), and its month; all `null` when it is shown as "-". Names proposed by 김민지 (issue #164) and agreed with 김한승 (PR #169, 2026-12-21); not implemented yet. 김한승 adds them to API_SPEC §3.1 with the be implementation | `krw` per `kamis_retail_reference_unit` |
 | `cost_range` | Low and high rows of §5.6, calculated with the same costs and including `net_margin_pct`, or `status: na` with `na_reason` | As above |
-| `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin` (before fixed cost), `net_margin`, `not_included`, `break_even`, `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out | - |
+| `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin` (before fixed cost), `net_margin`, `not_included`, `break_even`, `break_even_price`, `delivery_missing` (only when B is empty), `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out. Keys for the KAMIS retail reference price are added with its be implementation | - |
 
 BS02 and KAMIS values are read through the existing read-only queries (`app/repositories/marts.py`).
 
@@ -681,4 +685,4 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 0.11 | 2026-12-15 | 이선진 | §5.8 output contract after be PR #17 and the screen requests from 지혜인: `review_points` as `{id, inputs}` (inputs for P1 and P7), `missing_inputs`, `kamis_reference_price` and `kamis_reference_ym`, `kamis_diff_pct` (signed, shown with P5), keyed `notes` alongside `meta.notes`. Owner table: be #17 approved by 지혜인 in 김한승's absence (conventions §3-3), his review after the merge. Formulas and test cases unchanged. |
 | 0.12 | 2026-12-16 | 이선진 | §5.8 field names are no longer [Proposed]: agreed with 김한승 in API_SPEC v0.3 §3.1 (main PR #149), which §5.8 now links to. Owner table and §6 item 11 updated. Formulas, rounding, wording, and test cases unchanged. |
 | 0.13 | 2026-12-21 | 이선진 | §5.5.1 KAMIS retail reference price (selling price) added: 유통업체 prices, with rules for variety, grade, unit, month, and missing values (issue #164). Fixed wording (§5.7), field names agreed with 김한승 (§5.8), test cases R1–R7 (§5.9), and §6 items 13–14 added. Formulas, review points, and existing test cases unchanged. |
-| 0.14 | 2026-12-21 | 이선진 | BS03 costs (issue #164, fe issue #61): commission r, shipping S, packaging G, and units per box B added to §5.1 with starting values the MD can change. §5.2 net receipt per unit, break-even selling price, and `net_margin_pct`, the margin rate after all costs, which screens show; `margin_pct` stays before fixed cost (김한승, issue #164). §5.3 rounding, §5.4 P3 and P4, §5.6, §5.7 wording, §5.8 fields, §5.9 C1–C9, V5, V6, and the net margin column, and §6 item 14 updated. With r, S, G, and B empty, all T1–T14 and V1–V4 results are unchanged. |
+| 0.14 | 2026-12-21 | 이선진 | BS03 costs (issue #164, fe issue #61): commission r, shipping S, packaging G, and units per box B added to §5.1 with starting values the MD can change. §5.2 net receipt per unit, break-even selling price, and `net_margin_pct`, the margin rate after all costs, which screens show; `margin_pct` stays before fixed cost (김한승, issue #164). §5.3 rounding, §5.4 P3 and P4, §5.6, §5.7 wording and which sentences the server sends (지혜인, PR #173), §5.8 fields and `notes` keys, §5.9 C1–C9, V5, V6, and the net margin column, and §6 item 14 updated. With r, S, G, and B empty, all T1–T14 and V1–V4 results are unchanged. |
