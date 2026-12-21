@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.37 |
+| Version | 0.39 |
 | Status | Reference — snapshot, not an authority |
-| Date | 2026-12-17 |
+| Date | 2026-12-21 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
@@ -42,7 +42,7 @@
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED (2026-12-16, main #139) |
-| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.4 | APPROVED (2026-12-16, main #129) |
+| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | DRAFT (0.4 APPROVED 2026-12-16, main #129) |
 | `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.8 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
@@ -116,3 +116,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.35 | 2026-12-16 | Reference | 김한승 documents: API_SPEC 0.5 DRAFT (§3.2 AI01 research contract, 12/18 scope, AI 해석 mode, and 메모 반영 from main issue #157; implemented in be #27 and #30). be: AI_CONTEXT 0.4 and AI_EVALUATION 0.4 DRAFT (be main `076999f`; AI01 research §5, exploratory runs) |
 | 0.36 | 2026-12-16 | Reference | 김한승 documents: ANALYTICS 0.4 DRAFT (§2.6 grade levels S–D and N/A; three-level candidate not used; main #159). Row corrected from 0.2 (0.3 was not recorded) |
 | 0.37 | 2026-12-17 | Reference | 김한승 documents: ANALYTICS 0.5 and TEST_PLAN 0.4 DRAFT (first-demonstration grade display with "명세 승인 전 · 경계 미확정", main issue #157) |
+| 0.39 | 2026-12-21 | Reference | 김민지 documents: ARCHITECTURE 0.5 DRAFT (§4.1 `alembic_version` owner, main issue #129); 0.4 stays APPROVED. 0.38 is used by open PRs #162 and #165 |
