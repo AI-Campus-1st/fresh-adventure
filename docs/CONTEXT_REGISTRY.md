@@ -57,7 +57,7 @@
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
 | `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.5 | DRAFT |
-| `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.5 | DRAFT |
+| `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.6 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 이선진 (TEAM_ROLES v0.11, PROPOSED; 김한승 under the approved v0.10) | 0.2 | DRAFT |
 | `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION | `docs/AI_CONTEXT.md`, `docs/AI_EVALUATION.md` | 김한승 | AI_CONTEXT 0.4, AI_EVALUATION 0.4 | DRAFT |
@@ -118,4 +118,5 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.37 | 2026-12-17 | Reference | 김한승 documents: ANALYTICS 0.5 and TEST_PLAN 0.4 DRAFT (first-demonstration grade display with "명세 승인 전 · 경계 미확정", main issue #157) |
 | 0.39 | 2026-12-21 | Reference | 김민지 documents: ARCHITECTURE 0.5 DRAFT (§4.1 `alembic_version` owner, main issue #129); 0.4 stays APPROVED. 0.38 is used by open PRs #162 and #165 |
 | 0.40 | 2026-12-21 | Reference | 지혜인 documents: ROADMAP 0.9 DRAFT (first-presentation feedback follow-up; AWS cost rules, R22 decided); TEAM_ROLES 0.11 → 0.12 PROPOSED (main #166 merged). Takes 0.40 because 0.39 merged first; 0.38 stays with open PR #162 |
+| 0.41 | 2026-12-21 | Reference | 김한승 documents: ANALYTICS 0.6 DRAFT (§2.6 tie rules agreed by all four members in main #159; S–D levels marked as the PTS §8.2 initial plan, D4 open). Opened on 2026-12-17 as 0.38; takes 0.41 because 0.39 and 0.40 merged first, so 0.38 is not used |
 | 0.42 | 2026-12-21 | Reference | 김민지 documents: ARCHITECTURE 0.5 APPROVED (2026-12-21; main issue #168 team agreement). 0.41 is used by open PR #162 |
