@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.13 |
+| Version | 0.14 |
 | Date | 2026-12-21 |
 | Approved by | - |
 | Approval date | - |
@@ -366,12 +366,22 @@ The MD enters assumptions and the service calculates the result. Results are cal
 | C | Purchase price | KRW per base unit | Yes | Integer ≥ 1 |
 | Q | Expected sales quantity (= reference initial order quantity) | Base unit | Yes | Integer ≥ 1 |
 | F | Fixed cost (for example detail page, photography, listing fee) | KRW | No | Integer ≥ 0 |
+| r | Sales commission, % of the selling price | % | No | 0 ≤ r < 100, up to one decimal |
+| S | Shipping cost | KRW per parcel | No | Integer ≥ 0 |
+| G | Packaging cost | KRW per parcel | No | Integer ≥ 0 |
+| B | Units per box (한 상자 양): base units in one parcel | Base unit | No | Integer ≥ 1 |
 
 - **Base unit:** kg for every item except 수박 Watermelon, which uses **pieces (개)** because KAMIS surveys it per piece.
 - **Empty fixed cost** is calculated as 0 and shown as "고정비 미반영". An entered 0 does not show this label.
+- **Starting values of r, S, G, and B** (issue #164, fe issue #61): the screen starts with r = 10%, S = 3,000, G = 1,000, and B = 10 (수박 1). They are starting points the MD changes, **not confirmed costs**. The server never fills them in: an input that is not sent counts as empty.
+  - r: average effective commission of online malls, 10.0% (공정거래위원회, published 2025, 2024 transactions, all products). It includes part of the logistics cost, so it can overlap with S.
+  - S and G: set by the team. For reference, the KREI 2022 survey averages were 5,305 and 3,226 KRW.
+  - B: set by the team, with a warning on the screen until the MD changes it, because the result depends strongly on it.
+- **Empty r, S, or G** is calculated as 0. **Empty B:** S and G are left out of the calculation (D = 0). Each case is shown as "미반영" for the cost concerned.
+- **VAT** is not an input: unprocessed farm products are exempt. The screen may show the field empty.
 - **Empty required input:** nothing is calculated; the result is `na` with the missing inputs named.
-- **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, or Q, give `invalid`. If one input is empty and another is invalid, `invalid` comes first.
-- Each input also takes a **source** (for example competitor survey, supplier quote, "내 추정") and a **checked date**, used by P1 and P7 (§5.4). Dates follow Korean time; a future date is invalid.
+- **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, Q, or B, give `invalid`. Only r may have a decimal (one place). If one input is empty and another is invalid, `invalid` comes first.
+- Each input, including r, S, G, and B, also takes a **source** (for example competitor survey, supplier quote, "내 추정") and a **checked date**, used by P1 and P7 (§5.4). Dates follow Korean time; a future date is invalid.
 - KAMIS values (K in §5.5 and the retail reference price in §5.5.1) are never auto-filled into inputs (TEAM_ROLES I-53).
 
 ### 5.2 Formulas
@@ -380,23 +390,29 @@ The MD enters assumptions and the service calculates the result. Results are cal
 | --- | --- | --- |
 | Reference initial order amount A (참고 초도 발주 금액) | Q × C | Cost of buying the assumed quantity; not a confirmed order |
 | Expected revenue R (예상 매출) | Q × P | If the **whole** assumed quantity is sold |
-| Margin rate (마진율) | (P − C) ÷ P | Based on the **selling price**; fixed cost is not deducted |
-| Break-even quantity (손익분기 판매량) | ⌈(A + F) ÷ P⌉ | Smallest quantity whose sales recover the order amount and fixed cost |
-| Break-even sales rate (손익분기 판매율) | (A + F) ÷ R | Share of the order that must be sold to recover the cost. Uses the exact value, not the rounded-up quantity |
-| Expected profit V (예상 이익) | R − A − F | What remains if the **whole** assumed quantity is sold |
+| Delivery cost per base unit D (1kg당 배송·포장비) | (S + G) ÷ B; 0 if B is empty | Parcels are not rounded up: a last box that is not full costs a little more in practice |
+| Net receipt per base unit U (1kg 팔고 받는 돈) | P × (1 − r) − D | What is left of the selling price after commission and delivery |
+| Expected profit V (예상 이익) | Q × U − A − F | What remains if the **whole** assumed quantity is sold |
+| Margin rate (마진율), `net_margin_pct` | V ÷ R | The margin rate shown on screens. Based on the **selling price**, after **all** costs including fixed cost, so that R × margin rate = V |
+| Margin rate before fixed cost (고정비 빼기 전 마진율), `margin_pct` | (U − C) ÷ P | Shown only in the explanation of the margin rate. The name keeps its meaning since v0.8 (fixed cost not deducted); commission and delivery are now deducted |
+| Break-even selling price (손해 안 보는 판매가) | ⌈(C + D + F ÷ Q) ÷ (1 − r)⌉ | Lowest whole-KRW price without a loss if the whole quantity is sold |
+| Break-even quantity (손익분기 판매량) | ⌈(A + F) ÷ U⌉; none if U ≤ 0 | Smallest quantity whose net receipts recover the order amount and fixed cost |
+| Break-even sales rate (손익분기 판매율) | (A + F) ÷ (Q × U); none if U ≤ 0 | Share of the order that must be sold to recover the cost. Uses the exact value, not the rounded-up quantity |
 | Return on investment (투자 수익률) | V ÷ (A + F) | Profit relative to the money spent |
 
-- **Break-even basis (direct purchase):** the order amount is already spent when the order is placed. Break-even is therefore the point where sales recover **order amount + fixed cost**, not the usual F ÷ (P − C). Screens state this basis.
-- **Not included:** sales commission, shipping, packaging, advertising, disposal and return losses, and VAT. Actual profit can be lower.
-- **Checks (unit tests):** (1) ROI = 1 ÷ break-even sales rate − 1; (2) V ≥ 0 exactly when the break-even sales rate ≤ 100%; (3) if F = 0, break-even sales rate = C ÷ P = 1 − margin rate. All three hold before rounding.
+- **Break-even basis (direct purchase):** the order amount is already spent when the order is placed. Break-even is therefore the point where net receipts recover **order amount + fixed cost**, not the usual F ÷ (P − C). Screens state this basis.
+- **Not included:** advertising, disposal and return losses, and VAT. Actual profit can be lower.
+- **Checks (unit tests):** if U > 0, (1) ROI = 1 ÷ break-even sales rate − 1; (2) V ≥ 0 exactly when the break-even sales rate ≤ 100%. Always: (3) C + P × r + D + F ÷ Q + V ÷ Q = P; (4) V ≥ 0 at the break-even selling price and V < 0 at 1 KRW less. (5) With r, S, G, and F at 0, break-even sales rate = C ÷ P = 1 − margin rate, and the two margin rates are equal. All hold before rounding.
 
 ### 5.3 Rounding
 
 | Value | Rule |
 | --- | --- |
-| A, R, V | Always whole KRW because the inputs are integers; no rounding |
+| A, R | Always whole KRW because the inputs are integers; no rounding |
+| V and amounts per base unit (D, U, commission, fixed cost, profit) | Calculated without rounding; shown in whole KRW, **half up**. Rounded parts can differ from the total by 1 KRW |
+| Break-even selling price | Rounded **up** to whole KRW: rounding down would give a price that makes a loss |
 | Break-even quantity | Rounded **up** to a whole base unit (TEST_PLAN F9). The exact value is also returned to two decimals |
-| Margin rate, ROI, break-even sales rate | Calculated without rounding; shown in % to one decimal, **half up** (ROUND_HALF_UP) |
+| Both margin rates, ROI, break-even sales rate | Calculated without rounding; shown in % to one decimal, **half up** (ROUND_HALF_UP) |
 | Comparison with thresholds (0%, 70%, 100%, ±30%) | Uses values before rounding |
 
 - Round once, at the end. A rounded value is never used in another calculation.
@@ -408,10 +424,10 @@ Review points tell the MD what to check again. They do not affect the result or 
 
 | ID | Condition | Note |
 | --- | --- | --- |
-| P1 | The source of P, C, or Q is "내 추정" | |
+| P1 | The source of P, C, or Q is "내 추정" | r, S, G, and B are not judged by P1 or P7 |
 | P2 | 70% ≤ break-even sales rate ≤ 100% | |
-| P3 | P ≤ C (margin rate 0% or lower) | The calculation still runs |
-| P4 | Break-even sales rate > 100% | The cost is not recovered even if everything is sold |
+| P3 | U ≤ C (a loss on every unit, even before fixed cost) | The calculation still runs |
+| P4 | Break-even sales rate > 100%, or U ≤ 0 | The cost is not recovered even if everything is sold |
 | P5 | \|C − K\| ÷ K ≥ 30% | K = KAMIS wholesale price per base unit (§5.5) |
 | P6 | The item's sourcing grade is N/A | |
 | P7 | An input was checked **30 or more days** ago | 29 days: not shown; 30 days: shown. An empty fixed cost and an input without a date are skipped |
@@ -475,8 +491,8 @@ A reference table showing how the result changes if the MD's purchase price move
 | --- | --- |
 | Low purchase price | C × `idx_min` ÷ 100, rounded half up to whole KRW |
 | High purchase price | C × `idx_max` ÷ 100, rounded half up to whole KRW |
-| Calculation | The new price replaces C in §5.2; P, Q, and F stay the same |
-| Values shown | Purchase price, margin rate, break-even quantity, break-even sales rate |
+| Calculation | The new price replaces C in §5.2; every other input stays the same |
+| Values shown | Purchase price, margin rate (after all costs), break-even quantity, break-even sales rate. The margin rate before fixed cost is also returned |
 | Assumption | The entered purchase price is treated as the **usual price (index 100)** |
 | BS02 `na` | The table is **not shown**; the reason is shown instead. No 0 or estimate |
 | BS02 `caution` (now 복숭아, 단감, 포도) | The BS02 caution text is shown with the table |
@@ -486,9 +502,9 @@ Example with made-up index values 88 and 118 (P 5,000, C 3,000, Q 1,000, F 500,0
 
 | Purchase price | KRW/kg | Margin rate | Break-even quantity | Break-even sales rate |
 | --- | ---: | ---: | ---: | ---: |
-| Low (index 88) | 2,640 | 47.2% | 628 kg | 62.8% |
-| **Entered** | **3,000** | **40.0%** | **700 kg** | **70.0%** |
-| High (index 118) | 3,540 | 29.2% | 808 kg | 80.8% |
+| Low (index 88) | 2,640 | 37.2% | 628 kg | 62.8% |
+| **Entered** | **3,000** | **30.0%** | **700 kg** | **70.0%** |
+| High (index 118) | 3,540 | 19.2% | 808 kg | 80.8% |
 
 **Limit:** if the quote was received when market prices were already high, the "high" row is larger than it would really be. The fixed wording in §5.7 says so. The table differs from the removed "cost risk" topic: it does not rate or screen items.
 
@@ -500,9 +516,15 @@ Screens, saved records, and reports that show the result also show these sentenc
 | --- | --- |
 | Whole result | "MD가 입력한 가정에 따른 계산이에요. 예측이나 추천이 아니에요." |
 | Expected revenue, profit, ROI | "가정한 수량을 모두 판매할 때" |
-| Margin rate (§5.2, §5.6) | "고정비 반영 전" (next to the label) |
-| Expected profit, ROI | "수수료·배송비·폐기 손실은 반영하지 않은 계산이에요." |
-| Break-even | "매입 금액과 고정비를 판매 매출로 회수하는 기준이에요." |
+| Margin rate (§5.2, §5.6) | "고정비까지 뺀 값" (next to the label) |
+| Margin rate before fixed cost | "고정비 반영 전" (next to the label) |
+| Expected profit, ROI | "광고비·폐기 손실·부가세는 반영하지 않은 계산이에요." If commission, shipping, or packaging is empty, its name comes first, for example "수수료·광고비·폐기 손실·부가세는 …" |
+| Break-even | "매입 금액과 고정비를, 수수료와 배송·포장비를 빼고 받는 돈으로 회수하는 기준이에요." |
+| Break-even selling price | "모두 팔렸을 때 기준이에요." |
+| Cost inputs | "시작값이에요. 우리 회사 값으로 바꿔요." |
+| Cost inputs: explanation | "수수료 평균에는 물류비가 일부 들어 있어 배송비와 겹칠 수 있어요." |
+| Units per box, until the MD changes it | "상자 크기에 따라 배송·포장비가 크게 달라져요. 실제 상자 양으로 바꿔 주세요." |
+| Units per box empty, also on the result card | "배송비·포장비 미반영" |
 | Reference initial order | "확정 발주량이 아니에요." |
 | KAMIS reference price | "시장 가격 ≠ 매입 원가" |
 | KAMIS retail reference price: label | "대형마트 등 유통업체 판매가 (KAMIS, 2026년 11월)", with the month of the value |
@@ -513,22 +535,26 @@ Screens, saved records, and reports that show the result also show these sentenc
 
 ### 5.8 Output Contract
 
-One backend function calculates everything (`app/services/simulation.py`, `POST /v1/simulations`); the frontend only shows the values. The names below were agreed with 김한승 (2026-12-16, main PR #149). The full request and response fields are in [API_SPEC §3.1](../contracts/API_SPEC.md#31-post-v1simulations); if the two differ, API_SPEC governs field names and types, and this section governs what the values mean. They follow the API_SPEC §1 conventions: values under their own names, units in `data.units`, fixed sentences in `meta.notes`. The same sentences are also in `data.notes` with a key for their place on the screen (지혜인, be PR #17).
+One backend function calculates everything (`app/services/simulation.py`, `POST /v1/simulations`); the frontend only shows the values. The names below were agreed with 김한승 (2026-12-16, main PR #149); the names for commission, shipping, and packaging on 2026-12-21 (issue #164), not implemented yet. The full request and response fields are in [API_SPEC §3.1](../contracts/API_SPEC.md#31-post-v1simulations); if the two differ, API_SPEC governs field names and types, and this section governs what the values mean. They follow the API_SPEC §1 conventions: values under their own names, units in `data.units`, fixed sentences in `meta.notes`. The same sentences are also in `data.notes` with a key for their place on the screen (지혜인, be PR #17).
 
 | Name | Value | Unit |
 | --- | --- | --- |
 | `status`, `na_reason` | `available`, or `na` with the reason. Invalid input returns HTTP 422 `validation_error` | - |
-| `formula_version` | `BS03-0.1` | - |
+| `formula_version` | `BS03-0.2` (deployed code: `BS03-0.1`, without r, S, G, and B) | - |
 | `revenue`, `order_amount`, `profit` | R, A, V | `krw` |
-| `margin_pct`, `roi_pct`, `break_even_rate_pct` | Margin rate, ROI, break-even sales rate | `pct` |
-| `break_even_qty`, `break_even_qty_exact` | Rounded-up and exact break-even quantity | `kg`; 수박 `count` |
+| `margin_pct`, `roi_pct`, `break_even_rate_pct` | Margin rate **before fixed cost** (meaning of the name unchanged), ROI, break-even sales rate | `pct` |
+| `net_margin_pct` | Margin rate after all costs: the one screens show | `pct` |
+| `break_even_qty`, `break_even_qty_exact` | Rounded-up and exact break-even quantity; these and `break_even_rate_pct` are `null` if U ≤ 0 | `kg`; 수박 `count` |
+| `commission_pct`, `shipping_cost`, `packaging_cost`, `units_per_box` | Inputs r, S, G, and B, sent and returned as `{value, source, checked_on}` like the other assumptions. Only `commission_pct` may have a decimal (one place) | `pct`; `krw` per parcel; base unit |
+| `break_even_price` | Break-even selling price | `krw` per base unit |
+| `unit_breakdown` | Per base unit: `purchase`, `commission`, `delivery`, `fixed`, `profit` (negative for a loss) | `krw` per base unit |
 | `review_points` | Points that apply, in display order: `{id, inputs}`. `inputs` names the inputs P1 (own estimate) and P7 (checked 30 or more days ago) are about; empty for the other points | - |
 | `missing_inputs` | Required inputs that are empty when `status` is `na` because of them | - |
 | `kamis_reference_price`, `kamis_reference_ym` | K (§5.5) to one decimal, and its month; `null` when there is no price that month | `krw` per base unit |
 | `kamis_diff_pct` | (C − K) ÷ K, signed, one decimal half up: the value shown with P5 (§5.9 T9 "+32.5%"). P5 is judged on the exact value | `pct` |
 | `kamis_retail_reference_price`, `kamis_retail_reference_unit`, `kamis_retail_reference_ym` | Retail reference price (§5.5.1) to one decimal, its unit (`kg`, or the KAMIS unit such as `1포기`), and its month; all `null` when it is shown as "-". Names proposed by 김민지 (issue #164) and agreed with 김한승 (PR #169, 2026-12-21); not implemented yet. 김한승 adds them to API_SPEC §3.1 with the be implementation | `krw` per `kamis_retail_reference_unit` |
-| `cost_range` | Low and high rows of §5.6, or `status: na` with `na_reason` | As above |
-| `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin`, `not_included`, `break_even`, `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out | - |
+| `cost_range` | Low and high rows of §5.6, calculated with the same costs and including `net_margin_pct`, or `status: na` with `na_reason` | As above |
+| `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin` (before fixed cost), `net_margin`, `not_included`, `break_even`, `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out | - |
 
 BS02 and KAMIS values are read through the existing read-only queries (`app/repositories/marts.py`).
 
@@ -542,33 +568,53 @@ Screen placement [Proposed]: "내 가정으로 계산하기" in Product Intellig
 
 ### 5.9 Test Cases (V2, TEST_PLAN F9)
 
-KRW and kg (수박: pieces). "Points" lists only P2–P5, which depend on the numbers. In every case the sourcing grade must stay the same.
+KRW and kg (수박: pieces). "Points" lists only P2–P5, which depend on the numbers. In every case the sourcing grade must stay the same. In T1–T14 and V1–V4, r, S, G, and B are empty. "Margin" is `margin_pct` (before fixed cost) and "Net margin" is `net_margin_pct` (after all costs).
 
-| # | Checks | P | C | Q | F | A | R | Margin | V | ROI | BEQ | BE rate | Points |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| T1 | Basic | 5,000 | 3,000 | 1,000 | 200,000 | 3,000,000 | 5,000,000 | 40.0% | 1,800,000 | 56.3% | 640 | 64.0% | - |
-| T2 | Empty fixed cost = 0 | 5,000 | 3,000 | 1,000 | empty | 3,000,000 | 5,000,000 | 40.0% | 2,000,000 | 66.7% | 600 | 60.0% | - ("고정비 미반영") |
-| T3 | Exactly 70% | 5,000 | 3,000 | 1,000 | 500,000 | 3,000,000 | 5,000,000 | 40.0% | 1,500,000 | 42.9% | 700 | 70.0% | P2 |
-| T4 | P = C | 3,000 | 3,000 | 1,000 | 0 | 3,000,000 | 3,000,000 | 0.0% | 0 | 0.0% | 1,000 | 100.0% | P2, P3 |
-| T5 | P < C | 2,500 | 3,000 | 1,000 | empty | 3,000,000 | 2,500,000 | −20.0% | −500,000 | −16.7% | 1,200 | 120.0% | P3, P4 |
-| T6 | Exactly 100% | 5,000 | 4,000 | 1,000 | 1,000,000 | 4,000,000 | 5,000,000 | 20.0% | 0 | 0.0% | 1,000 | 100.0% | P2 (not P4) |
-| T7 | BEQ rounded up; rate uses the exact value | 7,000 | 4,000 | 10 | 6,370 | 40,000 | 70,000 | 42.9% | 23,630 | 51.0% | 7 (6.62 exact) | 66.2% | - |
-| T8 | Half-up rounding | 20,000 | 17,550 | 100 | empty | 1,755,000 | 2,000,000 | 12.3% (12.25) | 245,000 | 14.0% | 88 | 87.8% | P2 |
-| T9 | KAMIS difference ≥ 30% (대파, K 1,963 KRW/kg) | 3,500 | 2,600 | 500 | empty | 1,300,000 | 1,750,000 | 25.7% | 450,000 | 34.6% | 372 | 74.3% | P2, P5 (+32.5%) |
-| T10 | KAMIS conversion (사과 10kg 53,812 → K 5,381.2 KRW/kg) | 8,000 | 5,000 | 300 | empty | 1,500,000 | 2,400,000 | 37.5% | 900,000 | 60.0% | 188 | 62.5% | - (−7.1%) |
-| T11 | 수박 (pieces) | 15,000 | 12,000 | 200 | 300,000 | 2,400,000 | 3,000,000 | 20.0% | 300,000 | 11.1% | 180 | 90.0% | P2 |
-| T12 | Required input empty | 5,000 | empty | 1,000 | - | - | - | - | - | - | - | - | `na`, purchase price missing |
-| T13 | Invalid input | 0 | 3,000 | 1,000 | - | - | - | - | - | - | - | - | `invalid` |
-| T14 | Shows 70.0% but below the threshold | 5,000 | 3,000 | 1,000 | 499,999 | 3,000,000 | 5,000,000 | 40.0% | 1,500,001 | 42.9% | 700 | 70.0% (69.99998) | - (not P2) |
+| # | Checks | P | C | Q | F | A | R | Margin | Net margin | V | ROI | BEQ | BE rate | Points |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| T1 | Basic | 5,000 | 3,000 | 1,000 | 200,000 | 3,000,000 | 5,000,000 | 40.0% | 36.0% | 1,800,000 | 56.3% | 640 | 64.0% | - |
+| T2 | Empty fixed cost = 0 | 5,000 | 3,000 | 1,000 | empty | 3,000,000 | 5,000,000 | 40.0% | 40.0% | 2,000,000 | 66.7% | 600 | 60.0% | - ("고정비 미반영") |
+| T3 | Exactly 70% | 5,000 | 3,000 | 1,000 | 500,000 | 3,000,000 | 5,000,000 | 40.0% | 30.0% | 1,500,000 | 42.9% | 700 | 70.0% | P2 |
+| T4 | P = C | 3,000 | 3,000 | 1,000 | 0 | 3,000,000 | 3,000,000 | 0.0% | 0.0% | 0 | 0.0% | 1,000 | 100.0% | P2, P3 |
+| T5 | P < C | 2,500 | 3,000 | 1,000 | empty | 3,000,000 | 2,500,000 | −20.0% | −20.0% | −500,000 | −16.7% | 1,200 | 120.0% | P3, P4 |
+| T6 | Exactly 100% | 5,000 | 4,000 | 1,000 | 1,000,000 | 4,000,000 | 5,000,000 | 20.0% | 0.0% | 0 | 0.0% | 1,000 | 100.0% | P2 (not P4) |
+| T7 | BEQ rounded up; rate uses the exact value | 7,000 | 4,000 | 10 | 6,370 | 40,000 | 70,000 | 42.9% | 33.8% | 23,630 | 51.0% | 7 (6.62 exact) | 66.2% | - |
+| T8 | Half-up rounding | 20,000 | 17,550 | 100 | empty | 1,755,000 | 2,000,000 | 12.3% (12.25) | 12.3% | 245,000 | 14.0% | 88 | 87.8% | P2 |
+| T9 | KAMIS difference ≥ 30% (대파, K 1,963 KRW/kg) | 3,500 | 2,600 | 500 | empty | 1,300,000 | 1,750,000 | 25.7% | 25.7% | 450,000 | 34.6% | 372 | 74.3% | P2, P5 (+32.5%) |
+| T10 | KAMIS conversion (사과 10kg 53,812 → K 5,381.2 KRW/kg) | 8,000 | 5,000 | 300 | empty | 1,500,000 | 2,400,000 | 37.5% | 37.5% | 900,000 | 60.0% | 188 | 62.5% | - (−7.1%) |
+| T11 | 수박 (pieces) | 15,000 | 12,000 | 200 | 300,000 | 2,400,000 | 3,000,000 | 20.0% | 10.0% | 300,000 | 11.1% | 180 | 90.0% | P2 |
+| T12 | Required input empty | 5,000 | empty | 1,000 | - | - | - | - | - | - | - | - | - | `na`, purchase price missing |
+| T13 | Invalid input | 0 | 3,000 | 1,000 | - | - | - | - | - | - | - | - | - | `invalid` |
+| T14 | Shows 70.0% but below the threshold | 5,000 | 3,000 | 1,000 | 499,999 | 3,000,000 | 5,000,000 | 40.0% | 30.0% | 1,500,001 | 42.9% | 700 | 70.0% (69.99998) | - (not P2) |
+
+**Commission, shipping, and packaging**
+
+"BEP" is the break-even selling price.
+
+| # | Checks | P | C | Q | F | r | S + G | B | V | Net margin | Margin | ROI | BEP | BEQ | BE rate | Points |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| C1 | Basic | 2,500 | 1,300 | 1,000 | 300,000 | 10% | 3,000 + 1,000 | 10 | 250,000 | 10.0% | 22.0% | 15.6% | 2,223 | 865 | 86.5% | P2 |
+| C2 | Units per box empty: D = 0 ("배송비·포장비 미반영") | 2,500 | 1,300 | 1,000 | 300,000 | 10% | 3,000 + 1,000 | - | 650,000 | 26.0% | 38.0% | 40.6% | 1,778 | 712 | 71.1% | P2 |
+| C3 | Loss | 1,835 | 1,300 | 1,000 | 300,000 | 10% | 3,000 + 1,000 | 10 | −348,500 | −19.0% | −2.6% | −21.8% | 2,223 | 1,279 | 127.8% | P4, P3 |
+| C4 | Example in issue #164 | 5,000 | 3,000 | 1,000 | 0 | 10% | 3,000 + 1,000 | 10 | 1,100,000 | 22.0% | 22.0% | 36.7% | 3,778 | 732 | 73.2% | P2 |
+| C5 | 수박 (pieces), one per box | 20,000 | 12,000 | 200 | 300,000 | 10% | 3,000 + 1,000 | 1 | 100,000 | 2.5% | 10.0% | 3.7% | 19,445 | 193 | 96.4% | P2 |
+| C6 | U ≤ 0: no break-even quantity or rate | 400 | 300 | 100 | 0 | 10% | 3,000 + 1,000 | 10 | −34,000 | −85.0% | −85.0% | −113.3% | 778 | none | none | P4, P3 |
+| C7 | P = break-even selling price | 2,223 | 1,300 | 1,000 | 300,000 | 10% | 3,000 + 1,000 | 10 | 700 | 0.0% | 13.5% | 0.0% | 2,223 | 1,000 | 100.0% | P2 |
+| C8 | 1 KRW below it | 2,222 | 1,300 | 1,000 | 300,000 | 10% | 3,000 + 1,000 | 10 | −200 | 0.0% | 13.5% | 0.0% | 2,223 | 1,001 | 100.0% | P4 |
+| C9 | One-decimal commission; profit rounded half up | 3,990 | 2,110 | 333 | 50,000 | 10.5% | 3,000 + 1,000 | 7 | 246,244 | 18.5% | 22.3% | 32.7% | 3,164 | 251 | 75.3% | P2 |
+
+Invalid (422): r = 100, −1, or 10.55; S or G = −1; B = 0; or a decimal in S, G, or B. r = 99.9 is valid.
 
 **Purchase-price variation**
 
-| # | Checks | P / C / Q / F | Index | New C | Margin | BEQ | BE rate |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| V1 | Low | 5,000 / 3,000 / 1,000 / 500,000 | 88 | 2,640 | 47.2% | 628 | 62.8% |
-| V2 | High | 5,000 / 3,000 / 1,000 / 500,000 | 118 | 3,540 | 29.2% | 808 | 80.8% |
-| V3 | Half up to whole KRW | 4,000 / 2,777 / 333 / 123,456 | 92.3 | 2,563 (2,563.171) | 35.9% | 245 | 73.3% |
-| V4 | BS02 `na` | Any | - | - | - | - | - (no table, reason shown) |
+| # | Checks | P / C / Q / F | Index | New C | Margin | Net margin | BEQ | BE rate |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| V1 | Low | 5,000 / 3,000 / 1,000 / 500,000 | 88 | 2,640 | 47.2% | 37.2% | 628 | 62.8% |
+| V2 | High | 5,000 / 3,000 / 1,000 / 500,000 | 118 | 3,540 | 29.2% | 19.2% | 808 | 80.8% |
+| V3 | Half up to whole KRW | 4,000 / 2,777 / 333 / 123,456 | 92.3 | 2,563 (2,563.171) | 35.9% | 26.7% | 245 | 73.3% |
+| V4 | BS02 `na` | Any | - | - | - | - | - | - (no table, reason shown) |
+| V5 | Low, with the C1 costs (r 10%, S 3,000, G 1,000, B 10) | 2,500 / 1,300 / 1,000 / 300,000 | 88 | 1,144 | 28.2% | 16.2% | 781 | 78.1% |
+| V6 | High, with the C1 costs | 2,500 / 1,300 / 1,000 / 300,000 | 118 | 1,534 | 12.6% | 0.6% | 992 | 99.1% |
 
 **Boundaries**
 
@@ -614,7 +660,7 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 11 | ~~BS03 calculation function, unit tests from §5.9, and `POST /v1/simulations` (be pull request); API_SPEC entry for §5.8 names~~ **Done**: be PRs #13, #17, #18; API_SPEC §3.1 (main PR #149) | 이선진, 김한승 (review, API_SPEC) | Done 2026-12-16 |
 | 12 | Simulation screen composition and wording (§5.7), then React implementation | 이선진, 지혜인 (React) | 2026-12-23 |
 | 13 | KAMIS retail reference price (§5.5.1): mart table and load (김민지), API fields and API_SPEC §3.1 (김한승, after the mart is merged), screen (이선진, 지혜인) | As listed | To be agreed in issue #164 |
-| 14 | Costs beyond the purchase price (commission, shipping, packaging): proposed in issue #164. §5.1, §5.2, and the "Not included" list stay as they are until the team agrees | 이선진 | Opinions by 2026-12-22 |
+| 14 | Commission, shipping, and packaging (§5.1–§5.9): names agreed 2026-12-21 (issue #164); calculation function and unit tests in be, API_SPEC §3.1, then the screen | 이선진 (function), 김한승 (API), 지혜인 (React) | 2026-12-31 |
 
 ---
 
@@ -635,3 +681,4 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 0.11 | 2026-12-15 | 이선진 | §5.8 output contract after be PR #17 and the screen requests from 지혜인: `review_points` as `{id, inputs}` (inputs for P1 and P7), `missing_inputs`, `kamis_reference_price` and `kamis_reference_ym`, `kamis_diff_pct` (signed, shown with P5), keyed `notes` alongside `meta.notes`. Owner table: be #17 approved by 지혜인 in 김한승's absence (conventions §3-3), his review after the merge. Formulas and test cases unchanged. |
 | 0.12 | 2026-12-16 | 이선진 | §5.8 field names are no longer [Proposed]: agreed with 김한승 in API_SPEC v0.3 §3.1 (main PR #149), which §5.8 now links to. Owner table and §6 item 11 updated. Formulas, rounding, wording, and test cases unchanged. |
 | 0.13 | 2026-12-21 | 이선진 | §5.5.1 KAMIS retail reference price (selling price) added: 유통업체 prices, with rules for variety, grade, unit, month, and missing values (issue #164). Fixed wording (§5.7), field names agreed with 김한승 (§5.8), test cases R1–R7 (§5.9), and §6 items 13–14 added. Formulas, review points, and existing test cases unchanged. |
+| 0.14 | 2026-12-21 | 이선진 | BS03 costs (issue #164, fe issue #61): commission r, shipping S, packaging G, and units per box B added to §5.1 with starting values the MD can change. §5.2 net receipt per unit, break-even selling price, and `net_margin_pct`, the margin rate after all costs, which screens show; `margin_pct` stays before fixed cost (김한승, issue #164). §5.3 rounding, §5.4 P3 and P4, §5.6, §5.7 wording, §5.8 fields, §5.9 C1–C9, V5, V6, and the net margin column, and §6 item 14 updated. With r, S, G, and B empty, all T1–T14 and V1–V4 results are unchanged. |
