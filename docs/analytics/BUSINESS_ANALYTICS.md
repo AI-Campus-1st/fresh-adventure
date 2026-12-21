@@ -381,7 +381,7 @@ The MD enters assumptions and the service calculates the result. Results are cal
 - **VAT** is not an input: unprocessed farm products are exempt. The screen may show the field empty.
 - **Empty required input:** nothing is calculated; the result is `na` with the missing inputs named.
 - **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, Q, or B, give `invalid`. Only r may have a decimal (one place). If one input is empty and another is invalid, `invalid` comes first.
-- Each input, including r, S, G, and B, also takes a **source** (for example competitor survey, supplier quote, "내 추정") and a **checked date**, used by P1 and P7 (§5.4). Dates follow Korean time; a future date is invalid.
+- Each input also takes a **source** (for example competitor survey, supplier quote, "내 추정") and a **checked date**. P1 uses the source of P, C, and Q; P7 uses the checked date of P, C, Q, and F (§5.4). For r, S, G, and B they are recorded but not used by P1 or P7, because the values begin as starting values. Dates follow Korean time; a future date is invalid.
 - KAMIS values (K in §5.5 and the retail reference price in §5.5.1) are never auto-filled into inputs (TEAM_ROLES I-53).
 
 ### 5.2 Formulas
@@ -416,7 +416,7 @@ The MD enters assumptions and the service calculates the result. Results are cal
 | Comparison with thresholds (0%, 70%, 100%, ±30%) | Uses values before rounding |
 
 - Round once, at the end. A rounded value is never used in another calculation.
-- Use `Decimal`, not float or Python's `round()`: `round()` turns 12.25% into 12.2%, while half up gives 12.3% (T8). Negative values round by absolute value (−16.67% → −16.7%).
+- Use `Decimal`, not float or Python's `round()`: `round()` turns 12.25% into 12.2%, while half up gives 12.3% (T8). Negative values round by absolute value (−16.67% → −16.7%). A value that rounds to 0 is shown without a sign: 0.0%, not −0.0% (C8).
 
 ### 5.4 Review Points
 
@@ -568,15 +568,15 @@ Screen placement [Proposed]: "내 가정으로 계산하기" in Product Intellig
 
 ### 5.9 Test Cases (V2, TEST_PLAN F9)
 
-KRW and kg (수박: pieces). "Points" lists only P2–P5, which depend on the numbers. In every case the sourcing grade must stay the same. In T1–T14 and V1–V4, r, S, G, and B are empty. "Margin" is `margin_pct` (before fixed cost) and "Net margin" is `net_margin_pct` (after all costs).
+KRW and kg (수박: pieces). "Points" lists only P2–P5, which depend on the numbers, in the display order of §5.4. In every case the sourcing grade must stay the same. In T1–T14 and V1–V4, r, S, G, and B are empty. "Margin" is `margin_pct` (before fixed cost) and "Net margin" is `net_margin_pct` (after all costs).
 
 | # | Checks | P | C | Q | F | A | R | Margin | Net margin | V | ROI | BEQ | BE rate | Points |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | T1 | Basic | 5,000 | 3,000 | 1,000 | 200,000 | 3,000,000 | 5,000,000 | 40.0% | 36.0% | 1,800,000 | 56.3% | 640 | 64.0% | - |
 | T2 | Empty fixed cost = 0 | 5,000 | 3,000 | 1,000 | empty | 3,000,000 | 5,000,000 | 40.0% | 40.0% | 2,000,000 | 66.7% | 600 | 60.0% | - ("고정비 미반영") |
 | T3 | Exactly 70% | 5,000 | 3,000 | 1,000 | 500,000 | 3,000,000 | 5,000,000 | 40.0% | 30.0% | 1,500,000 | 42.9% | 700 | 70.0% | P2 |
-| T4 | P = C | 3,000 | 3,000 | 1,000 | 0 | 3,000,000 | 3,000,000 | 0.0% | 0.0% | 0 | 0.0% | 1,000 | 100.0% | P2, P3 |
-| T5 | P < C | 2,500 | 3,000 | 1,000 | empty | 3,000,000 | 2,500,000 | −20.0% | −20.0% | −500,000 | −16.7% | 1,200 | 120.0% | P3, P4 |
+| T4 | P = C | 3,000 | 3,000 | 1,000 | 0 | 3,000,000 | 3,000,000 | 0.0% | 0.0% | 0 | 0.0% | 1,000 | 100.0% | P3, P2 |
+| T5 | P < C | 2,500 | 3,000 | 1,000 | empty | 3,000,000 | 2,500,000 | −20.0% | −20.0% | −500,000 | −16.7% | 1,200 | 120.0% | P4, P3 |
 | T6 | Exactly 100% | 5,000 | 4,000 | 1,000 | 1,000,000 | 4,000,000 | 5,000,000 | 20.0% | 0.0% | 0 | 0.0% | 1,000 | 100.0% | P2 (not P4) |
 | T7 | BEQ rounded up; rate uses the exact value | 7,000 | 4,000 | 10 | 6,370 | 40,000 | 70,000 | 42.9% | 33.8% | 23,630 | 51.0% | 7 (6.62 exact) | 66.2% | - |
 | T8 | Half-up rounding | 20,000 | 17,550 | 100 | empty | 1,755,000 | 2,000,000 | 12.3% (12.25) | 12.3% | 245,000 | 14.0% | 88 | 87.8% | P2 |
