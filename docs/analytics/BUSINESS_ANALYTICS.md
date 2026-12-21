@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.14 |
+| Version | 0.15 |
 | Date | 2026-12-21 |
 | Approved by | - |
 | Approval date | - |
@@ -380,9 +380,10 @@ The MD enters assumptions and the service calculates the result. Results are cal
 - **Empty r, S, or G** is calculated as 0. **Empty B:** S and G are left out of the calculation (D = 0). Each case is shown as "미반영" for the cost concerned.
 - **VAT** is not an input: unprocessed farm products are exempt. The screen may show the field empty.
 - **Empty required input:** nothing is calculated; the result is `na` with the missing inputs named.
-- **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, Q, or B, give `invalid`. Only r may have a decimal (one place). If one input is empty and another is invalid, `invalid` comes first.
+- **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, Q, or B, give `invalid`. Of these inputs, only r may have a decimal (one place). If one input is empty and another is invalid, `invalid` comes first.
 - Each input also takes a **source** (for example competitor survey, supplier quote, "내 추정") and a **checked date**. P1 uses the source of P, C, and Q; P7 uses the checked date of P, C, Q, and F (§5.4). For r, S, G, and B they are recorded but not used by P1 or P7, because the values begin as starting values. Dates follow Korean time; a future date is invalid.
 - KAMIS values (K in §5.5 and the retail reference price in §5.5.1) are never auto-filled into inputs (TEAM_ROLES I-53).
+- **Weight of one piece or head** (§5.5.1) is a separate optional input. It is used only to show the retail reference price per kg and never enters the formulas in §5.2.
 
 ### 5.2 Formulas
 
@@ -478,9 +479,22 @@ The retail reference price is shown **next to the selling price P**, as K is sho
 | --- | --- | --- | --- |
 | g or kg | 딸기 (500g), 미나리 and 감자 (100g), 고추 (600g), 포도, 양파, 대파, and 마늘 (1kg) | Converted to **KRW per kg** | Yes |
 | 1 piece | 수박 | KRW per piece, the same base unit as P | Yes |
-| Pieces or heads | 사과, 감귤, 참외, and 복숭아 (10개), 단감 (5개), 무 (1개), 배추 (1포기) | **KAMIS unit as it is**, for example "1포기 2,057원" | No |
+| Pieces or heads | 사과, 감귤, 참외, and 복숭아 (10개), 단감 (5개), 무 (1개), 배추 (1포기) | **KAMIS unit as it is**, for example "1포기 2,057원". Also per kg if the MD enters the weight (below) | Only per kg |
 
-- Pieces and heads are not converted to kg, because KAMIS gives no official weight for them. An estimated weight would give a wrong price.
+- KAMIS gives no official weight for pieces and heads, so the team sets no weight for them: an estimated weight would give a wrong price. They are converted to kg only with a weight the MD enters.
+
+**Price per kg from the MD's weight** (fe issue #61; fields agreed by 김한승 and 지혜인, 2026-12-21)
+
+| Item | Rule |
+| --- | --- |
+| Items | The seven items sold by the piece or head: 사과, 감귤, 참외, 복숭아, 단감, 무, 배추 |
+| Input w | Weight of **one** piece or head in **kg**, above 0, up to three decimals. Optional and empty at first; no starting value. For example 사과 0.3, 배추 2.5 |
+| Formula | Retail reference price ÷ (pieces in the KAMIS unit × w). Pieces: 10 for "10개", 5 for "5개", 1 for "1개" and "1포기" |
+| Rounding | Once at the end, half up to one decimal. The monthly price before rounding is used |
+| Not calculated (`null`) | w is empty, the retail reference price is "-", or the item is not one of the seven. A valid w sent for another item is ignored |
+| Invalid | 0, a negative or non-numeric value, or more than three decimals: `invalid`, as in §5.1 |
+| Source and checked date | Recorded like the other inputs, but not used by P1 or P7 |
+
 - 김민지 checked the units against the raw data for 2021–2026: they do not change over the period (PR #169, 2026-12-21). 참외 and 복숭아 had no 유통업체 price in 2026-11, so that month is shown as "-". A unit that is not weight, piece, or head is shown as "-".
 - **Not used in:** the calculation (§5.2), review points (§5.4), the purchase-price variation (§5.6), and the sourcing grade. There is no alert when P differs from this price.
 - **Limit:** these are store prices, not online prices, and retail and wholesale grades and packing differ. The gap between this price and K is not a margin.
@@ -533,7 +547,8 @@ Screens, saved records, and reports that show the result also show these sentenc
 | KAMIS reference price | "시장 가격 ≠ 매입 원가" |
 | KAMIS retail reference price: label | "대형마트 등 유통업체 판매가 (KAMIS, 2026년 11월)", with the month of the value |
 | KAMIS retail reference price: always | "매장 판매가예요. 온라인 판매가와 다를 수 있어요." |
-| KAMIS retail reference price: 사과, 감귤, 단감, 참외, 복숭아, 배추, 무 | "개·포기 단위 가격이라 1kg 판매가와 바로 비교할 수 없어요." |
+| KAMIS retail reference price: 사과, 감귤, 단감, 참외, 복숭아, 배추, 무, with the weight empty | "개·포기 단위 가격이라 1kg 판매가와 바로 비교할 수 없어요." |
+| KAMIS retail reference price: the same items, with a weight | "내가 넣은 무게로 계산한 1kg 가격이에요." |
 | KAMIS retail reference price: 마늘 | "대형마트 판매가는 품종을 나누지 않아요." |
 | Purchase-price variation | "입력한 매입가를 평소 가격으로 보고, 최근 24개월 도매가 변동 폭을 적용한 참고 계산이에요. 매입가를 예측한 값이 아니에요. 시세가 이미 높을 때 받은 견적이면 '높을 때' 값이 실제보다 크게 나올 수 있어요." |
 
@@ -557,6 +572,8 @@ One backend function calculates everything (`app/services/simulation.py`, `POST 
 | `kamis_reference_price`, `kamis_reference_ym` | K (§5.5) to one decimal, and its month; `null` when there is no price that month | `krw` per base unit |
 | `kamis_diff_pct` | (C − K) ÷ K, signed, one decimal half up: the value shown with P5 (§5.9 T9 "+32.5%"). P5 is judged on the exact value | `pct` |
 | `kamis_retail_reference_price`, `kamis_retail_reference_unit`, `kamis_retail_reference_ym` | Retail reference price (§5.5.1) to one decimal, its unit (`kg`, or the KAMIS unit such as `1포기`), and its month; all `null` when it is shown as "-". Names proposed by 김민지 (issue #164) and agreed with 김한승 (PR #169, 2026-12-21); not implemented yet. 김한승 adds them to API_SPEC §3.1 with the be implementation | `krw` per `kamis_retail_reference_unit` |
+| `retail_unit_weight_kg` | Input w (§5.5.1), sent and returned as `{value, source, checked_on}`. Agreed by 김한승 and 지혜인 (fe issue #61, 2026-12-21); not implemented yet | `kg` per piece or head |
+| `kamis_retail_reference_price_per_kg` | Retail reference price per kg from w (§5.5.1) to one decimal; `null` when it is not calculated. The number of pieces is not returned | `krw` per kg |
 | `cost_range` | Low and high rows of §5.6, calculated with the same costs and including `net_margin_pct`, or `status: na` with `na_reason` | As above |
 | `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin` (before fixed cost), `net_margin`, `not_included`, `break_even`, `break_even_price`, `delivery_missing` (only when B is empty), `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out. Keys for the KAMIS retail reference price are added with its be implementation | - |
 
@@ -644,6 +661,14 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | R5 | Retail price exists, K is "-" | "-" |
 | R6 | K exists, no 유통업체 price that month | "-"; K is still shown |
 | R7 | P is far from the retail reference price | Results and review points do not change |
+| R8 | 사과, 16,893 KRW per 10개, w = 0.3 | 5,631.0 KRW per kg |
+| R9 | 배추, 2,057 KRW per 1포기, w = 2.5 | 822.8 KRW per kg |
+| R10 | 무 of R2, w = 0.5 | 3,118.3 KRW per kg; dividing the rounded 1,559.1 would give 3,118.2 |
+| R11 | 사과 of R8, w empty | `null`; "10개 16,893원" is still shown |
+| R12 | 복숭아 in a month without a 유통업체 price, w = 0.3 | `null` |
+| R13 | 감자 or 수박, w = 0.3 | `null`; the price of R1 or R4 does not change |
+| R14 | w = 0, −1, or 0.1234 | `invalid` |
+| R15 | R8 with and without w | Results and review points do not change |
 
 Prices in R1–R4 are examples. Tests pass fixed prices.
 
@@ -665,6 +690,7 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 12 | Simulation screen composition and wording (§5.7), then React implementation | 이선진, 지혜인 (React) | 2026-12-23 |
 | 13 | KAMIS retail reference price (§5.5.1): mart table and load (김민지), API fields and API_SPEC §3.1 (김한승, after the mart is merged), screen (이선진, 지혜인) | As listed | To be agreed in issue #164 |
 | 14 | Commission, shipping, and packaging (§5.1–§5.9): names agreed 2026-12-21 (issue #164); calculation function and unit tests in be, API_SPEC §3.1, then the screen | 이선진 (function), 김한승 (API), 지혜인 (React) | 2026-12-31 |
+| 15 | Retail reference price per kg from the MD's weight (§5.5.1): API fields after item 13 (김한승), then the screen (지혜인). If it is not ready by the 2026-12-31 freeze, only the KAMIS unit is shown | 김한승, 지혜인 | 2026-12-31 |
 
 ---
 
@@ -686,3 +712,4 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 0.12 | 2026-12-16 | 이선진 | §5.8 field names are no longer [Proposed]: agreed with 김한승 in API_SPEC v0.3 §3.1 (main PR #149), which §5.8 now links to. Owner table and §6 item 11 updated. Formulas, rounding, wording, and test cases unchanged. |
 | 0.13 | 2026-12-21 | 이선진 | §5.5.1 KAMIS retail reference price (selling price) added: 유통업체 prices, with rules for variety, grade, unit, month, and missing values (issue #164). Fixed wording (§5.7), field names agreed with 김한승 (§5.8), test cases R1–R7 (§5.9), and §6 items 13–14 added. Formulas, review points, and existing test cases unchanged. |
 | 0.14 | 2026-12-21 | 이선진 | BS03 costs (issue #164, fe issue #61): commission r, shipping S, packaging G, and units per box B added to §5.1 with starting values the MD can change. §5.2 net receipt per unit, break-even selling price, and `net_margin_pct`, the margin rate after all costs, which screens show; `margin_pct` stays before fixed cost (김한승, issue #164). §5.3 rounding, §5.4 P3 and P4, §5.6, §5.7 wording and which sentences the server sends (지혜인, PR #173), §5.8 fields and `notes` keys, §5.9 C1–C9, V5, V6, and the net margin column, and §6 item 14 updated. With r, S, G, and B empty, all T1–T14 and V1–V4 results are unchanged. |
+| 0.15 | 2026-12-21 | 이선진 | §5.5.1 price per kg for the seven items sold by the piece or head, from a weight the MD enters (fe issue #61; fields agreed by 김한승 and 지혜인): input `retail_unit_weight_kg`, output `kamis_retail_reference_price_per_kg` (§5.8), wording (§5.7), test cases R8–R15 (§5.9), and §6 item 15. Without a weight nothing changes. Formulas, review points, and existing test cases unchanged. |
