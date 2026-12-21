@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.39 |
+| Version | 0.40 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-21 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -26,7 +26,7 @@
 | `fresh-adventure` | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.10 | APPROVED (2026-12-07); D-009 PROPOSED |
 | `fresh-adventure` | Document Index | [README.md](README.md) | 김한승 | — | — |
 | `fresh-adventure` | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.18 | Reference |
-| `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.11 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) |
+| `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.12 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) |
 | `fresh-adventure` | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) |
 | `fresh-adventure` | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
 | `fresh-adventure` | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.5 | APPROVED (2026-12-16, #146) |
@@ -43,7 +43,7 @@
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED (2026-12-16, main #139) |
 | `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | DRAFT (0.4 APPROVED 2026-12-16, main #129) |
-| `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.8 | DRAFT |
+| `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.9 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
@@ -117,3 +117,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.36 | 2026-12-16 | Reference | 김한승 documents: ANALYTICS 0.4 DRAFT (§2.6 grade levels S–D and N/A; three-level candidate not used; main #159). Row corrected from 0.2 (0.3 was not recorded) |
 | 0.37 | 2026-12-17 | Reference | 김한승 documents: ANALYTICS 0.5 and TEST_PLAN 0.4 DRAFT (first-demonstration grade display with "명세 승인 전 · 경계 미확정", main issue #157) |
 | 0.39 | 2026-12-21 | Reference | 김민지 documents: ARCHITECTURE 0.5 DRAFT (§4.1 `alembic_version` owner, main issue #129); 0.4 stays APPROVED. 0.38 is used by open PRs #162 and #165 |
+| 0.40 | 2026-12-21 | Reference | 지혜인 documents: ROADMAP 0.9 DRAFT (first-presentation feedback follow-up; AWS cost rules, R22 decided); TEAM_ROLES 0.11 → 0.12 PROPOSED (main #166 merged). Takes 0.40 because 0.39 merged first; 0.38 stays with open PR #162 |
