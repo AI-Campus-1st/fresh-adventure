@@ -4,13 +4,13 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.12 |
-| Date | 2026-12-16 |
+| Version | 0.13 |
+| Date | 2026-12-21 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
 | Reviewers | 김한승 (grade consumer, simulation function review), 김민지 (data pipeline), 지혜인 (screen wording) |
-| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #75, #76, #82, #98; data repository PRs #2, #5, #10, #24, #30, and #38 |
+| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #75, #76, #82, #98, #164; data repository PRs #2, #5, #10, #24, #30, and #38 |
 | Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth), BS02 (market price trend and volatility, and the shipping season used by badges and Product Intelligence, §4.10), and BS03 (Introduction Simulation formulas and test cases, §5). |
 
 > This is a draft analytical specification. It records rules the team has agreed in issues and in 대표품목_16개_확정안 §4; it does not make them approved by itself. Where this document and 대표품목_16개_확정안 differ, report the difference to the document owner.
@@ -372,7 +372,7 @@ The MD enters assumptions and the service calculates the result. Results are cal
 - **Empty required input:** nothing is calculated; the result is `na` with the missing inputs named.
 - **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, or Q, give `invalid`. If one input is empty and another is invalid, `invalid` comes first.
 - Each input also takes a **source** (for example competitor survey, supplier quote, "내 추정") and a **checked date**, used by P1 and P7 (§5.4). Dates follow Korean time; a future date is invalid.
-- KAMIS values are never auto-filled into inputs (TEAM_ROLES I-53).
+- KAMIS values (K in §5.5 and the retail reference price in §5.5.1) are never auto-filled into inputs (TEAM_ROLES I-53).
 
 ### 5.2 Formulas
 
@@ -440,6 +440,33 @@ K = monthly average ÷ KAMIS unit (kg), from the wholesale prices of the cost va
 
 A unit that is not in this table is not converted; K and P5 are shown as "-".
 
+### 5.5.1 KAMIS Retail Reference Price (selling price)
+
+The retail reference price is shown **next to the selling price P**, as K is shown next to the purchase price C (issue #164). It tells the MD what large retailers charge for the item. It is never an input and changes no result.
+
+| Item | Rule |
+| --- | --- |
+| Source | KAMIS daily retail (소매) prices, business type **유통업체** (large retailers such as hypermarkets), all regions. These are the rows whose market name is "A-유통" to "L-유통" in the raw data. For 2026-11 they matched the KAMIS website for all 16 items (김민지, 2026-12-21, issue #164) |
+| Monthly value | Mean of the retailers for each day, then the mean of those daily values over the month |
+| Variety | The cost varieties of §4.2. Two varieties in the month (배추, 무): average weighted by survey days, as for K |
+| Garlic | Retail prices are not split by variety, so "깐마늘(국산)" is used (대표품목_16개_확정안 §4) |
+| Grade | 상품. Items without this grade use the grade set in issue #164: 감귤 M과, 포도 L과 |
+| Month | The **same month as K** |
+| Missing | Shown as "-" when K is "-", or when no 유통업체 price was surveyed that month. An older price is not used |
+
+**Unit**
+
+| KAMIS retail unit | Items | Shown as | Comparable with P |
+| --- | --- | --- | --- |
+| g or kg | 딸기 (500g), 미나리 and 감자 (100g), 고추 (600g), 포도, 양파, 대파, and 마늘 (1kg) | Converted to **KRW per kg** | Yes |
+| 1 piece | 수박 | KRW per piece, the same base unit as P | Yes |
+| Pieces or heads | 사과 and 감귤 (10개), 단감 (5개), 무 (1개), 배추 (1포기) | **KAMIS unit as it is**, for example "1포기 2,057원" | No |
+
+- Pieces and heads are not converted to kg, because KAMIS gives no official weight for them. An estimated weight would give a wrong price.
+- The units are those surveyed in 2026-11. 참외 and 복숭아 had no 유통업체 price that month; when they are surveyed, the same rule applies to the unit in the data. A unit that is not weight, piece, or head is shown as "-".
+- **Not used in:** the calculation (§5.2), review points (§5.4), the purchase-price variation (§5.6), and the sourcing grade. There is no alert when P differs from this price.
+- **Limit:** these are store prices, not online prices, and retail and wholesale grades and packing differ. The gap between this price and K is not a margin.
+
 ### 5.6 Purchase-Price Variation (reference)
 
 A reference table showing how the result changes if the MD's purchase price moved as much as the KAMIS wholesale price did. It needs no extra input and uses BS02 `idx_min` and `idx_max` (§4.8).
@@ -478,6 +505,10 @@ Screens, saved records, and reports that show the result also show these sentenc
 | Break-even | "매입 금액과 고정비를 판매 매출로 회수하는 기준이에요." |
 | Reference initial order | "확정 발주량이 아니에요." |
 | KAMIS reference price | "시장 가격 ≠ 매입 원가" |
+| KAMIS retail reference price: label | "대형마트 등 유통업체 판매가 (KAMIS, 2026년 11월)", with the month of the value |
+| KAMIS retail reference price: always | "매장 판매가예요. 온라인 판매가와 다를 수 있어요." |
+| KAMIS retail reference price: 사과, 감귤, 단감, 배추, 무 | "개·포기 단위 가격이라 1kg 판매가와 바로 비교할 수 없어요." |
+| KAMIS retail reference price: 마늘 | "소매가격은 품종을 나누지 않아요." |
 | Purchase-price variation | "입력한 매입가를 평소 가격으로 보고, 최근 24개월 도매가 변동 폭을 적용한 참고 계산이에요. 매입가를 예측한 값이 아니에요. 시세가 이미 높을 때 받은 견적이면 '높을 때' 값이 실제보다 크게 나올 수 있어요." |
 
 ### 5.8 Output Contract
@@ -495,6 +526,7 @@ One backend function calculates everything (`app/services/simulation.py`, `POST 
 | `missing_inputs` | Required inputs that are empty when `status` is `na` because of them | - |
 | `kamis_reference_price`, `kamis_reference_ym` | K (§5.5) to one decimal, and its month; `null` when there is no price that month | `krw` per base unit |
 | `kamis_diff_pct` | (C − K) ÷ K, signed, one decimal half up: the value shown with P5 (§5.9 T9 "+32.5%"). P5 is judged on the exact value | `pct` |
+| `kamis_retail_reference_price`, `kamis_retail_reference_unit`, `kamis_retail_reference_ym` **[Proposed]** | Retail reference price (§5.5.1) to one decimal, its unit (`kg`, or the KAMIS unit such as `1포기`), and its month; all `null` when it is shown as "-". Names proposed by 김민지 (issue #164); to be agreed with 김한승 in API_SPEC §3.1 | `krw` per `kamis_retail_reference_unit` |
 | `cost_range` | Low and high rows of §5.6, or `status: na` with `na_reason` | As above |
 | `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin`, `not_included`, `break_even`, `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out | - |
 
@@ -551,6 +583,20 @@ KRW and kg (수박: pieces). "Points" lists only P2–P5, which depend on the nu
 
 K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 
+**KAMIS retail reference price (§5.5.1)**
+
+| # | Condition | Expected |
+| --- | --- | --- |
+| R1 | 감자, 331.5 KRW per 100g | 3,315.0 KRW per kg |
+| R2 | 무, two varieties: 1,643 KRW for 21 days and 1,383 KRW for 10 days, per piece | 1,559.1 KRW per piece (1개); not converted to kg |
+| R3 | 배추, 2,057 KRW per head | 2,057.0 KRW per head (1포기); not converted to kg |
+| R4 | 수박, 19,263 KRW per piece | 19,263.0 KRW per piece (1개) |
+| R5 | Retail price exists, K is "-" | "-" |
+| R6 | K exists, no 유통업체 price that month | "-"; K is still shown |
+| R7 | P is far from the retail reference price | Results and review points do not change |
+
+Prices in R1–R4 are examples. Tests pass fixed prices.
+
 ## 6. Open Items
 
 | # | Item | Owner | Due |
@@ -567,6 +613,8 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | 10 | ~~Commit `make_bs02_shipping_season.py` (§4.10) to the data repository so the mart can rebuild the shipping season from Git~~ **Done**: script in data repository PR #30, mart table in PR #38 | 이선진 | Done 2026-12-09 |
 | 11 | ~~BS03 calculation function, unit tests from §5.9, and `POST /v1/simulations` (be pull request); API_SPEC entry for §5.8 names~~ **Done**: be PRs #13, #17, #18; API_SPEC §3.1 (main PR #149) | 이선진, 김한승 (review, API_SPEC) | Done 2026-12-16 |
 | 12 | Simulation screen composition and wording (§5.7), then React implementation | 이선진, 지혜인 (React) | 2026-12-23 |
+| 13 | KAMIS retail reference price (§5.5.1): mart table and load (김민지), API fields and API_SPEC §3.1 (owner to be confirmed), screen (이선진, 지혜인) | As listed | To be agreed in issue #164 |
+| 14 | Costs beyond the purchase price (commission, shipping, packaging): proposed in issue #164. §5.1, §5.2, and the "Not included" list stay as they are until the team agrees | 이선진 | Opinions by 2026-12-22 |
 
 ---
 
@@ -586,3 +634,4 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | 0.10 | 2026-12-14 | 이선진 | §3.6 dried red pepper: the recent and previous 12-month volumes stay in the mart and API as reference values, and screens show `-` with the reason for both market size and growth (found in the BS01 mart check: `previous_12m_tonnes` 499 in the mart, `-` in §3.7). No formula or result changed |
 | 0.11 | 2026-12-15 | 이선진 | §5.8 output contract after be PR #17 and the screen requests from 지혜인: `review_points` as `{id, inputs}` (inputs for P1 and P7), `missing_inputs`, `kamis_reference_price` and `kamis_reference_ym`, `kamis_diff_pct` (signed, shown with P5), keyed `notes` alongside `meta.notes`. Owner table: be #17 approved by 지혜인 in 김한승's absence (conventions §3-3), his review after the merge. Formulas and test cases unchanged. |
 | 0.12 | 2026-12-16 | 이선진 | §5.8 field names are no longer [Proposed]: agreed with 김한승 in API_SPEC v0.3 §3.1 (main PR #149), which §5.8 now links to. Owner table and §6 item 11 updated. Formulas, rounding, wording, and test cases unchanged. |
+| 0.13 | 2026-12-21 | 이선진 | §5.5.1 KAMIS retail reference price (selling price) added: 유통업체 prices, with rules for variety, grade, unit, month, and missing values (issue #164). Fixed wording (§5.7), field names [Proposed] (§5.8), test cases R1–R7 (§5.9), and §6 items 13–14 added. Formulas, review points, and existing test cases unchanged. |
