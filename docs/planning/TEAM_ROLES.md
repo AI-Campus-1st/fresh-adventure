@@ -31,7 +31,7 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 9. **Repository ownership and PR approval (v0.10):** each repository has one repository owner who runs it and approves other members' pull requests: main 이선진, data 김민지, be 김한승, fe 지혜인 (§6). The main repository owner changes from 김한승 to 이선진; global context and document ownership are unchanged. The Repository Administrator role is replaced by repository owners (R4). Merge conditions are in `docs/conventions.md` §3 (D-007); in the main repository, Level 2 changes are approved by document owner (§5). Technical document placement by repository follows D-008.
 10. **DA4 and simulation function ownership (v0.11):** 이선진 becomes accountable for the RAG document corpus and usage rights (DA4) and for the Introduction Simulation calculation function (SIM), at 이선진's request (issue #60). 김한승 reviews both and wires the simulation function into the API. The function stays a single backend implementation in `fresh-adventure-be` (I-50), merged by the be repository owner. 이선진 also becomes the DATA_FEASIBILITY document owner (DA3 source terms and DA4), at 이선진's request (issue #60); 김한승 reviews it. The v0.1 draft is data repository PR #23.
 11. **No project lead role (v0.11, issue #104):** the Team Leader (이선진) and Project Manager (지혜인) are unchanged. Document approval (`APPROVED` status) is decided by team agreement, with the Team Leader deciding if agreement cannot be reached; each document owner approves changes to their own documents and records the results (§2.1, D-009). Past approval records are unchanged.
-12. **First-presentation follow-up (v0.12, proposed 2026-12-21):** the 12/18 mentor feedback is assigned by domain, following §4 (domain owners calculate and interpret their indicators). Selling-price reference from KAMIS distributor retail prices (main issue #164): data 김민지, rules and simulation 이선진, API review 김한승, screen 지혜인. Presentation EDA: 김민지 coordinates (BI01), 이선진 covers price and volume, 지혜인 covers consumer interest (MK01, MK02), which BI01 does not read. One-item insight slide per domain owner. Goal-versus-current-scope table: 김한승. Final presentation material and delivery: 지혜인 (R2, R3). End-to-end integration coordination: 이선진, with 김민지 for the shared Compose (R22). AWS deployment (R21) stays open; whether it is still needed is decided first, because the team agreed on 2026-12-17 that each member runs the React app locally. Dates are in ROADMAP v0.9 §3.1.
+12. **First-presentation follow-up (v0.12, proposed 2026-12-21):** the 12/18 mentor feedback is assigned by domain, following §4 (domain owners calculate and interpret their indicators). Selling-price reference from KAMIS distributor retail prices (main issue #164): data 김민지, rules and simulation 이선진, API review 김한승, screen 지혜인. Presentation EDA: 김민지 coordinates (BI01), 이선진 covers price and volume, 지혜인 covers consumer interest (MK01, MK02), which BI01 does not read. One-item insight slide per domain owner. Goal-versus-current-scope table: 김한승. Final presentation material and delivery: 지혜인 (R2, R3). End-to-end integration coordination: 이선진, with 김민지 for the shared Compose (R22). AWS deployment (R21): no single owner; each member deploys the service to AWS on their own (team decision, 2026-12-21). Dates are in ROADMAP v0.9 §3.1.
 
 ### 1.1 Evidence Inspected (2026-12-01)
 
@@ -106,7 +106,7 @@ Governance: major strategic decisions and scope changes require team agreement, 
 | Wholesale settlement (정산정보) collection | Three members by period; 김민지 integration | **Completed** for 2021-01–2026-10, 16 items (2026-12-01 team decision) | Item code lists and outlier rule into BUSINESS_ANALYTICS (BS01); terms check (DA3) |
 | ASOS weather collector | — | **Deferred** (not a source) | Re-add only if DATA_FEASIBILITY needs it |
 | End-to-end integration coordination | 이선진 (proposed, v0.12); 김민지 for the shared Compose | Not started | R22 |
-| AWS deployment | **TBD**; whether it is still needed is decided first (v0.12) | Not started | R21 |
+| AWS deployment | All members, each on their own (team decision, 2026-12-21; v0.12) | Not started | R21 |
 
 ---
 
@@ -321,7 +321,7 @@ Analytical owners are accountable for metric validity. 김민지 is accountable 
 | Frontend pages, routing, global state, runtime, hosting | 지혜인 | 김민지 |
 | Shared Docker Compose | 김민지 | Component owners |
 | End-to-end integration coordination | 이선진 (proposed, v0.12; R22) | 김민지 (shared Compose), all component owners |
-| AWS deployment | **TBD (R21)** | Component owners |
+| AWS deployment | Each member, on their own (R21, v0.12) | — |
 
 ### 8.2 Collector Distribution (proposed; sources decided in DATA_FEASIBILITY)
 
@@ -343,7 +343,7 @@ If a contributor cannot deliver a collector by the W1–W2 milestone, 김민지 
 
 ### 8.3 Backend and Infrastructure
 
-Unchanged from v0.6: backend APIs, data access, and runtime with 김한승; schema and availability with 김민지; frontend runtime and hosting with 지혜인; shared Docker Compose with 김민지 (each owner adds and tests their service). End-to-end integration coordination (R22) is proposed for 이선진 in v0.12. AWS deployment (R21) remains **TBD**; whether it is still needed is decided first (v0.12).
+Unchanged from v0.6: backend APIs, data access, and runtime with 김한승; schema and availability with 김민지; frontend runtime and hosting with 지혜인; shared Docker Compose with 김민지 (each owner adds and tests their service). End-to-end integration coordination (R22) is proposed for 이선진 in v0.12. AWS deployment (R21) has no single owner: each member deploys on their own (team decision, 2026-12-21).
 
 ---
 
@@ -395,7 +395,7 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 | Presentation EDA by domain (v0.12, proposed) | A/R | C | R | R |
 | Selling-price reference for the simulation (main issue #164; v0.12, proposed) | R | C | A/R | R |
 | End-to-end integration coordination (v0.12, proposed) | R | C | A/R | C |
-| AWS deployment | **TBD** (R21) | | | |
+| AWS deployment, each member on their own (v0.12) | A/R | A/R | A/R | A/R |
 
 ---
 
@@ -484,7 +484,7 @@ Document ownership, AI-generated code, screenshots, or presentation materials al
 | I-18 / R18 | First demo omits Golden Time | **Closed** — Golden Time removed |
 | I-21 | DataLab single point of failure | Open (early sample extract) |
 | I-24 | 김한승 concentration | Open — Golden Time work removed, grade and AI work added; re-estimate (R27) |
-| I-31, I-32, I-38 | End-to-end integration and AWS unassigned | Open (R21, R22) |
+| I-31, I-32, I-38 | End-to-end integration and AWS unassigned | AWS resolved: each member deploys (R21, v0.12). Integration open (R22, proposed 이선진) |
 | I-39–I-41, I-45 | MA02–MA04 handoffs and 지혜인 load | Superseded by I-48–I-53 |
 
 ### 12.3 New Issues in v0.7
@@ -556,7 +556,7 @@ Re-estimation for the PTS v1.0 task set is open (R27). Until it is done, no memb
 | J10 | USER_TEST and PV1 sessions | 지혜인 | W5 | P0 |
 | J11, J12 | PM, ROADMAP | 지혜인 | Recurring | P0 |
 | D22 | End-to-end integration coordination | 이선진 (proposed, v0.12) | W4 | P0 |
-| D23 | AWS deployment (whether needed is decided first, R21) | TBD | W5 | P0 |
+| D23 | AWS deployment, each member on their own (R21) | All | W5 | P0 |
 | FB1 | Selling-price reference from KAMIS distributor retail prices (main issue #164) | 김민지 (data), 이선진 (rules, simulation), 김한승 (API review), 지혜인 (screen) | W4–W5 | P1 |
 | FB2 | Presentation EDA by domain (BI01 coordination; BS01–BS02; MK01–MK02) | 김민지, 이선진, 지혜인 | W5 | P0 |
 | FB3 | One-item insight slide per domain | Each domain owner | W5 | P0 |
@@ -616,7 +616,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | R18 | First-demo scope vs. Golden Time | **Closed** | Replaced by R30 |
 | R19 | Retrospective coordinator | **TBD** | — |
 | R20 | BI visualization specification location | Proposed: DESIGN.md section owned by 김민지 | — |
-| R21 | AWS deployment owner | **TBD** | Decide first whether it is still needed: the team agreed on 2026-12-17 that each member runs the React app locally (v0.12) |
+| R21 | AWS deployment owner | **Decided:** no single owner; each member deploys the service to AWS on their own (team decision, 2026-12-21) | v0.12 |
 | R22 | End-to-end integration coordination owner | Proposed: 이선진 (v0.12) | 김민지 supports the shared Compose |
 | R23 | 김민지 role (BI & Data Visualization Lead) | Approved in v0.6 | Unchanged |
 | R24 | Marketing and BI analytics | **Revised** | MK01–MK04 and BI01–BI04 for the sourcing product |
@@ -659,7 +659,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
-| 0.12 | PROPOSED | — | — | Includes v0.11. First-presentation follow-up owners; final presentation 지혜인 (R2, R3); integration coordination 이선진 (R22) |
+| 0.12 | PROPOSED | — | — | Includes v0.11. First-presentation follow-up owners; final presentation 지혜인 (R2, R3); integration coordination 이선진 (R22); AWS deployment by each member (R21) |
 | 0.11 | PROPOSED → included in v0.12 | — | — | DA4, DATA_FEASIBILITY, and simulation function ownership to 이선진 (issue #60) |
 | 0.10 | APPROVED | Project lead | 2026-12-07 | Current baseline. Includes v0.9; repository ownership and PR approval (D-007); document placement reference (D-008) |
 | 0.9 | PROPOSED → included in v0.10 | — | — | Data sources and items (D-005, R33); no assignment changes |
@@ -686,4 +686,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.9 | 2026-12-02 | Recorded the confirmed 16 representative items and market data sources: 정산정보 for BS01 (size and growth, collected 2021-01–2026-10), KOSIS online shopping as background only, customs trade statistics excluded; collector table, responsibility baseline, evidence, and R7 updated; R33 added; BS01 item-code scope wording corrected to match 대표품목_16개_확정안 §4 (2026-12-03). No member assignment changes. Status PROPOSED |
 | 0.10 (approved) | 2026-12-07 | Repository ownership: each repository has one owner who operates it and approves other members' pull requests (main 이선진, data 김민지, be 김한승, fe 지혜인); the main repository owner changes from 김한승 to 이선진; Repository Administrator role replaced (R4 superseded); PR review rules in §11.1 and §13 point to conventions §3; repository ownership separated from global context and document ownership (D-007); main repository Level 2 approval by document owner (D-007); main repository as documentation hub and technical document placement by repository in §6 (D-008, proposed). Includes v0.9 changes. No changes to analytical roles or document ownership. Approved by the project lead on 2026-12-07 |
 | 0.11 | 2026-12-08 | DA4 (RAG document corpus and usage rights) and the Introduction Simulation calculation function (SIM) move to 이선진 as accountable owner at 이선진's request (issue #60); 김한승 reviews both and wires the function into the API. The function stays one backend implementation in `fresh-adventure-be` (I-50). Revision 2 (issue #60): DATA_FEASIBILITY document ownership also moves to 이선진 (김한승 reviews; v0.1 draft in data PR #23); RACI adds a DATA_FEASIBILITY row with DA3 and DA4 (이선진 A/R) and renames the AI01 row to retrieval; §10 deliverables moved accordingly (including the simulation function missed in the first revision). Updated §1.0, §3, §4.2, §4.3, §5, §5.1, §8.1, §9, §10, §12.3 (I-52), §14.2 (P02, SIM), §17 (T10). Revision 3: §14.3 milestone dates aligned with ROADMAP v0.6 (working days); no assignment changes. Revision 4 (issue #104, D-009): §1.0 item 11, §2.1 governance (no project lead role; document approval by team agreement; document owners approve changes to their own documents), §17 note; past approval records unchanged. Status PROPOSED |
-| 0.12 | 2026-12-21 | First-presentation (12/18) mentor feedback follow-up, proposed by the Project Manager. §1.0 item 12; §3 splits integration coordination (이선진, proposed) from AWS deployment (TBD); §4.1–§4.4 follow-up bullets: selling-price reference from KAMIS distributor retail prices (main issue #164; 김민지 data, 이선진 rules and simulation, 김한승 API review, 지혜인 screen), presentation EDA by domain (김민지 coordination, 이선진 price and volume, 지혜인 consumer interest, which BI01 does not read), goal-versus-current-scope table (김한승), final presentation (지혜인); §8.1, §8.3 integration coordination; §9 RACI rows; §14.2 D22 and D23 split, FB1–FB5; §16 R2 and R3 decided for the final presentation (지혜인, PM, 2026-12-21), R22 proposed (이선진), R21 restated (decide first whether AWS deployment is needed after the 2026-12-17 local-run decision), R30 closed (main issue #157); §17 T11 and approval record. Dates in ROADMAP v0.9 §3.1. Includes v0.11. Status PROPOSED |
+| 0.12 | 2026-12-21 | First-presentation (12/18) mentor feedback follow-up, proposed by the Project Manager. §1.0 item 12; §3 splits integration coordination (이선진, proposed) from AWS deployment (each member); §12.2 I-31, I-32, I-38; §4.1–§4.4 follow-up bullets: selling-price reference from KAMIS distributor retail prices (main issue #164; 김민지 data, 이선진 rules and simulation, 김한승 API review, 지혜인 screen), presentation EDA by domain (김민지 coordination, 이선진 price and volume, 지혜인 consumer interest, which BI01 does not read), goal-versus-current-scope table (김한승), final presentation (지혜인); §8.1, §8.3 integration coordination; §9 RACI rows; §14.2 D22 and D23 split, FB1–FB5; §16 R2 and R3 decided for the final presentation (지혜인, PM, 2026-12-21), R22 proposed (이선진), R21 decided (no single AWS owner; each member deploys on their own, team decision 2026-12-21), R30 closed (main issue #157); §17 T11 and approval record. Dates in ROADMAP v0.9 §3.1. Includes v0.11. Status PROPOSED |
