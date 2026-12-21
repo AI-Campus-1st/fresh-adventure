@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.43 |
+| Version | 0.44 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-21 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -43,7 +43,7 @@
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED (2026-12-16, main #139) |
 | `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | APPROVED (2026-12-21, main #168) |
-| `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.9 | DRAFT |
+| `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.10 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
@@ -121,3 +121,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.41 | 2026-12-21 | Reference | 김한승 documents: ANALYTICS 0.6 DRAFT (§2.6 tie rules agreed by all four members in main #159; S–D levels marked as the PTS §8.2 initial plan, D4 open). Opened on 2026-12-17 as 0.38; takes 0.41 because 0.39 and 0.40 merged first, so 0.38 is not used |
 | 0.42 | 2026-12-21 | Reference | 김민지 documents: ARCHITECTURE 0.5 APPROVED (2026-12-21; main issue #168 team agreement). 0.41 is used by open PR #162 |
 | 0.43 | 2026-12-21 | Reference | 지혜인 documents: MARKETING_ANALYTICS 0.13 DRAFT (§3 latest-26-weeks wording, data PR #94) |
+| 0.44 | 2026-12-21 | Reference | 지혜인 documents: ROADMAP 0.10 DRAFT (data refresh schedule, main #171) |
