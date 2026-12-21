@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.44 |
+| Version | 0.45 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-21 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -57,7 +57,7 @@
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
 | `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.5 | DRAFT |
-| `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.6 | DRAFT |
+| `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.7 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 이선진 (TEAM_ROLES v0.11, PROPOSED; 김한승 under the approved v0.10) | 0.2 | DRAFT |
 | `fresh-adventure-be` | AI_CONTEXT, AI_EVALUATION | `docs/AI_CONTEXT.md`, `docs/AI_EVALUATION.md` | 김한승 | AI_CONTEXT 0.4, AI_EVALUATION 0.4 | DRAFT |
@@ -122,3 +122,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.42 | 2026-12-21 | Reference | 김민지 documents: ARCHITECTURE 0.5 APPROVED (2026-12-21; main issue #168 team agreement). 0.41 is used by open PR #162 |
 | 0.43 | 2026-12-21 | Reference | 지혜인 documents: MARKETING_ANALYTICS 0.13 DRAFT (§3 latest-26-weeks wording, data PR #94) |
 | 0.44 | 2026-12-21 | Reference | 지혜인 documents: ROADMAP 0.10 DRAFT (data refresh schedule, main #171) |
+| 0.45 | 2026-12-21 | Reference | 김한승 documents: ANALYTICS 0.7 DRAFT (§2.6 boundary value to the upper grade; §4 link to the V4 criteria agreed in main #159 on 2026-12-21) |
