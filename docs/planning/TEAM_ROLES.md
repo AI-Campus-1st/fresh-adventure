@@ -5,8 +5,8 @@
 | Item | Value |
 | --- | --- |
 | Status | **PROPOSED** |
-| Version | 0.11 |
-| Date | 2026-12-08 |
+| Version | 0.12 |
+| Date | 2026-12-21 |
 | Approved by | Pending |
 | Approval date | Pending |
 | Document owner | 김한승 |
@@ -31,6 +31,7 @@ Member names are listed in Korean alphabetical order (가나다순): 김민지, 
 9. **Repository ownership and PR approval (v0.10):** each repository has one repository owner who runs it and approves other members' pull requests: main 이선진, data 김민지, be 김한승, fe 지혜인 (§6). The main repository owner changes from 김한승 to 이선진; global context and document ownership are unchanged. The Repository Administrator role is replaced by repository owners (R4). Merge conditions are in `docs/conventions.md` §3 (D-007); in the main repository, Level 2 changes are approved by document owner (§5). Technical document placement by repository follows D-008.
 10. **DA4 and simulation function ownership (v0.11):** 이선진 becomes accountable for the RAG document corpus and usage rights (DA4) and for the Introduction Simulation calculation function (SIM), at 이선진's request (issue #60). 김한승 reviews both and wires the simulation function into the API. The function stays a single backend implementation in `fresh-adventure-be` (I-50), merged by the be repository owner. 이선진 also becomes the DATA_FEASIBILITY document owner (DA3 source terms and DA4), at 이선진's request (issue #60); 김한승 reviews it. The v0.1 draft is data repository PR #23.
 11. **No project lead role (v0.11, issue #104):** the Team Leader (이선진) and Project Manager (지혜인) are unchanged. Document approval (`APPROVED` status) is decided by team agreement, with the Team Leader deciding if agreement cannot be reached; each document owner approves changes to their own documents and records the results (§2.1, D-009). Past approval records are unchanged.
+12. **First-presentation follow-up (v0.12, proposed 2026-12-21):** the 12/18 mentor feedback is assigned by domain, following §4 (domain owners calculate and interpret their indicators). Selling-price reference from KAMIS distributor retail prices (main issue #164): data 김민지, rules and simulation 이선진, API review 김한승, screen 지혜인. Presentation EDA: 김민지 coordinates (BI01), 이선진 covers price and volume, 지혜인 covers consumer interest (MK01, MK02), which BI01 does not read. One-item insight slide per domain owner. Goal-versus-current-scope table: 김한승. Final presentation material and delivery: 지혜인 (R2, R3). End-to-end integration coordination: 이선진, with 김민지 for the shared Compose (R22). AWS deployment (R21) stays open; whether it is still needed is decided first, because the team agreed on 2026-12-17 that each member runs the React app locally. Dates are in ROADMAP v0.9 §3.1.
 
 ### 1.1 Evidence Inspected (2026-12-01)
 
@@ -104,7 +105,8 @@ Governance: major strategic decisions and scope changes require team agreement, 
 | BA02–BA04 | 이선진 | **Suspended** (PTS §19.2) | Decision in proposal/PRD |
 | Wholesale settlement (정산정보) collection | Three members by period; 김민지 integration | **Completed** for 2021-01–2026-10, 16 items (2026-12-01 team decision) | Item code lists and outlier rule into BUSINESS_ANALYTICS (BS01); terms check (DA3) |
 | ASOS weather collector | — | **Deferred** (not a source) | Re-add only if DATA_FEASIBILITY needs it |
-| AWS deployment, end-to-end integration coordination | **TBD** | Not started | R21, R22 |
+| End-to-end integration coordination | 이선진 (proposed, v0.12); 김민지 for the shared Compose | Not started | R22 |
+| AWS deployment | **TBD**; whether it is still needed is decided first (v0.12) | Not started | R21 |
 
 ---
 
@@ -122,6 +124,7 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 | BI03 Evidence visualization | How are grades, indicators, and evidence shown so users can interpret them? | Indicator-to-chart mapping, evidence-trace views, uncertainty and N/A representation | Approved result tables | No causal claims; no redefinition of domain metrics | Visual specification, chart rationale |
 | BI04 Metric and visualization validation | Do charts reproduce the result tables? | Reconciliation tests (values, aggregation, filters, units, labels, missing values) | Result tables vs. charts | Reproduction only; does not repeat domain validation | Reconciliation tests, accuracy report |
 
+- **First-presentation follow-up (v0.12, proposed):** coordinates the presentation EDA across domains (BI01 outlier shares, distributions, and period comparison as charts); extracts and loads the KAMIS distributor retail price as the simulation selling-price reference (main issue #164; the mart change is Level 3).
 - **Data engineering (secondary):** collector interface, DataLab and standard-code collectors, collector integration, common preprocessing, schema, data marts, source and mart contracts, shared Docker Compose.
 - **Product screens (visual layer):** chart components for Product Intelligence, candidate comparison, evidence views, and the data-source transparency screen.
 - **Contexts:** Proposal; TECHSTACK; ARCHITECTURE; DATA_SPEC; ERD; DATA_CONTRACT (source, mart); BI visualization section; `fresh-adventure-data` local context.
@@ -138,6 +141,7 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 
 - **Planning and context (existing):** PTS, MVP, PRD, RULES, root CLAUDE/AGENTS, shared context, README, TEAM_ROLES, DECISION_LOG.
 - **Backend:** API_SPEC; analytical-output contracts; backend APIs, data access, runtime; review of the Introduction Simulation calculation function and its API wiring (v0.11).
+- **First-presentation follow-up (v0.12, proposed):** goal-versus-current-scope table with the extension path for MDs, for the final presentation; reviews the selling-price API fields (main issue #164).
 - **Validation coordination:** TEST_PLAN covering V1–V8 and PV1 with owners in §11.
 - **Methodology review:** reviews indicator handoffs into SG01 (definitions, units, misuse risks). Domain owners validate their own indicators. Reviews DATA_FEASIBILITY (v0.11).
 
@@ -156,6 +160,7 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 - **Implementation (v0.11):** Introduction Simulation calculation function (SIM) in `fresh-adventure-be` (`app/services/simulation.py`, unit tests), implementing the BS03 formulas; submitted by pull request and merged by the be repository owner. 김한승 reviews and wires it into the API.
 - **RAG document corpus and usage rights (DA4, v0.11):** candidate documents, storage, AI-input, and citation conditions per document, and source attribution; recorded in DATA_FEASIBILITY (reviewed by 김한승).
 - **DATA_FEASIBILITY (v0.11):** document owner; source inventory, DA3 source terms (incl. 정산정보, BUSINESS_ANALYTICS §3.2), and DA4. 김한승 reviews.
+- **First-presentation follow-up (v0.12, proposed):** selling-price reference rules (unit, variety, grade) and the margin in the Introduction Simulation (main issue #164, BUSINESS_ANALYTICS §5); price and volume EDA for the presentation (BS01, BS02 outliers and trends); end-to-end integration coordination (R22), with 김민지 for the shared Compose.
 - **Contexts:** PERSONA; USER_SCENARIO; BUSINESS_ANALYTICS (incl. simulation formulas); business metric definitions; DATA_FEASIBILITY.
 - **Portfolio focus:** market growth and price analytics, and a verified decision-support calculation model.
 
@@ -172,6 +177,8 @@ Each member keeps a domain with reproducible analytical work and portfolio evide
 - **Product experience:** DESIGN (UX, design system, information architecture; based on PERSONA and USER_SCENARIO by 이선진), frontend application (pages, routing, global filters, AI sourcing and simulation input screens, runtime, hosting).
 - **User testing (PV1):** USER_TEST plan, sessions with realistic sourcing tasks, feedback log, and documented changes (PTS §16.2).
 - **Project management:** Notion kanban, weekly execution logs, ROADMAP.
+- **Final presentation (v0.12):** final presentation material and delivery (R2, R3); other members supply their domain inputs (ROADMAP §3.1) and review at the rehearsal.
+- **Consumer interest EDA (v0.12, proposed):** weekly interest trend, spikes, and season-start outliers for MK01 and MK02, which BI01 does not cover (BI01 reads only MK01 derived values). Uses the DataLab weekly values from 김민지 (sole DataLab key holder); the notebook stays in the data repository and no DataLab values go into the public main repository.
 - **Removed:** MA03 marketing timing rules and MA04 promotion scoring (no basis in PTS v1.0); PROMOTION_STRATEGY is no longer a planned document.
 - **Contexts:** MARKET_RESEARCH; COMPETITOR_ANALYSIS; DESIGN; MARKETING_ANALYTICS (MK01–MK04); USER_TEST; ROADMAP; weekly logs; `fresh-adventure-fe` local context.
 - **Portfolio focus:** consumer interest and seasonality analytics, briefing signal design, and user-tested product experience.
@@ -313,7 +320,7 @@ Analytical owners are accountable for metric validity. 김민지 is accountable 
 | Chart components and visualization validation | 김민지 | Analytical owners |
 | Frontend pages, routing, global state, runtime, hosting | 지혜인 | 김민지 |
 | Shared Docker Compose | 김민지 | Component owners |
-| End-to-end integration coordination | **TBD (R22)** | All component owners |
+| End-to-end integration coordination | 이선진 (proposed, v0.12; R22) | 김민지 (shared Compose), all component owners |
 | AWS deployment | **TBD (R21)** | Component owners |
 
 ### 8.2 Collector Distribution (proposed; sources decided in DATA_FEASIBILITY)
@@ -336,7 +343,7 @@ If a contributor cannot deliver a collector by the W1–W2 milestone, 김민지 
 
 ### 8.3 Backend and Infrastructure
 
-Unchanged from v0.6: backend APIs, data access, and runtime with 김한승; schema and availability with 김민지; frontend runtime and hosting with 지혜인; shared Docker Compose with 김민지 (each owner adds and tests their service). AWS deployment (R21) and end-to-end integration coordination (R22) remain **TBD**; the v0.6 options still apply.
+Unchanged from v0.6: backend APIs, data access, and runtime with 김한승; schema and availability with 김민지; frontend runtime and hosting with 지혜인; shared Docker Compose with 김민지 (each owner adds and tests their service). End-to-end integration coordination (R22) is proposed for 이선진 in v0.12. AWS deployment (R21) remains **TBD**; whether it is still needed is decided first (v0.12).
 
 ---
 
@@ -384,8 +391,10 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 | Integration of chart components into pages | R | I | I | A/R |
 | Shared Docker Compose | A/R | R | I | R |
 | User testing (PV1) and USER_TEST | C | C | C | A/R |
-| Presentation material and delivery | **TBD** (R2, R3) | | | |
-| End-to-end integration coordination | **TBD** (R22) | | | |
+| Final presentation material and delivery (v0.12) | C | C | C | A/R |
+| Presentation EDA by domain (v0.12, proposed) | A/R | C | R | R |
+| Selling-price reference for the simulation (main issue #164; v0.12, proposed) | R | C | A/R | R |
+| End-to-end integration coordination (v0.12, proposed) | R | C | A/R | C |
 | AWS deployment | **TBD** (R21) | | | |
 
 ---
@@ -546,7 +555,13 @@ Re-estimation for the PTS v1.0 task set is open (R27). Until it is done, no memb
 | J08b, J09b | Frontend pages incl. AI sourcing and simulation input | 지혜인 | W2–W4 | P0 |
 | J10 | USER_TEST and PV1 sessions | 지혜인 | W5 | P0 |
 | J11, J12 | PM, ROADMAP | 지혜인 | Recurring | P0 |
-| D22, D23 | End-to-end integration, AWS deployment | TBD | W3, W5 | P0 |
+| D22 | End-to-end integration coordination | 이선진 (proposed, v0.12) | W4 | P0 |
+| D23 | AWS deployment (whether needed is decided first, R21) | TBD | W5 | P0 |
+| FB1 | Selling-price reference from KAMIS distributor retail prices (main issue #164) | 김민지 (data), 이선진 (rules, simulation), 김한승 (API review), 지혜인 (screen) | W4–W5 | P1 |
+| FB2 | Presentation EDA by domain (BI01 coordination; BS01–BS02; MK01–MK02) | 김민지, 이선진, 지혜인 | W5 | P0 |
+| FB3 | One-item insight slide per domain | Each domain owner | W5 | P0 |
+| FB4 | Goal-versus-current-scope table | 김한승 | W5 | P0 |
+| FB5 | Final presentation material and delivery | 지혜인 | W5–W6 | P0 |
 
 ### 14.3 Milestones (working days, ROADMAP v0.6)
 
@@ -583,8 +598,8 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | ID | Decision | Status | Notes |
 | --- | --- | --- | --- |
 | R1 | Project Manager | Decided: 지혜인 | — |
-| R2 | Presenter | **TBD** | — |
-| R3 | Presentation material accountable owner | **TBD** | — |
+| R2 | Presenter | Decided for the final presentation: 지혜인 (PM, 2026-12-21) | v0.12 |
+| R3 | Presentation material accountable owner | Decided for the final presentation: 지혜인 (PM, 2026-12-21) | v0.12; inputs from each domain owner (ROADMAP §3.1) |
 | R4 | Repository Administrator | **Superseded** (v0.10) — replaced by repository owners (§6, D-007) | — |
 | R5 | Product planning ownership | Decided: 김한승; 김민지 Proposal Owner | — |
 | R6 | Weekly hours and skill constraints | **TBD** | Blocks R27 |
@@ -601,8 +616,8 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | R18 | First-demo scope vs. Golden Time | **Closed** | Replaced by R30 |
 | R19 | Retrospective coordinator | **TBD** | — |
 | R20 | BI visualization specification location | Proposed: DESIGN.md section owned by 김민지 | — |
-| R21 | AWS deployment owner | **TBD** | v0.6 §8.3 options |
-| R22 | End-to-end integration coordination owner | **TBD** | v0.6 §8.3 options |
+| R21 | AWS deployment owner | **TBD** | Decide first whether it is still needed: the team agreed on 2026-12-17 that each member runs the React app locally (v0.12) |
+| R22 | End-to-end integration coordination owner | Proposed: 이선진 (v0.12) | 김민지 supports the shared Compose |
 | R23 | 김민지 role (BI & Data Visualization Lead) | Approved in v0.6 | Unchanged |
 | R24 | Marketing and BI analytics | **Revised** | MK01–MK04 and BI01–BI04 for the sourcing product |
 | R25 | AI productivity scenarios and pilots | Proposed | Pilots retargeted (§15) |
@@ -610,7 +625,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | R27 | Workload re-estimation for the PTS v1.0 task set | **Open** | Before W2 |
 | R28 | Simulation formula owner (이선진) | **Approved** (v0.7) | Proposal v4.1 listed 이선진 as candidate |
 | R29 | Consumer interest indicators moved to 지혜인 | **Approved** (v0.7) | Follows proposal v4.1 §12 |
-| R30 | First-demo (12/18) scope | **TBD** | Proposal v4.1 §14 suggests product exploration and Product Intelligence on real data |
+| R30 | First-demo (12/18) scope | **Closed** | Grades shown with the "명세 승인 전 · 경계 미확정" label, agreed by all four members (main issue #157) |
 | R31 | BA02–BA04 treatment | **TBD** | PTS §19.2 |
 | R32 | Paired context ownership: PERSONA and USER_SCENARIO to 이선진; MARKET_RESEARCH and COMPETITOR_ANALYSIS to 지혜인 | **Approved** (v0.8) | Requested by the project lead on 2026-12-01; pairing clarified on 2026-12-02 |
 | R33 | Representative items and market data sources | **Decided** (team, 2026-12-01/02) | 16 items; 정산정보 for BS01; KOSIS background only; customs excluded (D-005) |
@@ -631,6 +646,7 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 | T8 | Open decisions R27–R33 |
 | T9 | Repository ownership and PR approval (§2, §6, §9, §11, §13; conventions §3, D-007) |
 | T10 | DA4, DATA_FEASIBILITY, and simulation function ownership (§1.0 item 10, §3, §4.2, §4.3, §5, §5.1, §8.1, §9, §10, §12.3, §14.2; issue #60) |
+| T11 | First-presentation follow-up owners, final presentation, integration coordination (§1.0 item 12, §3, §4, §8.1, §8.3, §9, §14.2, §16 R2, R3, R21, R22, R30) |
 
 | Member | Agreement | Date |
 | --- | --- | --- |
@@ -643,7 +659,8 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
-| 0.11 | PROPOSED | — | — | DA4, DATA_FEASIBILITY, and simulation function ownership to 이선진 (issue #60) |
+| 0.12 | PROPOSED | — | — | Includes v0.11. First-presentation follow-up owners; final presentation 지혜인 (R2, R3); integration coordination 이선진 (R22) |
+| 0.11 | PROPOSED → included in v0.12 | — | — | DA4, DATA_FEASIBILITY, and simulation function ownership to 이선진 (issue #60) |
 | 0.10 | APPROVED | Project lead | 2026-12-07 | Current baseline. Includes v0.9; repository ownership and PR approval (D-007); document placement reference (D-008) |
 | 0.9 | PROPOSED → included in v0.10 | — | — | Data sources and items (D-005, R33); no assignment changes |
 | 0.8 | APPROVED → superseded by v0.10 | Project lead | 2026-12-02 | Includes v0.7 plus the paired context-ownership change (R32) |
@@ -669,3 +686,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.9 | 2026-12-02 | Recorded the confirmed 16 representative items and market data sources: 정산정보 for BS01 (size and growth, collected 2021-01–2026-10), KOSIS online shopping as background only, customs trade statistics excluded; collector table, responsibility baseline, evidence, and R7 updated; R33 added; BS01 item-code scope wording corrected to match 대표품목_16개_확정안 §4 (2026-12-03). No member assignment changes. Status PROPOSED |
 | 0.10 (approved) | 2026-12-07 | Repository ownership: each repository has one owner who operates it and approves other members' pull requests (main 이선진, data 김민지, be 김한승, fe 지혜인); the main repository owner changes from 김한승 to 이선진; Repository Administrator role replaced (R4 superseded); PR review rules in §11.1 and §13 point to conventions §3; repository ownership separated from global context and document ownership (D-007); main repository Level 2 approval by document owner (D-007); main repository as documentation hub and technical document placement by repository in §6 (D-008, proposed). Includes v0.9 changes. No changes to analytical roles or document ownership. Approved by the project lead on 2026-12-07 |
 | 0.11 | 2026-12-08 | DA4 (RAG document corpus and usage rights) and the Introduction Simulation calculation function (SIM) move to 이선진 as accountable owner at 이선진's request (issue #60); 김한승 reviews both and wires the function into the API. The function stays one backend implementation in `fresh-adventure-be` (I-50). Revision 2 (issue #60): DATA_FEASIBILITY document ownership also moves to 이선진 (김한승 reviews; v0.1 draft in data PR #23); RACI adds a DATA_FEASIBILITY row with DA3 and DA4 (이선진 A/R) and renames the AI01 row to retrieval; §10 deliverables moved accordingly (including the simulation function missed in the first revision). Updated §1.0, §3, §4.2, §4.3, §5, §5.1, §8.1, §9, §10, §12.3 (I-52), §14.2 (P02, SIM), §17 (T10). Revision 3: §14.3 milestone dates aligned with ROADMAP v0.6 (working days); no assignment changes. Revision 4 (issue #104, D-009): §1.0 item 11, §2.1 governance (no project lead role; document approval by team agreement; document owners approve changes to their own documents), §17 note; past approval records unchanged. Status PROPOSED |
+| 0.12 | 2026-12-21 | First-presentation (12/18) mentor feedback follow-up, proposed by the Project Manager. §1.0 item 12; §3 splits integration coordination (이선진, proposed) from AWS deployment (TBD); §4.1–§4.4 follow-up bullets: selling-price reference from KAMIS distributor retail prices (main issue #164; 김민지 data, 이선진 rules and simulation, 김한승 API review, 지혜인 screen), presentation EDA by domain (김민지 coordination, 이선진 price and volume, 지혜인 consumer interest, which BI01 does not read), goal-versus-current-scope table (김한승), final presentation (지혜인); §8.1, §8.3 integration coordination; §9 RACI rows; §14.2 D22 and D23 split, FB1–FB5; §16 R2 and R3 decided for the final presentation (지혜인, PM, 2026-12-21), R22 proposed (이선진), R21 restated (decide first whether AWS deployment is needed after the 2026-12-17 local-run decision), R30 closed (main issue #157); §17 T11 and approval record. Dates in ROADMAP v0.9 §3.1. Includes v0.11. Status PROPOSED |
