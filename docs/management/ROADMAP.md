@@ -23,7 +23,7 @@
 - **1차 시연 위험:** React 1차 화면(12/16) ← 차트 컴포넌트(V03) ← MK02·MK04 API가 이어져 있다. 등급(SG01)은 명세 초안 단계라 12/18 화면의 등급 표시 방법을 정해야 한다. 통합 테스트 담당(R22)은 미정이다.
 - **12/18 1차 발표 완료.** 멘토 피드백 후속(판매가, EDA 보강, 품목 인사이트 → 다음 분석, 목표 범위와 현재 범위, 강조)은 §3.1에 담당·마감과 함께 정리했다. 담당은 TEAM_ROLES v0.12(PROPOSED)의 제안이라 [Proposed]다.
 - **최종 발표 자료와 발표는 지혜인**이 맡는다(PM, 2026-12-21). 발표 재료(EDA, 품목 인사이트, 범위 표)는 12/29–12/30까지 각 담당이 넘긴다.
-- 통합 테스트 조율(R22)은 이선진 [Proposed]. AWS 배포(R21)는 React를 각자 PC에서 실행하기로 한 12/17 결정에 맞춰 할지 말지부터 다시 정한다.
+- 통합 테스트 조율(R22)은 이선진 [Proposed]. AWS 배포(R21)는 담당자를 따로 두지 않고 **팀원 모두 각자 배포해 본다**(팀 결정, 2026-12-21).
 - 주간 회의 뒤 PM이 달라진 점을 반영하고 Revision History에 남긴다.
 
 ## 1. Basis and Status of Inputs
@@ -140,7 +140,7 @@ Feedback from the 12/14 mentoring (fill one-month price gaps, mark long gaps suc
 | Area | Goals |
 | --- | --- |
 | Validation | Mandatory (PTS §16): V1–V8 and PV1 user testing (USER_TEST, 지혜인). Optional: V9, S1; comparison of general LLM use with AI sourcing (proposal §8-2, [제안]). Pass criteria are fixed before testing |
-| Delivery | RAG document evidence; deployment on AWS EC2 (owner open, R21) and frontend static hosting (J14): whether they are still needed is decided first, because the team agreed on 12/17 that each member runs the React app locally (PM) |
+| Delivery | RAG document evidence; deployment on AWS: no single owner, each member deploys on their own (R21, team decision 2026-12-21); frontend static hosting (J14) |
 | Presentation | Inputs for the final deck by 12/29–12/30 (§3.1); final deck drafted by 지혜인 |
 
 ### W6 — 1/4 to 1/8
@@ -184,14 +184,13 @@ Handoff rules (result tables are the handoff; one implementation per indicator) 
 | --- | --- | --- | --- |
 | R22 | End-to-end integration coordination owner (D22, 12/14–12/23). Proposed: 이선진, with 김민지 for the shared Compose (TEAM_ROLES v0.12) | W4 | TEAM_ROLES §16 |
 | R8 | Final deliverable submission date (PTS §18 lists 1/7). The competition on 1/8 is confirmed | W6 | TEAM_ROLES §16; PTS §18 |
-| R21 | AWS deployment owner, and first whether AWS deployment and frontend static hosting (J14) are still needed after the 12/17 local-run decision | W5 | TEAM_ROLES §16 |
 | R27 | Workload re-estimation for the PTS v1.0 task set | W4 | TEAM_ROLES §16 |
 | R31 | BA02–BA04 treatment (suspended in Notion) | W4 | TEAM_ROLES §16 |
 | — | Introduction Review Record adoption (after 12/18) | W4 | MVP §3; proposal v5.4 §4-6 |
 | — | Monthly interest curve (seasonal index) and holiday alignment, decided after the first demonstration | W4 | MARKETING_ANALYTICS §3 |
 | — | LLM provider (D-010) and RAG corpus (DA4, 12/14) | W3–W4 | DECISION_LOG; DATA_FEASIBILITY §4 |
 
-Resolved in v0.9: R30 first-demo scope (grades shown with the "명세 승인 전 · 경계 미확정" label, main issue #157); R2 and R3 for the final presentation (지혜인, PM, 2026-12-21).
+Resolved in v0.9: R30 first-demo scope (grades shown with the "명세 승인 전 · 경계 미확정" label, main issue #157); R2 and R3 for the final presentation (지혜인, PM, 2026-12-21); R21 AWS deployment (no single owner, each member deploys on their own; team decision, 2026-12-21).
 
 Resolved since v0.7: document phase order versus TEAM_ROLES §14.3 (§14.3 dates aligned in TEAM_ROLES v0.11); briefing keyword buttons removed (proposal v5.3); product search and AI question connection (product search screen removed, proposal v5.4); TECHSTACK approval before page work (v0.3–v0.7); 정산정보 terms (DA3, BUSINESS_ANALYTICS v0.3).
 
@@ -220,4 +219,4 @@ If the schedule slips, reduce scope in the order defined in TEAM_ROLES §14.4. T
 | 0.6 | 2026-12-09 | DRAFT | Working days only (weekends and the 12/25 and 1/1 holidays excluded), matching the Notion WBS reschedule of 2026-12-09: milestones 12/6 → 12/4, 12/13 → 12/11, 12/27 → 12/24, 1/3 → 12/31 (feature freeze; bug fixes 1/4–1/6); weeks W1–W5 end on Friday (W4 on 12/24, W5 on 12/31); contracts by 12/17; first-presentation follow-up on 12/21; dependency dates 12/11 and 12/4. No scope change |
 | 0.7 | 2026-12-09 | DRAFT | 12/24 is a team-wide day off: feature completion 12/24 → 12/23 (Wed); W4 is 12/21–12/23. Matches the Notion WBS. No scope change |
 | 0.8 | 2026-12-11 | DRAFT | Rebased on proposal v5.4 (approved 2026-12-10), TEAM_ROLES v0.10 (approved; v0.11 proposed), TECHSTACK v0.7 and DATA_SPEC v0.4 (approved), MVP v0.8 and PRD v0.1 (drafts), D-007 to D-010. §1 basis table rewritten. §2: status column; 12/11 milestone mostly met (12 marts, Compose run by all members, item APIs, SG01 draft), MK02 and MK04 APIs and React pages carried over. §2.1: v5.4 features (no keyword buttons, product search screen removed, Candidate Comparison, Product Intelligence item scope); priorities from MVP v0.8 [Proposed] (Introduction Simulation, briefing core, two-candidate comparison as P0, per the MVP follow-up note); first-demo seasonality calendar; Introduction Review Record decided after 12/18. §3: W1 and W2 recorded as done with results; W3 by date (DA4 12/14, J08b and V03 by 12/16, documents and rehearsals 12/17); W4 adds DESIGN pass 2, simulation API wiring (이선진), J09b, J15. §4: dependency status column, new MK02 and MK04 API, chart component, SG01, D-010 rows. §5: snapshot as of 12/11. §6: R30 now includes grade display before SG01 v1; R22 first; resolved items listed |
-| 0.9 | 2026-12-21 | DRAFT | First-presentation follow-up. Korean summary updated. §1 TEAM_ROLES row notes v0.12 (PROPOSED). §2 status as of 12/21: 12/18 held, grades shown with the label agreed in main issue #157 (R30); 12/23 in progress. §3 W4 links the follow-up; new §3.1 lists the 12/18 mentor feedback with actions, [Proposed] owners (TEAM_ROLES v0.12), and dates: selling-price reference from KAMIS distributor retail prices (#164), EDA by domain (interest EDA by 지혜인), one-item insight slides by each domain owner, goal-versus-current-scope table (김한승), emphasis in the final deck. W5 adds presentation inputs and makes AWS deployment and J14 conditional on the 12/17 local-run decision; W6 records the final presentation owner. §6: R30, R2, R3 resolved; R22 proposed owner; R21 restated |
+| 0.9 | 2026-12-21 | DRAFT | First-presentation follow-up. Korean summary updated. §1 TEAM_ROLES row notes v0.12 (PROPOSED). §2 status as of 12/21: 12/18 held, grades shown with the label agreed in main issue #157 (R30); 12/23 in progress. §3 W4 links the follow-up; new §3.1 lists the 12/18 mentor feedback with actions, [Proposed] owners (TEAM_ROLES v0.12), and dates: selling-price reference from KAMIS distributor retail prices (#164), EDA by domain (interest EDA by 지혜인), one-item insight slides by each domain owner, goal-versus-current-scope table (김한승), emphasis in the final deck. W5 adds presentation inputs and records AWS deployment by each member (team decision 2026-12-21); W6 records the final presentation owner. §6: R30, R2, R3, R21 resolved; R22 proposed owner |
