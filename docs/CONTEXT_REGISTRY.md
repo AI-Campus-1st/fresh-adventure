@@ -42,7 +42,7 @@
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED (2026-12-16, main #139) |
-| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | APPROVED (2026-12-21, main #168) |
+| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.6 | DRAFT (0.5 APPROVED 2026-12-21, main #168) |
 | `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.11 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
@@ -126,4 +126,5 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.46 | 2026-12-22 | Reference | 지혜인 documents: USER_TEST moved from Planned to Existing — `fresh-adventure-fe` `docs/USER_TEST.md` and `docs/USER_TEST_SCRIPT.md` 0.1 DRAFT (fe #68, merged 2026-12-22); ROADMAP 0.11 DRAFT (PV1 session date) |
 | 0.47 | 2026-12-22 | Reference | 김한승 documents: ANALYTICS 0.8 DRAFT (§2.7, §4 D8: percentiles also in the sourcing grade radar; fe issue #72, four members, 2026-12-22) |
 | 0.48 | 2026-12-22 | Reference | 김한승 documents: API_SPEC 0.6 DRAFT (AI02 report storage: §3.3 `GET /v1/reports` contract, §3.2 database storage, §4 `research_not_found`; be #34) |
+| 0.49 | 2026-12-22 | Reference | 김민지 documents: ARCHITECTURE 0.6 DRAFT (§3.2 backend start command `alembic upgrade head` then `uvicorn`, be PR #34; §4.1 `alembic_version` owner on old volumes, data PR #108; §7 item 1 done); 0.5 stays APPROVED. 0.47 and 0.48 are used by open PRs #181 and #182 |
 | 0.50 | 2026-12-22 | Reference | 김한승 documents: TEAM_ROLES 0.13 PROPOSED (§14.3 W4 12/21–12/23, 12/23 feature completion, 12/24 team day off; fe issue #64). Takes 0.50 because 0.47, 0.48, and 0.49 are used by open PRs #181, #182, and #183 |

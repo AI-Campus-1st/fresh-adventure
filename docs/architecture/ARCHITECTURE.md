@@ -3,14 +3,14 @@
 | Item | Value |
 | --- | --- |
 | Document | ARCHITECTURE.md (system level) |
-| Status | **APPROVED** (v0.5) |
-| Version | 0.5 |
-| Date | 2026-12-21 |
+| Status | **DRAFT** (v0.6) · v0.5 **APPROVED** 2026-12-21 |
+| Version | 0.6 |
+| Date | 2026-12-22 |
 | Approved by | v0.3: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진; recorded by 김민지 (document owner). First approval. [Proposed] and [Open] items are not part of the approval. v0.4: team agreement (main issue #104); agreed in main issue #129 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). [Open] items are not part of the approval. v0.5: team agreement (main issue #104); agreed in main issue #168 by 지혜인, 이선진, 김한승; recorded by 김민지 (document owner). [Open] items are not part of the approval. Details: revision history |
 | Approval date | 2026-12-21 (v0.5); 2026-12-16 (v0.4); 2026-12-14 (v0.3) |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, API, AI), 지혜인 (frontend), 이선진 (KAMIS, KOSIS, 정산정보 analysis) |
-| Source | [TECHSTACK](TECHSTACK.md) v0.5 (APPROVED); [DATA_CONTRACT](../contracts/DATA_CONTRACT.md) v0.1; [API_SPEC](../contracts/API_SPEC.md) v0.1; [TEAM_ROLES](../planning/TEAM_ROLES.md) v0.10 §5–§6; [DECISION_LOG](../DECISION_LOG.md) D-002, D-008; data repository `compose.yaml`, [DATA_SPEC](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/DATA_SPEC.md) v0.1, [ERD](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/ERD.md) v0.1; team meeting 2026-12-09. Version 0.4: data PR #72 (database users, data issue #52). Version 0.5: main issue #129 (김한승, 2026-12-16) |
+| Source | [TECHSTACK](TECHSTACK.md) v0.5 (APPROVED); [DATA_CONTRACT](../contracts/DATA_CONTRACT.md) v0.1; [API_SPEC](../contracts/API_SPEC.md) v0.1; [TEAM_ROLES](../planning/TEAM_ROLES.md) v0.10 §5–§6; [DECISION_LOG](../DECISION_LOG.md) D-002, D-008; data repository `compose.yaml`, [DATA_SPEC](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/DATA_SPEC.md) v0.1, [ERD](https://github.com/AI-Campus-1st/fresh-adventure-data/blob/main/docs/ERD.md) v0.1; team meeting 2026-12-09. Version 0.4: data PR #72 (database users, data issue #52). Version 0.5: main issue #129 (김한승, 2026-12-16). Version 0.6: be PR #34 (김한승, 2026-12-22), data PR #108 |
 
 > This document describes how the parts of the system fit together: repositories, data flow, run order, the shared database, configuration, and the deployment candidate. Technologies are chosen in TECHSTACK; table definitions are in DATA_SPEC and ERD; handoff rules in DATA_CONTRACT; API shapes in API_SPEC. **[Proposed]** marks choices made here that need team review; **[Open]** marks items not yet decided.
 
@@ -20,10 +20,10 @@
 
 - **구성:** 저장소 4개(main 문서, data 파이프라인, be API, fe 화면)를 한 폴더에 나란히 clone해 쓴다. 공유 Compose는 data 레포에 있다.
 - **데이터 흐름:** 외부 API → data 레포 수집기 → `data/raw` → `data/processed`(지표 결과 파일) → `build_marts.py` → 마트 CSV → `load_marts.py` → PostgreSQL 마트 표 → 백엔드 API(`/v1`) → 프런트엔드. 데이터는 손으로 다시 받는다(자동 스케줄 없음).
-- **실행 순서:** `db`(healthy) → `mart-load`(적재 후 종료, 성공해야 다음 단계) → `backend`(healthy) → `frontend`.
-- **DB:** `fresh_adventure` 하나. 마트 표는 data 레포 `sql/schema/`, 앱 테이블은 be 레포 Alembic. 앱 테이블은 마트 표를 외래키로 참조하지 않는다. DB 계정은 둘이다(data #72): `mart-load`는 `DB_USER`(`fresh`)로 마트 표를 적재하고, 적재 전에 백엔드 계정 `fresh_backend`를 만들거나 맞춘다. 백엔드는 `fresh_backend`로 접속해 마트 표는 읽기만 하고, 자기 앱 표(`app_`)만 만들고 쓴다. Alembic 버전 표 `alembic_version`은 `app_` 접두사가 없지만 같은 백엔드 계정이 만들고 소유한다.
-- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했고(main #125), v0.4(DB 계정 분리 반영)를 2026-12-16 팀 합의로 승인했다(main #129). v0.5(`alembic_version` 소유 한 줄)를 2026-12-21 팀 합의로 승인했다(main #168). [제안]·[미정] 항목은 승인 범위 밖이다.
-- **배포:** EC2 한 대 + Docker Compose(+ 필요하면 Nginx·HTTPS)가 후보다. 배포 DB와 프런트엔드 호스팅은 [미정]이다(배포 담당 R21).
+- **실행 순서:** `db`(healthy) → `mart-load`(적재 후 종료, 성공해야 다음 단계) → `backend`(healthy) → `frontend`. 백엔드는 시작할 때 `alembic upgrade head`로 앱 표를 맞춘 뒤 `uvicorn`을 띄운다(be #34, `DB_USER`가 없으면 마이그레이션을 건너뜀).
+- **DB:** `fresh_adventure` 하나. 마트 표는 data 레포 `sql/schema/`, 앱 테이블은 be 레포 Alembic. 앱 테이블은 마트 표를 외래키로 참조하지 않는다. DB 계정은 둘이다(data #72): `mart-load`는 `DB_USER`(`fresh`)로 마트 표를 적재하고, 적재 전에 백엔드 계정 `fresh_backend`를 만들거나 맞춘다. 백엔드는 `fresh_backend`로 접속해 마트 표는 읽기만 하고, 자기 앱 표(`app_`)만 만들고 쓴다. Alembic 버전 표 `alembic_version`은 `app_` 접두사가 없지만 같은 백엔드 계정이 만들고 소유한다. 계정을 나누기 전 볼륨에서 다른 계정 소유로 남아 있으면 `mart-load`가 백엔드 계정으로 옮긴다(data #108).
+- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했고(main #125), v0.4(DB 계정 분리 반영)를 2026-12-16 팀 합의로 승인했다(main #129). v0.5(`alembic_version` 소유 한 줄)를 2026-12-21 팀 합의로 승인했다(main #168). v0.6(백엔드 시작 시 마이그레이션, `alembic_version` 소유 정리)은 승인 전이다. [제안]·[미정] 항목은 승인 범위 밖이다.
+- **배포:** EC2 한 대 + Docker Compose(+ 필요하면 Nginx·HTTPS)가 후보다. 백엔드는 컨테이너 하나·워커 하나로 돌린다(시작할 때 끝나지 않은 분석 기록을 실패로 바꾸므로, be #34). 배포 DB와 프런트엔드 호스팅은 [미정]이다(배포 담당 R21).
 
 ---
 
@@ -106,11 +106,11 @@ The four repositories are cloned side by side, with the repository names as fold
 | --- | --- | --- | --- | --- |
 | 1 | `db` (PostgreSQL 17, volume `pgdata`) | — | `pg_isready` healthcheck passes | In `compose.yaml` |
 | 2 | `mart-load` (`python:3.13-slim`, runs `setup_backend_user.py`, then `load_marts.py` once) | `db` healthy | Exits with code 0 | In `compose.yaml` (data PR #40) |
-| 3 | `backend` (own Dockerfile in `fresh-adventure-be`) | `mart-load` completed successfully | Image `HEALTHCHECK` passes: it calls `GET /health` (process liveness, no database check; be #9) | In `compose.yaml` (data PR #50) |
+| 3 | `backend` (own Dockerfile in `fresh-adventure-be`) | `mart-load` completed successfully | Image `HEALTHCHECK` passes: it calls `GET /health` (process liveness, no database check; be #9). Start command: `alembic upgrade head`, then `uvicorn` (be #34) | In `compose.yaml` (data PR #50) |
 | 4 | `frontend` (local dev server during development; in Compose behind Nginx for integrated runs) | `backend` healthy | — | To be added by 지혜인 |
 
 - If the mart load fails, the backend does not start (`depends_on: condition: service_completed_successfully`).
-- Backend migrations: Alembic manages application tables only and excludes mart tables (TECHSTACK §4.5). When migrations run: there are no application tables yet, so the backend `Dockerfile` starts only `uvicorn`. The PR that adds the first application table changes the start command to `alembic upgrade head`, then `uvicorn` (김한승, be #11, 2026-12-10).
+- Backend migrations: Alembic manages application tables only and excludes mart tables (TECHSTACK §4.5). When migrations run: the backend `Dockerfile` runs `alembic upgrade head`, then starts `uvicorn`; without `DB_USER` (no database configured) the migration is skipped. Added with the first application table `app_research` (김한승, be #34, 2026-12-22; decided in be #11, 2026-12-10). If the migration fails, the container exits and the backend does not become healthy.
 - Each owner adds and tests their service; 김민지 reviews changes to `compose.yaml` (team meeting 2026-12-09).
 
 ### 3.3 Mart Data for a Run
@@ -146,7 +146,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 | Pipeline user (`DB_USER`, default `fresh`) | Owns and loads the mart tables | In use |
 | Backend user (`BACKEND_DB_USER`, default `fresh_backend`) | `SELECT` only on mart tables, including tables the pipeline user creates later; cannot insert, delete, empty, or drop them. Creates and writes its own application tables, named with the prefix `app_`. Alembic's version table `alembic_version` has no `app_` prefix but is created and owned by the same backend user | In use (data PR #72, 2026-12-14) |
 
-- **Location:** `scripts/mart/setup_backend_user.py` in the data repository, run by the `mart-load` service before `load_marts.py` (data PR #72, data issue #52). It creates the backend user if missing, or resets its password and grants when it exists; it is safe to run again.
+- **Location:** `scripts/mart/setup_backend_user.py` in the data repository, run by the `mart-load` service before `load_marts.py` (data PR #72, data issue #52). It creates the backend user if missing, or resets its password and grants when it exists; it is safe to run again. If `alembic_version` exists and is owned by another user (a volume made before the users were split, be #9), it makes the backend user the owner, so the backend's startup migration can write it (data PR #108, be #34); it does nothing when the table is missing.
 - **Password:** `BACKEND_DB_PASSWORD` in the shared `.env`, different from `DB_PASSWORD`. It is required: Compose does not start without it (announced in data issue #41).
 - **History:** the first integrated run on 2026-12-11 used the shared `fresh` user, with the read-only rule held by agreement (Alembic exclusion, no foreign keys).
 - A permission change is Level 3 and needs 김한승's GitHub Approve.
@@ -166,13 +166,14 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 | Frontend hosting | **[Open]**: same EC2 host behind Nginx, or static hosting |
 | Raw files | AWS S3 (`S3_RAW_BUCKET`) only for data whose storage is permitted; DataLab raw files are not uploaded |
 | Database access | The deployed database is not exposed publicly |
+| Backend processes | One backend container with one uvicorn worker. At startup the backend marks research records left `queued` or `running` as failed, because a restart ends the thread that ran them (be #34). With more workers or containers, one process would fail records another is still running, so scaling out needs that recovery changed first (김민지, be #34 review) |
 | Owner | Deployment owner (R21) **TBD**; decided in W3–W5 |
 
 ## 7. Open Items
 
 | # | Item | Who | When |
 | --- | --- | --- | --- |
-| 1 | When backend migrations run (§3.2): decided — `alembic upgrade head` is added to the start command with the first application table (be #11). Closes with the PR that adds the first application table. Health endpoint and port are done (be #9, data PR #50; issue #96) | 김한승 | First application table PR (be #11) |
+| 1 | When backend migrations run (§3.2): done — the start command runs `alembic upgrade head`, then `uvicorn`, with the first application table `app_research` (be #34; decided in be #11). `alembic_version` owner on old volumes: data PR #108. Health endpoint and port are done (be #9, data PR #50; issue #96) | 김한승 | Done 2026-12-22 (be #34) |
 | 2 | Frontend service in Compose (Nginx) and its port (API connection decided: §3.4) | 지혜인 | Before the integrated run with the frontend |
 | 3 | Database users and grants: done — `setup_backend_user.py` in `mart-load` (§4.1; data PR #72, data issue #52). The backend README update follows (김한승) | 김민지 with 김한승 | Done 2026-12-14 |
 | 4 | Dataset manifest and snapshot activation | 김민지 with 김한승 (DATA_CONTRACT) | W3 |
@@ -182,6 +183,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
+| 0.6 | 2026-12-22 | DRAFT | Backend migrations at startup after be PR #34 (김한승): §3.2 the backend start command runs `alembic upgrade head`, then `uvicorn` (skipped without `DB_USER`), with the first application table `app_research`; §4.1 `setup_backend_user.py` makes the backend user the owner of an existing `alembic_version` left from a volume made before the users were split (data PR #108, 김한승 be #34); §7 item 1 done; §6 backend processes: one worker, because startup recovery fails unfinished research records (be #34 review); Korean summary. Status DRAFT for v0.6; v0.5 stays approved (2026-12-21). |
 | 0.5 approval | 2026-12-21 | APPROVED | Approved by team agreement (main issue #104): agreed in main issue #168 by 지혜인, 이선진, and 김한승 (2026-12-21), at main `aa26379` (ARCHITECTURE unchanged through `d6f73c8`). [Open] items (§3.4 frontend port, §6 deployment, §7 items 2, 4, 5) stay open. No content change. |
 | 0.5 | 2026-12-21 | DRAFT | §4.1 backend user: Alembic's version table `alembic_version` has no `app_` prefix but is created and owned by the same backend user (김한승, main issue #129, 2026-12-16); Korean summary. No change to grants, run order, or open items (the backend still has no application tables: be `Dockerfile` starts only `uvicorn`, `migrations/versions/` empty). Status DRAFT for v0.5; v0.4 stays approved (2026-12-16). |
 | 0.4 approval | 2026-12-16 | APPROVED | Approved by team agreement (main issue #104): agreed in main issue #129 by 이선진 (2026-12-14), 지혜인 (2026-12-15), and 김한승 (2026-12-16), at main `5785c84` (ARCHITECTURE unchanged through `654c390`). [Open] items (§3.4 frontend port, §6 deployment, §7 items 2, 4, 5) stay open. Next version: §4.1 note that the Alembic table `alembic_version` has no `app_` prefix but is owned by the same backend user (김한승, main issue #129). No content change. |
