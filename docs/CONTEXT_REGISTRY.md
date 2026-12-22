@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.49 |
+| Version | 0.50 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-22 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -26,7 +26,7 @@
 | `fresh-adventure` | DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.10 | APPROVED (2026-12-07); D-009 PROPOSED |
 | `fresh-adventure` | Document Index | [README.md](README.md) | 김한승 | — | — |
 | `fresh-adventure` | Context Registry (this file) | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.18 | Reference |
-| `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.12 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) |
+| `fresh-adventure` | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.13 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) |
 | `fresh-adventure` | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) |
 | `fresh-adventure` | PTS v0.3 (review record) | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (retained record) |
 | `fresh-adventure` | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.5 | APPROVED (2026-12-16, #146) |
@@ -125,3 +125,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.45 | 2026-12-21 | Reference | 김한승 documents: ANALYTICS 0.7 DRAFT (§2.6 boundary value to the upper grade; §4 link to the V4 criteria agreed in main #159 on 2026-12-21) |
 | 0.46 | 2026-12-22 | Reference | 지혜인 documents: USER_TEST moved from Planned to Existing — `fresh-adventure-fe` `docs/USER_TEST.md` and `docs/USER_TEST_SCRIPT.md` 0.1 DRAFT (fe #68, merged 2026-12-22); ROADMAP 0.11 DRAFT (PV1 session date) |
 | 0.49 | 2026-12-22 | Reference | 김민지 documents: ARCHITECTURE 0.6 DRAFT (§3.2 backend start command `alembic upgrade head` then `uvicorn`, be PR #34; §4.1 `alembic_version` owner on old volumes, data PR #108; §7 item 1 done); 0.5 stays APPROVED. 0.47 and 0.48 are used by open PRs #181 and #182 |
+| 0.50 | 2026-12-22 | Reference | 김한승 documents: TEAM_ROLES 0.13 PROPOSED (§14.3 W4 12/21–12/23, 12/23 feature completion, 12/24 team day off; fe issue #64). Takes 0.50 because 0.47, 0.48, and 0.49 are used by open PRs #181, #182, and #183 |
