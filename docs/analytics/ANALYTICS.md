@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | ANALYTICS |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
@@ -77,6 +77,7 @@ Baseline weights are equal (1/3 each). This is a neutral starting point, not an 
   - Ties are decided on unrounded values, never on display-rounded values (§2.3 item 5).
   - The number of items per grade is never forced: ties may make a grade larger or smaller than its share.
 - Exact cut points stay [Open] until sensitivity validation (D5). The 80/60/40/20 points in the backend configuration are placeholders.
+- A boundary value belongs to the upper grade (80 → S; `x >= bound`, as implemented in be `grade.py`). With |E| = 15 no quantile position falls exactly on a bound (100 × (r − 1) ÷ 14); with 16 items some do (main #159).
 
 ### 2.7 Output
 Per item: grade or N/A with reason; S(i) and the three percentiles; original values with units, periods, and sources; flags; method version `sg01-v0.1`; snapshot identifier (`fetched_at` of the inputs). Per snapshot: cohort size |E| and, for each input, its direction (`higher_is_preferred` or `lower_is_preferred`). Percentiles are positions within E, not across all 16 items. Reports keep the grade version originally used.
@@ -111,6 +112,7 @@ V4 sensitivity for SG01 reports, for each scenario versus the baseline: Spearman
 - Alternative normalization: min-max scaling within E.
 - Caution exclusion: treat cautioned values as N/A.
 - Grade boundaries: quantile versus fixed boundaries for the S–D levels; shift each boundary by a small amount. Stability criteria are agreed before the run in main #159.
+- The V4 criteria and the outcome rules were agreed by all four members on 2026-12-21 in [main #159](https://github.com/AI-Campus-1st/fresh-adventure/issues/159) ([summary comment](https://github.com/AI-Campus-1st/fresh-adventure/issues/159#issuecomment-7903677176)); the issue body §4–§6 is the record.
 - Cohort: exclude items with partial evidence. Report the number of items removed and the rank changes in aggregate only (§2.8; few observations can understate CV), and the fruit/vegetable mix of the remaining items.
 - Leave-one-input-out results report the rank changes without MK01 separately.
 - The thresholds for a large rank change are agreed before the runs; an item beyond them is discussed by the team before any rule change.
@@ -138,3 +140,4 @@ Small-sample results are exploratory. No predictive validity is claimed without 
 | 0.4 | 2026-12-16 | DRAFT | §2.6 grade levels fixed to S, A, B, C, D and N/A (PTS §8.2); the three-level candidate (high, medium, low) is not used (김한승; main #159). D4 narrowed to the cutting method (quantile or fixed). §4 V4 grade-boundary scenario and partial-evidence cohort reported in aggregate only (§2.8); stability criteria in main #159. |
 | 0.5 | 2026-12-17 | DRAFT | §2.8 first-demonstration exception: the 12/18 screens and recording show API grades, composite scores, and percentiles with "명세 승인 전 · 경계 미확정" (beside the grade in Product Intelligence, once on the grade row in Candidate Comparison; no grades in item-pick lists). Agreed in main #157 (이선진, 김민지, 김한승) and fe #54 (지혜인); replaces R30's pending notice. Item-level results stay out of documents; D3–D5 still decided after V4. PR #161 review (이선진): label placement, scope, and agreement record. |
 | 0.6 | 2026-12-17 | DRAFT | §2.6 tie rules from main #159 (이선진 proposal; agreed by all four members 2026-12-17): input ties by average-rank percentile, identical composite scores get the same grade, ties decided on unrounded values, counts per grade not forced; quantile position of S(i) uses the §2.3 average-rank percentile. Levels: S–D and N/A is the PTS §8.2 initial plan used by the API and the demo, not a final decision (corrects v0.4 "Levels decided"); D4 open for levels and cutting method. |
+| 0.7 | 2026-12-21 | DRAFT | §2.6 a boundary value belongs to the upper grade (80 → S; `x >= bound` in be `grade.py`), as agreed in main #159. §4 links the V4 criteria and outcome rules agreed by all four members on 2026-12-21 (main #159 summary comment). No change to inputs, weights, cut points, or levels; D3–D5 still decided after V4. |

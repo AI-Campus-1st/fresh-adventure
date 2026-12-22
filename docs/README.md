@@ -32,7 +32,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | ARCHITECTURE | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | APPROVED | System level: repositories, data flow and ETL order, shared Compose, database |
 | Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.8 | Reference | Repository, path, owner, version, and status of context documents in all four repositories |
 | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT | Functional behavior, acceptance, and briefing copy by MVP feature |
-| ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.6 | DRAFT | Common analytical rules and Sourcing Grade (SG01); links indicator owners |
+| ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.7 | DRAFT | Common analytical rules and Sourcing Grade (SG01); links indicator owners |
 | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED | DATA–BE handoff objects and semantics |
 | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.5 | DRAFT | Proposed HTTP API; absorbs issue #14 |
 | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.4 | DRAFT | V1–V9, PV1, S1, MVP acceptance mapping, release evidence |
