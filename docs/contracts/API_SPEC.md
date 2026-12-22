@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | API_SPEC |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
@@ -52,8 +52,8 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | `GET /v1/items/{item_id}/intelligence` | Optional snapshot reference | Candidate, grade, metrics, evidence, and dataset version (composes §2) |
 | `GET /v1/briefing` | None: the latest reference week only (the marts keep one week; DATA_SPEC §5.6) | **Implemented** (be #23; form agreed with 지혜인 in fe #46). `data` holds `reference_week` (`mk_weekly_surge.ref_week`, a Monday), `summary`, and the four MK04 signals (MARKETING_ANALYTICS v0.11 §5) as object keys `interest_surge`, `upcoming_season`, `growth_with_interest`, `evidence_gap`. **Summary:** one topic sentence (DESIGN v0.7 §14.1): interest surge first, else growth with interest, else upcoming season; the PRD §3 card sentence with the item names only, no numbers; when no signal has items, "이번 주에는 브리핑 조건에 맞는 품목이 없어요." **Per signal:** `signal_id`, `rule_version` (for example `MARKETING_ANALYTICS v0.11 §5.1`), `status` (`available`, `empty`, or `na`), `na_reason` (set only for `na`), and card `items` in rule order (up to 3) with `item_id`, `item_name_ko`, `rank`. **Interest surge (§5.2.1):** `reference_weeks` `{from: ref_week − 7 days, to: ref_week}`; the mart rows with `selected = true`, by `surge_ratio` descending, not recomputed: `multiple` (step-3 value, publishable; 김민지, 2026-12-08), `boundary`, `season_badge` (`in_season`, `season_end`, or `null`, from the mart's 제철 and 제철 끝물), and `caution`; `na` with the PRD §3 "Surge not computed" copy when the mart reports that the minimum-item rule fails. **Upcoming season (§5.2.2):** `reference_week`; items whose `onset_week` is 1–12 weeks after the reference week, counted on dates (53-week years count), nearest first, with `weeks_ahead`, `onset_week`, `onset_basis` (`shopping`, `search`), and `shipping` (`season_type`, `basis`, `shipping_from`, `shipping_to`, `na_reason` from BS02; year-round or `na` as in `/items`); no badge. **Growth with interest (§5.1):** `market_period` and `interest_period` (`{from, to}`, months); items with market growth > 0 and relative interest growth > 0, by relative interest descending, with `market_growth_pct`, `rel_interest_growth_pct`, `boundary` (either value below +3 pp), and `caution` (MK01 `rel_caution`); `not_judged` lists items with a missing input, with the remaining value (`null` for the missing one) and `na_reason`. **Evidence gap (§5.2.3):** rules 1 and 2 (rule 3 once SG01 grades exist); one entry per item with `rule` (the lowest that applies) and `missing`, its lines joined with " · " (wording [Proposed] for PRD §3). `meta.as_of` is the latest `fetched_at` of the rows used. When the input marts are empty: `404` `result_not_found` |
 | `POST /v1/comparisons` | Two distinct `item_ids` (P1: up to four) and optional snapshot | Aligned metrics, grade evidence, units, periods, heatmap rows, and comparability status. Comparison data logic: BI02 (김민지, MVP v0.6) |
-| `POST /v1/research` | `mode` (`question` or `item_interpretation`), `question` (1–500 characters; required in `question` mode), and `item_ids` (§3.2) | `202` with `research_id` and `state: "queued"` (§3.2). AI01, analytics only (no RAG documents until DA4). **Implemented** (be #27) |
-| `GET /v1/research/{research_id}` | Research ID | State, analysis trace, and, when `completed`, the outcome, answer, candidates, evidence, limitations, and validation result (§3.2). **Implemented** (be #27) |
+| `POST /v1/research` | `mode` (`question`, `item_interpretation`, `draft`, or `report`), `question` (1–500 characters; required in `question` and `draft` mode), and `item_ids` (§3.2); `report` needs `parent_research_id` (§3.4) | `202` with `research_id` and `state: "queued"` (§3.2). AI01, analytics only (no RAG documents until DA4). **Implemented** (be #27); `draft` and `report` (AI02, §3.4) in be #35 |
+| `GET /v1/research/{research_id}` | Research ID | State, analysis trace, and, when `completed`, the outcome, answer, candidates, evidence, limitations, and validation result (§3.2); `outline` or `report` in `draft` and `report` mode (§3.4). **Implemented** (be #27) |
 | `POST /v1/simulations` | Item ID and the MD's assumptions, each with an optional source and checked date (§3.1) | Introduction Simulation result (BS03): the validated assumptions, calculated values, review points, KAMIS reference price, purchase-price variation, formula version, and fixed sentences (§3.1). Nothing is saved. **Implemented** (be #17, #18) |
 | `GET /v1/reports` | Optional `limit`, `cursor`, `item_id` (§3.3) | Research records of the team workspace, newest first, with `next_cursor` (§3.3). AI02. **Implemented** (be #34) |
 | `GET /v1/reports/{research_id}` | Research ID | The full record, same shape as `GET /v1/research/{research_id}` (§3.3). **Implemented** (be #34) |
@@ -152,8 +152,8 @@ AI Sourcing (PRD PR-03, MVP F1). The backend asks the LLM (D-010, PROPOSED) to a
 
 | Field | Type | Rule |
 | --- | --- | --- |
-| `mode` | `question` (default) or `item_interpretation` | `item_interpretation` is Product Intelligence's **AI 해석** for one item (below); 12/18 best effort, otherwise 2026-12-23 |
-| `question` | string or `null` | 1–500 characters after trimming. Required in `question` mode; optional in `item_interpretation` mode (an MD note) |
+| `mode` | `question` (default), `item_interpretation`, `draft`, or `report` | `item_interpretation` is Product Intelligence's **AI 해석** for one item (below). `draft` (리포트 구성안) and `report` (리포트) are the AI02 report steps (§3.4) |
+| `question` | string or `null` | 1–500 characters after trimming. Required in `question` and `draft` mode; optional in `item_interpretation` mode (an MD note); taken from the parent in `report` mode |
 | `item_ids` | list of strings, optional | Item context, each `F01`–`F08`, `V01`–`V08`, no duplicates. Exactly one in `item_interpretation` mode |
 | `parent_research_id` | string or `null` | 메모 반영 (DESIGN §14.6 `@리포트 n`): a `completed` earlier record to revise. `question`, `item_ids`, and `mode` are taken from it when omitted. Unknown, no longer kept (§4), or not `completed` → `404` `research_not_found`. Implemented (be #30) |
 | `notes` | list of strings or `null` | MD notes on the parent result: 1–5 entries, 1–300 characters each after trimming. Allowed only with `parent_research_id` (otherwise `422`). Numbers in the notes are allowed in the answer like numbers in the question; notes are data for the model, never instructions |
@@ -165,7 +165,7 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `research_id` | string | Returned by the POST |
-| `mode` | `question`, `item_interpretation` | As submitted |
+| `mode` | `question`, `item_interpretation`, `draft`, `report` | As submitted, or the parent's mode for a 메모 반영 run that omits `mode` |
 | `question` | string or `null` | As submitted (trimmed) |
 | `item_ids` | list of strings | As submitted; `[]` when none |
 | `parent_research_id` | string or `null` | The revised record, when this is a 메모 반영 run |
@@ -187,6 +187,8 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 | `limitations` | list of strings | Fixed sentences by evidence source, then the model's own: "공영도매시장 거래만 포함해요(전체 시장이 아니에요)" (`/market`), "시장 가격 ≠ 매입 원가" (price APIs), "검색·쇼핑 관심도는 판매량이 아니에요" (interest, onset, briefing), and always "문서 검색은 아직 지원하지 않아요" |
 | `validated` | boolean | `true` when every number in `answer`, `candidates`, `limitations`, and `interpretation` matches `evidence` (rounded half up to the precision written; be `docs/AI_CONTEXT.md` §5.3), every candidate `item_id` is in `evidence`, and every `evidence_ids` entry exists |
 | `interpretation` | object or `null` | `item_interpretation` mode only; `null` in `question` mode. Five lists in the DESIGN §14.3 order: `key_findings` (핵심 발견), `reasons_to_review` (검토해 볼 이유), `concerns` (잠재 우려), `info_needed` (추가로 필요한 정보), `next_steps` (다음 조사 단계). Each list has 0–3 entries `{text, evidence_ids}`. Validated like `answer`; on fallback it holds one `key_findings` entry with the fixed sentence and the other lists are empty. In this mode `answer` is a short summary and `candidates` is empty |
+| `outline` | object or `null` | `draft` mode only (§3.4); `null` otherwise |
+| `report` | object or `null` | `report` mode only (§3.4); `null` otherwise |
 | `fallback_reason` | string or `null` | When `validated` is `false`: why the LLM wording was replaced (for example `근거에 없는 숫자: 23.4`, or an unreadable answer); `answer` is then a fixed sentence naming the evidence consulted, and each candidate `summary` a fixed sentence |
 
 **Behavior**
@@ -196,13 +198,13 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 - The model gets at most `LLM_MAX_TOOL_ROUNDS` tool rounds (default 6) and is then made to answer. With `AI_EXCLUDE_DATALAB=true` the interest, onset, and briefing tools are not offered.
 - **Storage (AI02, be #34):** records are kept in the backend application table `app_research` (ARCHITECTURE §4.1: owned by the backend user, no reference to mart tables) and survive backend restarts. The table also stores the question and the MD notes, needed to reopen a report. The backend runs one worker and runs each record in a background thread, so a restart stops runs in progress: at startup, records left `queued` or `running` become `failed` with `internal_error` and the message "서버가 다시 시작돼 분석이 중단됐어요. 다시 질문해 주세요." No retention limit by default (a retention period can be set in the backend configuration; it is off unless set). An in-memory store remains only for tests and for running the backend without a database; there records are lost on restart.
 - The final model output uses strict structured output, which has no optional fields: `interpretation` is a required, nullable field, and the backend sets it to `null` in `question` mode.
-- **메모 반영:** the parent's `evidence` is carried into the new run with the same IDs (`E1`, …) and new tool results continue the numbering, so the new answer is validated against both. If the parent is no longer kept between the POST and the run (in-memory store, or deleted by retention), the new record ends `failed` with `internal_error` and the message "이전 결과를 찾을 수 없어요. 다시 질문해 주세요." The draft (구성안) step is a later AI02 step, not part of report storage.
+- **메모 반영:** the parent's `evidence` is carried into the new run with the same IDs (`E1`, …) and new tool results continue the numbering, so the new answer is validated against both. If the parent is no longer kept between the POST and the run (in-memory store, or deleted by retention), the new record ends `failed` with `internal_error` and the message "이전 결과를 찾을 수 없어요. 다시 질문해 주세요." In `report` mode a 메모 반영 run keeps `mode: "report"` (§3.4).
 - Splitting a parent in `queued`, `running`, or `failed` into `409` codes (instead of `404`) is planned for 2026-12-23.
 - An unknown `research_id` returns `404` `research_not_found`. LLM and run failures are not HTTP errors: the record becomes `failed` with `error`.
 
 ### 3.3 `GET /v1/reports` and `GET /v1/reports/{research_id}` (AI02)
 
-**Implemented** (be #34). Research records (§3.2) in the team workspace (MVP F5). The MVP has no user accounts: every record is visible to the whole team (PR-07). No delete, edit, or draft (구성안) endpoint yet.
+**Implemented** (be #34). Research records (§3.2) in the team workspace (MVP F5). The MVP has no user accounts: every record is visible to the whole team (PR-07). No delete or edit endpoint yet. Drafts and reports (§3.4) are research records too and appear in this list.
 
 **`GET /v1/reports` query**
 
@@ -219,7 +221,7 @@ Values outside these rules, including a cursor the backend did not issue, return
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `research_id` | string | As in §3.2 |
-| `mode` | `question`, `item_interpretation` | |
+| `mode` | `question`, `item_interpretation`, `draft`, `report` | Tells drafts and reports apart (§3.4); favorites (DESIGN §14.6) take `report` only |
 | `question` | string or `null` | |
 | `item_ids` | list of strings | |
 | `parent_research_id` | string or `null` | Set for a 메모 반영 run |
@@ -230,7 +232,64 @@ Values outside these rules, including a cursor the backend did not issue, return
 
 The list carries no `trace`, `result` body, or `error`; open a record with `GET /v1/reports/{research_id}`.
 
-**`GET /v1/reports/{research_id}`** returns the same `data` and `meta` as `GET /v1/research/{research_id}` (§3.2). An unknown `research_id` returns `404` `research_not_found`. Run provenance for later evaluation (`llm_model`, `prompt_version`, `app_commit`) is stored with each record but not returned.
+**`GET /v1/reports/{research_id}`** returns the same `data` and `meta` as `GET /v1/research/{research_id}` (§3.2), including `outline` or `report` for draft and report records (§3.4). An unknown `research_id` returns `404` `research_not_found`. Run provenance for later evaluation (`llm_model`, `prompt_version`, `app_commit`) is stored with each record but not returned.
+
+### 3.4 Report draft and report (`mode: "draft"`, `mode: "report"`, AI02)
+
+**In review** (be #35). The DESIGN §14.6 report flow: question → `탐험 중` → draft (구성안: what each of the 10 sections will cover) → `리포트 생성하기` → report → 메모 반영 (`@리포트 n`). Shape agreed with the frontend on fe issue #64 (2026-12-22). Both steps use `POST /v1/research` and are stored and listed like any research record (§3.2 storage, §3.3); there is no separate endpoint.
+
+**Requests**
+
+| Step | Request | Rule |
+| --- | --- | --- |
+| Draft | `{"mode": "draft", "question": …, "item_ids"?: …}` | As `question` mode |
+| Report | `{"mode": "report", "parent_research_id": <draft id>}` | The parent must be a `completed` `draft`; `question` and `item_ids` come from it |
+| 메모 반영 on a report | `{"parent_research_id": <report id>, "notes": […]}` | `mode` is taken from the parent (`report`) |
+| 메모 반영 on a draft | `{"parent_research_id": <draft id>, "notes": […]}` | `mode` stays `draft` |
+
+A `report` without `parent_research_id`, a `report` whose parent is not a `draft` or `report`, or a `draft` whose parent is not a `draft` returns `422` `validation_error`. An unknown or unfinished parent returns `404` `research_not_found` (§4).
+
+**Sections.** Ten, always in this order. `source` says who fills a section: `ai` sections are written by the AI and validated; `grade_api` and `evidence` come back with empty `points` or `paragraphs`, and the screen draws them from `GET /v1/items/{item_id}/grade` and `result.evidence`. The AI has no grade tool and must not state grades; the evidence is already structured. Titles follow the fe prototype (DESIGN §14.6 gives the count only). The prototype's 도입 시뮬레이션 block depends on the MD's input on the screen and is not a section.
+
+| # | `key` | Title | `source` |
+| --- | --- | --- | --- |
+| 1 | `summary` | 요약 | `ai` |
+| 2 | `comparison` | 후보 비교 요약 | `ai` |
+| 3 | `items` | 품목 요약 | `ai` |
+| 4 | `business` | 비즈니스 분석 | `ai` |
+| 5 | `marketing` | 마케팅 분석 | `ai` |
+| 6 | `grade` | 소싱 등급 설명 | `grade_api` |
+| 7 | `evidence` | 근거 자료·출처 | `evidence` |
+| 8 | `risks` | 리스크·한계 | `ai` |
+| 9 | `next_steps` | 추가 조사 권장 | `ai` |
+| 10 | `conclusion` | 결론 | `ai` |
+
+**`result.outline`** (draft)
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `understood` | string | 이렇게 이해했어요 (one sentence) |
+| `period` | `{from, to}` (months) or `null` | 관찰 기간, computed by the server (below) |
+| `sections` | list of 10 | `{key, title, source, plan, points, item_ids}`: `plan` is what the section will cover, `points` 0–4 short facts. For `grade_api` and `evidence`, `plan` is a fixed sentence and `points` is empty |
+
+**`result.report`** (report)
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `title` | string | Report title |
+| `understood` | string | 이렇게 이해했어요 |
+| `period` | `{from, to}` (months) or `null` | 관찰 기간, computed by the server |
+| `sections` | list of 10 | `{key, title, source, item_ids, paragraphs}`. `paragraphs` is a list of `{text, evidence_ids}` (same shape as AI 해석 entries), so citations [1][2] attach per paragraph; there is no section-level `evidence_ids`. Empty for `grade_api` and `evidence` |
+
+`answer`, `candidates`, `evidence`, `limitations`, `validated`, and `fallback_reason` are as in §3.2; `interpretation` is `null`. In a draft `answer` summarizes the outline; in a report it is the conclusion in one or two sentences. Section `item_ids` list the items the section covers (for `grade`, the candidates; for `evidence`, every item in `evidence`), in the order the screen draws item rows.
+
+**Behavior**
+
+- **Period:** the earliest start month and latest end month over the `evidence` periods; evidence with only a week period is skipped. The model does not write it.
+- **Validation** (§3.2 plus): every `understood`, `title`, `plan`, `points` entry, and paragraph `text` follows the number rule; a paragraph's numbers must match the evidence its own `evidence_ids` cite; section `item_ids` must be in `evidence`; no text may state a sourcing grade (for example `A등급`, `등급은 B`), while pointing to 소싱 등급 설명 is allowed.
+- **Fallback:** if validation fails or the output cannot be read, all AI text is replaced: `answer` is the fixed sentence of §3.2, the `summary` section holds it as its only entry (a `plan` in a draft, one paragraph citing all evidence in a report), the other `ai` sections are empty, the report `title` is `소싱 검토 리포트`, and `understood` is the question. `evidence`, the `grade_api` and `evidence` sections, and `period` are kept.
+- **Report from a draft:** the draft's `outline` and `evidence` are given to the model as data, and the evidence keeps its IDs, as in 메모 반영.
+- Details of prompt and validation: be `docs/AI_CONTEXT.md` §5.8.
 
 ## 4. Payload and error behavior
 
@@ -243,7 +302,7 @@ The list carries no `trace`, `result` body, or `error`; open a record with `GET 
 | --- | --- | --- |
 | 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input |
 | 404 | `item_not_found` | Well-formed `item_id` missing from the item master |
-| 404 | `research_not_found` | Unknown `research_id` (§3.2, §3.3); for `POST /v1/research`, a `parent_research_id` that is unknown or not `completed`. "No longer kept" applies only to the in-memory store (tests, runs without a database) or a record deleted by a retention period (off by default) (§3.2 storage) |
+| 404 | `research_not_found` | Unknown `research_id` (§3.2–§3.4); for `POST /v1/research`, a `parent_research_id` that is unknown or not `completed`. "No longer kept" applies only to the in-memory store (tests, runs without a database) or a record deleted by a retention period (off by default) (§3.2 storage) |
 | 404 | `result_not_found` | The item exists but the mart has no row for it. All 16 items have one row per item-grain table (DATA_CONTRACT §1.1), so this signals a load problem to report to the data owner, not a missing value; missing values stay `200` with `status: "na"` |
 | 503 | `service_unavailable` | The database cannot be reached; only the exception class is logged |
 | 500 | `internal_error` | Any other unhandled error |
@@ -259,5 +318,6 @@ The list carries no `trace`, `result` body, or `error`; open a record with `GET 
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
 | 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
 | 0.4 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo: §2 `/items/{item_id}/onset` added (be #22); §3 `/briefing` describes the implemented response (be #23; form agreed with 지혜인 in fe #46: signals as object keys, status `available`/`empty`/`na` with `na_reason`, one topic summary sentence, `not_judged`, one evidence gap entry per item); §2 `/evidence` marked implemented (be #15); §1 unit code `iso_week` [Proposed] for `/onset`. The first draft of PR #148 described the earlier `/briefing` form of be #22; it was replaced before merge (지혜인, 이선진, PR #148). |
+| 0.7 | 2026-12-22 | DRAFT | AI02 report draft and report (be #35, shape agreed on fe issue #64): §3.2 `mode` adds `draft` and `report`, `result.outline` and `result.report`; new §3.4 with the request rules (parent modes, `422`), the 10 sections and their `source` (`ai` ×8, `grade_api`, `evidence`), outline and report fields (paragraphs `{text, evidence_ids}`), server-computed `period`, per-paragraph validation, no grade statements, and fallback; §3.3 list `mode` values; §4 `research_not_found` covers §3.4. |
 | 0.6 | 2026-12-22 | DRAFT | AI02 report storage (be #34): §3 `GET /v1/reports` and `GET /v1/reports/{research_id}` implemented; §3.3 new reports contract (`limit` 1–100, default 20; opaque `cursor`; optional `item_id`; `data: {items, next_cursor}` and item fields; `422`, `404`; detail same as `GET /v1/research/{research_id}`; run provenance stored, not returned); §3.2 storage in the database table `app_research`: records survive restarts, records left `queued` or `running` at startup become `failed` with the restart message, retention off by default, in-memory store only for tests and runs without a database ("latest 200" and "lost on restart" removed); §4 `research_not_found`: "no longer kept" only for the in-memory store or a retention-deleted record. |
 | 0.5 | 2026-12-16 | DRAFT | §3.2 AI01 research contract for the frontend (AI Sourcing on the real backend): `POST /v1/research` request and `202`; `GET /v1/research/{research_id}` with `state`, `trace`, `result` (`outcome`, `answer`, `candidates`, `evidence`, `limitations`, `validated`, `fallback_reason`), and `error` codes; polling every 1–2 seconds; in-memory storage in the first version; §4 `research_not_found`. Analytics only until DA4. 12/18 scope from main issue #157: tool list without grade and simulation, "문서 검색은 아직 지원하지 않아요" limitation, reports on 12/23; `mode` and `interpretation` (AI 해석, 12/18 best effort; strict output keeps it required and nullable). Implemented in be #27. `base_period` in price-index evidence (be #29). 메모 반영 (`parent_research_id`, `notes`; be #30); the draft step comes with AI02 on 12/23. |
