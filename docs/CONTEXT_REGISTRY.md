@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.46 |
+| Version | 0.49 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-22 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -42,7 +42,7 @@
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED (2026-12-16, main #139) |
-| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | APPROVED (2026-12-21, main #168) |
+| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.6 | DRAFT (0.5 APPROVED 2026-12-21, main #168) |
 | `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.11 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
@@ -124,3 +124,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.44 | 2026-12-21 | Reference | 지혜인 documents: ROADMAP 0.10 DRAFT (data refresh schedule, main #171) |
 | 0.45 | 2026-12-21 | Reference | 김한승 documents: ANALYTICS 0.7 DRAFT (§2.6 boundary value to the upper grade; §4 link to the V4 criteria agreed in main #159 on 2026-12-21) |
 | 0.46 | 2026-12-22 | Reference | 지혜인 documents: USER_TEST moved from Planned to Existing — `fresh-adventure-fe` `docs/USER_TEST.md` and `docs/USER_TEST_SCRIPT.md` 0.1 DRAFT (fe #68, merged 2026-12-22); ROADMAP 0.11 DRAFT (PV1 session date) |
+| 0.49 | 2026-12-22 | Reference | 김민지 documents: ARCHITECTURE 0.6 DRAFT (§3.2 backend start command `alembic upgrade head` then `uvicorn`, be PR #34; §4.1 `alembic_version` owner on old volumes, data PR #108; §7 item 1 done); 0.5 stays APPROVED. 0.47 and 0.48 are used by open PRs #181 and #182 |

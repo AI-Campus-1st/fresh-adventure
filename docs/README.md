@@ -29,7 +29,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.5 (current) | APPROVED (2026-12-16, #146) | D-006. Earlier versions are records; v4.5 is a non-binding reference. Versions listed in the folder README |
 | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.11 | DRAFT | Project schedule |
 | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED | Common technology stack; [Open] items after MVP (#44) |
-| ARCHITECTURE | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | APPROVED | System level: repositories, data flow and ETL order, shared Compose, database |
+| ARCHITECTURE | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.6 | DRAFT (0.5 APPROVED) | System level: repositories, data flow and ETL order, shared Compose, database |
 | Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.8 | Reference | Repository, path, owner, version, and status of context documents in all four repositories |
 | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT | Functional behavior, acceptance, and briefing copy by MVP feature |
 | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.7 | DRAFT | Common analytical rules and Sourcing Grade (SG01); links indicator owners |
