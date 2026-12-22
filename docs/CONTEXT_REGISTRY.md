@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.45 |
+| Version | 0.46 |
 | Status | Reference — snapshot, not an authority |
-| Date | 2026-12-21 |
+| Date | 2026-12-22 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
@@ -43,7 +43,7 @@
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
 | `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED (2026-12-16, main #139) |
 | `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | APPROVED (2026-12-21, main #168) |
-| `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.10 | DRAFT |
+| `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.11 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
@@ -54,6 +54,7 @@
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
 | `fresh-adventure-fe` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/DESIGN.md` | 지혜인 | 0.7 | DRAFT |
+| `fresh-adventure-fe` | USER_TEST (PV1 plan) and USER_TEST_SCRIPT (session script) | `docs/USER_TEST.md`, `docs/USER_TEST_SCRIPT.md` | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
 | `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.5 | DRAFT |
@@ -69,7 +70,6 @@
 | Repository | Document | Path | Owner | Version | Status |
 | --- | --- | --- | --- | --- | --- |
 | `fresh-adventure` | Security guide | `docs/` (name open, D-002) | 김한승 | — | Planned |
-| `fresh-adventure-fe` | USER_TEST (publishable materials) | `docs/` | 지혜인 | — | Planned |
 
 Other detailed technical documents (collection, preprocessing, pipeline, LLM and RAG design, screen specifications, repository architecture and testing) are created in the implementing repository when needed (D-008) and listed here when created.
 
@@ -123,3 +123,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.43 | 2026-12-21 | Reference | 지혜인 documents: MARKETING_ANALYTICS 0.13 DRAFT (§3 latest-26-weeks wording, data PR #94) |
 | 0.44 | 2026-12-21 | Reference | 지혜인 documents: ROADMAP 0.10 DRAFT (data refresh schedule, main #171) |
 | 0.45 | 2026-12-21 | Reference | 김한승 documents: ANALYTICS 0.7 DRAFT (§2.6 boundary value to the upper grade; §4 link to the V4 criteria agreed in main #159 on 2026-12-21) |
+| 0.46 | 2026-12-22 | Reference | 지혜인 documents: USER_TEST moved from Planned to Existing — `fresh-adventure-fe` `docs/USER_TEST.md` and `docs/USER_TEST_SCRIPT.md` 0.1 DRAFT (fe #68, merged 2026-12-22); ROADMAP 0.11 DRAFT (PV1 session date) |

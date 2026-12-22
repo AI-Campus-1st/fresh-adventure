@@ -27,7 +27,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not listed in §5 (author: 지혜인) | — | 확정 (team decision, 2026-12-01) | Decision record for D-005 |
 | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not listed in §5 (author: 지혜인) | v2 (file name) | 팀 검토 전 | Keyword and category list for DataLab requests |
 | Proposal | [proposal/README.md](proposal/README.md) | 김민지 | 5.5 (current) | APPROVED (2026-12-16, #146) | D-006. Earlier versions are records; v4.5 is a non-binding reference. Versions listed in the folder README |
-| ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.10 | DRAFT | Project schedule |
+| ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.11 | DRAFT | Project schedule |
 | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED | Common technology stack; [Open] items after MVP (#44) |
 | ARCHITECTURE | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.5 | APPROVED | System level: repositories, data flow and ETL order, shared Compose, database |
 | Context Registry | [CONTEXT_REGISTRY.md](CONTEXT_REGISTRY.md) | 김한승 | 0.8 | Reference | Repository, path, owner, version, and status of context documents in all four repositories |
@@ -44,6 +44,5 @@ Locations follow D-002 as amended by D-008; detailed technical documents go to t
 | Document | Owner (per TEAM_ROLES §5) |
 | --- | --- |
 | DESIGN | 지혜인 |
-| USER_TEST | 지혜인 |
 
 Documents in the data, backend, and frontend repositories (for example DATA_SPEC, DATA_FEASIBILITY, AI_CONTEXT, AI_EVALUATION) are listed in [CONTEXT_REGISTRY](CONTEXT_REGISTRY.md) §1. As of commit `963d917` with the context drafts v0.1 (PRD, ANALYTICS, DATA_CONTRACT, API_SPEC, TEST_PLAN), 2026-12-08. Update this index in the same PR whenever a document's version or status changes.
