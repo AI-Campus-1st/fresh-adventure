@@ -4,8 +4,8 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.15 |
-| Date | 2026-12-21 |
+| Version | 0.16 |
+| Date | 2026-12-22 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
@@ -427,7 +427,7 @@ Review points tell the MD what to check again. They do not affect the result or 
 
 | ID | Condition | Note |
 | --- | --- | --- |
-| P1 | The source of P, C, or Q is "내 추정" | r, S, G, and B are not judged by P1 or P7 |
+| P1 | The source of P, C, or Q is "내 추정" or empty | Empty means `null` or only spaces. Each input is judged separately. r, S, G, and B are not judged by P1 or P7 |
 | P2 | 70% ≤ break-even sales rate ≤ 100% | |
 | P3 | U ≤ C (a loss on every unit, even before fixed cost) | The calculation still runs |
 | P4 | Break-even sales rate > 100%, or U ≤ 0 | The cost is not recovered even if everything is sold |
@@ -567,7 +567,7 @@ One backend function calculates everything (`app/services/simulation.py`, `POST 
 | `commission_pct`, `shipping_cost`, `packaging_cost`, `units_per_box` | Inputs r, S, G, and B, sent and returned as `{value, source, checked_on}` like the other assumptions. Only `commission_pct` may have a decimal (one place) | `pct`; `krw` per parcel; base unit |
 | `break_even_price` | Break-even selling price | `krw` per base unit |
 | `unit_breakdown` | Per base unit: `purchase`, `commission`, `delivery`, `fixed`, `profit` (negative for a loss) | `krw` per base unit |
-| `review_points` | Points that apply, in display order: `{id, inputs}`. `inputs` names the inputs P1 (own estimate) and P7 (checked 30 or more days ago) are about; empty for the other points | - |
+| `review_points` | Points that apply, in display order: `{id, inputs}`. `inputs` names the inputs P1 (own estimate or empty source) and P7 (checked 30 or more days ago) are about; empty for the other points | - |
 | `missing_inputs` | Required inputs that are empty when `status` is `na` because of them | - |
 | `kamis_reference_price`, `kamis_reference_ym` | K (§5.5) to one decimal, and its month; `null` when there is no price that month | `krw` per base unit |
 | `kamis_diff_pct` | (C − K) ÷ K, signed, one decimal half up: the value shown with P5 (§5.9 T9 "+32.5%"). P5 is judged on the exact value | `pct` |
@@ -647,6 +647,9 @@ Invalid (422): r = 100, −1, or 10.55; S or G = −1; B = 0; or a decimal in S,
 | B4 | No KAMIS price in the latest month | P5 not judged ("-") |
 | B5 | C 1,299, K 1,000 (+29.9%) | No P5 |
 | B6 | Two varieties in the month: 1,000 KRW/kg for 10 days and 1,300 KRW/kg for 20 days | K = 1,200 KRW/kg |
+| B7 | Source of P empty (`null`); sources of C and Q entered, not "내 추정" | P1, `inputs`: P |
+| B8 | Source of P empty, C "내 추정", Q entered | P1, `inputs`: P, C |
+| B9 | Sources of P, C, and Q entered, none "내 추정"; sources of F, r, S, G, and B empty | No P1 |
 
 K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 
@@ -691,6 +694,7 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 13 | KAMIS retail reference price (§5.5.1): mart table and load (김민지), API fields and API_SPEC §3.1 (김한승, after the mart is merged), screen (이선진, 지혜인) | As listed | To be agreed in issue #164 |
 | 14 | Commission, shipping, and packaging (§5.1–§5.9): names agreed 2026-12-21 (issue #164); calculation function and unit tests in be, API_SPEC §3.1, then the screen | 이선진 (function), 김한승 (API), 지혜인 (React) | 2026-12-31 |
 | 15 | Retail reference price per kg from the MD's weight (§5.5.1): API fields after item 13 (김한승), then the screen (지혜인). If it is not ready by the 2026-12-31 freeze, only the KAMIS unit is shown | 김한승, 지혜인 | 2026-12-31 |
+| 16 | P1 for an empty source (§5.4): condition, unit tests B7–B9, and API_SPEC §3.1 (김한승), then the P1 sentence on the screen, "출처가 내 추정이거나 비어 있어요" (지혜인) | 김한승, 지혜인 | 2026-12-31 |
 
 ---
 
@@ -713,3 +717,4 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 0.13 | 2026-12-21 | 이선진 | §5.5.1 KAMIS retail reference price (selling price) added: 유통업체 prices, with rules for variety, grade, unit, month, and missing values (issue #164). Fixed wording (§5.7), field names agreed with 김한승 (§5.8), test cases R1–R7 (§5.9), and §6 items 13–14 added. Formulas, review points, and existing test cases unchanged. |
 | 0.14 | 2026-12-21 | 이선진 | BS03 costs (issue #164, fe issue #61): commission r, shipping S, packaging G, and units per box B added to §5.1 with starting values the MD can change. §5.2 net receipt per unit, break-even selling price, and `net_margin_pct`, the margin rate after all costs, which screens show; `margin_pct` stays before fixed cost (김한승, issue #164). §5.3 rounding, §5.4 P3 and P4, §5.6, §5.7 wording and which sentences the server sends (지혜인, PR #173), §5.8 fields and `notes` keys, §5.9 C1–C9, V5, V6, and the net margin column, and §6 item 14 updated. With r, S, G, and B empty, all T1–T14 and V1–V4 results are unchanged. |
 | 0.15 | 2026-12-21 | 이선진 | §5.5.1 price per kg for the seven items sold by the piece or head, from a weight the MD enters (fe issue #61; fields agreed by 김한승 and 지혜인): input `retail_unit_weight_kg`, output `kamis_retail_reference_price_per_kg` (§5.8), wording (§5.7), test cases R8–R15 (§5.9), and §6 item 15. Without a weight nothing changes. Formulas, review points, and existing test cases unchanged. |
+| 0.16 | 2026-12-22 | 이선진 | §5.4 P1 also applies when the source of P, C, or Q is empty (agreed by 지혜인 and 김한승 in fe PR #67): without it, leaving the source empty gave fewer warnings than choosing "내 추정". §5.8 `review_points` description, §5.9 B7–B9, and §6 item 16 added to match. Formulas, field names, display order, and existing test cases unchanged. |
