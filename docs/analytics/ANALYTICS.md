@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | ANALYTICS |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/analytics/ANALYTICS.md` |
-| Last Updated | 2026-12-21 |
+| Last Updated | 2026-12-22 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -82,7 +82,7 @@ Baseline weights are equal (1/3 each). This is a neutral starting point, not an 
 ### 2.7 Output
 Per item: grade or N/A with reason; S(i) and the three percentiles; original values with units, periods, and sources; flags; method version `sg01-v0.1`; snapshot identifier (`fetched_at` of the inputs). Per snapshot: cohort size |E| and, for each input, its direction (`higher_is_preferred` or `lower_is_preferred`). Percentiles are positions within E, not across all 16 items. Reports keep the grade version originally used.
 
-Items with the same S(i) can have different profiles, so screens show the component percentiles in the sourcing grade evidence tab (DESIGN (`fresh-adventure-fe/docs/DESIGN.md`) §14.3 row 8) next to the original values, with the input direction. The candidate comparison table and chips show only the grade badge (D8).
+Items with the same S(i) can have different profiles, so screens show the component percentiles in the sourcing grade tab (DESIGN (`fresh-adventure-fe/docs/DESIGN.md`) §14.3, Product Intelligence 4-1) next to the original values, with the input direction, and in the sourcing grade radar (DESIGN §8.6) on that tab and on Candidate Comparison. The radar uses the percentiles only, never the grade or S(i), and is hidden at stage (b) of DESIGN §2.5. The candidate comparison table and chips show only the grade badge (D8, changed in fe issue #72 on 2026-12-22).
 
 ### 2.8 Dry run (2026-12-10, for method review only)
 A dry run on the loaded marts (15 eligible items; dried red pepper N/A because BS01 is `na`) gave composite scores from 28.6 to 64.3, with identical scores at several points. Two items with different profiles reached the same score: one led by wholesale growth, the other by price stability and relative interest despite verified negative growth (garlic, −6.5% in the BS01 result table). This is expected behavior of an additive index, not by itself a method error. Item-level dry-run scores and grades are not published until the specification is approved.
@@ -128,7 +128,7 @@ Small-sample results are exploratory. No predictive validity is claimed without 
 | D5 | Exact cut points | Open | Team |
 | D6 | Minimum cohort size (5) | Proposed | 김한승 |
 | D7 | Include partial-evidence items in E | Agreed: included with one flag per input; compared in V4 (#119, 2026-12-11) | 김민지 |
-| D8 | Show component percentiles with the grade | Agreed: evidence tab only; comparison table shows the badge (#119, 2026-12-11) | 지혜인 |
+| D8 | Show component percentiles with the grade | Agreed: sourcing grade tab (4-1) and the candidate comparison radar; comparison table and chips show the badge (#119, 2026-12-11; radar added in fe #72 by all four members, 2026-12-22) | 지혜인 |
 
 ## Revision history
 
@@ -141,3 +141,4 @@ Small-sample results are exploratory. No predictive validity is claimed without 
 | 0.5 | 2026-12-17 | DRAFT | §2.8 first-demonstration exception: the 12/18 screens and recording show API grades, composite scores, and percentiles with "명세 승인 전 · 경계 미확정" (beside the grade in Product Intelligence, once on the grade row in Candidate Comparison; no grades in item-pick lists). Agreed in main #157 (이선진, 김민지, 김한승) and fe #54 (지혜인); replaces R30's pending notice. Item-level results stay out of documents; D3–D5 still decided after V4. PR #161 review (이선진): label placement, scope, and agreement record. |
 | 0.6 | 2026-12-17 | DRAFT | §2.6 tie rules from main #159 (이선진 proposal; agreed by all four members 2026-12-17): input ties by average-rank percentile, identical composite scores get the same grade, ties decided on unrounded values, counts per grade not forced; quantile position of S(i) uses the §2.3 average-rank percentile. Levels: S–D and N/A is the PTS §8.2 initial plan used by the API and the demo, not a final decision (corrects v0.4 "Levels decided"); D4 open for levels and cutting method. |
 | 0.7 | 2026-12-21 | DRAFT | §2.6 a boundary value belongs to the upper grade (80 → S; `x >= bound` in be `grade.py`), as agreed in main #159. §4 links the V4 criteria and outcome rules agreed by all four members on 2026-12-21 (main #159 summary comment). No change to inputs, weights, cut points, or levels; D3–D5 still decided after V4. |
+| 0.8 | 2026-12-22 | DRAFT | §2.7 and §4 D8: component percentiles also appear in the sourcing grade radar on Product Intelligence 4-1 and Candidate Comparison (DESIGN v0.7.9 §8.6); the radar uses percentiles only, never the grade or S(i), and is hidden at stage (b) of DESIGN §2.5; the comparison table and chips still show only the grade badge. D8 changed in fe issue #72, agreed by all four members on 2026-12-22. No change to inputs, weights, cut points, or levels. |
