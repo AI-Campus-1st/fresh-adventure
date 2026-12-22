@@ -5,8 +5,8 @@
 | Item | Value |
 | --- | --- |
 | Status | **PROPOSED** |
-| Version | 0.12 |
-| Date | 2026-12-21 |
+| Version | 0.13 |
+| Date | 2026-12-22 |
 | Approved by | Pending |
 | Approval date | Pending |
 | Document owner | 김한승 |
@@ -575,14 +575,14 @@ Re-estimation for the PTS v1.0 task set is open (R27). Until it is done, no memb
 | FB4 | Goal-versus-current-scope table | 김한승 | W5 | P0 |
 | FB5 | Final presentation material and delivery | 지혜인 | W5–W6 | P0 |
 
-### 14.3 Milestones (working days, ROADMAP v0.6)
+### 14.3 Milestones (working days, ROADMAP v0.11)
 
 | Week | Milestone | Focus |
 | --- | --- | --- |
 | W1 11/30–12/4 | **12/4** data, contracts, interfaces | DATA_FEASIBILITY; collectors; DATA_SPEC; contracts; chart interface; PERSONA, DESIGN start |
 | W2 12/7–12/11 | **12/11** result tables | Marts; DQ01; BS01–BS02; MK01–MK02; grade specification draft; APIs; pages on mock data |
 | W3 12/14–12/18 | **12/18** first demo | Product exploration and Product Intelligence on real data; AI sourcing as prototype or limited real flow |
-| W4 12/21–12/24 | **12/24** feature completion | SG01 v1; AI01–AI02; briefing signals; simulation (if adopted) |
+| W4 12/21–12/23 | **12/23 (Wed)** feature completion; 12/24 (Thu) team day off | SG01 v1; AI01–AI02; briefing signals; simulation (if adopted) |
 | W5 12/28–12/31 | **12/31** freeze | V1–V8 results; PV1 user testing and fixes; deployment |
 | W6 1/4–1/6 | Final (date R8) | Bug fixes; documentation consistency; rehearsal |
 
@@ -671,7 +671,8 @@ Calibration pilots (v0.6 §14.3) remain recommended, retargeted to the new tasks
 
 | Version | Status | Approved by | Date | Note |
 | --- | --- | --- | --- | --- |
-| 0.12 | PROPOSED | — | — | Includes v0.11. First-presentation follow-up owners; final presentation 지혜인 (R2, R3); integration coordination 이선진 (R22, decided); AWS deployment by each member with cost rules (R21) |
+| 0.13 | PROPOSED | — | — | Includes v0.12. §14.3 W4 dates aligned with ROADMAP (12/23 feature completion, 12/24 team day off) |
+| 0.12 | PROPOSED → included in v0.13 | — | — | Includes v0.11. First-presentation follow-up owners; final presentation 지혜인 (R2, R3); integration coordination 이선진 (R22, decided); AWS deployment by each member with cost rules (R21) |
 | 0.11 | PROPOSED → included in v0.12 | — | — | DA4, DATA_FEASIBILITY, and simulation function ownership to 이선진 (issue #60) |
 | 0.10 | APPROVED | Project lead | 2026-12-07 | Current baseline. Includes v0.9; repository ownership and PR approval (D-007); document placement reference (D-008) |
 | 0.9 | PROPOSED → included in v0.10 | — | — | Data sources and items (D-005, R33); no assignment changes |
@@ -699,3 +700,4 @@ Member agreement boxes above are kept for the team's own sign-off record; approv
 | 0.10 (approved) | 2026-12-07 | Repository ownership: each repository has one owner who operates it and approves other members' pull requests (main 이선진, data 김민지, be 김한승, fe 지혜인); the main repository owner changes from 김한승 to 이선진; Repository Administrator role replaced (R4 superseded); PR review rules in §11.1 and §13 point to conventions §3; repository ownership separated from global context and document ownership (D-007); main repository Level 2 approval by document owner (D-007); main repository as documentation hub and technical document placement by repository in §6 (D-008, proposed). Includes v0.9 changes. No changes to analytical roles or document ownership. Approved by the project lead on 2026-12-07 |
 | 0.11 | 2026-12-08 | DA4 (RAG document corpus and usage rights) and the Introduction Simulation calculation function (SIM) move to 이선진 as accountable owner at 이선진's request (issue #60); 김한승 reviews both and wires the function into the API. The function stays one backend implementation in `fresh-adventure-be` (I-50). Revision 2 (issue #60): DATA_FEASIBILITY document ownership also moves to 이선진 (김한승 reviews; v0.1 draft in data PR #23); RACI adds a DATA_FEASIBILITY row with DA3 and DA4 (이선진 A/R) and renames the AI01 row to retrieval; §10 deliverables moved accordingly (including the simulation function missed in the first revision). Updated §1.0, §3, §4.2, §4.3, §5, §5.1, §8.1, §9, §10, §12.3 (I-52), §14.2 (P02, SIM), §17 (T10). Revision 3: §14.3 milestone dates aligned with ROADMAP v0.6 (working days); no assignment changes. Revision 4 (issue #104, D-009): §1.0 item 11, §2.1 governance (no project lead role; document approval by team agreement; document owners approve changes to their own documents), §17 note; past approval records unchanged. Status PROPOSED |
 | 0.12 | 2026-12-21 | First-presentation (12/18) mentor feedback follow-up, proposed by the Project Manager. §1.0 item 12; §3 splits integration coordination (이선진) from AWS deployment (each member); §3.1 AWS cost control (main #166 review, 이선진), cost management owner 이선진 (2026-12-21); §12.2 I-31, I-32, I-38; §4.1–§4.4 follow-up bullets: selling-price reference from KAMIS distributor retail prices (main issue #164; 김민지 data, 이선진 rules and simulation, 김한승 API fields and API_SPEC §3.1 (main #169), 지혜인 screen), presentation EDA following data issue #89 (김민지 common EDA and eight sourcing insights, 이선진 review of the price and volume insights, 지혜인 review of the interest-start insight and the weekly holiday effect, which BI01 does not read), goal-versus-current-scope table (김한승), final presentation (지혜인); §8.1, §8.3 integration coordination; §9 RACI rows; §14.2 D22 and D23 split, FB1–FB5; §16 R2 and R3 decided for the final presentation (지혜인, PM, 2026-12-21), R22 decided (이선진, 2026-12-21), R21 decided (AWS EC2 deployment required; no single owner, each member deploys on their own, team decision 2026-12-21); §4.4 interest EDA from derived values only (DataLab raw values stay with the key holder); §4.3 margin from the MD-entered selling price, R30 closed (main issue #157); §17 T11 and approval record. Dates in ROADMAP v0.9 §3.1. Includes v0.11. Status PROPOSED |
+| 0.13 | 2026-12-22 | §14.3 milestones aligned with ROADMAP v0.11: W4 is 12/21–12/23 with feature completion on **12/23 (Wed)**, and 12/24 (Thu) is a team-wide day off (ROADMAP v0.7 onward; 지혜인, fe issue #64). Heading reference ROADMAP v0.6 → v0.11. No change to owners or scope. Includes v0.12; status PROPOSED |
