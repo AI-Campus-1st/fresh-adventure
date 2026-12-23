@@ -3,18 +3,18 @@
 | Item | Value |
 | --- | --- |
 | Document | TECHSTACK.md |
-| Status | **APPROVED** (v0.8) |
-| Version | 0.8 |
-| Date | 2026-12-15 |
+| Status | **DRAFT** (v0.9) · v0.8 **APPROVED** 2026-12-16 |
+| Version | 0.9 |
+| Date | 2026-12-23 |
 | Approved by | v0.8: team agreement (main issue #104); agreed in main issue #139 by 이선진 (change author), 지혜인, 김민지 (document owner), 김한승; recorded by 김민지. v0.7: team agreement; agreed in data issue #58 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). v0.6: GitHub Approve on PR #103 by 이선진, 김민지, 김한승. Earlier versions: revision history |
-| Approval date | 2026-12-16 (v0.8); 2026-12-10 (v0.7; v0.6 also 2026-12-10) |
+| Approval date | v0.9: pending. 2026-12-16 (v0.8); 2026-12-10 (v0.7; v0.6 also 2026-12-10) |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, AI), 지혜인 (frontend), 이선진 (KOSIS·KAMIS collectors, BS03 formulas) |
 | Source | [PTS v1.0](../planning/PTS.md) §18–§19; [proposal v5.2](../proposal/proposal_v5.2.md); [RULES](../../RULES.md) §7, §9; [conventions](../conventions.md) v0.4 §4, §5; [DECISION_LOG](../DECISION_LOG.md) D-001, D-002, D-005, D-008; [TEAM_ROLES](../planning/TEAM_ROLES.md) §5.1; [ROADMAP](../management/ROADMAP.md) v0.5; [MVP](../planning/MVP.md) v0.4 (DRAFT, reference) |
 
 > This document records the technologies for each layer. Proposed items were approved in v0.3 (2026-12-07), and the items proposed in v0.4, v0.5, v0.6, v0.7, and v0.8 with those versions (2026-12-08, 2026-12-09, 2026-12-10, 2026-12-10, 2026-12-16). [Open] items are not installed or initialized until their own approval (§7).
 >
-> TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (LLM provider, retrieval store) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. MVP v0.4 (DRAFT) is the current reference; [Open] items that depend on it stay open until MVP approval. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided by the deployment owner (R21) in W3–W5. The capstone guide's deployment requirement was confirmed by 김한승 on 2026-12-07. ROADMAP v0.5 sets approval before page implementation (by 12/13).
+> TECHSTACK is phase 3 in TEAM_ROLES §5.1, the same phase as MVP and PRD. Items that depend on the MVP scope (retrieval store, embedding model; the LLM provider until v0.9) are marked **[Open]** and are decided after the MVP scope is set and before the related feature is built. MVP v0.4 (DRAFT) is the current reference; [Open] items that depend on it stay open until MVP approval. Deployment items (deployed database, frontend hosting) are also **[Open]** and are decided in W3–W5; there is no single deployment owner, each member deploys (R21, team decision 2026-12-21). The capstone guide's deployment requirement was confirmed by 김한승 on 2026-12-07. ROADMAP v0.5 sets approval before page implementation (by 12/13).
 >
 > This document only decides **which technologies are used**. Procedures, verification criteria, and policies are set in their owner documents; this document links to them (CLAUDE.md rule 7).
 
@@ -28,7 +28,9 @@
 - **프런트엔드 단위 테스트(v0.6, 2026-12-10 승인):** Vitest. 차트 어댑터(API 응답 → 차트 props)를 단위 테스트로 확인하기 위해 앱 골격과 함께 넣는다(fe #20, #22). 사용자 흐름 테스트(Playwright 후보)와 코드 품질 도구는 계속 [Open].
 - **EDA 개발 도구(v0.7, 2026-12-10 승인, data #58):** `ipykernel`, `matplotlib`. BI01 노트북용으로 data 저장소 `requirements-dev`에만 넣고, 배포·`mart-load` 이미지에는 넣지 않는다. `jupyterlab`은 넣지 않는다.
 - **RAG 문서(v0.8, 2026-12-16 승인):** DA4 결정을 2026-12-14에 기록했다(DATA_FEASIBILITY v0.3 4.8절, data PR #75). 법령·고시 4개, 농식품부 공공누리 1유형 보도자료, 팀 지표 설명 절만 쓰고, 농안법과 4유형·표시 없는 문서는 뺀다. 김한승 리뷰나 TEAM_ROLES v0.11 승인 뒤 확정한다.
-- **[Open]:** LLM 제공사·모델은 MVP 범위 확정 후 AI 구현 전, RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 배포 담당(R21)이 W3–W5에 결정한다. AWS 배포 담당(R21)은 미정이다.
+- **데이터 자동 갱신(v0.9, main #171, 2026-12-21 네 명 합의):** 손으로 하던 수집·갱신을 **cron**으로 돌린다. 데이터랩 키 보유자(김민지)의 서버 한 곳에서만 수집 → 확인 → 지표 → 마트 → DQ01 → 적재를 `scripts/pipeline/run_refresh.py`(표준 라이브러리) 하나로 돌리고, 다른 배포는 그 마트 CSV를 받아 적재한다. 주기는 데이터랩 주 1회, 정산정보·KAMIS 월 1회(그달이 끝난 뒤). 멈출 때는 cron을 끄고 날짜를 #171에 적는다(V4 시험 중, 1/4 동결 뒤). 실패는 로그로 확인하고, 실패하면 이전 마트가 그대로 남는다. EventBridge·Lambda 같은 관리형 스케줄러는 계속 쓰지 않는다(§5).
+- **LLM (v0.9):** OpenAI `gpt-6.2-sol`로 정했다(김한승, main #157, 2026-12-17). 백엔드에서만 부르고 모델 이름은 `LLM_MODEL`에서 읽는다.
+- **[Open]:** RAG 저장소·임베딩은 DA4 확인 후 RAG 구현 전, 배포 구성·프런트엔드 호스팅은 W3–W5에 정한다. AWS 배포는 한 사람이 맡지 않고 각자 한다(R21, 2026-12-21 팀 결정, ROADMAP).
 - **쓰지 않음:** 판매·수요 예측용 ML 라이브러리(Prophet, LightGBM 등). PTS가 예측을 범위 밖으로 정했다.
 - 키는 환경변수로만 다루고, LLM은 백엔드에서만 호출한다. 데이터랩 원본 수치는 외부 LLM에 보내지 않고 파생 지표만 보낸다. 정산정보는 AI 활용까지 가능함을 확인했다(BUSINESS_ANALYTICS §3.2, DA3). 이용 조건이 확인되지 않은 출처의 외부 전송은 DATA_FEASIBILITY에서 확인한 뒤 정한다.
 
@@ -88,13 +90,13 @@ The choices follow these constraints.
 | Database | PostgreSQL | Proposed | 김민지 (schema), 김한승 (data access) |
 | DB driver, access, migrations | psycopg, SQLAlchemy, Alembic | Proposed | 김한승 (data-repository loading with 김민지) |
 | Backend API | FastAPI, Uvicorn | Proposed | 김한승 |
-| LLM provider | **[Open]** | After the MVP scope, before AI work | 김한승 |
+| LLM provider and model | OpenAI, `gpt-6.2-sol` (backend only, from `LLM_MODEL`) | Decided (main #157, 2026-12-17) | 김한승 |
 | Retrieval store (RAG) | **[Open]** — candidate: `pgvector` in the same PostgreSQL | After the MVP scope and DA4, before RAG work | 김한승 |
 | Frontend framework | React, Vite | Proposed (issue #44) | 지혜인 |
 | Chart library | Apache ECharts | Proposed (issue #44) | 김민지 |
 | Test tools | pytest, FastAPI TestClient (Python); frontend unit: Vitest (§4.7); frontend user flows: **[Open]**, candidate Playwright | Proposed (Python); frontend unit approved in v0.6; user flows [Open] | Each owner |
 | Local runtime | Docker and Docker Compose | Proposed | 김민지 (shared Compose), component owners |
-| Deployment | AWS EC2 with Docker | Proposed; owner TBD (R21) | TBD |
+| Deployment | AWS EC2 with Docker | Proposed; no single owner (R21, 2026-12-21) | Each member (R21) |
 | Collaboration | GitHub (Issues, PRs), Claude Code, Notion (WBS) | **In use** | All |
 
 ## 4. Layers
@@ -120,6 +122,9 @@ The choices follow these constraints.
 | Keys | Read from the repository `.env` (`DATA_GO_KR_SERVICE_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`, `KOSIS_API_KEY`). Never printed or logged |
 | Raw output | `data/raw/{source}/`, excluded from Git (`data/**` in `.gitignore`) |
 | Processed output | `data/processed/{source}/`, excluded from Git |
+| New periods | 정산정보 and KAMIS collectors fetch only months that have ended and are not collected yet (data PRs #101, #102); the DataLab collector fetches again in full up to the last complete week, because each request is scaled to its own maximum (data repository `scripts/pipeline/README.md`) |
+| Refresh run | `scripts/pipeline/run_refresh.py` in the data repository, standard library only (main issue #171; data PRs #94, #99, #105): optional collection (`--fetch`) → collection check → indicators → marts → DQ01 → optional load (`--load`). It calls the owners' scripts unchanged. The first failing step stops the run and restores `data/processed/` and `data/mart/`; the load is one transaction. Log `data/interim/refresh/refresh_<start time>.log` with counts and derived values only; a lock file stops a second run |
+| Schedule | **cron** on one server, the DataLab key holder's (김민지; main issue #171, agreed by all four members 2026-12-21): DataLab weekly; 정산정보 and KAMIS monthly, after the month ends. Other deployments do not collect; they load the mart CSV files built there. Paused by turning cron off, with the dates recorded in main issue #171 (V4 test, and after the 1/4 freeze). Until the server is ready, `run_refresh.py` is run by hand. cron times **[Open]** (김민지, with the server); status Proposed (main #171) |
 | DataLab | Terms reviewed (proposal v3.4 5-7; conventions §4). 김민지 is the sole key holder and caller. Collector in the data repository `scripts/datalab/` (data PR #14, merged 2026-12-07): weekly Shopping Insight and Search Trend, monthly Shopping Insight by age. Raw values are not committed. |
 
 Sources and their usage terms are decided in DATA_FEASIBILITY, not here.
@@ -128,7 +133,7 @@ Sources and their usage terms are decided in DATA_FEASIBILITY, not here.
 
 - **`pandas`** for preprocessing, joins, and mart tables. Current analysis scripts (BS01, BS02) compute with the standard library, without `pandas`, and stay as they are; BS01 (`make_bs01_k10.py`) loads the collection module `national_fetch.py`, so running it needs `requests` and `python-dotenv`. New processing code may use `pandas`.
 - Statistics needed by the analysis specifications (for example coefficient of variation) are computed with the standard library or `pandas`. No additional statistics package is added until an analysis specification needs one.
-- ETL runs as a **Python CLI** that can be run and re-run manually, logging counts, failure reasons, and run time with `logging`. Secrets and raw values are not logged.
+- ETL runs as a **Python CLI** that can be run and re-run manually, logging counts, failure reasons, and run time with `logging`. Secrets and raw values are not logged. The same scripts run in order from `run_refresh.py`, by hand or from cron (§4.2).
 - Database loading uses psycopg and SQLAlchemy. Mart loading (data repository `scripts/mart/load_marts.py`) uses psycopg with PostgreSQL `COPY` in one transaction.
 - Code moves from `scripts/` into the package `src/fresh_adventure_data/` when the structure is approved (data repository README).
 - ETL order, deduplication keys, transaction scope, and data quality rules are set in ARCHITECTURE and DATA_SPEC.
@@ -143,7 +148,7 @@ Sources and their usage terms are decided in DATA_FEASIBILITY, not here.
 | Data marts | PostgreSQL relational tables and SQL queries | Proposed |
 | Local database | PostgreSQL container in the shared Docker Compose (D21), data kept in a Docker volume | Proposed |
 | Database layout | One database (`fresh_adventure`) shared by the pipeline and the backend. Mart tables are defined in the data repository (`sql/schema/`) and loaded by its load step; backend application tables are defined in `fresh-adventure-be/migrations/` (§4.5). Each side changes only its own tables. The backend has read-only access to mart tables and read-write access to its application tables (team meeting, 2026-12-09). This is enforced by separate database users: the pipeline user owns and loads the mart tables; the backend user has only `SELECT` on them and creates and writes its application tables (`GRANT`; where the user and grant setup lives is set in ARCHITECTURE) | Proposed |
-| Deployed database | AWS RDS for PostgreSQL, or PostgreSQL on the EC2 host; backup and restore decided with it | **[Open]** — decided with the deployment owner (R21) |
+| Deployed database | AWS RDS for PostgreSQL, or PostgreSQL on the EC2 host; backup and restore decided with it | **[Open]** — decided by the members; each member deploys (R21, 2026-12-21) |
 | Raw files (deployment) | AWS S3 (`S3_RAW_BUCKET` in `.env.example`), only for data whose storage is permitted | Proposed; to be reviewed with the deployment design |
 
 Why PostgreSQL: relational marts and result tables fit the analysis outputs; it was the planned database since proposal v3.4; and `pgvector` can hold RAG embeddings in the same database if chosen (§4.6).
@@ -174,14 +179,14 @@ The backend owns the simulation calculation function and the AI endpoints (TEAM_
 
 | Item | Decision | Status |
 | --- | --- | --- |
-| LLM provider and model | **[Open]**. Decided after MVP fixes the AI scope. Criteria: data-handling terms for prompts, Korean output quality, structured output and tool-calling support, cost within the team budget | After the MVP scope, before the related work |
+| LLM provider and model | **OpenAI, `gpt-6.2-sol`** (김한승, main issue #157, 2026-12-17), called through the Responses API in the backend (`app/ai/llm/client.py`); the model name comes from `LLM_MODEL`. Criteria used: data-handling terms for prompts, Korean output quality, structured output and tool-calling support, cost within the team budget | Decided 2026-12-17 (main issue #157) |
 | Where the LLM is called | **Backend only.** Keys in `LLM_API_KEY` and `LLM_MODEL` (backend `.env`); never in the frontend | Proposed |
 | Data sent to the LLM | DataLab raw values are never sent; derived indicators only (`AI_EXCLUDE_DATALAB` setting kept on). 정산정보 terms permit AI use ([BUSINESS_ANALYTICS](../analytics/BUSINESS_ANALYTICS.md) §3.2, DA3). External transfer of sources whose terms are not yet confirmed is decided after DATA_FEASIBILITY confirms them. MVP v0.4 §5 also proposes keeping absolute supplier amounts and unrestricted commercial free text out of LLM inputs (effective on MVP approval) | Proposed (proposal v3.4 §5-7; be repository CLAUDE.md) |
 | LLM permissions | No arbitrary SQL execution or database writes by the LLM; it calls only tool functions defined by the backend | Proposed |
 | Response validation | Pydantic validation of tool inputs and structured responses | Proposed |
 | Call limits | Call timeout; output length, call count, and cost limits. Values are set in AI_CONTEXT. MVP v0.4 §6 requires an enforceable spending limit before live use | Proposed |
 | Retrieval store | **[Open]**. Candidate: `pgvector` extension in the same PostgreSQL, to avoid a separate service | After the MVP scope and DA4, before RAG work |
-| Embedding model | **[Open]**. Chosen with the LLM provider | After the MVP scope, before the related work |
+| Embedding model | **[Open]**. Chosen for RAG; the LLM provider is OpenAI (v0.9) | After DA4, before RAG work |
 | Orchestration | Direct SDK calls with the backend's own tool functions first. A framework is added only if MVP needs one | Proposed |
 | RAG documents | Only documents whose usage rights are confirmed (DA4). No document collection or embedding before then | DA4 decision recorded on 2026-12-14 (DATA_FEASIBILITY v0.3 §4.8, DRAFT; data PR #75): four statutes and notices (원산지표시법, 농수산물 품질관리법, 농산물 표준규격, 식품표시광고법), MAFRA KOGL type-1 press releases, and the team's indicator sections; 농수산물 유통 및 가격안정에 관한 법률 and type-4 or unmarked documents excluded. Final after 김한승's review or the approval of TEAM_ROLES v0.11 (DATA_FEASIBILITY §4.8). Collection follows the manifest and collection methods in DATA_FEASIBILITY §4.7. If the corpus is not collected at the first demonstration, AI answers use approved analysis only and mark document-dependent requests as unavailable. This mode does not meet the final V7 (RAG) requirement |
 
@@ -208,8 +213,8 @@ Screens show the values returned by the backend API and do not recalculate grade
 | Containers | Docker | Proposed (PTS §18) |
 | Local orchestration | **Docker Compose**, one shared file (D21, 김민지): PostgreSQL and pipeline services first. The pipeline service `mart-load` runs the mart load once after the database is healthy, from a `python:3.13-slim` image with `requirements.txt` (data PR #40); backend and frontend services added and tested by their owners and reviewed by 김민지. The backend runs from its own Dockerfile; the frontend runs locally during development and in Compose (behind Nginx) for integrated runs (team meeting, 2026-12-09) | Proposed |
 | Compose location | The data repository (`fresh-adventure-data/compose.yaml`). The four repositories are cloned side by side in one folder, and Compose refers to the others by relative paths (for example `../fresh-adventure-be`). The four independent repositories stay; no parent Git repository is created. Integrated runs use one `.env` next to the Compose file; a repository run on its own uses its own `.env` (for example the backend `LLM_API_KEY`, §4.6, and the frontend `VITE_API_BASE_URL`, §4.7), with the same key names. The database address differs by where the code runs: `db:5432` inside Compose, `localhost:5433` from the host, so `DB_HOST` and `DB_PORT` (or a `DATABASE_URL` built from them) differ between the two; port assignment is set in ARCHITECTURE. Only `.env.example` (key names) is committed (team meeting, 2026-12-09) | Proposed |
-| Deployment | AWS EC2 with Docker. Candidate: a single EC2 host with Docker Compose, with Nginx and HTTPS if needed | Proposed (PTS §18; capstone guide confirmed by 김한승, 2026-12-07); owner TBD (R21) |
-| Frontend hosting | **[Open]**. Same EC2 host, or static hosting (for example S3 with CloudFront, as in proposal v3.4). The frontend owner prefers the same EC2 host behind Nginx (issue #44) | With deployment owner |
+| Deployment | AWS EC2 with Docker. Candidate: a single EC2 host with Docker Compose, with Nginx and HTTPS if needed | Proposed (PTS §18; capstone guide confirmed by 김한승, 2026-12-07); each member deploys (R21, 2026-12-21) |
+| Frontend hosting | **[Open]**. Same EC2 host, or static hosting (for example S3 with CloudFront, as in proposal v3.4). The frontend owner prefers the same EC2 host behind Nginx (issue #44) | 지혜인 (frontend static hosting, J14) |
 | Database access | The deployed database is not exposed publicly | Proposed |
 | Cost control | Run AWS resources only when needed; set an AWS Budgets alert. Check remaining costs such as EBS and S3 after stopping EC2. An alert is not a spending cap | Proposed |
 
@@ -242,7 +247,7 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | --- | --- |
 | Forecasting libraries (Prophet, LightGBM, and similar) from proposal v3.4 | PTS excludes sales, demand, and cost forecasting |
 | Weather, production, and customs data pipelines | Not data sources (D-005; TEAM_ROLES §8.2) |
-| Scheduler services (EventBridge, Lambda) from proposal v3.4 | Not needed for the MVP; data is refreshed manually. Revisit if a refresh schedule is required |
+| Managed scheduler services (EventBridge, Lambda) from proposal v3.4 | Not needed: the refresh runs from cron on one server (§4.2, main issue #171). Until v0.8 the data was refreshed by hand and no scheduler was used |
 | Git submodules or a parent repository | RULES §7, D-002 |
 
 ## 6. Open Items
@@ -251,15 +256,16 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | --- | --- | --- | --- |
 | 1 | Frontend framework, language, and runtime: proposed in §4.1 and §4.7 — React, TypeScript, Vite, Node.js 24 LTS, npm (issue #44) | 지혜인 | Proposed 2026-12-07 (binding on approval) |
 | 2 | Chart library: proposed in §4.7 — Apache ECharts (issue #44) | 김민지 with 지혜인 | Proposed 2026-12-07 (binding on approval) |
-| 3 | LLM provider, model, embedding model | 김한승 | After the MVP scope, before AI work (embedding after DA4, before RAG work) |
+| 3 | Embedding model (LLM provider and model decided in v0.9: OpenAI `gpt-6.2-sol`, main issue #157) | 김한승 | After DA4, before RAG work |
 | 4 | Retrieval store (`pgvector` or other) | 김한승 | After the MVP scope and DA4, before RAG work |
-| 5 | Deployed database (RDS or PostgreSQL on EC2) and frontend hosting | Deployment owner (R21) | W3–W5 |
+| 5 | Deployed database (RDS or PostgreSQL on EC2) and frontend hosting | Each member (R21, 2026-12-21); frontend static hosting 지혜인 (J14) | W3–W5 |
 | 6 | Confirm the capstone guide's deployment requirement (Docker, AWS EC2) | 김한승 (PTS owner) | Confirmed 2026-12-07 (Docker required, AWS EC2 specified, no frontend constraint; #45) |
 | 7 | Move the DataLab collector script into the data repository (data repository PR #14) | 김민지 | Done 2026-12-07 |
 | 8 | Dependency pinning method: proposed in §4.1 — `requirements.in` plus a full `pip freeze` list built on Linux, dev files separate (issue #56) | 김민지, 김한승 | Proposed 2026-12-07 (binding on approval) |
 | 9 | Shared Compose location and repository linking: proposed in §4.8 — data repository, side-by-side clones with relative paths (team meeting, 2026-12-09) | 김민지 with component owners | Proposed 2026-12-09 (binding on approval) |
 | 10 | Report storage and output scope; whether authentication is needed | PRD (김한승), with backend and frontend | After the MVP scope, before the related work |
 | 11 | Frontend test tools and code quality tools. Unit tests: proposed in §4.7 — Vitest (fe #22). User-flow tests and code quality tools remain open | 지혜인 (frontend); each owner | Unit tests approved 2026-12-10 (v0.6); the rest after the related need is set |
+| 12 | Refresh server and cron times; switch from manual runs to cron (§4.2) | 김민지 | 12/30–12/31, or the day the server is ready (main issue #171) |
 
 ## 7. Approval
 
@@ -284,3 +290,4 @@ Technology candidates for proposal v5.2 §4-4 (sourcing report, and a proposal g
 | 0.7 | 2026-12-10 | 김민지 | EDA development tools added: `ipykernel`, `matplotlib` in the data repository `requirements-dev` only, for BI01 notebooks (§3, §4.3); not in deployment or `mart-load` images; `jupyterlab` not added. Approved by team agreement (main issue #104): agreed in data issue #58 by 이선진, 지혜인, and 김한승 (2026-12-10); recorded by 김민지 (document owner). |
 | 0.8 | 2026-12-15 | 이선진 (document owner 김민지) | §4.6 RAG documents: DA4 decision recorded (DATA_FEASIBILITY v0.3 §4.8, data PR #75) — the corpus, exclusions, and when it becomes final; the analytics-only fallback now applies if the corpus is not collected by the first demonstration. Korean summary line. Status DRAFT for v0.8; v0.7 stays approved. |
 | 0.8 approval | 2026-12-16 | 김민지 (record) | Approved by team agreement (main issue #104): agreed in main issue #139 by 이선진 (change author), 지혜인, and 김민지 (document owner) on 2026-12-15 and 김한승 on 2026-12-16, at main `0b34ee1` (TECHSTACK unchanged through `0cc29cc`). [Open] items (LLM provider and model, retrieval store, embedding, deployment) are not part of the approval. Next version: §4.6 RAG documents — the DA4 condition "after 김한승's review" is met (data PR #75 review, 2026-12-16), so the corpus decision can read as final. No content change. |
+| 0.9 | 2026-12-23 | 김민지 | Automatic data refresh (main issue #171, agreed by 김민지, 지혜인, 김한승, 이선진 on 2026-12-21): §4.2 new-period collection, refresh run (`run_refresh.py`), schedule (cron on the DataLab key holder's server only; DataLab weekly, 정산정보 and KAMIS monthly; paused by turning cron off; failures in the log); §4.3 the same CLI scripts run from `run_refresh.py`; §5 managed schedulers stay not adopted, manual refresh replaced by cron; §6 item 12 (server and cron times). LLM provider and model recorded: OpenAI `gpt-6.2-sol` (김한승, main issue #157, 2026-12-17; §3, §4, §6 item 3 now the embedding model only). Korean summary and the note at the top, including deployment by each member (R21, 2026-12-21) |
