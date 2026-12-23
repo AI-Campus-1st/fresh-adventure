@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | API_SPEC |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/contracts/API_SPEC.md` |
-| Last Updated | 2026-12-22 |
+| Last Updated | 2026-12-23 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -50,6 +50,8 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | Method and path | Request | Success response |
 | --- | --- | --- |
 | `GET /v1/items/{item_id}/intelligence` | Optional snapshot reference | Candidate, grade, metrics, evidence, and dataset version (composes §2) |
+| `GET /v1/grades` | None | Sourcing Grade SG01 (ANALYTICS §2) for all 16 items. **Implemented** (be #28); `display` **In review** (be #37). `data.cohort`: `method_version`, `display`, `display_reason`, `status` (`graded`, `insufficient_cohort`), `cohort_size`, `min_cohort`, `cut_method`, `levels`, `constant_inputs`, and `inputs` (each with `field`, `direction`, `weight`; `weight` is `null` under `inputs_only`). `data.items`: `item_id`, `item_name_ko`, `status` (`available`, `na`), `na_codes`, `na_reason`, `grade`, `score`, `components` (per input: `value`, `status`, `na_reason`, `percentile`, `direction`, `period`, `compared_with`, `evidence_status`, `source`, `fetched_at`), and `flags` (`partial_evidence`, `caution`). `data.units`. **Display** (main #159 §6): `inputs_only` is option (b) and the current value after V4 (2026-12-23, ANALYTICS §4): `grade`, `score`, and `cohort.inputs[].weight` are `null`, so the response cannot rebuild the composite score; `score_only` is option (a): `grade` is `null`; `full` returns all values. Component `percentile` is returned under every value (D8: it depends on neither the weights nor the cut points). The shape is the same under every value. When something is hidden, `display_reason` and `meta.notes` carry a short Korean reason; a `null` `grade` with `status` `available` means hidden, not N/A. Input values, percentiles, periods, sources, DQ01 status, flags, and N/A reasons are always returned. Not an LLM tool. When the inputs are not loaded: `404` `result_not_found` |
+| `GET /v1/items/{item_id}/grade` | Item ID | The same calculation for one item, with `cohort` and `units` (the grade is relative to the cohort, so the whole cohort is computed). Same `display` rule. `404` `item_not_found` |
 | `GET /v1/briefing` | None: the latest reference week only (the marts keep one week; DATA_SPEC §5.6) | **Implemented** (be #23; form agreed with 지혜인 in fe #46). `data` holds `reference_week` (`mk_weekly_surge.ref_week`, a Monday), `summary`, and the four MK04 signals (MARKETING_ANALYTICS v0.11 §5) as object keys `interest_surge`, `upcoming_season`, `growth_with_interest`, `evidence_gap`. **Summary:** one topic sentence (DESIGN v0.7 §14.1): interest surge first, else growth with interest, else upcoming season; the PRD §3 card sentence with the item names only, no numbers; when no signal has items, "이번 주에는 브리핑 조건에 맞는 품목이 없어요." **Per signal:** `signal_id`, `rule_version` (for example `MARKETING_ANALYTICS v0.11 §5.1`), `status` (`available`, `empty`, or `na`), `na_reason` (set only for `na`), and card `items` in rule order (up to 3) with `item_id`, `item_name_ko`, `rank`. **Interest surge (§5.2.1):** `reference_weeks` `{from: ref_week − 7 days, to: ref_week}`; the mart rows with `selected = true`, by `surge_ratio` descending, not recomputed: `multiple` (step-3 value, publishable; 김민지, 2026-12-08), `boundary`, `season_badge` (`in_season`, `season_end`, or `null`, from the mart's 제철 and 제철 끝물), and `caution`; `na` with the PRD §3 "Surge not computed" copy when the mart reports that the minimum-item rule fails. **Upcoming season (§5.2.2):** `reference_week`; items whose `onset_week` is 1–12 weeks after the reference week, counted on dates (53-week years count), nearest first, with `weeks_ahead`, `onset_week`, `onset_basis` (`shopping`, `search`), and `shipping` (`season_type`, `basis`, `shipping_from`, `shipping_to`, `na_reason` from BS02; year-round or `na` as in `/items`); no badge. **Growth with interest (§5.1):** `market_period` and `interest_period` (`{from, to}`, months); items with market growth > 0 and relative interest growth > 0, by relative interest descending, with `market_growth_pct`, `rel_interest_growth_pct`, `boundary` (either value below +3 pp), and `caution` (MK01 `rel_caution`); `not_judged` lists items with a missing input, with the remaining value (`null` for the missing one) and `na_reason`. **Evidence gap (§5.2.3):** rules 1 and 2 (rule 3 once SG01 grades exist); one entry per item with `rule` (the lowest that applies) and `missing`, its lines joined with " · " (wording [Proposed] for PRD §3). `meta.as_of` is the latest `fetched_at` of the rows used. When the input marts are empty: `404` `result_not_found` |
 | `POST /v1/comparisons` | Two distinct `item_ids` (P1: up to four) and optional snapshot | Aligned metrics, grade evidence, units, periods, heatmap rows, and comparability status. Comparison data logic: BI02 (김민지, MVP v0.6) |
 | `POST /v1/research` | `mode` (`question`, `item_interpretation`, `draft`, or `report`), `question` (1–500 characters; required in `question` and `draft` mode), and `item_ids` (§3.2); `report` needs `parent_research_id` (§3.4) | `202` with `research_id` and `state: "queued"` (§3.2). AI01, analytics only (no RAG documents until DA4). **Implemented** (be #27; `draft` and `report`, AI02 §3.4, be #35) |
@@ -91,7 +93,7 @@ Fields that are not listed return `422`. The base unit is kg, except 수박 Wate
 | `margin_pct`, `roi_pct`, `break_even_rate_pct` | number or `null` | Margin rate, return on investment, break-even sales rate |
 | `break_even_qty`, `break_even_qty_exact` | integer, number; or `null` | Break-even quantity rounded up, and the exact value to two decimals |
 | `review_points` | list of `{id, inputs}` | Points that apply, in display order. `id` is `P1`–`P7`; `inputs` names the inputs for P1 and P7 and is empty for the others |
-| `grade_checked` | boolean | `false` until the sourcing grade (SG01) is available; P6 is not judged until then |
+| `grade_checked` | boolean | `false` while SG01 grades are not published (`display` other than `full`, §3 grade rows); P6 is not judged until then |
 | `kamis_reference_price`, `kamis_reference_ym` | number, `YYYY-MM`; or `null` | KAMIS wholesale price per base unit to one decimal, and its month; `null` when the item has no price in the latest month |
 | `kamis_diff_pct` | number or `null` | Signed difference of the purchase price from the KAMIS price. P5 is judged on the value before rounding |
 | `cost_range` | object or `null` | Purchase-price variation: `status`, `na_reason`, `low`, `high`, `caution`, `caution_reason`. `low` and `high` each hold `purchase_price`, `margin_pct`, `break_even_qty`, `break_even_rate_pct`, and are `null` when the BS02 value is `na`. The whole object is `null` when the result is `na` |
@@ -144,7 +146,7 @@ AI Sourcing (PRD PR-03, MVP F1). The backend asks the LLM (D-010, PROPOSED) to a
 
 **Scope for the first demonstration (2026-12-18; main issue #157).** Analytics only; screens label the output "AI 응답 · 검증 전", and if the live flow is not ready the demonstration uses prototype-v2 labelled as a prototype.
 
-- **Tools:** item list, BS01 market, BS02 price volatility and recent price index, MK01 interest, MK02 onset, DQ01 evidence, `/briefing`, and a two-item comparison. **No grade tool** (SG01 v1 with V4 on 2026-12-23, R30). **No simulation tool**: its inputs are the MD's own assumptions, so forecast and order requests are `out_of_scope` and point to the Introduction Simulation.
+- **Tools:** item list, BS01 market, BS02 price volatility and recent price index, MK01 interest, MK02 onset, DQ01 evidence, `/briefing`, and a two-item comparison. **No grade tool**: the LLM never receives SG01 grades, composite scores, or percentiles, under any `display` value (§3 grade rows). **No simulation tool**: its inputs are the MD's own assumptions, so forecast and order requests are `out_of_scope` and point to the Introduction Simulation.
 - **No document retrieval (RAG)** until the DA4 corpus is collected (W5); every `limitations` list ends with "문서 검색은 아직 지원하지 않아요".
 - **Storage:** in the database from AI02 (below); records are listed by `GET /v1/reports` (§3.3).
 
@@ -249,7 +251,7 @@ The list carries no `trace`, `result` body, or `error`; open a record with `GET 
 
 A `report` without `parent_research_id`, a `report` whose parent is not a `draft` or `report`, or a `draft` whose parent is not a `draft` returns `422` `validation_error`. An unknown or unfinished parent returns `404` `research_not_found` (§4).
 
-**Sections.** Ten, always in this order. `source` says who fills a section: `ai` sections are written by the AI and validated; `grade_api` and `evidence` come back with empty `points` or `paragraphs`, and the screen draws them from `GET /v1/items/{item_id}/grade` and `result.evidence`. The AI has no grade tool and must not state grades; the evidence is already structured. Titles follow the fe prototype (DESIGN §14.6 gives the count only). The prototype's 도입 시뮬레이션 block depends on the MD's input on the screen and is not a section.
+**Sections.** Ten, always in this order. `source` says who fills a section: `ai` sections are written by the AI and validated; `grade_api` and `evidence` come back with empty `points` or `paragraphs`, and the screen draws them from `GET /v1/items/{item_id}/grade` and `result.evidence`. The AI has no grade tool and must not state grades; the evidence is already structured. Titles follow the fe prototype (DESIGN §14.6 gives the count only); the `grade` title depends on SG01 `display` (be #37), in both the draft and the report. The prototype's 도입 시뮬레이션 block depends on the MD's input on the screen and is not a section.
 
 | # | `key` | Title | `source` |
 | --- | --- | --- | --- |
@@ -258,7 +260,7 @@ A `report` without `parent_research_id`, a `report` whose parent is not a `draft
 | 3 | `items` | 품목 요약 | `ai` |
 | 4 | `business` | 비즈니스 분석 | `ai` |
 | 5 | `marketing` | 마케팅 분석 | `ai` |
-| 6 | `grade` | 소싱 등급 설명 | `grade_api` |
+| 6 | `grade` | 소싱 등급 설명; 소싱 지표 설명 under SG01 `display` `inputs_only` | `grade_api` |
 | 7 | `evidence` | 근거 자료·출처 | `evidence` |
 | 8 | `risks` | 리스크·한계 | `ai` |
 | 9 | `next_steps` | 추가 조사 권장 | `ai` |
@@ -270,7 +272,7 @@ A `report` without `parent_research_id`, a `report` whose parent is not a `draft
 | --- | --- | --- |
 | `understood` | string | 이렇게 이해했어요 (one sentence) |
 | `period` | `{from, to}` (months) or `null` | 관찰 기간, computed by the server (below) |
-| `sections` | list of 10 | `{key, title, source, plan, points, item_ids}`: `plan` is what the section will cover, `points` 0–4 short facts. For `grade_api` and `evidence`, `plan` is a fixed sentence and `points` is empty |
+| `sections` | list of 10 | `{key, title, source, plan, points, item_ids}`: `plan` is what the section will cover, `points` 0–4 short facts. For `grade_api` and `evidence`, `plan` is a fixed sentence (for `grade`, it follows SG01 `display`) and `points` is empty |
 
 **`result.report`** (report)
 
@@ -279,7 +281,7 @@ A `report` without `parent_research_id`, a `report` whose parent is not a `draft
 | `title` | string | Report title |
 | `understood` | string | 이렇게 이해했어요 |
 | `period` | `{from, to}` (months) or `null` | 관찰 기간, computed by the server |
-| `sections` | list of 10 | `{key, title, source, item_ids, paragraphs}`. `paragraphs` is a list of `{text, evidence_ids}` (same shape as AI 해석 entries), so citations [1][2] attach per paragraph; there is no section-level `evidence_ids`. Empty for `grade_api` and `evidence` |
+| `sections` | list of 10 | `{key, title, source, item_ids, paragraphs}`. `paragraphs` is a list of `{text, evidence_ids}` (same shape as AI 해석 entries), so citations [1][2] attach per paragraph; there is no section-level `evidence_ids`. Empty for `grade_api` and `evidence`. The `grade` section `title` follows SG01 `display` as in the table above; the key stays `grade`, and the screen shows `title` as returned |
 
 `answer`, `candidates`, `evidence`, `limitations`, `validated`, and `fallback_reason` are as in §3.2; `interpretation` is `null`. In a draft `answer` summarizes the outline; in a report it is the conclusion in one or two sentences. Section `item_ids` list the items the section covers (for `grade`, the candidates; for `evidence`, every item in `evidence`), in the order the screen draws item rows.
 
@@ -318,6 +320,7 @@ A `report` without `parent_research_id`, a `report` whose parent is not a `draft
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
 | 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
 | 0.4 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo: §2 `/items/{item_id}/onset` added (be #22); §3 `/briefing` describes the implemented response (be #23; form agreed with 지혜인 in fe #46: signals as object keys, status `available`/`empty`/`na` with `na_reason`, one topic summary sentence, `not_judged`, one evidence gap entry per item); §2 `/evidence` marked implemented (be #15); §1 unit code `iso_week` [Proposed] for `/onset`. The first draft of PR #148 described the earlier `/briefing` form of be #22; it was replaced before merge (지혜인, 이선진, PR #148). |
+| 0.8 | 2026-12-23 | DRAFT | SG01 grade endpoints (be #28) added to §3 with the `display` rule after V4 (main #159 §6 option (b); be #37): `cohort.display` and `cohort.display_reason`; under `inputs_only` `grade` and `score` are `null` with the shape unchanged, and component percentiles stay (D8). §3.1 `grade_checked`, §3.2 no grade tool, and §3.4 `grade` section `plan` aligned. After the be #37 review (지혜인): the `grade` section `title` is 소싱 지표 설명 under `inputs_only` (key unchanged), the `inputs_only` plan uses the screen names of the inputs, and `cohort.inputs[].weight` is `null` under `inputs_only`. |
 | 0.7 | 2026-12-22 | DRAFT | AI02 report draft and report (be #35, shape agreed on fe issue #64): §3.2 `mode` adds `draft` and `report`, `result.outline` and `result.report`; new §3.4 with the request rules (parent modes, `422`), the 10 sections and their `source` (`ai` ×8, `grade_api`, `evidence`), outline and report fields (paragraphs `{text, evidence_ids}`), server-computed `period`, per-paragraph validation, no grade statements, and fallback; §3.3 list `mode` values; §4 `research_not_found` covers §3.4. |
 | 0.6 | 2026-12-22 | DRAFT | AI02 report storage (be #34): §3 `GET /v1/reports` and `GET /v1/reports/{research_id}` implemented; §3.3 new reports contract (`limit` 1–100, default 20; opaque `cursor`; optional `item_id`; `data: {items, next_cursor}` and item fields; `422`, `404`; detail same as `GET /v1/research/{research_id}`; run provenance stored, not returned); §3.2 storage in the database table `app_research`: records survive restarts, records left `queued` or `running` at startup become `failed` with the restart message, retention off by default, in-memory store only for tests and runs without a database ("latest 200" and "lost on restart" removed); §4 `research_not_found`: "no longer kept" only for the in-memory store or a retention-deleted record. |
 | 0.5 | 2026-12-16 | DRAFT | §3.2 AI01 research contract for the frontend (AI Sourcing on the real backend): `POST /v1/research` request and `202`; `GET /v1/research/{research_id}` with `state`, `trace`, `result` (`outcome`, `answer`, `candidates`, `evidence`, `limitations`, `validated`, `fallback_reason`), and `error` codes; polling every 1–2 seconds; in-memory storage in the first version; §4 `research_not_found`. Analytics only until DA4. 12/18 scope from main issue #157: tool list without grade and simulation, "문서 검색은 아직 지원하지 않아요" limitation, reports on 12/23; `mode` and `interpretation` (AI 해석, 12/18 best effort; strict output keeps it required and nullable). Implemented in be #27. `base_period` in price-index evidence (be #29). 메모 반영 (`parent_research_id`, `notes`; be #30); the draft step comes with AI02 on 12/23. |

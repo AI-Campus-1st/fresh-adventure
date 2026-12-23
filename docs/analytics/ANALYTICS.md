@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | ANALYTICS |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/analytics/ANALYTICS.md` |
-| Last Updated | 2026-12-22 |
+| Last Updated | 2026-12-23 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -82,7 +82,9 @@ Baseline weights are equal (1/3 each). This is a neutral starting point, not an 
 ### 2.7 Output
 Per item: grade or N/A with reason; S(i) and the three percentiles; original values with units, periods, and sources; flags; method version `sg01-v0.1`; snapshot identifier (`fetched_at` of the inputs). Per snapshot: cohort size |E| and, for each input, its direction (`higher_is_preferred` or `lower_is_preferred`). Percentiles are positions within E, not across all 16 items. Reports keep the grade version originally used.
 
-Items with the same S(i) can have different profiles, so screens show the component percentiles in the sourcing grade tab (DESIGN (`fresh-adventure-fe/docs/DESIGN.md`) §14.3, Product Intelligence 4-1) next to the original values, with the input direction, and in the sourcing grade radar (DESIGN §8.6) on that tab and on Candidate Comparison. The radar uses the percentiles only, never the grade or S(i), and is hidden at stage (b) of DESIGN §2.5. The candidate comparison table and chips show only the grade badge (D8, changed in fe issue #72 on 2026-12-22).
+Items with the same S(i) can have different profiles, so screens show the component percentiles in the sourcing grade tab (DESIGN (`fresh-adventure-fe/docs/DESIGN.md`) §14.3, Product Intelligence 4-1) next to the original values, with the input direction, and in the sourcing grade radar (DESIGN §8.6) on that tab and on Candidate Comparison. The radar uses the percentiles only, never the grade or S(i). The component percentiles depend on neither the weights (D3) nor the cut points (D4, D5), so V4 does not affect them. **[Proposed]** The radar stays at stage (b), because it shows the relative strengths of the individual inputs, not a composite grade (김한승, 2026-12-23; pending 김민지 and 지혜인). Until they confirm, the hiding at stage (b) recorded in DESIGN v0.7.9 §2.5 from fe #72 applies. Whether the component percentiles themselves should also be withheld is a separate review. The candidate comparison table and chips show only the grade badge (D8, changed in fe issue #72 on 2026-12-22).
+
+**Display after V4** (2026-12-23, §4; main #159 §6 option (b)). The backend publishes the input metrics only, and the input metrics of option (b) include the component percentiles (D8): the grade and S(i) are returned as `null` with a short reason, the percentiles stay, and the response shape is unchanged (API_SPEC §3, `display` `inputs_only`). The grade badge, the composite score, and any composite rank are not shown, and nothing on the screens is ordered by S(i). Keeping the component percentiles in 4-1 and the Candidate Comparison radar is proposed above. The calculation itself is kept for review.
 
 ### 2.8 Dry run (2026-12-10, for method review only)
 A dry run on the loaded marts (15 eligible items; dried red pepper N/A because BS01 is `na`) gave composite scores from 28.6 to 64.3, with identical scores at several points. Two items with different profiles reached the same score: one led by wholesale growth, the other by price stability and relative interest despite verified negative growth (garlic, −6.5% in the BS01 result table). This is expected behavior of an additive index, not by itself a method error. Item-level dry-run scores and grades are not published until the specification is approved.
@@ -92,6 +94,7 @@ A dry run on the loaded marts (15 eligible items; dried red pepper N/A because B
 - The presentation states that the criteria are still being validated and that a grade is not a purchase recommendation.
 - The exception covers the screens and the recording only. Item-level scores, percentiles, and grades are still not written in documents, issues, or pull requests.
 - Weights (D3), cutting method (D4), and cut points (D5) are still decided from the V4 results after the stability criteria in main #159 are agreed; this exception does not approve the specification.
+- After V4 (2026-12-23, §4) the grade API returns no grades or composite scores, so this exception has no grade or score left to show; the component percentiles stay under §2.7.
 
 ## 3. Simulation handoff
 
@@ -117,15 +120,22 @@ V4 sensitivity for SG01 reports, for each scenario versus the baseline: Spearman
 - Leave-one-input-out results report the rank changes without MK01 separately.
 - The thresholds for a large rank change are agreed before the runs; an item beyond them is discussed by the team before any rule change.
 
+**V4 result** (official run, 2026-12-23; [main #159 comment](https://github.com/AI-Campus-1st/fresh-adventure/issues/159#issuecomment-7976012699)). Aggregates only (§2.8).
+- Run: SG01 v0.1 calculation (arithmetic mean of the input percentiles), mart zip v4 (input `fetched_at` 2026-12-02 for BS01 and BS02, 2026-12-07 for MK01), cohort of 15 items.
+- Rank criteria (D3): all three weight scenarios fail. Spearman ρ 0.827, 0.785, and 0.722 (growth, stability, interest); items with a large rank change (|Δrank| > 3): 2, 3, and 6 (criterion 0). Top-3 and top-5 retention meet the criteria in all three.
+- Grade criteria (D4, 20-point candidate cut points): `quantile` fails in all three scenarios; `fixed` fails in the interest scenario and leaves two of the five levels empty at the baseline.
+- Outcome under the agreed rule of main #159 §6: **option (b)**, no grade and no composite score; the input metrics only. The input metrics include the component percentiles (D8): they depend on neither the weights nor the cut points, so V4 does not affect them; keeping the Candidate Comparison radar is proposed in §2.7 ([follow-up comment](https://github.com/AI-Campus-1st/fresh-adventure/issues/159#issuecomment-7976167426)). The criteria were applied as agreed and not changed after the results. Any review of the criteria is a later specification change and does not apply retroactively.
+- Alternative aggregations (geometric, harmonic, arithmetic with a floor) were run as exploration only and also fail the rank criteria; they are not part of the decision.
+
 Small-sample results are exploratory. No predictive validity is claimed without business outcome data.
 
 | # | Decision | Status | Confirm with |
 | --- | --- | --- | --- |
 | D1 | BS02 direction (lower CV preferred) | Agreed (#119, 2026-12-11) | 이선진 |
 | D2 | MK01 relative interest as a grade input | Agreed (#119, 2026-12-11) | 지혜인 |
-| D3 | Weights | Equal baseline; decide after V4 | Team |
-| D4 | Number of levels and cutting method | Open: S–D and N/A is the PTS §8.2 initial plan used by the API and the first demonstration; levels and cutting method (quantile or fixed) are decided after V4 (main #159, 2026-12-17) | Team |
-| D5 | Exact cut points | Open | Team |
+| D3 | Weights | Equal baseline kept for the calculation; V4 rank criteria failed (2026-12-23), so no composite score is published (option (b)) | Team |
+| D4 | Number of levels and cutting method | None adopted: neither quantile nor fixed passed V4 (2026-12-23); S–D and N/A stays the PTS §8.2 initial plan, and no grades are published (option (b)) | Team |
+| D5 | Exact cut points | Not adopted: the 20-point candidates were not used after V4 (2026-12-23) | Team |
 | D6 | Minimum cohort size (5) | Proposed | 김한승 |
 | D7 | Include partial-evidence items in E | Agreed: included with one flag per input; compared in V4 (#119, 2026-12-11) | 김민지 |
 | D8 | Show component percentiles with the grade | Agreed: sourcing grade tab (4-1) and the candidate comparison radar; comparison table and chips show the badge (#119, 2026-12-11; radar added in fe #72 by all four members, 2026-12-22) | 지혜인 |
@@ -142,3 +152,4 @@ Small-sample results are exploratory. No predictive validity is claimed without 
 | 0.6 | 2026-12-17 | DRAFT | §2.6 tie rules from main #159 (이선진 proposal; agreed by all four members 2026-12-17): input ties by average-rank percentile, identical composite scores get the same grade, ties decided on unrounded values, counts per grade not forced; quantile position of S(i) uses the §2.3 average-rank percentile. Levels: S–D and N/A is the PTS §8.2 initial plan used by the API and the demo, not a final decision (corrects v0.4 "Levels decided"); D4 open for levels and cutting method. |
 | 0.7 | 2026-12-21 | DRAFT | §2.6 a boundary value belongs to the upper grade (80 → S; `x >= bound` in be `grade.py`), as agreed in main #159. §4 links the V4 criteria and outcome rules agreed by all four members on 2026-12-21 (main #159 summary comment). No change to inputs, weights, cut points, or levels; D3–D5 still decided after V4. |
 | 0.8 | 2026-12-22 | DRAFT | §2.7 and §4 D8: component percentiles also appear in the sourcing grade radar on Product Intelligence 4-1 and Candidate Comparison (DESIGN v0.7.9 §8.6); the radar uses percentiles only, never the grade or S(i), and is hidden at stage (b) of DESIGN §2.5; the comparison table and chips still show only the grade badge. D8 changed in fe issue #72, agreed by all four members on 2026-12-22. No change to inputs, weights, cut points, or levels. |
+| 0.9 | 2026-12-23 | DRAFT | §4 V4 result in aggregate (main #159): rank criteria failed in all three weight scenarios, grade criteria failed for both schemes; option (b) under the agreed §6 rule; criteria applied as agreed and not changed afterwards; D3–D5 status. §2.7 display after V4: input metrics including the component percentiles (D8), no grade or composite score; keeping the radar at stage (b) proposed, pending 김민지 and 지혜인 (DESIGN v0.7.9 §2.5 applies until then) (API_SPEC 0.8). §2.8 the first-demonstration exception has no grade or score left to show. |
