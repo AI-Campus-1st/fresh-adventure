@@ -3,14 +3,14 @@
 | Field | Value |
 | --- | --- |
 | Document | DATA_CONTRACT |
-| Version | 0.5 |
-| Status | APPROVED (v0.5) |
+| Version | 0.6 |
+| Status | DRAFT (v0.6) · v0.5 APPROVED 2026-12-14 |
 | Document Owner | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) — TEAM_ROLES §5 |
 | Repository | `fresh-adventure` |
 | Path | `docs/contracts/DATA_CONTRACT.md` |
-| Last Updated | 2026-12-10 |
+| Last Updated | 2026-12-23 |
 | Approved by | v0.5: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진, with 김한승 also approving the co-owned parts (§1 outside §1.1, §2, §3); recorded by 김민지 (document owner). First approval. The two [Proposed] items (Dataset manifest, snapshot activation) and the §3 open list are not part of the approval |
-| Approval Date | 2026-12-14 (v0.5) |
+| Approval Date | 2026-12-14 (v0.5). v0.6: pending |
 
 DATA publishes versioned analytical outputs. Table and column definitions live in DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) (v0.1 is the interim contract for the W2 result tables); this document adds the cross-repository handoff rules. BE validates them and serves them through [API_SPEC](API_SPEC.md). FE consumes API projections and uses the supplied units, time windows, and N/A reasons. Indicator definitions live in [BUSINESS_ANALYTICS](../analytics/BUSINESS_ANALYTICS.md) and [MARKETING_ANALYTICS](../analytics/MARKETING_ANALYTICS.md); common rules and the grade live in [ANALYTICS](../analytics/ANALYTICS.md).
 
@@ -37,7 +37,7 @@ Source files and mart tables are defined in DATA_SPEC §4–§5; the table diagr
 | Source (DATA_SPEC §4) | Reaches BE as | Restriction |
 | --- | --- | --- |
 | 정산정보 (§4.1) | `bs01_market_growth`, `settlement_volume_monthly`, `bs02_shipping_season` (settlement basis) | Aggregated values only |
-| KAMIS (§4.2) | `bs02_price_volatility`, `bs02_price_index_monthly`, `kamis_wholesale_monthly`, `bs02_shipping_season` (KAMIS basis) | — |
+| KAMIS (§4.2) | `bs02_price_volatility`, `bs02_price_index_monthly`, `kamis_wholesale_monthly`, `bs02_shipping_season` (KAMIS basis), `kamis_retail_monthly` (large-retailer reference price, data PR #103) | `kamis_retail_monthly` is a reference shown next to the selling price only: never an input, no indicator reads it, not in DQ01 (BUSINESS_ANALYTICS §5.5.1) |
 | NAVER DataLab (§4.3) | `mk01_interest`, `mk02_onset`, `mk_weekly_surge` (MK02 and MK04, data PR #59) | **Derived indicators only.** Raw values never leave the data repository |
 | KOSIS (§4.4) | Not a mart table; market background only (D-005) | — |
 | Standard codes (§4.5) | `item` (code columns) | — |
@@ -46,13 +46,13 @@ Source files and mart tables are defined in DATA_SPEC §4–§5; the table diagr
 
 | Rule | Contract |
 | --- | --- |
-| Schema of record | `fresh-adventure-data/sql/schema/001_marts.sql` (indicator and master tables), `002_dq01.sql` (DQ01 evidence status), and `003_mk.sql` (MK02 and MK04). Column names and meanings follow DATA_SPEC §5–§7 |
-| Snapshot | The twelve mart tables (eight in `001_marts.sql`, `dq01_evidence_status` and `dq01_source_coverage` in `002_dq01.sql`, `mk02_onset` and `mk_weekly_surge` in `003_mk.sql`; DATA_SPEC §6–§7) are delivered and loaded together as one snapshot. Every indicator row carries `fetched_at` and `source` (`source` is empty on `na` rows of `bs02_shipping_season`); `item` carries neither; `dq01_source_coverage` carries `fetched_at` only. Tables keep their own observation periods; `mk_weekly_surge` holds the latest reference week only |
-| Coverage | Item-grain tables have exactly one row for each of the 16 items, including items whose indicator is `na`; the BS02 monthly index has 16 × 24 rows; `dq01_evidence_status` has 112 rows (16 items × 7 indicators) and `dq01_source_coverage` 48 rows (16 items × 3 sources); `mk02_onset` and `mk_weekly_surge` have 16 rows each (one reference week). Monthly price and volume tables have a row only for months with a survey price or included trades |
+| Schema of record | `fresh-adventure-data/sql/schema/001_marts.sql` (indicator and master tables), `002_dq01.sql` (DQ01 evidence status), `003_mk.sql` (MK02 and MK04), and `004_kamis_retail.sql` (KAMIS retail reference price). Column names and meanings follow DATA_SPEC §5–§7 |
+| Snapshot | The thirteen mart tables (eight in `001_marts.sql`, `dq01_evidence_status` and `dq01_source_coverage` in `002_dq01.sql`, `mk02_onset` and `mk_weekly_surge` in `003_mk.sql`, `kamis_retail_monthly` in `004_kamis_retail.sql`; DATA_SPEC §6–§7) are delivered and loaded together as one snapshot. Every indicator row carries `fetched_at` and `source` (`source` is empty on `na` rows of `bs02_shipping_season`); `item` carries neither; `dq01_source_coverage` carries `fetched_at` only. Tables keep their own observation periods; `mk_weekly_surge` holds the latest reference week only |
+| Coverage | Item-grain tables have exactly one row for each of the 16 items, including items whose indicator is `na`; the BS02 monthly index has 16 × 24 rows; `dq01_evidence_status` has 112 rows (16 items × 7 indicators) and `dq01_source_coverage` 48 rows (16 items × 3 sources); `mk02_onset` and `mk_weekly_surge` have 16 rows each (one reference week). Monthly price and volume tables have a row only for months with a survey price or included trades; `kamis_retail_monthly` has a row only for an item, cost variety, and month that has a wholesale row and a large-retailer price (its 마늘 variety differs from the wholesale one, so it pairs with wholesale on `item_id` and `ym`) |
 | Missing values | `status = na` (in `mk01_interest`, each indicator's `*_status`) with a `na_reason` and an empty value; never 0. A month without data has no row. MK01 and MK04 low-volume flags (`*_caution`, `caution`) are empty exactly when their indicator is `na` |
-| Loading and activation | DATA loads with `load_marts.py`: schema, then `TRUNCATE` and `COPY` of all twelve tables, then row-count and item checks, in one transaction. **[Proposed]** for the open snapshot-activation item (§3 item 2): a committed load is the active snapshot; a failed load rolls back and the previous snapshot stays |
-| Reading | BE reads mart tables and does not write to them. Columns named `*_validation` are for validation only and are not shown on screens. BE application tables do not reference mart tables with foreign keys (a reference would block the reload) and do not include mart tables in Alembic autogenerate (TECHSTACK v0.5 §4.5) |
-| Distribution | `data/mart/*.csv` is outside Git. For a run, rebuild it with `build_marts.py` or use the dated zip on the team drive (data issue #41); the Compose `mart-load` step loads it (ARCHITECTURE §3.3) |
+| Loading and activation | DATA loads with `load_marts.py`: schema, then `TRUNCATE` and `COPY` of all thirteen tables, then row-count and item checks, in one transaction. **[Proposed]** for the open snapshot-activation item (§3 item 2): a committed load is the active snapshot; a failed load rolls back and the previous snapshot stays |
+| Reading | BE reads mart tables and does not write to them. Columns named `*_validation` are for validation only and are not shown on screens. BE application tables do not reference mart tables with foreign keys (a reference would block the reload) and do not include mart tables in Alembic autogenerate (TECHSTACK v0.5 §4.5). Since be PR #34, Alembic sees only `app_` tables and `alembic_version`; the first application table is `app_research`, and the backend runs `alembic upgrade head` at startup (ARCHITECTURE v0.6 §3.2) |
+| Distribution | `data/mart/*.csv` is outside Git. For a run, rebuild it with `build_marts.py` or use the dated zip on the team drive (data issue #41; thirteen tables from zip v5, announced in data PR #103); the Compose `mart-load` step loads it (ARCHITECTURE §3.3) |
 | Changes | Any change to `sql/schema/` is Level 3 and needs 김한승's GitHub Approve. Adding an optional column is additive (§3 item 4); renaming, removing, or changing the meaning of a column is breaking and needs a new contract version and a BE migration agreement. A non-additive change needs a new database volume |
 
 **`na_code` mapping.** Fixed in DATA_SPEC v0.2 §7.2.3 (data PR #27 agreed with 김한승, implemented in data PR #43): every current `na_reason` maps to one of the five codes in §2, for example `출하 기간 아님` → `not_applicable`, `조사 가격 없음` → `missing_source`, `예년 비교값 부족` → `insufficient_coverage`. The code is in `dq01_evidence_status.na_code`; the indicator tables keep `na_reason` only. A new `na_reason` stops the DQ01 build until its code is agreed.
@@ -84,3 +84,4 @@ Open: transfer and storage format, approved audience classes, retention, snapsho
 | 0.4 | 2026-12-10 | DRAFT | §1.1 (김민지): ten mart tables with the two DQ01 tables (`002_dq01.sql`; schema, snapshot, coverage, loading), `na_code` mapping fixed (DATA_SPEC v0.2 §7.2.3, data PR #27, #43; [Proposed] removed), MK02 and MK04 tables noted for data PR #59. Follow-up from main PR #89 review (이선진) and #101 |
 | 0.5 | 2026-12-10 | DRAFT | §1.1 (김민지): twelve mart tables after data PR #59 — `mk02_onset` and `mk_weekly_surge` in `003_mk.sql` (sources, schema of record, snapshot, coverage, MK04 `caution`, loading). Shared zip v3 (data issue #41) |
 | 0.5 approval | 2026-12-14 | APPROVED | First approval, by team agreement (main issue #104): agreed in main issue #125 by 지혜인, 김한승, and 이선진, at main `d080335` (DATA_CONTRACT unchanged through `fe1e569`); 김한승 also approved the co-owned parts (§1 outside §1.1, §2, §3). The two [Proposed] items (Dataset manifest and `dataset_version`; snapshot activation) and the §3 open list stay open. No content change. |
+| 0.6 | 2026-12-23 | DRAFT | §1.1 (김민지): thirteen mart tables after data PR #103 — `kamis_retail_monthly` in `004_kamis_retail.sql` (KAMIS large-retailer reference price, BUSINESS_ANALYTICS §5.5.1, main issue #164): sources (reference only, not in DQ01), schema of record, snapshot, coverage (rows only where a wholesale row and a retailer price exist; 마늘 pairs on `item_id` and `ym`), loading, distribution (zip v5); reading: Alembic scope and first application table after be PR #34. Other sections unchanged |
