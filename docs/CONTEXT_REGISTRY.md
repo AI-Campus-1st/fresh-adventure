@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.54 |
+| Version | 0.56 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-23 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -41,8 +41,8 @@
 | `fresh-adventure` | MARKETING_ANALYTICS evidence | [analytics/MARKETING_ANALYTICS_EVIDENCE.md](analytics/MARKETING_ANALYTICS_EVIDENCE.md) | 지혜인 | 0.8 | DRAFT |
 | `fresh-adventure` | 대표품목_16개_확정안 | [analytics/대표품목_16개_확정안.md](analytics/대표품목_16개_확정안.md) | Not assigned (author 지혜인) | — | Team decision record (D-005) |
 | `fresh-adventure` | 대표품목_키워드_v2 | [analytics/대표품목_키워드_v2.md](analytics/대표품목_키워드_v2.md) | Not assigned (author 지혜인) | v2 (file name) | Team review pending |
-| `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.8 | APPROVED (2026-12-16, main #139) |
-| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.6 | DRAFT (0.5 APPROVED 2026-12-21, main #168) |
+| `fresh-adventure` | TECHSTACK | [architecture/TECHSTACK.md](architecture/TECHSTACK.md) | 김민지 | 0.9 | DRAFT (0.8 APPROVED 2026-12-16, main #139) |
+| `fresh-adventure` | ARCHITECTURE (system level) | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | 김민지 | 0.7 | DRAFT (0.5 APPROVED 2026-12-21, main #168) |
 | `fresh-adventure` | ROADMAP | [management/ROADMAP.md](management/ROADMAP.md) | 지혜인 | 0.11 | DRAFT |
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
@@ -131,3 +131,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.51 | 2026-12-22 | Reference | 김한승 documents: API_SPEC 0.7 DRAFT (AI02 report draft and report: §3.4 `mode` `draft`/`report`, 10 sections with `source`, `result.outline`/`result.report`; be #35, fe issue #64). 0.49 is used by open PR #183 |
 | 0.52 | 2026-12-23 | Reference | 지혜인 documents: DESIGN 0.7.13 DRAFT (fe #79: 도입 검토 wording, 0.7.12; fe #78: AI02 draft flow, revision memos, conversation history, favorites, 0.7.13; both merged 2026-12-23). Patch versions 0.7.1–0.7.11 were not recorded here |
 | 0.54 | 2026-12-23 | Reference | 지혜인 documents: DESIGN 0.7.14 DRAFT (fe #81, merged 2026-12-23 with be #37: SG01 V4 result (b) per main #159 and #189, grade and composite score hidden via `cohort.display`, per-input percentiles and the radar kept as a change made after seeing the V4 result, agreed by all four on main #159; 4-1 title `소싱 지표` and report section title from the API `title` under `inputs_only`). Takes 0.54 because 0.53 is used by open PR #188 |
+| 0.56 | 2026-12-23 | Reference | 김민지 documents: TECHSTACK 0.9 DRAFT (§4.2 automatic data refresh: `run_refresh.py` and cron on one server, main issue #171; LLM provider and model OpenAI `gpt-6.2-sol`, main issue #157); 0.8 stays APPROVED. ARCHITECTURE 0.7 DRAFT (§2 refresh run and cron, other deployments load the mart CSV files, thirteen marts after data PR #103; §6 deployment by each member, R21); 0.5 stays APPROVED. Takes 0.56 because 0.53 and 0.55 are used by open PRs #188 and #192 |
