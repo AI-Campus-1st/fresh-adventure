@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.54 |
+| Version | 0.55 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-23 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -47,8 +47,8 @@
 | `fresh-adventure` | Weekly logs | [weekly/](weekly/) | 지혜인 | — | Ongoing |
 | `fresh-adventure-data` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김민지 | — | — |
 | `fresh-adventure-data` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
-| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.6 | APPROVED (2026-12-16, data #83) |
-| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.6 | APPROVED (2026-12-16, data #87) |
+| `fresh-adventure-data` | DATA_SPEC (incl. data dictionary) | `docs/DATA_SPEC.md` | 김민지 | 0.7 | DRAFT (0.6 APPROVED 2026-12-16, data #83) |
+| `fresh-adventure-data` | ERD | `docs/ERD.md` | 김민지 | 0.7 | DRAFT (0.6 APPROVED 2026-12-16, data #87) |
 | `fresh-adventure-be` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 김한승 | — | — |
 | `fresh-adventure-be` | SHARED_CONTEXT | `docs/SHARED_CONTEXT.md` | 김한승 (global context) | 0.4 | PROPOSED |
 | `fresh-adventure-fe` | CLAUDE.md, AGENTS.md, docs/README.md | `CLAUDE.md`, `AGENTS.md`, `docs/README.md` | 지혜인 | — | — |
@@ -56,7 +56,7 @@
 | `fresh-adventure-fe` | DESIGN (incl. BI visualization section by 김민지) | `docs/DESIGN.md` | 지혜인 | 0.7.14 | DRAFT |
 | `fresh-adventure-fe` | USER_TEST (PV1 plan) and USER_TEST_SCRIPT (session script) | `docs/USER_TEST.md`, `docs/USER_TEST_SCRIPT.md` | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT |
-| `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.5 | APPROVED (2026-12-14, main #125) |
+| `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.6 | DRAFT (0.5 APPROVED 2026-12-14, main #125) |
 | `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.7 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.8 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.4 | DRAFT |
@@ -131,3 +131,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.51 | 2026-12-22 | Reference | 김한승 documents: API_SPEC 0.7 DRAFT (AI02 report draft and report: §3.4 `mode` `draft`/`report`, 10 sections with `source`, `result.outline`/`result.report`; be #35, fe issue #64). 0.49 is used by open PR #183 |
 | 0.52 | 2026-12-23 | Reference | 지혜인 documents: DESIGN 0.7.13 DRAFT (fe #79: 도입 검토 wording, 0.7.12; fe #78: AI02 draft flow, revision memos, conversation history, favorites, 0.7.13; both merged 2026-12-23). Patch versions 0.7.1–0.7.11 were not recorded here |
 | 0.54 | 2026-12-23 | Reference | 지혜인 documents: DESIGN 0.7.14 DRAFT (fe #81, merged 2026-12-23 with be #37: SG01 V4 result (b) per main #159 and #189, grade and composite score hidden via `cohort.display`, per-input percentiles and the radar kept as a change made after seeing the V4 result, agreed by all four on main #159; 4-1 title `소싱 지표` and report section title from the API `title` under `inputs_only`). Takes 0.54 because 0.53 is used by open PR #188 |
+| 0.55 | 2026-12-23 | Reference | 김민지 documents after data PR #103 (KAMIS retail reference-price mart `kamis_retail_monthly`, thirteen marts, zip v5): DATA_CONTRACT 0.6 DRAFT (§1.1), DATA_SPEC 0.7 DRAFT (data PR #109), ERD 0.7 DRAFT (data PR #103); 0.5, 0.6, and 0.6 stay APPROVED. Takes 0.55 because 0.53 is used by open PR #188 |
