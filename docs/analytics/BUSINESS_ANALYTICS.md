@@ -4,7 +4,7 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.18 |
+| Version | 0.19 |
 | Date | 2026-12-29 |
 | Approved by | - |
 | Approval date | - |
@@ -374,9 +374,12 @@ The MD enters assumptions and the service calculates the result. Results are cal
 
 - **Base unit:** kg for every item except 수박 Watermelon, which uses **pieces (개)** because KAMIS surveys it per piece.
 - **Empty fixed cost** is calculated as 0 and shown as "고정비 미반영". An entered 0 does not show this label.
-- **Starting values of r, S, G, and B** (issue #164, fe issue #61): the screen starts with r = 10%, S = 3,000, G = 1,000, and B = 10 (수박 1). They are starting points the MD changes, **not confirmed costs**. The server never fills them in: an input that is not sent counts as empty.
+- **Starting values of r, S, G, and B** (issues #164 and #194, fe issue #61): the screen starts with r = 10%, S = 5,700 (수박 4,700), G = 1,700, and B = 10 (수박 1). They are starting points the MD changes, **not confirmed costs**. The server never fills them in: an input that is not sent counts as empty.
   - r: average effective commission of online malls, 10.0% (공정거래위원회, published 2025, 2024 transactions, all products). It includes part of the logistics cost, so it can overlap with S.
-  - S and G: set by the team. For reference, the KREI 2022 survey averages were 5,305 and 3,226 KRW.
+  - S: Korea Post counter price for ordinary parcels (창구접수 일반소포), [official price list](https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp), checked 2026-12-29. 5,700 KRW is the band over 10 kg up to 15 kg, because 10 kg of produce plus the box is over 10 kg. 수박 uses 4,700 KRW, the band over 7 kg up to 10 kg, for one fruit with its box; if it is over 10 kg, the price is 5,700. Both bands are in the size group whose three sides add up to over 100 cm and at most 120 cm; the No. 4 box below is 100 cm, so weight sets the price. Korea Post charges by weight or size, whichever is larger.
+  - Limits of S: ordinary parcels have no tracking and no compensation for loss, and arrive in about three days (D+3). Registered parcels (등기소포, next day) cost 7,000 KRW in the same band (수박 6,000). A company's contract price can be lower than the counter price.
+  - G: one Korea Post No. 4 box (410 × 310 × 280 mm), 1,700 KRW. The price list above does not give box prices, so two reports are used: the price since 2022-04-15 ([News1, 2022-04-24](https://news.nate.com/view/20220424n01028)) and the same price in a table on the government news site ([korea.kr, 2025-08-30](https://www.korea.kr/news/reporterView.do?newsId=148948357)). **The current price has not been confirmed with Korea Post.** Padding, tape, and ice packs are not included, and whether 10 kg of each item fits in this box was not checked.
+  - With B = 10, S and G come to 740 KRW per kg (before 0.19: 400); for 수박, 6,400 KRW per piece (before: 4,000). For reference, the KREI 2022 survey averages were 5,305 KRW for shipping and 3,226 KRW for packaging.
   - B: set by the team, with a warning on the screen until the MD changes it, because the result depends strongly on it.
 - **Empty r, S, or G** is calculated as 0. **Empty B:** S and G are left out of the calculation (D = 0). Each case is shown as "미반영" for the cost concerned.
 - **VAT** is not an input: unprocessed farm products are exempt. The screen may show the field empty.
@@ -597,6 +600,7 @@ Screens, saved records, and reports that show the result also show these sentenc
 | Break-even selling price | "모두 팔렸을 때 기준이에요." |
 | Cost inputs (screen text) | "시작값이에요. 우리 회사 값으로 바꿔요." |
 | Cost inputs: explanation (screen text) | "수수료 평균에는 물류비가 일부 들어 있어 배송비와 겹칠 수 있어요." |
+| Shipping cost: explanation (screen text) | "우체국 창구 요금이라 회사 계약 요금보다 비쌀 수 있어요." |
 | Target cost **[Proposed]** | "목표 마진 {margin}%를 남기려면 {unit}에 {price}원까지 살 수 있어요." |
 | Target margin: gap to the target cost (`target_gap`) **[Proposed]** | Above 0: "견적이 목표 원가보다 {gap}원 높아요." 0 or below: "견적이 목표 원가 안에 있어요." Left out if there is no target cost or C is empty |
 | Units per box, until the MD changes it (screen text) | "상자 크기에 따라 배송·포장비가 크게 달라져요. 실제 상자 양으로 바꿔 주세요." |
@@ -830,3 +834,4 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 0.16 | 2026-12-22 | 이선진 | §5.4 P1 also applies when the source of P, C, or Q is empty (agreed by 지혜인 and 김한승 in fe PR #67): without it, leaving the source empty gave fewer warnings than choosing "내 추정". §5.8 `review_points` description, §5.9 B7–B9, and §6 item 16 added to match. Formulas, field names, display order, and existing test cases unchanged. |
 | 0.17 | 2026-12-29 | 이선진 | **[Proposed]** (issue #194) §5.2.1 target margin: target cost (highest purchase price), lowest selling price, discount limits, and advertising limit (김한승), with input m (§5.1), rounding (§5.3), wording (§5.7), fields (§5.8), and test cases M1–M12. The target cost is given even when C is empty. §5.5.2 the entered purchase price against 24 months of wholesale prices (김민지), with test cases H1–H8. §5.6 expected profit in the low and high rows (지혜인). §6 item 17. Without m, no existing result, review point, field, or test case changes. The starting values of S and G stay as they are and are decided separately. |
 | 0.18 | 2026-12-29 | 이선진 | Review comments on 0.17 (김민지 in PR #196; 지혜인 in issue #194; 김한승 in be PR #41). §5.7 wording: why the two limits cannot be added, limits are not advice, and the gap to the target cost. §5.2.1 the discount limit is counted from the regular price. §5.5.2 a month with a unit outside the §5.5 table is left out as a whole, and no 0 or estimate. §5.8 `rows.compare` replaces `rows.lower`, and price rounding. §5.9 H1–H6 state the data month, equal months, and the lowest month of H2. Formulas and expected values unchanged. |
+| 0.19 | 2026-12-29 | 이선진 | §5.1 starting values of S and G now have a source (issue #194; agreed by 김민지 and 지혜인): S 3,000 → 5,700 KRW (수박 4,700) and G 1,000 → 1,700 KRW, with the weight band, size, check date, and limits. §5.7 one screen text about the counter price (김민지). Formulas, fields, and test cases unchanged: the 3,000 and 1,000 KRW in §5.9 are made-up inputs, not starting values. |
