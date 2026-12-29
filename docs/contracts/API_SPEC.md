@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | API_SPEC |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/contracts/API_SPEC.md` |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-29 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -56,7 +56,10 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | `POST /v1/comparisons` | Two distinct `item_ids` (P1: up to four) and optional snapshot | Aligned metrics, grade evidence, units, periods, heatmap rows, and comparability status. Comparison data logic: BI02 (김민지, MVP v0.6) |
 | `POST /v1/research` | `mode` (`question`, `item_interpretation`, `draft`, or `report`), `question` (1–500 characters; required in `question` and `draft` mode), and `item_ids` (§3.2); `report` needs `parent_research_id` (§3.4) | `202` with `research_id` and `state: "queued"` (§3.2). AI01, analytics only (no RAG documents until DA4). **Implemented** (be #27; `draft` and `report`, AI02 §3.4, be #35) |
 | `GET /v1/research/{research_id}` | Research ID | State, analysis trace, and, when `completed`, the outcome, answer, candidates, evidence, limitations, and validation result (§3.2); `outline` or `report` in `draft` and `report` mode (§3.4). **Implemented** (be #27) |
-| `POST /v1/simulations` | Item ID and the MD's assumptions, each with an optional source and checked date (§3.1) | Introduction Simulation result (BS03): the validated assumptions, calculated values, review points, KAMIS reference price, purchase-price variation, formula version, and fixed sentences (§3.1). Nothing is saved. **Implemented** (be #17, #18) |
+| `POST /v1/simulations` | Item ID and the MD's assumptions, each with an optional source and checked date (§3.1) | Introduction Simulation result (BS03): the validated assumptions, calculated values, review points, KAMIS wholesale and retail reference prices, target margin limits, 24-month wholesale comparison, purchase-price variation, formula version, and fixed sentences (§3.1). Nothing is saved. **Implemented** (be #17, #18, #33, #40, #41) |
+| `POST /v1/reviews` | The `POST /v1/simulations` request plus `opinion`, `status`, `price_basis`, and `regular_price` (§3.5) | `201` with the saved Introduction Review record (도입 검토 기록): the server calculates again and saves the whole result (§3.5). **Implemented** (be #39) |
+| `GET /v1/reviews` | Optional `limit`, `cursor`, `item_id`, `latest_only` (§3.5) | Saved records of the team workspace, newest first, with `next_cursor` (§3.5). **Implemented** (be #39) |
+| `GET /v1/reviews/{review_id}` | Review ID | The record as saved, never calculated again (§3.5). **Implemented** (be #39) |
 | `GET /v1/reports` | Optional `limit`, `cursor`, `item_id` (§3.3) | Research records of the team workspace, newest first, with `next_cursor` (§3.3). AI02. **Implemented** (be #34) |
 | `GET /v1/reports/{research_id}` | Research ID | The full record, same shape as `GET /v1/research/{research_id}` (§3.3). **Implemented** (be #34) |
 | `POST /v1/reports/{id}/proposals` | Explicit request with selected inputs | `202` with proposal ID and state |
@@ -73,11 +76,16 @@ Formulas, rounding, review-point conditions, and fixed wording are owned by BUSI
 | `item_id` | string | `F01`–`F08`, `V01`–`V08` |
 | `assumptions.selling_price`, `.purchase_price`, `.quantity` | object | Required to calculate. `value` is an integer ≥ 1, in KRW per base unit (prices) or base units (quantity) |
 | `assumptions.fixed_cost` | object | Optional. `value` is an integer ≥ 0 in KRW; empty is calculated as 0 |
-| `*.value` | integer or `null` | As entered; empty is `null`. Text such as `"3000"` is not converted |
-| `*.source` | string or `null` | Up to 100 characters. `own_estimate` means "내 추정" and triggers P1 (except on `fixed_cost`); any other text is returned as entered |
+| `assumptions.commission_pct` | object | Optional. `value` is a number from 0 to below 100, up to one decimal, in % of the selling price; empty is calculated as 0 |
+| `assumptions.shipping_cost`, `.packaging_cost` | object | Optional. `value` is an integer ≥ 0 in KRW per parcel; empty is calculated as 0 |
+| `assumptions.units_per_box` | object | Optional. `value` is an integer ≥ 1: base units in one parcel. Empty leaves shipping and packaging out of the calculation |
+| `assumptions.retail_unit_weight_kg` | object | Optional. `value` is a number above 0, up to three decimals: kg of one piece or head. Used only for `kamis_retail_reference_price_per_kg` |
+| `assumptions.target_margin_pct` | number or `null` | Optional. The target margin after all costs, from 0 to below 100, up to one decimal. A plain number, not an object: it takes no source or date. Empty leaves `target_margin` out; 0 is a target of 0% |
+| `*.value` | number or `null` | As entered; empty is `null`. Text such as `"3000"` is not converted |
+| `*.source` | string or `null` | Up to 100 characters. `own_estimate` means "내 추정"; any other text is returned as entered. On `selling_price`, `purchase_price`, and `quantity`, `own_estimate` or an empty source (`null` or only spaces) triggers P1 |
 | `*.checked_on` | `YYYY-MM-DD` or `null` | The date the MD checked the value, in Korean time; not in the future |
 
-Fields that are not listed return `422`. The base unit is kg, except 수박 Watermelon, which uses pieces.
+Fields that are not listed return `422`. The base unit is kg, except 수박 Watermelon, which uses pieces. The server fills in no starting value: the starting values on the screen (BUSINESS_ANALYTICS §5.1) must be sent to be used.
 
 **Response (`data`)**, after the four item fields of §1
 
@@ -85,27 +93,59 @@ Fields that are not listed return `422`. The base unit is kg, except 수박 Wate
 | --- | --- | --- |
 | `status`, `na_reason` | `available` or `na`; string or `null` | `na` when a required input is empty |
 | `missing_inputs` | list of input names | The empty required inputs when `status` is `na`; otherwise empty |
-| `formula_version` | string | `BS03-0.1` |
+| `formula_version` | string | `BS03-0.3` |
 | `base_unit` | `kg` or `count` | `count` for 수박 |
 | `assumptions` | object | The validated assumptions, in the request form |
 | `fixed_cost_entered` | boolean | `false`: show "고정비 미반영" |
 | `revenue`, `order_amount`, `profit` | integer or `null` | Expected revenue, reference initial order amount, expected profit |
-| `margin_pct`, `roi_pct`, `break_even_rate_pct` | number or `null` | Margin rate, return on investment, break-even sales rate |
-| `break_even_qty`, `break_even_qty_exact` | integer, number; or `null` | Break-even quantity rounded up, and the exact value to two decimals |
+| `net_margin_pct` | number or `null` | Margin rate after all costs: the one screens show |
+| `margin_pct`, `roi_pct`, `break_even_rate_pct` | number or `null` | Margin rate before fixed cost, return on investment, break-even sales rate |
+| `break_even_qty`, `break_even_qty_exact` | integer, number; or `null` | Break-even quantity rounded up, and the exact value to two decimals. These and `break_even_rate_pct` are `null` with `status` `available` when a unit sold brings in nothing after commission and delivery |
+| `break_even_price` | integer or `null` | Lowest selling price without a loss if the whole quantity is sold, KRW per base unit |
+| `unit_breakdown` | object or `null` | Where the selling price of one base unit goes, in whole KRW: `purchase`, `commission`, `delivery`, `fixed`, `profit` (negative for a loss). Rounded parts can differ from the selling price by 1 KRW in total |
 | `review_points` | list of `{id, inputs}` | Points that apply, in display order. `id` is `P1`–`P7`; `inputs` names the inputs for P1 and P7 and is empty for the others |
 | `grade_checked` | boolean | `false` while SG01 grades are not published (`display` other than `full`, §3 grade rows); P6 is not judged until then |
 | `kamis_reference_price`, `kamis_reference_ym` | number, `YYYY-MM`; or `null` | KAMIS wholesale price per base unit to one decimal, and its month; `null` when the item has no price in the latest month |
+| `kamis_retail_reference_price`, `kamis_retail_reference_unit`, `kamis_retail_reference_ym` | number, string, `YYYY-MM`; or `null` | KAMIS retail reference price (BUSINESS_ANALYTICS §5.5.1) to one decimal, in KRW per `kamis_retail_reference_unit`; the unit is `kg`, or the KAMIS unit as it is (for example `10개`, `1포기`; `1개` for 수박); the month is that of the wholesale price. All `null`: show "-". Reference only: it changes no result. Also given when `status` is `na` |
+| `kamis_retail_reference_price_per_kg` | number or `null` | Retail reference price per kg from `retail_unit_weight_kg`, to one decimal, only for the seven items sold by the piece or head (참외, 사과, 감귤, 복숭아, 단감, 배추, 무); `null` when it is not calculated |
 | `kamis_diff_pct` | number or `null` | Signed difference of the purchase price from the KAMIS price. P5 is judged on the value before rounding |
-| `cost_range` | object or `null` | Purchase-price variation: `status`, `na_reason`, `low`, `high`, `caution`, `caution_reason`. `low` and `high` each hold `purchase_price`, `margin_pct`, `break_even_qty`, `break_even_rate_pct`, and are `null` when the BS02 value is `na`. The whole object is `null` when the result is `na` |
+| `cost_range` | object or `null` | Purchase-price variation: `status`, `na_reason`, `low`, `high`, `caution`, `caution_reason`. `low` and `high` each hold `purchase_price`, `margin_pct`, `net_margin_pct`, `profit`, `break_even_qty`, `break_even_rate_pct`, and are `null` when the BS02 value is `na`. The whole object is `null` when the result is `na` |
+| `target_margin` | object or `null` | Limits at the target margin (below); `null` when `target_margin_pct` is empty, or when `selling_price` or `quantity` is empty |
+| `kamis_history` | object or `null` | The purchase price against 24 months of wholesale prices (below); `null` when the result is `na` or there is no KAMIS data at all |
 | `units` | map | Unit code by field name (§1) |
-| `notes` | list of `{key, text}` | The fixed sentences that apply, with their place on the screen: `whole`, `all_sold`, `margin`, `not_included`, `break_even`, `order`, `market_price`, `cost_range`. The same sentences are in `meta.notes`, in the same order |
+| `notes` | list of `{key, text}` | The fixed sentences that apply, with their place on the screen. The same sentences are in `meta.notes`, in the same order. Keys, in order: `whole`, `all_sold`, `margin`, `net_margin`, `not_included`, `break_even`, `break_even_price`, `delivery_missing`, `order`, `market_price`; retail `retail_price`, `retail_piece_unit` or `retail_per_kg`, `retail_garlic`; `cost_range`; target margin `target_cost`, `target_gap`, `target_discount`, `target_discount_no_loss`, `target_ad`, `target_limits`, `target_not_advice`; 24 months `kamis_history_result`, `kamis_history_range`, `kamis_history`, `kamis_history_mixed`. A sentence that does not apply is left out |
+
+**`target_margin`** (BUSINESS_ANALYTICS §5.2.1). A value that does not exist is `null`.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `status`, `na_reason` | `available` or `na`; string or `null` | `na` when commission and target margin add up to 100% or more |
+| `max_purchase_price` | integer or `null` | Target cost (목표 원가): highest purchase price that keeps the target margin, KRW per base unit; `null` when it is below 1 KRW |
+| `purchase_price_gap` | integer or `null` | Entered purchase price − `max_purchase_price`; above 0 means the quote is too high |
+| `min_selling_price` | integer or `null` | Lowest selling price that keeps the target margin, KRW per base unit |
+| `discount_limit_pct`, `break_even_discount_limit_pct` | number or `null` | Largest discount from the entered selling price that keeps the target margin, and largest discount without a loss; `null` when it would be below 0 (exactly 0 is returned as 0) |
+| `ad_limit`, `ad_limit_pct` | integer, number; or `null` | Advertising that can be spent while keeping the target margin, in KRW and in % of revenue. Calculated from the MD's inputs only; the API holds no advertising market price |
+| `ad_shortfall`, `ad_shortfall_pct` | integer, number; or `null` | Set instead of `ad_limit` and `ad_limit_pct` when the limit would be below 0 |
+
+If only `purchase_price` is empty, the simulation `status` is `na`, but `target_margin` is returned with its own `status` `available` and `max_purchase_price`; its other values are `null`.
+
+**`kamis_history`** (BUSINESS_ANALYTICS §5.5.2)
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `status`, `na_reason` | `available` or `na`; string or `null` | `na` when the latest month has no price, or fewer than 6 months have one |
+| `from_ym`, `to_ym` | `YYYY-MM` | The 24 calendar months compared, ending at the latest KAMIS month |
+| `months_with_price`, `months_lower`, `months_equal`, `months_higher` | integer | Months with a price, and of those the months in which the wholesale price was below, equal to, or above the entered purchase price. All 0 when `status` is `na` |
+| `min_price`, `min_ym`, `max_price`, `max_ym` | number, `YYYY-MM`; or `null` | Lowest and highest monthly price, to one decimal, and their months (the later month when prices are equal) |
+| `mixed_varieties` | boolean | `true`: more than one cost variety or crop type in the period |
+| `rows` | list of `{ym, price, compare}` | One row per month with a price, oldest first; a month without a price is left out, never filled in. `price` is to one decimal; `compare` is `lower`, `equal`, or `higher`: the wholesale price against the entered purchase price, judged before rounding |
 
 **When nothing is calculated**
 
 | Case | Response |
 | --- | --- |
-| A required input is empty | `200`, `status: "na"`, `missing_inputs`; calculated values and `cost_range` are `null` |
-| A value is 0 (except fixed cost), negative, decimal, or text, or the date is in the future | `422 validation_error` with the reason in `errors`. This comes before an empty input |
+| A required input is empty | `200`, `status: "na"`, `missing_inputs`; calculated values, `cost_range`, and `kamis_history` are `null`. `target_margin` as described above; the retail reference price is still returned |
+| A value breaks its rule in the request table (for example 0 as a price, a negative number, too many decimals, or text), or a date is in the future | `422 validation_error` with the reason in `errors`. This comes before an empty input |
 
 **Example** (대파 Korean leek, BUSINESS_ANALYTICS §5.9 T9; some fields omitted)
 
@@ -129,11 +169,16 @@ Fields that are not listed return `422`. The base unit is kg, except 수박 Wate
     "revenue": 1750000,
     "order_amount": 1300000,
     "profit": 450000,
+    "net_margin_pct": 25.7,
     "margin_pct": 25.7,
     "roi_pct": 34.6,
     "break_even_rate_pct": 74.3,
     "break_even_qty": 372,
-    "review_points": [{"id": "P2", "inputs": []}, {"id": "P5", "inputs": []}]
+    "review_points": [
+      {"id": "P2", "inputs": []},
+      {"id": "P5", "inputs": []},
+      {"id": "P1", "inputs": ["selling_price", "quantity"]}
+    ]
   }
 }
 ```
@@ -293,6 +338,58 @@ A `report` without `parent_research_id`, a `report` whose parent is not a `draft
 - **Report from a draft:** the draft's `outline` and `evidence` are given to the model as data, and the evidence keeps its IDs, as in 메모 반영.
 - Details of prompt and validation: be `docs/AI_CONTEXT.md` §5.8.
 
+### 3.5 `/v1/reviews`: Introduction Review records (도입 검토 기록)
+
+**Implemented** (be #39, merged 2026-12-29; main issues #186 and #194). A record keeps the MD's assumptions, the result as it was when saved, and the MD's opinion. The server runs the §3.1 calculation again and saves its whole answer; results sent by the screen are not accepted. Records never change: there is no edit or delete endpoint, and a new opinion or status is saved as the next version. The MVP has no user accounts, so every record is visible to the whole team (PR-07).
+
+**`POST /v1/reviews` request:** `item_id` and `assumptions` as in §3.1, plus:
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `opinion` | string or `null` | MD 의견, up to 2,000 characters; blank is saved as `null`. Required when `status` is `approval_requested` |
+| `status` | `draft` (default), `in_review`, `on_hold`, `approval_requested` | 초안, 검토 중, 보류, 결재 요청. Display only: not linked to any approval system |
+| `price_basis` | `regular` (default) or `promo` | Whether the selling price sent is the 정가 or the 행사가. A label: the calculation is the same |
+| `regular_price` | integer or `null` | The 정가 of a `promo` record, KRW per base unit: 1 to 2,147,483,647, and above the selling price sent. Saved as sent, never used in the calculation |
+
+| Case | Response |
+| --- | --- |
+| Saved | `201` with the record |
+| `approval_requested` without an opinion | `422 validation_error`: "'결재 요청'으로 저장하려면 MD 의견을 먼저 적어 주세요." |
+| `regular_price` without `promo` | `422 validation_error`: "정가는 '행사가 기준'으로 저장할 때만 보낼 수 있어요." |
+| `regular_price` not above the selling price | `422 validation_error`: "정가는 행사가보다 커야 해요." |
+| A required assumption is empty | `422 validation_error`: "계산이 끝난 결과만 저장할 수 있어요.", with the empty inputs in `errors`; nothing is saved |
+| An assumption is invalid, or the item is unknown | As in §3.1: `422 validation_error`, `404 item_not_found` |
+
+**Record** (`data` of `POST /v1/reviews` and `GET /v1/reviews/{review_id}`)
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `review_id` | string | |
+| `item_id`, `item_name_ko` | string | |
+| `version` | integer | Counted per item by the server: 1, 2, … |
+| `status`, `price_basis`, `regular_price`, `opinion` | as in the request | As saved |
+| `created_at` | ISO 8601 date-time with offset | Korean time |
+| `formula_version` | string | Formula version used when saving |
+| `as_of` | string or `null` | `meta.as_of` of the saved calculation |
+| `simulation`, `simulation_meta` | object | `data` and `meta` of §3.1 as calculated when saving. In a record saved before a field existed, that field is `null` |
+
+The response `meta` equals `simulation_meta`. `GET` never calculates again, so newer data does not change a record. An unknown `review_id` returns `404` `review_not_found`.
+
+**`GET /v1/reviews` query**
+
+| Parameter | Type | Rule |
+| --- | --- | --- |
+| `limit` | integer, optional | 1–100, default 20 |
+| `cursor` | string, optional | Opaque: pass the `next_cursor` of the previous page unchanged |
+| `item_id` | string, optional | `F01`–`F08`, `V01`–`V08` |
+| `latest_only` | boolean, optional | `true`: one row per item, its latest version. Default `false` |
+
+Values outside these rules, including a cursor the backend did not issue, return `422` `validation_error`.
+
+**`GET /v1/reviews` response:** `data: {items, next_cursor}`, newest first; `next_cursor` is `null` on the last page. Each item has `review_id`, `item_id`, `item_name_ko`, `version`, `version_count` (saved versions of the item), `status`, `price_basis`, `has_opinion`, `created_at`, `formula_version`, `as_of`, `net_margin_pct`, `break_even_rate_pct` (`null`: the cost cannot be recovered), and `review_point_count`. `opinion`, `regular_price`, and `simulation` are only in the record.
+
+**Storage:** the backend application table `app_review`, owned by the backend user with no reference to mart tables; records survive restarts. Without a database (tests), records are kept in memory and lost on restart.
+
 ## 4. Payload and error behavior
 
 - Metrics and grades keep the DATA_CONTRACT status, N/A reason, versions, and allowed evidence. Expected absent evidence is a domain result, also within HTTP `200` responses.
@@ -302,9 +399,10 @@ A `report` without `parent_research_id`, a `report` whose parent is not a `draft
 
 | HTTP | `code` | When |
 | --- | --- | --- |
-| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input |
+| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input. `/reviews` uses the same form for assumptions, and `["body", "opinion"]` or `["body", "regular_price"]` for its own fields |
 | 404 | `item_not_found` | Well-formed `item_id` missing from the item master |
 | 404 | `research_not_found` | Unknown `research_id` (§3.2–§3.4); for `POST /v1/research`, a `parent_research_id` that is unknown or not `completed`. "No longer kept" applies only to the in-memory store (tests, runs without a database) or a record deleted by a retention period (off by default) (§3.2 storage) |
+| 404 | `review_not_found` | Unknown `review_id` (§3.5) |
 | 404 | `result_not_found` | The item exists but the mart has no row for it. All 16 items have one row per item-grain table (DATA_CONTRACT §1.1), so this signals a load problem to report to the data owner, not a missing value; missing values stay `200` with `status: "na"` |
 | 503 | `service_unavailable` | The database cannot be reached; only the exception class is logged |
 | 500 | `internal_error` | Any other unhandled error |
@@ -320,6 +418,7 @@ A `report` without `parent_research_id`, a `report` whose parent is not a `draft
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
 | 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
 | 0.4 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo: §2 `/items/{item_id}/onset` added (be #22); §3 `/briefing` describes the implemented response (be #23; form agreed with 지혜인 in fe #46: signals as object keys, status `available`/`empty`/`na` with `na_reason`, one topic summary sentence, `not_judged`, one evidence gap entry per item); §2 `/evidence` marked implemented (be #15); §1 unit code `iso_week` [Proposed] for `/onset`. The first draft of PR #148 described the earlier `/briefing` form of be #22; it was replaced before merge (지혜인, 이선진, PR #148). |
+| 0.9 | 2026-12-29 | DRAFT | Introduction Review and simulation fields as implemented (main issues #164, #180, #186, #194; be #33, #39, #40, #41). New §3.5 `/v1/reviews`: save, list, and open a record, with versions per item, `price_basis`, and `regular_price`; §4 `review_not_found`. §3.1: cost inputs (`commission_pct`, `shipping_cost`, `packaging_cost`, `units_per_box`) with `net_margin_pct`, `break_even_price`, and `unit_breakdown`; `target_margin_pct` and `target_margin`; `kamis_history` with `rows.compare`; `profit` and `net_margin_pct` in `cost_range`; retail reference fields and `retail_unit_weight_kg`; P1 also for an empty source, with the example corrected; all `notes` keys; `formula_version` `BS03-0.3`. Meanings and formulas stay in BUSINESS_ANALYTICS §5. The supplier list and e-mail endpoints (main issue #195) are not included: be #43 is not merged yet. |
 | 0.8 | 2026-12-23 | DRAFT | SG01 grade endpoints (be #28) added to §3 with the `display` rule after V4 (main #159 §6 option (b); be #37): `cohort.display` and `cohort.display_reason`; under `inputs_only` `grade` and `score` are `null` with the shape unchanged, and component percentiles stay (D8). §3.1 `grade_checked`, §3.2 no grade tool, and §3.4 `grade` section `plan` aligned. After the be #37 review (지혜인): the `grade` section `title` is 소싱 지표 설명 under `inputs_only` (key unchanged), the `inputs_only` plan uses the screen names of the inputs, and `cohort.inputs[].weight` is `null` under `inputs_only`. §1 Units: `score` and `percentile` [Proposed] (used by the grade endpoints). |
 | 0.7 | 2026-12-22 | DRAFT | AI02 report draft and report (be #35, shape agreed on fe issue #64): §3.2 `mode` adds `draft` and `report`, `result.outline` and `result.report`; new §3.4 with the request rules (parent modes, `422`), the 10 sections and their `source` (`ai` ×8, `grade_api`, `evidence`), outline and report fields (paragraphs `{text, evidence_ids}`), server-computed `period`, per-paragraph validation, no grade statements, and fallback; §3.3 list `mode` values; §4 `research_not_found` covers §3.4. |
 | 0.6 | 2026-12-22 | DRAFT | AI02 report storage (be #34): §3 `GET /v1/reports` and `GET /v1/reports/{research_id}` implemented; §3.3 new reports contract (`limit` 1–100, default 20; opaque `cursor`; optional `item_id`; `data: {items, next_cursor}` and item fields; `422`, `404`; detail same as `GET /v1/research/{research_id}`; run provenance stored, not returned); §3.2 storage in the database table `app_research`: records survive restarts, records left `queued` or `running` at startup become `failed` with the restart message, retention off by default, in-memory store only for tests and runs without a database ("latest 200" and "lost on restart" removed); §4 `research_not_found`: "no longer kept" only for the in-memory store or a retention-deleted record. |
