@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | ARCHITECTURE.md (system level) |
-| Status | **DRAFT** (v0.7) · v0.5 **APPROVED** 2026-12-21 |
-| Version | 0.7 |
-| Date | 2026-12-23 |
+| Status | **DRAFT** (v0.8) · v0.5 **APPROVED** 2026-12-21 |
+| Version | 0.8 |
+| Date | 2026-12-29 |
 | Approved by | v0.3: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진; recorded by 김민지 (document owner). First approval. [Proposed] and [Open] items are not part of the approval. v0.4: team agreement (main issue #104); agreed in main issue #129 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). [Open] items are not part of the approval. v0.5: team agreement (main issue #104); agreed in main issue #168 by 지혜인, 이선진, 김한승; recorded by 김민지 (document owner). [Open] items are not part of the approval. Details: revision history |
 | Approval date | 2026-12-21 (v0.5); 2026-12-16 (v0.4); 2026-12-14 (v0.3) |
 | Document owner | 김민지 (TEAM_ROLES §5) |
@@ -20,9 +20,10 @@
 
 - **구성:** 저장소 4개(main 문서, data 파이프라인, be API, fe 화면)를 한 폴더에 나란히 clone해 쓴다. 공유 Compose는 data 레포에 있다.
 - **데이터 흐름:** 외부 API → data 레포 수집기 → `data/raw` → `data/processed`(지표 결과 파일) → `build_marts.py` → 마트 CSV → `load_marts.py` → PostgreSQL 마트 표 → 백엔드 API(`/v1`) → 프런트엔드. v0.7: 갱신은 `run_refresh.py` 하나로 돌리고, 데이터랩 키 보유자(김민지) 서버 한 곳에서 cron으로 자동 실행한다(데이터랩 주 1회, 정산정보·KAMIS 월 1회, main #171). 다른 배포는 그 마트 CSV를 받아 적재한다. 실패하면 이전 마트가 그대로 남고, 멈출 때는 cron을 끈다(V4 시험 중, 1/4 동결 뒤).
+  v0.8: 업체 목록 표 2개(`supplier`, `supplier_offer`)가 더해져 마트 표는 15개다(data #112). 1년에 한 번 나오는 파일이라 자동 갱신에서는 새로 받지 않고 그대로 복사한다.
 - **실행 순서:** `db`(healthy) → `mart-load`(적재 후 종료, 성공해야 다음 단계) → `backend`(healthy) → `frontend`. 백엔드는 시작할 때 `alembic upgrade head`로 앱 표를 맞춘 뒤 `uvicorn`을 띄운다(be #34, `DB_USER`가 없으면 마이그레이션을 건너뜀).
 - **DB:** `fresh_adventure` 하나. 마트 표는 data 레포 `sql/schema/`, 앱 테이블은 be 레포 Alembic. 앱 테이블은 마트 표를 외래키로 참조하지 않는다. DB 계정은 둘이다(data #72): `mart-load`는 `DB_USER`(`fresh`)로 마트 표를 적재하고, 적재 전에 백엔드 계정 `fresh_backend`를 만들거나 맞춘다. 백엔드는 `fresh_backend`로 접속해 마트 표는 읽기만 하고, 자기 앱 표(`app_`)만 만들고 쓴다. Alembic 버전 표 `alembic_version`은 `app_` 접두사가 없지만 같은 백엔드 계정이 만들고 소유한다. 계정을 나누기 전 볼륨에서 다른 계정 소유로 남아 있으면 `mart-load`가 백엔드 계정으로 옮긴다(data #108).
-- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했고(main #125), v0.4(DB 계정 분리 반영)를 2026-12-16 팀 합의로 승인했다(main #129). v0.5(`alembic_version` 소유 한 줄)를 2026-12-21 팀 합의로 승인했다(main #168). v0.6(백엔드 시작 시 마이그레이션, `alembic_version` 소유 정리)과 v0.7(자동 데이터 갱신)은 승인 전이다. [제안]·[미정] 항목은 승인 범위 밖이다.
+- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했고(main #125), v0.4(DB 계정 분리 반영)를 2026-12-16 팀 합의로 승인했다(main #129). v0.5(`alembic_version` 소유 한 줄)를 2026-12-21 팀 합의로 승인했다(main #168). v0.6(백엔드 시작 시 마이그레이션, `alembic_version` 소유 정리), v0.7(자동 데이터 갱신), v0.8(업체 목록 표)은 승인 전이다. [제안]·[미정] 항목은 승인 범위 밖이다.
 - **배포:** EC2 한 대 + Docker Compose(+ 필요하면 Nginx·HTTPS)가 후보다. 백엔드는 컨테이너 하나·워커 하나로 돌린다(시작할 때 끝나지 않은 분석 기록을 실패로 바꾸므로, be #34). 배포는 한 사람이 맡지 않고 각자 한다(R21, 2026-12-21 팀 결정). 배포 DB는 [미정]이다.
 
 ---
@@ -44,6 +45,7 @@ flowchart LR
         S3[NAVER DataLab]
         S4[KOSIS]
         S5[Standard codes]
+        S6[Supplier list<br/>aT 온라인도매시장, 공정위]
     end
     subgraph DATA[fresh-adventure-data]
         C[Collectors<br/>scripts/*/fetch*.py]
@@ -78,13 +80,14 @@ The pipeline is a set of Python command-line scripts (TECHSTACK §4.3). `scripts
 | 1 | Collect new periods from each source (`--fetch`) | `scripts/{source}/fetch*.py`, `national_fetch.py` | `data/raw/{source}/` | Script owner; runs only on the refresh server, because DataLab is called only by the key holder (김민지) |
 | 1a | Check that the end months are fully collected; stop otherwise | `settlement/national_fetch.py verify`, `kamis/verify_collection.py` | Collection records read by DQ01 | 김민지 |
 | 2 | Process and compute indicators | `scripts/settlement/`, `scripts/kamis/`, `scripts/datalab/` | `data/processed/{source}/` result files (DATA_SPEC §5) | Indicator owners (BS 이선진, MK 지혜인) |
-| 3 | Build marts: check and reshape result files | `scripts/mart/build_marts.py` | `data/mart/*.csv`: 11 tables; `build_dq01.py` adds the 2 DQ01 tables (13 in all, with the KAMIS retail reference price from data PR #103) | 김민지 |
+| 3 | Build marts: check and reshape result files | `scripts/mart/build_marts.py` | `data/mart/*.csv`: 13 tables; `build_dq01.py` adds the 2 DQ01 tables (15 in all, with the KAMIS retail reference price from data PR #103 and the 2 supplier list tables from data PR #112) | 김민지 |
 | 4 | Load marts in one transaction | `scripts/mart/load_marts.py` (Compose `mart-load`) | PostgreSQL mart tables | 김민지 |
 | 5 | Serve | Backend `/v1` | API responses (API_SPEC) | 김한승 |
 
-- **Snapshot.** One set of the thirteen mart CSV files plus the schema commit is one data snapshot (zip v5 on 2026-12-23; after that, built by each refresh run). Row counts of monthly tables grow with each refresh, so figures in documents and tests are written with their snapshot (main issue #171). Each indicator row keeps its own `fetched_at` and `source`. A dataset manifest with a `dataset_version` is **[Proposed]** for W3 (DATA_CONTRACT §1).
+- **Snapshot.** One set of the fifteen mart CSV files plus the schema commit is one data snapshot (zip v7 on 2026-12-29; after that, built by each refresh run). Row counts of monthly tables grow with each refresh, so figures in documents and tests are written with their snapshot (main issue #171). Each indicator row keeps its own `fetched_at` and `source`. A dataset manifest with a `dataset_version` is **[Proposed]** for W3 (DATA_CONTRACT §1).
 - **Failure handling.** The first failing step stops the run and `data/processed/` and `data/mart/` are restored from the copy taken at the start; `build_marts.py` writes nothing if any check fails; `load_marts.py` rolls back on any error, so the previous snapshot stays loaded (DATA_CONTRACT §1.1). Failures are found in the run log (`data/interim/refresh/`); no other alert yet (main issue #171). A lock file stops a second run while one is running.
 - **Refresh.** On the refresh server (김민지), cron runs `run_refresh.py --fetch --load`: DataLab weekly; 정산정보 and KAMIS monthly, after the month ends (main issue #171, agreed 2026-12-21). Other deployments do not collect; they load the mart CSV files built there (§3.3). The mart CSV files are not put anywhere public (main is a public repository); they are shared as now until the team chooses a place (김한승, main issue #171). Paused by turning cron off, with the dates recorded in main issue #171: during the V4 test (main issue #159) and after the 1/4 figure snapshot. Until the server is ready, the same command is run by hand.
+- **Supplier list.** Not collected by the refresh run: the aT 온라인도매시장 file is published once a year, so `scripts/online_wholesale/make_suppliers.py` is run by hand for a new file and each refresh copies the result unchanged (DATA_SPEC §4.7). It is not an input to any indicator or calculation. The backend gives the supplier e-mail for one supplier at a time (DATA_CONTRACT §1.1, main issue #195).
 - **Files outside Git.** `data/**` is never committed. DataLab raw files stay with the key holder; only derived indicators leave the data repository (DATA_SPEC §2).
 
 ## 3. Local Runtime (shared Docker Compose)
@@ -116,7 +119,7 @@ The four repositories are cloned side by side, with the repository names as fold
 
 ### 3.3 Mart Data for a Run
 
-`data/mart/*.csv` is not in Git. Before a run, either build it with `build_marts.py` (needs the processed result files) or use the shared mart files: a dated zip on the team drive (data issue #41 through zip v4; zip v5 announced in data PR #103; later zips built by the refresh server, §2), unpacked into `fresh-adventure-data/data/`. Then `docker compose up -d --build` loads it.
+`data/mart/*.csv` is not in Git. Before a run, either build it with `build_marts.py` (needs the processed result files) or use the shared mart files: a dated zip on the team drive (data issue #41 through zip v4; zip v5 announced in data PR #103, zip v6 and v7 in main issue #171; later zips built by the refresh server, §2), unpacked into `fresh-adventure-data/data/`. Then `docker compose up -d --build` loads it.
 
 ### 3.4 Ports and Addresses
 
@@ -186,6 +189,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
+| 0.8 | 2026-12-29 | DRAFT | Supplier list marts after data PR #112 (main issues #194, #195): §1 diagram source; §2 fifteen marts, snapshot (zip v7), and the supplier list outside the automatic collection; §3.3 zip v6 and v7. Korean summary. Status DRAFT for v0.8; v0.6 and v0.7 not yet approved; v0.5 stays approved (2026-12-21). |
 | 0.7 | 2026-12-23 | DRAFT | Automatic data refresh (main issue #171, agreed by all four members 2026-12-21; TECHSTACK v0.9 §4.2): §2 `run_refresh.py` with collection of new periods, collection check, restore on failure, log and lock; cron on the refresh server only (DataLab weekly, 정산정보 and KAMIS monthly), other deployments load its mart CSV files, pause by turning cron off; thirteen marts (data PR #103) and snapshot per refresh. §3.3 shared zips after data issue #41. §6 owner: each member deploys (R21, 2026-12-21); data refresh row. §7 item 5 updated, item 6 added. Korean summary. Status DRAFT for v0.7; v0.6 (2026-12-22) not yet approved; v0.5 stays approved (2026-12-21). |
 | 0.6 | 2026-12-22 | DRAFT | Backend migrations at startup after be PR #34 (김한승): §3.2 the backend start command runs `alembic upgrade head`, then `uvicorn` (skipped without `DB_USER`), with the first application table `app_research`; §4.1 `setup_backend_user.py` makes the backend user the owner of an existing `alembic_version` left from a volume made before the users were split (data PR #108, 김한승 be #34); §7 item 1 done; §6 backend processes: one worker, because startup recovery fails unfinished research records (be #34 review); Korean summary. Status DRAFT for v0.6; v0.5 stays approved (2026-12-21). |
 | 0.5 approval | 2026-12-21 | APPROVED | Approved by team agreement (main issue #104): agreed in main issue #168 by 지혜인, 이선진, and 김한승 (2026-12-21), at main `aa26379` (ARCHITECTURE unchanged through `d6f73c8`). [Open] items (§3.4 frontend port, §6 deployment, §7 items 2, 4, 5) stay open. No content change. |
