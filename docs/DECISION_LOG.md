@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Document | DECISION_LOG.md |
-| Version | 0.11 |
+| Version | 0.12 |
 | Status | **APPROVED** |
-| Last Updated | 2026-12-10 |
+| Last Updated | 2026-12-29 |
 | Approved by | Project lead (김한승) |
 | Approval Date | 2026-12-07 |
 | Document Owner | 김한승 |
@@ -37,6 +37,7 @@ This log records significant project decisions, their rationale, impact, and app
 | D-008 | Technical Document Placement by Repository | 2026-12-07 | APPROVED (2026-12-07) | D-002 (partial amendment), [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.10 §6, [RULES.md](../RULES.md) §7, §11 |
 | D-009 | Role and Approval Wording — No Project Lead Role | 2026-12-10 | PROPOSED (team agreement in issue #104) | [RULES.md](../RULES.md) v0.8 §3, [conventions.md](conventions.md) v0.5 §3-5, [TEAM_ROLES.md](planning/TEAM_ROLES.md) v0.11 §2.1 |
 | D-010 | LLM Provider — OpenAI API | 2026-12-10 | PROPOSED (team agreement in PR #121) | [TECHSTACK.md](architecture/TECHSTACK.md) v0.7 §3, §4.6, §6; D-001; AI_CONTEXT (`fresh-adventure-be/docs/AI_CONTEXT.md`) |
+| D-011 | Quote Request E-mail within PTS §7.3 | 2026-12-29 | PROPOSED (team agreement in issue #195) | [PTS.md](planning/PTS.md) §7.3, §11.2; DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) §4.7 |
 
 ## 3. Decisions
 
@@ -559,6 +560,57 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 
 ---
 
+### D-011 — Quote Request E-mail within PTS §7.3
+
+| Field | Value |
+| --- | --- |
+| Date | 2026-12-29 |
+| Status | PROPOSED (team agreement in issue #195) |
+| Proposed by | 이선진 (issue #195) |
+| Team agreement | 지혜인, 김민지, 김한승 agreed in issue #195 (2026-12-29); 이선진 recorded the result there the same day |
+| Approved by | Pending |
+| Approval Date | Pending |
+| Amends | None. Records how PTS §7.3 "Supplier communication and negotiation" (out of scope) applies to the quote request; PTS is not changed |
+
+#### Decision
+
+The supplier list and a quote request e-mail are added. This stays inside PTS §7.3 as long as all of these hold:
+
+- **The MD sends it.** The service fills in the request and opens the MD's own mail app. It never sends mail itself.
+- **Nothing is kept.** The service does not store what was sent or any reply.
+- **Negotiation stays outside the service.**
+- **No rating or recommendation.** Suppliers are listed by latest listing, never by price (PTS §11.2).
+- **Addresses are protected.** The list shows only whether an address exists. Addresses are given one supplier at a time, with a request limit, and are not shown on screens or kept in logs, GitHub, or presentation material. Sole proprietors are not listed.
+
+If the address conditions are not met on the screen by the feature freeze (2026-12-31), the e-mail part is left out and only the supplier list is added.
+
+#### Rationale
+
+- After the target cost is calculated, the MD can ask suppliers for a quote directly; before this, the list had no way to contact them (issue #195).
+- PTS §7.3 excludes communication and negotiation carried out by the service. Here the MD decides whom to contact, checks the text, and sends it, so the decision stays with the MD.
+- The backend has no login, so without limits anyone could collect the addresses (지혜인, issue #195).
+
+#### Alternatives Considered
+
+| Alternative | Outcome |
+| --- | --- |
+| Automatic sending, or managing replies | Not adopted — supplier communication by the service is out of scope (PTS §7.3) |
+| Supplier list without e-mail | Kept as the fallback if the address conditions are not met by the freeze |
+| Put the highest purchase price in the request | Not adopted — it would tell suppliers first what the MD can pay |
+
+#### Impact
+
+- Backend: supplier list and one-supplier e-mail endpoints (be #43). Data: `supplier` and `supplier_offer` marts (data #112, merged 2026-12-29). Frontend: supplier table and quote request screen.
+- No change to calculations, review points, or sourcing grades: the supplier list is never an input.
+
+#### Follow-up
+
+- [ ] be #43 merged after the check with the supplier marts (김한승 review, 이선진 merge).
+- [ ] API_SPEC: the two endpoints added after be #43 is merged (김한승).
+- [ ] Supplier table and quote request screen before the freeze (지혜인).
+
+---
+
 ## Revision History
 
 | Version | Date | Status at Revision | Description |
@@ -575,3 +627,4 @@ Two bullets in the Decision above summarize the BS01 rules incompletely. This cl
 | 0.9 approval | 2026-12-07 | APPROVED | Approved D-007 and D-008 and this document by the project lead (PR #39 and PR #42 approved by the main repository owner, 이선진); no content change to the decisions. D-002 remains approved as amended by D-008. |
 | 0.10 | 2026-12-10 | PROPOSED | Added D-009 (PROPOSED; team agreement in issue #104): no project lead role; strategy, scope, and document approval decisions by team agreement (Team Leader decides if the team cannot agree); document owners approve changes to their own documents; past records unchanged and read under D-009. Document header status unchanged; D-001–D-008 statuses unchanged. |
 | 0.11 | 2026-12-10 | PROPOSED | Added D-010 (PROPOSED): the product LLM is the OpenAI API, called only from the backend; model [Open], set by `LLM_MODEL`; Responses API with `store=false`, keys in environment variables, DataLab raw values never sent, numbers from the analysis APIs only; D-001 unaffected. PR #121 review: team agreement recorded in the status; each member issues their own API key (Decision); per-key usage limits (Follow-up); other providers not compared (Alternatives). Document header status unchanged; D-001–D-009 statuses unchanged. |
+| 0.12 | 2026-12-29 | PROPOSED | Added D-011 (PROPOSED; team agreement in issue #195): the quote request e-mail stays within PTS §7.3 because the MD sends it, nothing sent or received is stored, and negotiation stays outside the service; address conditions and the fallback without e-mail. PTS unchanged. Document header status unchanged; D-001–D-010 statuses unchanged. |
