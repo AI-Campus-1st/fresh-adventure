@@ -4,13 +4,13 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.16 |
-| Date | 2026-12-22 |
+| Version | 0.17 |
+| Date | 2026-12-29 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
 | Reviewers | 김한승 (grade consumer, simulation function review), 김민지 (data pipeline), 지혜인 (screen wording) |
-| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #75, #76, #82, #98, #164; data repository PRs #2, #5, #10, #24, #30, and #38 |
+| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #75, #76, #82, #98, #164, #194; data repository PRs #2, #5, #10, #24, #30, and #38 |
 | Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth), BS02 (market price trend and volatility, and the shipping season used by badges and Product Intelligence, §4.10), and BS03 (Introduction Simulation formulas and test cases, §5). |
 
 > This is a draft analytical specification. It records rules the team has agreed in issues and in 대표품목_16개_확정안 §4; it does not make them approved by itself. Where this document and 대표품목_16개_확정안 differ, report the difference to the document owner.
@@ -370,6 +370,7 @@ The MD enters assumptions and the service calculates the result. Results are cal
 | S | Shipping cost | KRW per parcel | No | Integer ≥ 0 |
 | G | Packaging cost | KRW per parcel | No | Integer ≥ 0 |
 | B | Units per box (한 상자 양): base units in one parcel | Base unit | No | Integer ≥ 1 |
+| m | Target margin rate (목표 마진) **[Proposed]**, on the same basis as `net_margin_pct` (§5.2.1) | % of the selling price | No | 0 ≤ m < 100, up to one decimal |
 
 - **Base unit:** kg for every item except 수박 Watermelon, which uses **pieces (개)** because KAMIS surveys it per piece.
 - **Empty fixed cost** is calculated as 0 and shown as "고정비 미반영". An entered 0 does not show this label.
@@ -379,11 +380,12 @@ The MD enters assumptions and the service calculates the result. Results are cal
   - B: set by the team, with a warning on the screen until the MD changes it, because the result depends strongly on it.
 - **Empty r, S, or G** is calculated as 0. **Empty B:** S and G are left out of the calculation (D = 0). Each case is shown as "미반영" for the cost concerned.
 - **VAT** is not an input: unprocessed farm products are exempt. The screen may show the field empty.
-- **Empty required input:** nothing is calculated; the result is `na` with the missing inputs named.
-- **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, Q, or B, give `invalid`. Of these inputs, only r may have a decimal (one place). If one input is empty and another is invalid, `invalid` comes first.
+- **Empty required input:** nothing is calculated; the result is `na` with the missing inputs named. One exception **[Proposed]**: if only C is empty and m is entered, the target cost is still given (§5.2.1).
+- **Invalid input:** negative, decimal, or non-numeric values, and 0 for P, C, Q, or B, give `invalid`. Of these inputs, only r and m may have a decimal (one place). If one input is empty and another is invalid, `invalid` comes first.
 - Each input also takes a **source** (for example competitor survey, supplier quote, "내 추정") and a **checked date**. P1 uses the source of P, C, and Q; P7 uses the checked date of P, C, Q, and F (§5.4). For r, S, G, and B they are recorded but not used by P1 or P7, because the values begin as starting values. Dates follow Korean time; a future date is invalid.
 - KAMIS values (K in §5.5 and the retail reference price in §5.5.1) are never auto-filled into inputs (TEAM_ROLES I-53).
 - **Weight of one piece or head** (§5.5.1) is a separate optional input. It is used only to show the retail reference price per kg and never enters the formulas in §5.2.
+- **Target margin m [Proposed]** is a goal the MD sets, not a fact to check: it takes no source or checked date, and P1 and P7 do not use it. Empty m: the results of §5.2.1 are left out and everything else stays the same. An entered 0 is a target of 0% (no loss), not empty. The screen does not fill it in.
 
 ### 5.2 Formulas
 
@@ -407,6 +409,40 @@ r is entered in percent. In the formulas, r means the entered value ÷ 100 (10.0
 - **Not included:** advertising, disposal and return losses, and VAT. Actual profit can be lower.
 - **Checks (unit tests):** if U > 0, (1) ROI = 1 ÷ break-even sales rate − 1; (2) V ≥ 0 exactly when the break-even sales rate ≤ 100%. Always: (3) C + P × r + D + F ÷ Q + V ÷ Q = P; (4) V ≥ 0 at the break-even selling price and V < 0 at 1 KRW less. (5) With r, S, G, and F at 0, break-even sales rate = C ÷ P = 1 − margin rate, and the two margin rates are equal. All hold before rounding.
 
+### 5.2.1 Target Margin and Limits [Proposed]
+
+Proposed by 김한승 (main issue #194, 2026-12-29). With a target margin rate m, the service works back from the §5.2 formulas: how far a quote can go, how low the selling price can go, and how much is left for advertising. m is entered in percent; in the formulas it means the entered value ÷ 100.
+
+| Output | Formula | Held fixed |
+| --- | --- | --- |
+| Target cost (목표 원가): highest purchase price for the target margin | ⌊P × (1 − r − m) − D − F ÷ Q⌋; none if below 1 | P, Q, and costs |
+| Gap to the target cost | C − target cost; none if there is no target cost or C is empty | As above |
+| Lowest selling price (판매가 하한) | ⌈(C + D + F ÷ Q) ÷ (1 − r − m)⌉ | C, Q, and costs |
+| Discount limit, target margin (할인 한도, 목표 마진) | 1 − (C + D + F ÷ Q) ÷ ((1 − r − m) × P) | C, Q, and costs; no advertising |
+| Discount limit, no loss (할인 한도, 손익분기) | 1 − (C + D + F ÷ Q) ÷ ((1 − r) × P) | As above |
+| Advertising limit (광고비 한도) | Amount: V − m × R. Rate: V ÷ R − m | P (no discount), C, Q, and costs |
+
+- **With m = 0** these are the no-loss values: the lowest selling price equals the break-even selling price, the two discount limits are equal, and the advertising limit equals V.
+- **The discount limit and the advertising limit cannot be added.** Each assumes the other is not used: at the full discount nothing is left for advertising, and the reverse. The screen says so (§5.7).
+- **Target cost without a quote:** the formula does not use C. If only C is empty, the simulation stays `na` with C named as missing, and the target cost is still given; the other results of this section need C and are left out. C does not have to be guessed to see how far a quote can go.
+- **Discount limit:** Q, D, and F stay the same, and the commission is taken from the lowered selling price. A supplier's share of promotion costs is not included.
+- **Limits, not advice:** they do not say how much to discount or advertise, and they do not forecast sales.
+- **Not used in** the basic result (§5.2), review points, the purchase-price variation (§5.6), and the sourcing grade.
+
+| Case | Result |
+| --- | --- |
+| m empty | No target-margin results |
+| Only C is empty | Target cost only |
+| P or Q is empty | The whole simulation is `na` (§5.1), so there are no target-margin results |
+| r + m ≥ 100% | All target-margin results are `na`, with the reason |
+| Target cost below 1 | No value; the reason is shown |
+| Discount limit (target margin) < 0 | No value; the lowest selling price is still shown |
+| Discount limit (no loss) < 0 | No value; the reason is shown |
+| Advertising limit < 0 | No value; the shortfall is shown as a positive amount and rate |
+| A limit is exactly 0 | Shown as 0 |
+
+**Checks (unit tests), before rounding:** (1) C ≤ target cost, discount limit (target margin) ≥ 0, and advertising limit ≥ 0 are all true or all false. (2) At the target cost in whole KRW the margin rate is at least m; at 1 KRW more it is below m.
+
 ### 5.3 Rounding
 
 | Value | Rule |
@@ -414,6 +450,8 @@ r is entered in percent. In the formulas, r means the entered value ÷ 100 (10.0
 | A, R | Always whole KRW because the inputs are integers; no rounding |
 | V and amounts per base unit (D, U, commission, fixed cost, profit) | Calculated without rounding; shown in whole KRW, **half up**. Rounded parts can differ from the total by 1 KRW |
 | Break-even selling price | Rounded **up** to whole KRW: rounding down would give a price that makes a loss |
+| Target cost, lowest selling price (§5.2.1) **[Proposed]** | Target cost rounded **down**, selling price rounded **up**, to whole KRW: the other way would miss the target |
+| Discount and advertising limits (§5.2.1) **[Proposed]** | Calculated without rounding, then rounded **down**: rates to one decimal, amounts to whole KRW. A shortfall is rounded **up**. A limit is never shown larger than it is |
 | Break-even quantity | Rounded **up** to a whole base unit (TEST_PLAN F9). The exact value is also returned to two decimals |
 | Both margin rates, ROI, break-even sales rate | Calculated without rounding; shown in % to one decimal, **half up** (ROUND_HALF_UP) |
 | Comparison with thresholds (0%, 70%, 100%, ±30%) | Uses values before rounding |
@@ -499,6 +537,24 @@ The retail reference price is shown **next to the selling price P**, as K is sho
 - **Not used in:** the calculation (§5.2), review points (§5.4), the purchase-price variation (§5.6), and the sourcing grade. There is no alert when P differs from this price.
 - **Limit:** these are store prices, not online prices, and retail and wholesale grades and packing differ. The gap between this price and K is not a margin.
 
+### 5.5.2 KAMIS Wholesale Price over 24 Months (reference) [Proposed]
+
+Rules drafted by 김민지 (main issue #194, 2026-12-28). It tells the MD where the entered purchase price C sits against the KAMIS wholesale prices of the last 24 months. It is never an input and changes no result.
+
+| Item | Rule |
+| --- | --- |
+| Window | The 24 calendar months ending at the latest month in the KAMIS data, the month of K (now 2024-12 to 2026-11). The same window as BS02 (§4.1) |
+| Monthly value K_m | The same method as K (§5.5): cost varieties (§4.2), two varieties in a month weighted by survey days, divided by the KAMIS unit to give KRW per base unit. A row whose unit is not in the §5.5 table is not used |
+| Months without a price | Not filled and not carried over. The number of months with a price, n, is shown |
+| Comparison | Each K_m against C **before rounding**: months lower, equal, and higher. An equal month is not counted as lower |
+| Range | Lowest and highest K_m with their months, half up to whole KRW on the screen. If two months share the value, the later month |
+| Not shown (`na`) | (1) K is "-" (no price in the latest month), or (2) n < 6, the minimum observed months of BS02 (§4.4). The reason is shown instead. If C is empty or invalid, §5.1 applies |
+| Several varieties | If the months with a price contain more than one cost variety or crop type (now 사과, 마늘, 배추, 무), the fixed wording says so |
+| Prices | Nominal; no inflation adjustment |
+| Not used in | The result (§5.2), review points (§5.4; P5 uses K only), the purchase-price variation (§5.6), and the sourcing grade |
+
+- **Limit:** the first months of a season are often the most expensive (딸기: the highest month is 2026-11), so a quote received early in the season looks cheap. 배추 and 무 mix different crops.
+
 ### 5.6 Purchase-Price Variation (reference)
 
 A reference table showing how the result changes if the MD's purchase price moved as much as the KAMIS wholesale price did. It needs no extra input and uses BS02 `idx_min` and `idx_max` (§4.8).
@@ -508,7 +564,7 @@ A reference table showing how the result changes if the MD's purchase price move
 | Low purchase price | C × `idx_min` ÷ 100, rounded half up to whole KRW |
 | High purchase price | C × `idx_max` ÷ 100, rounded half up to whole KRW |
 | Calculation | The new price replaces C in §5.2; every other input stays the same |
-| Values shown | Purchase price, margin rate (after all costs), break-even quantity, break-even sales rate. The margin rate before fixed cost is also returned |
+| Values shown | Purchase price, margin rate (after all costs), expected profit V **[Proposed]**, break-even quantity, break-even sales rate. The margin rate before fixed cost is also returned |
 | Assumption | The entered purchase price is treated as the **usual price (index 100)** |
 | BS02 `na` | The table is **not shown**; the reason is shown instead. No 0 or estimate |
 | BS02 `caution` (now 복숭아, 단감, 포도) | The BS02 caution text is shown with the table |
@@ -516,11 +572,11 @@ A reference table showing how the result changes if the MD's purchase price move
 
 Example with made-up index values 88 and 118 (P 5,000, C 3,000, Q 1,000, F 500,000):
 
-| Purchase price | KRW/kg | Margin rate | Break-even quantity | Break-even sales rate |
-| --- | ---: | ---: | ---: | ---: |
-| Low (index 88) | 2,640 | 37.2% | 628 kg | 62.8% |
-| **Entered** | **3,000** | **30.0%** | **700 kg** | **70.0%** |
-| High (index 118) | 3,540 | 19.2% | 808 kg | 80.8% |
+| Purchase price | KRW/kg | Margin rate | Expected profit | Break-even quantity | Break-even sales rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Low (index 88) | 2,640 | 37.2% | 1,860,000 | 628 kg | 62.8% |
+| **Entered** | **3,000** | **30.0%** | **1,500,000** | **700 kg** | **70.0%** |
+| High (index 118) | 3,540 | 19.2% | 960,000 | 808 kg | 80.8% |
 
 **Limit:** if the quote was received when market prices were already high, the "high" row is larger than it would really be. The fixed wording in §5.7 says so. The table differs from the removed "cost risk" topic: it does not rate or screen items.
 
@@ -528,7 +584,7 @@ Example with made-up index values 88 and 118 (P 5,000, C 3,000, Q 1,000, F 500,0
 
 Screens, saved records, and reports that show the result also show these sentences. Display position is set with the screen.
 
-**Who holds the sentence:** sentences about a result come from the server in `notes` (keys in §5.8). The server does not send the four sentences beside the inputs, marked "screen text" below; they are screen text recorded in DESIGN §14.5 (지혜인, planned), because only the screen knows whether the MD changed a starting value.
+**Who holds the sentence:** sentences about a result come from the server in `notes` (keys in §5.8). The server does not send the sentences beside the inputs, marked "screen text" below; they are screen text recorded in DESIGN §14.5 (지혜인, planned), because only the screen knows whether the MD changed a starting value.
 
 | Where | Wording |
 | --- | --- |
@@ -541,6 +597,7 @@ Screens, saved records, and reports that show the result also show these sentenc
 | Break-even selling price | "모두 팔렸을 때 기준이에요." |
 | Cost inputs (screen text) | "시작값이에요. 우리 회사 값으로 바꿔요." |
 | Cost inputs: explanation (screen text) | "수수료 평균에는 물류비가 일부 들어 있어 배송비와 겹칠 수 있어요." |
+| Target cost **[Proposed]** | "목표 마진 {margin}%를 남기려면 {unit}에 {price}원까지 살 수 있어요." |
 | Units per box, until the MD changes it (screen text) | "상자 크기에 따라 배송·포장비가 크게 달라져요. 실제 상자 양으로 바꿔 주세요." |
 | Units per box empty: result card (`delivery_missing`), and beside the input (screen text) | "배송비·포장비 미반영" |
 | Reference initial order | "확정 발주량이 아니에요." |
@@ -551,6 +608,17 @@ Screens, saved records, and reports that show the result also show these sentenc
 | KAMIS retail reference price: the same items, with a weight | "내가 넣은 무게로 계산한 1kg 가격이에요." |
 | KAMIS retail reference price: 마늘 | "대형마트 판매가는 품종을 나누지 않아요." |
 | Purchase-price variation | "입력한 매입가를 평소 가격으로 보고, 최근 24개월 도매가 변동 폭을 적용한 참고 계산이에요. 매입가를 예측한 값이 아니에요. 시세가 이미 높을 때 받은 견적이면 '높을 때' 값이 실제보다 크게 나올 수 있어요." |
+| Target margin (§5.2.1): both limits **[Proposed]** | "할인 한도와 광고비 한도는 더해서 쓸 수 없어요." |
+| Target margin: r + m ≥ 100% **[Proposed]** | "수수료와 목표 마진을 더하면 100% 이상이라 어떤 판매가로도 맞출 수 없어요." |
+| Target margin: no target cost **[Proposed]** | "매입가를 1원까지 낮춰도 목표 마진에 못 미쳐요." |
+| Target margin: discount limit (target margin) < 0 **[Proposed]** | "지금 판매가로도 목표 마진에 못 미쳐요. 목표 마진을 맞추려면 판매가가 {price}원 이상이어야 해요." |
+| Target margin: discount limit (no loss) < 0 **[Proposed]** | "지금 판매가로도 손해예요." |
+| Target margin: advertising limit < 0 **[Proposed]** | "광고비 여유가 없어요. 목표 마진까지 매출의 {rate}%p({amount}원)가 모자라요." |
+| 24 months: result **[Proposed]** | "최근 24개월({from}~{to}) 중 KAMIS 도매가가 있는 {n}개월 가운데 {lower}개월은 도매가가 입력한 매입가보다 낮았어요." With equal months: "({equal}개월은 같았어요)" |
+| 24 months: range **[Proposed]** | "이 기간 도매가 {min}~{max}원/{unit} (최저 {min_ym}, 최고 {max_ym})" |
+| 24 months: always **[Proposed]** | "KAMIS 도매가 월평균이에요. 실제 매입 원가와 다르고, 물가 상승은 반영하지 않았어요." |
+| 24 months: several varieties **[Proposed]** | "이 기간에는 품종(작형)이 다른 달이 섞여 있어요." |
+| 24 months: not shown **[Proposed]** | (1) "최근 달({to}) KAMIS 도매가가 없어 24개월 비교를 보여 주지 않아요." (2) "KAMIS 도매가가 있는 달이 6개월 미만이라 24개월 비교를 보여 주지 않아요." |
 
 ### 5.8 Output Contract
 
@@ -559,7 +627,7 @@ One backend function calculates everything (`app/services/simulation.py`, `POST 
 | Name | Value | Unit |
 | --- | --- | --- |
 | `status`, `na_reason` | `available`, or `na` with the reason. Invalid input returns HTTP 422 `validation_error` | - |
-| `formula_version` | `BS03-0.2` (deployed code: `BS03-0.1`, without r, S, G, and B) | - |
+| `formula_version` | `BS03-0.3` with §5.2.1, §5.5.2, and `profit` in `cost_range` **[Proposed]** (deployed code: `BS03-0.2`) | - |
 | `revenue`, `order_amount`, `profit` | R, A, V | `krw` |
 | `margin_pct`, `roi_pct`, `break_even_rate_pct` | Margin rate **before fixed cost** (meaning of the name unchanged), ROI, break-even sales rate | `pct` |
 | `net_margin_pct` | Margin rate after all costs: the one screens show | `pct` |
@@ -574,7 +642,10 @@ One backend function calculates everything (`app/services/simulation.py`, `POST 
 | `kamis_retail_reference_price`, `kamis_retail_reference_unit`, `kamis_retail_reference_ym` | Retail reference price (§5.5.1) to one decimal, its unit (`kg`, or the KAMIS unit such as `1포기`), and its month; all `null` when it is shown as "-". Names proposed by 김민지 (issue #164) and agreed with 김한승 (PR #169, 2026-12-21); not implemented yet. 김한승 adds them to API_SPEC §3.1 with the be implementation | `krw` per `kamis_retail_reference_unit` |
 | `retail_unit_weight_kg` | Input w (§5.5.1), sent and returned as `{value, source, checked_on}`. Agreed by 김한승 and 지혜인 (fe issue #61, 2026-12-21); not implemented yet | `kg` per piece or head |
 | `kamis_retail_reference_price_per_kg` | Retail reference price per kg from w (§5.5.1) to one decimal; `null` when it is not calculated. The number of pieces is not returned | `krw` per kg |
-| `cost_range` | Low and high rows of §5.6, calculated with the same costs and including `net_margin_pct`, or `status: na` with `na_reason` | As above |
+| `cost_range` | Low and high rows of §5.6, calculated with the same costs and including `net_margin_pct` and `profit` **[Proposed]**, or `status: na` with `na_reason` | As above |
+| `target_margin_pct` **[Proposed]** | Input m (§5.1), a plain number without source or date | `pct` |
+| `target_margin` **[Proposed]** | Results of §5.2.1: `status`, `na_reason`, `max_purchase_price`, `purchase_price_gap`, `min_selling_price`, `discount_limit_pct`, `break_even_discount_limit_pct`, `ad_limit`, `ad_limit_pct`, `ad_shortfall`, `ad_shortfall_pct`. A value that does not exist is `null`. Left out when m is empty. If only C is empty, `max_purchase_price` (the target cost) is given with `status` `available` here, while the simulation `status` is `na`; every other value here is `null`. 김한승 sets the final names in API_SPEC §3.1 | `krw`; `krw` per base unit; `pct` |
+| `kamis_history` **[Proposed]** | §5.5.2: `status`, `na_reason`, `from_ym`, `to_ym`, `months_with_price`, `months_lower`, `months_equal`, `months_higher`, `min_price`, `min_ym`, `max_price`, `max_ym`, `mixed_varieties`, and `rows` of `{ym, price, lower}` for the chart. `null` when the simulation is `na`; API_SPEC governs the names | `krw` per base unit; months |
 | `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin` (before fixed cost), `net_margin`, `not_included`, `break_even`, `break_even_price`, `delivery_missing` (only when B is empty), `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out. Keys for the KAMIS retail reference price are added with its be implementation | - |
 
 BS02 and KAMIS values are read through the existing read-only queries (`app/repositories/marts.py`).
@@ -637,6 +708,42 @@ Invalid (422): r = 100, −1, or 10.55; S or G = −1; B = 0; or a decimal in S,
 | V5 | Low, with the C1 costs (r 10%, S 3,000, G 1,000, B 10) | 2,500 / 1,300 / 1,000 / 300,000 | 88 | 1,144 | 28.2% | 16.2% | 781 | 78.1% |
 | V6 | High, with the C1 costs | 2,500 / 1,300 / 1,000 / 300,000 | 118 | 1,534 | 12.6% | 0.6% | 992 | 99.1% |
 
+**Target margin (§5.2.1) [Proposed]**
+
+M1–M7 and M9 use r 10%; S + G is 4,000. B is 1 in M1 and 10 in the others. "Discount" is target margin / no loss.
+
+| # | Checks | P | C | Q | F | m | Target cost (gap) | Lowest P | Discount | Advertising limit |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |
+| M1 | Example in issue #194, rounded down (2.26%, 23.98%, 1.58%) | 38,000 | 22,000 | 200 | 0 | 20% | 22,600 (−600) | 37,143 | 2.2% / 23.9% | 120,000 (1.5%) |
+| M2 | m = 0 with the C1 inputs: lowest P = break-even selling price, advertising limit = V | 2,500 | 1,300 | 1,000 | 300,000 | 0% | 1,550 (−250) | 2,223 | 11.1% / 11.1% | 250,000 (10.0%) |
+| M3 | Exactly at the target: limits are 0 | 2,500 | 1,300 | 1,000 | 300,000 | 10% | 1,300 (0) | 2,500 | 0.0% / 11.1% | 0 (0.0%) |
+| M4 | Below the target, no loss | 2,500 | 1,300 | 1,000 | 300,000 | 20% | 1,050 (+250) | 2,858 | none / 11.1% | none; short 250,000 (10.0%) |
+| M5 | Loss (C3 inputs) | 1,835 | 1,300 | 1,000 | 300,000 | 10% | 768 (+532) | 2,500 | none / none | none; short 532,000 (29.0%) |
+| M6 | r + m = 100% | 2,500 | 1,300 | 1,000 | 300,000 | 90% | `na` | `na` | `na` | `na` |
+| M7 | No target cost (−40) | 400 | 300 | 100 | 0 | 0% | none (none) | 778 | none / none | none; short 34,000 (85.0%) |
+| M8 | One-decimal r 10.5% and m; S + G 4,000, B 7 (C9 inputs) | 3,990 | 2,110 | 333 | 50,000 | 12.5% | 2,350 (−240) | 3,678 | 7.8% / 20.7% | 80,160 (6.0%) |
+| M9 | A quote above the no-loss price (양파) | 1,743 | 1,450 | 1,000 | 0 | 0% | 1,168 (+282) | 2,056 | none / none | none; short 281,300 (16.2%) |
+| M10 | m empty | Any | - | - | - | empty | - | - | - | No `target_margin`; every other value unchanged |
+| M11 | C empty: the simulation is `na` with C missing, the target cost is still given | 2,500 | empty | 1,000 | 300,000 | 10% | 1,300 | - | - | - |
+| M12 | C and Q empty | 2,500 | empty | empty | 300,000 | 10% | - | - | - | - |
+
+Invalid (422): m = 100, −1, or 10.55. m = 99.9 is valid.
+
+**Expected profit in the purchase-price variation (§5.6) [Proposed]:** V1 1,860,000; V2 960,000; V3 355,065; V5 406,000; V6 16,000.
+
+**24 months of wholesale prices (§5.5.2) [Proposed].** From `kamis_wholesale_monthly` to 2026-11 (김민지); H1–H7 were reproduced separately on 2026-12-28.
+
+| # | Input | Expected |
+| --- | --- | --- |
+| H1 | 양파, C 1,450 | n 24; 20 lower, 0 equal, 4 higher; lowest 692 (2026-05), highest 1,843 (2025-03) |
+| H2 | 대파, C 2,645 | n 24; 23 lower, 1 equal, 0 higher; highest 2,645 (2024-12) |
+| H3 | 감귤, C 3,500 | n 11; 7 lower, 4 higher; lowest 2,707 (2025-10), highest 5,118 (2025-02) |
+| H4 | 배추, C 1,000 | n 24; 7 lower, 17 higher; lowest 678 (2026-06), highest 2,069 (2025-09); several varieties |
+| H5 | 사과, C 6,000 | n 24; 2 lower, 22 higher; lowest 4,356 (2026-10), highest 9,756 (2026-02); several varieties |
+| H6 | 딸기, C 15,000 | n 11; 5 lower, 6 higher; lowest 8,509 (2026-04), highest 27,395 (2026-11) |
+| H7 | 참외, any C | Not shown, reason (1) |
+| H8 | 양파, C empty or invalid | §5.1 applies; no comparison |
+
 **Boundaries**
 
 | # | Condition | Expected |
@@ -695,6 +802,7 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 14 | Commission, shipping, and packaging (§5.1–§5.9): names agreed 2026-12-21 (issue #164); calculation function and unit tests in be, API_SPEC §3.1, then the screen | 이선진 (function), 김한승 (API), 지혜인 (React) | 2026-12-31 |
 | 15 | Retail reference price per kg from the MD's weight (§5.5.1): API fields after item 13 (김한승), then the screen (지혜인). If it is not ready by the 2026-12-31 freeze, only the KAMIS unit is shown | 김한승, 지혜인 | 2026-12-31 |
 | 16 | P1 for an empty source (§5.4): condition, unit tests B7–B9, and API_SPEC §3.1 (김한승), then the P1 sentence on the screen, "출처가 내 추정이거나 비어 있어요" (지혜인) | 김한승, 지혜인 | 2026-12-31 |
+| 17 | Target margin and target cost (§5.2.1), 24 months of wholesale prices (§5.5.2), and expected profit in §5.6 (issue #194): agreement on this version, function and API_SPEC §3.1, then the screen | 이선진 (formulas, function), 김한승 (review, API_SPEC), 지혜인 (React) | 2026-12-31 |
 
 ---
 
@@ -718,3 +826,4 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 0.14 | 2026-12-21 | 이선진 | BS03 costs (issue #164, fe issue #61): commission r, shipping S, packaging G, and units per box B added to §5.1 with starting values the MD can change. §5.2 net receipt per unit, break-even selling price, and `net_margin_pct`, the margin rate after all costs, which screens show; `margin_pct` stays before fixed cost (김한승, issue #164). §5.3 rounding, §5.4 P3 and P4, §5.6, §5.7 wording and which sentences the server sends (지혜인, PR #173), §5.8 fields and `notes` keys, §5.9 C1–C9, V5, V6, and the net margin column, and §6 item 14 updated. With r, S, G, and B empty, all T1–T14 and V1–V4 results are unchanged. |
 | 0.15 | 2026-12-21 | 이선진 | §5.5.1 price per kg for the seven items sold by the piece or head, from a weight the MD enters (fe issue #61; fields agreed by 김한승 and 지혜인): input `retail_unit_weight_kg`, output `kamis_retail_reference_price_per_kg` (§5.8), wording (§5.7), test cases R8–R15 (§5.9), and §6 item 15. Without a weight nothing changes. Formulas, review points, and existing test cases unchanged. |
 | 0.16 | 2026-12-22 | 이선진 | §5.4 P1 also applies when the source of P, C, or Q is empty (agreed by 지혜인 and 김한승 in fe PR #67): without it, leaving the source empty gave fewer warnings than choosing "내 추정". §5.8 `review_points` description, §5.9 B7–B9, and §6 item 16 added to match. Formulas, field names, display order, and existing test cases unchanged. |
+| 0.17 | 2026-12-29 | 이선진 | **[Proposed]** (issue #194) §5.2.1 target margin: target cost (highest purchase price), lowest selling price, discount limits, and advertising limit (김한승), with input m (§5.1), rounding (§5.3), wording (§5.7), fields (§5.8), and test cases M1–M12. The target cost is given even when C is empty. §5.5.2 the entered purchase price against 24 months of wholesale prices (김민지), with test cases H1–H8. §5.6 expected profit in the low and high rows (지혜인). §6 item 17. Without m, no existing result, review point, field, or test case changes. The starting values of S and G stay as they are and are decided separately. |
