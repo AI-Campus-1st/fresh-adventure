@@ -311,6 +311,7 @@ Records and favorites are kept by account so that they do not mix when several p
 
 - There is no sign-up screen. The team creates the accounts.
 - Before login, AI question history stays only in the browser for the current visit.
+- If the backend and frontend for login are not merged by 12:00 on 2026-12-31, the service is deployed without login. In that case, supplier names and listed prices are visible to everyone, and e-mail addresses are still given one supplier at a time (issues #195, #202).
 
 ## 5. User Flow
 
