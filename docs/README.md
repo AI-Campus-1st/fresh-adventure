@@ -11,7 +11,7 @@ Index of project documents. Each document's own header is authoritative for vers
 | AGENTS.md | [AGENTS.md](../AGENTS.md) | 김한승 (root CLAUDE/AGENTS) | — | — | Minimal compatibility file (D-001); no version field |
 | README | [README.md](../README.md) | 김한승 | — | — | Repository overview (Korean); no version field |
 | Conventions | [conventions.md](conventions.md) | Not listed in §5 (header owner: 김한승) | 0.5 | PROPOSED (v0.4 APPROVED 2026-12-07 is the baseline) | Branch, commit, PR, secret, and data-file rules; repository ownership and risk-based merge approval; main Level 2 by document owner (D-007) |
-| DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.10 | APPROVED (2026-12-07) | D-001–D-008; D-009 PROPOSED |
+| DECISION_LOG | [DECISION_LOG.md](DECISION_LOG.md) | 김한승 | 0.12 | APPROVED (2026-12-07) | D-001–D-008; D-009–D-011 PROPOSED |
 | PTS | [planning/PTS.md](planning/PTS.md) | 김한승 | 1.0 | APPROVED (2026-12-01) | Product strategy baseline (D-003) |
 | PTS v0.3 | [planning/PTS_v0.3.md](planning/PTS_v0.3.md) | 김한승 | 0.3 | DRAFT (header) | Review record of the draft approved as PTS v1.0; not a baseline |
 | TEAM_ROLES | [planning/TEAM_ROLES.md](planning/TEAM_ROLES.md) | 김한승 | 0.13 | PROPOSED (v0.10 APPROVED 2026-12-07 is the baseline) | v0.11: DA4 and simulation function ownership (#60); v0.12: first-presentation follow-up, final presentation, R22 |
