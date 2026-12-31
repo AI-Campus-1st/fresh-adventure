@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | API_SPEC |
-| Version | 0.9 |
+| Version | 0.10 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/contracts/API_SPEC.md` |
-| Last Updated | 2026-12-29 |
+| Last Updated | 2026-12-31 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -50,7 +50,7 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | Method and path | Request | Success response |
 | --- | --- | --- |
 | `GET /v1/items/{item_id}/intelligence` | Optional snapshot reference | Candidate, grade, metrics, evidence, and dataset version (composes §2) |
-| `GET /v1/grades` | None | Sourcing Grade SG01 (ANALYTICS §2) for all 16 items. **Implemented** (be #28); `display` **Implemented** (be #37). `data.cohort`: `method_version`, `display`, `display_reason`, `status` (`graded`, `insufficient_cohort`), `cohort_size`, `min_cohort`, `cut_method`, `levels`, `constant_inputs`, and `inputs` (each with `field`, `direction`, `weight`; `weight` is `null` under `inputs_only`). `data.items`: `item_id`, `item_name_ko`, `status` (`available`, `na`), `na_codes`, `na_reason`, `grade`, `score`, `components` (per input: `value`, `status`, `na_reason`, `percentile`, `direction`, `period`, `compared_with`, `evidence_status`, `source`, `fetched_at`), and `flags` (`partial_evidence`, `caution`). `data.units`. **Display** (main #159 §6): `inputs_only` is option (b) and the current value after V4 (2026-12-23, ANALYTICS §4): `grade`, `score`, and `cohort.inputs[].weight` are `null`, so the response cannot rebuild the composite score; `score_only` is option (a): `grade` is `null`; `full` returns all values. Component `percentile` is returned under every value (D8: it depends on neither the weights nor the cut points). The shape is the same under every value. When something is hidden, `display_reason` and `meta.notes` carry a short Korean reason; a `null` `grade` with `status` `available` means hidden, not N/A. Input values, percentiles, periods, sources, DQ01 status, flags, and N/A reasons are always returned. Not an LLM tool. When the inputs are not loaded: `404` `result_not_found` |
+| `GET /v1/grades` | None | Sourcing Grade SG01 (ANALYTICS §2) for all 16 items. **Implemented** (be #28); `display` **Implemented** (be #37). `data.cohort`: `method_version`, `display`, `display_reason`, `status` (`graded`, `insufficient_cohort`), `cohort_size`, `min_cohort`, `cut_method`, `levels`, `constant_inputs`, and `inputs` (each with `input_id` (`bs01`, `bs02`, `mk01_rel`), `field`, `direction`, `weight`; `weight` is `null` under `inputs_only`). `data.items`: `item_id`, `item_name_ko`, `status` (`available`, `na`), `na_codes`, `na_reason`, `grade`, `score`, `components` (per input: `input_id`, `field`, `value`, `status`, `na_reason`, `percentile`, `direction`, `period`, `compared_with`, `evidence_status`, `source`, `fetched_at`), and `flags` (each with `input_id`, `kind` (`partial_evidence`, `caution`), `reason`). `data.units`. **Display** (main #159 §6): `inputs_only` is option (b) and the current value after V4 (2026-12-23, ANALYTICS §4): `grade`, `score`, and `cohort.inputs[].weight` are `null`, so the response cannot rebuild the composite score; `score_only` is option (a): `grade` is `null`; `full` returns all values. Component `percentile` is returned under every value (D8: it depends on neither the weights nor the cut points). The shape is the same under every value. When something is hidden, `display_reason` and `meta.notes` carry a short Korean reason; a `null` `grade` with `status` `available` means hidden, not N/A. Input values, percentiles, periods, sources, DQ01 status, flags, and N/A reasons are always returned. Not an LLM tool. When the inputs are not loaded: `404` `result_not_found` |
 | `GET /v1/items/{item_id}/grade` | Item ID | The same calculation for one item, with `cohort` and `units` (the grade is relative to the cohort, so the whole cohort is computed). Same `display` rule. `404` `item_not_found` |
 | `GET /v1/briefing` | None: the latest reference week only (the marts keep one week; DATA_SPEC §5.6) | **Implemented** (be #23; form agreed with 지혜인 in fe #46). `data` holds `reference_week` (`mk_weekly_surge.ref_week`, a Monday), `summary`, and the four MK04 signals (MARKETING_ANALYTICS v0.11 §5) as object keys `interest_surge`, `upcoming_season`, `growth_with_interest`, `evidence_gap`. **Summary:** one topic sentence (DESIGN v0.7 §14.1): interest surge first, else growth with interest, else upcoming season; the PRD §3 card sentence with the item names only, no numbers; when no signal has items, "이번 주에는 브리핑 조건에 맞는 품목이 없어요." **Per signal:** `signal_id`, `rule_version` (for example `MARKETING_ANALYTICS v0.11 §5.1`), `status` (`available`, `empty`, or `na`), `na_reason` (set only for `na`), and card `items` in rule order (up to 3) with `item_id`, `item_name_ko`, `rank`. **Interest surge (§5.2.1):** `reference_weeks` `{from: ref_week − 7 days, to: ref_week}`; the mart rows with `selected = true`, by `surge_ratio` descending, not recomputed: `multiple` (step-3 value, publishable; 김민지, 2026-12-08), `boundary`, `season_badge` (`in_season`, `season_end`, or `null`, from the mart's 제철 and 제철 끝물), and `caution`; `na` with the PRD §3 "Surge not computed" copy when the mart reports that the minimum-item rule fails. **Upcoming season (§5.2.2):** `reference_week`; items whose `onset_week` is 1–12 weeks after the reference week, counted on dates (53-week years count), nearest first, with `weeks_ahead`, `onset_week`, `onset_basis` (`shopping`, `search`), and `shipping` (`season_type`, `basis`, `shipping_from`, `shipping_to`, `na_reason` from BS02; year-round or `na` as in `/items`); no badge. **Growth with interest (§5.1):** `market_period` and `interest_period` (`{from, to}`, months); items with market growth > 0 and relative interest growth > 0, by relative interest descending, with `market_growth_pct`, `rel_interest_growth_pct`, `boundary` (either value below +3 pp), and `caution` (MK01 `rel_caution`); `not_judged` lists items with a missing input, with the remaining value (`null` for the missing one) and `na_reason`. **Evidence gap (§5.2.3):** rules 1 and 2 (rule 3 once SG01 grades exist); one entry per item with `rule` (the lowest that applies) and `missing`, its lines joined with " · " (wording [Proposed] for PRD §3). `meta.as_of` is the latest `fetched_at` of the rows used. When the input marts are empty: `404` `result_not_found` |
 | `POST /v1/comparisons` | Two distinct `item_ids` (P1: up to four) and optional snapshot | Aligned metrics, grade evidence, units, periods, heatmap rows, and comparability status. Comparison data logic: BI02 (김민지, MVP v0.6) |
@@ -60,6 +60,8 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | `POST /v1/reviews` | The `POST /v1/simulations` request plus `opinion`, `status`, `price_basis`, and `regular_price` (§3.5) | `201` with the saved Introduction Review record (도입 검토 기록): the server calculates again and saves the whole result (§3.5). **Implemented** (be #39) |
 | `GET /v1/reviews` | Optional `limit`, `cursor`, `item_id`, `latest_only` (§3.5) | Saved records of the team workspace, newest first, with `next_cursor` (§3.5). **Implemented** (be #39) |
 | `GET /v1/reviews/{review_id}` | Review ID | The record as saved, never calculated again (§3.5). **Implemented** (be #39) |
+| `GET /v1/items/{item_id}/suppliers` | Optional `max_price` (§3.6) | Suppliers that listed the item, latest listing first, with a listed price where one can be compared; e-mail only as `has_email` (§3.6). **Implemented** (be #43) |
+| `GET /v1/suppliers/{supplier_id}/email` | Supplier ID from the list | One supplier's e-mail address, with a request limit (§3.6). **Implemented** (be #43) |
 | `GET /v1/reports` | Optional `limit`, `cursor`, `item_id` (§3.3) | Research records of the team workspace, newest first, with `next_cursor` (§3.3). AI02. **Implemented** (be #34) |
 | `GET /v1/reports/{research_id}` | Research ID | The full record, same shape as `GET /v1/research/{research_id}` (§3.3). **Implemented** (be #34) |
 | `POST /v1/reports/{id}/proposals` | Explicit request with selected inputs | `202` with proposal ID and state |
@@ -219,7 +221,7 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 | `notes` | list of strings | As submitted; `[]` when none |
 | `state` | `queued`, `running`, `completed`, `failed` | FE shows **'탐험 중'** while `queued` or `running` |
 | `created_at`, `updated_at` | ISO 8601 date-time with offset | |
-| `trace` | list | Analysis run record, in order: `step` (from 1), `kind` (`understand`, `tool`, `compose`, `validate`), `tool` (tool name or `null`), `item_ids`, `status` (`ok`, `error`), `duration_ms`. Tool inputs and outputs are not included. FE uses it for the '탐험 중' steps and "which analyses ran" |
+| `trace` | list | Analysis run record, in order: `step` (from 1), `kind` (`understand`, `tool`, `compose`, `validate`), `tool` (tool name or `null`), `item_ids`, `status` (`ok`, `error`), `duration_ms`, `error_code` (string or `null`; for `tool` steps with `status` `error`: `too_many_calls`, `invalid_arguments`, `unknown_tool`, or an API error code of §4; be #36). Tool inputs and outputs are not included. FE uses it for the '탐험 중' steps and "which analyses ran" |
 | `result` | object or `null` | Only when `completed` (below) |
 | `error` | object or `null` | Only when `failed`: `{code, message}`, `code` one of `llm_not_configured`, `llm_timeout`, `llm_provider_error`, `internal_error` |
 
@@ -390,6 +392,72 @@ Values outside these rules, including a cursor the backend did not issue, return
 
 **Storage:** the backend application table `app_review`, owned by the backend user with no reference to mart tables; records survive restarts. Without a database (tests), records are kept in memory and lost on restart.
 
+### 3.6 Supplier list and e-mail: `GET /v1/items/{item_id}/suppliers`, `GET /v1/suppliers/{supplier_id}/email`
+
+**Implemented** (be #43, merged 2026-12-31; main issues #194 and #195). A list for the MD to choose from. It is not an input to any calculation, and it carries no rating or recommendation (PTS §11.2). The service sends no mail: the MD sends it from their own mail app (PTS §7.3; D-011, PROPOSED). Data: marts `supplier` and `supplier_offer` (DATA_CONTRACT §1.1; `fresh-adventure-data/docs/DATA_SPEC.md` §4.7).
+
+**`supplier_id` must not be stored.** It is assigned again when a new supplier file is loaded, so the same ID can later mean another supplier. Use it only for the e-mail request that follows the list.
+
+**`GET /v1/items/{item_id}/suppliers` query**
+
+| Parameter | Type | Rule |
+| --- | --- | --- |
+| `max_price` | integer, optional | 1 to 2,147,483,647, KRW per `base_unit`; usually `target_margin.max_purchase_price` (§3.1). Only marks and counts the prices at or below it: the list and its order stay the same. Outside the range: `422 validation_error` |
+
+**Response `data`**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `item_id`, `item_name_ko`, `item_name_en`, `item_group` | string | As in §1 |
+| `status` | `available`, `na` | `na` when there is no list for the item |
+| `na_reason` | string or `null` | "업체 목록 없음" when `na` |
+| `base_unit` | `kg`, `count` | `count` (per piece) only for 수박 (`F02`), `kg` for every other item |
+| `max_price` | integer or `null` | As sent |
+| `supplier_count` | integer | Suppliers in the list |
+| `priced_count` | integer | Suppliers with a `unit_price` |
+| `within_count` | integer or `null` | Suppliers with a `unit_price` at or below `max_price`; `null` without `max_price` |
+| `suppliers` | list | One row per supplier, below. Latest `last_listed_on` first, then more `listings`, then `supplier_id`; never by price |
+| `units` | object | `max_price`, `unit_price`, and `pack_price` `krw`; `pack_kg` `kg` |
+
+| `suppliers[]` field | Type | Meaning |
+| --- | --- | --- |
+| `supplier_id` | string | `S` and three digits; not to be stored (above) |
+| `supplier_name` | string | |
+| `supplier_type` | `도매시장 법인`, `농업법인·농협`, `그 밖의 업체` | From words in the business name: a guide, not a registration check |
+| `has_email` | boolean | Whether an address exists. The address itself is never in the list |
+| `listings` | integer | Listings of this item by the supplier in the source file |
+| `last_listed_on` | `YYYY-MM-DD` | Latest listing of this item |
+| `product` | string or `null` | Title of the representative listing, which the price fields describe |
+| `pack_kg` | number or `null` | Pack weight |
+| `pack_price` | number or `null` | Listed price per pack |
+| `unit_price` | integer or `null` | Listed price per `base_unit`, whole KRW; not a traded price |
+| `price_listed_on` | `YYYY-MM-DD` or `null` | Date of the representative listing |
+| `within` | boolean or `null` | `unit_price` ≤ `max_price`; `null` without `max_price` or without a `unit_price` |
+
+`product`, `pack_kg`, `pack_price`, `unit_price`, and `price_listed_on` are `null` together when no listing of the supplier has a price that can be compared. The supplier stays in the list.
+
+With no list, including a database loaded before the supplier marts, the response is still `200`: `status` `na`, `suppliers` empty, `supplier_count` and `priced_count` 0, and `within_count` 0 (`null` without `max_price`). `meta.as_of` is then `null`, and `meta.sources` and `meta.notes` are empty.
+
+`meta.notes` of an `available` list, in order:
+
+- "업체가 올린 가격이에요. 실제 거래 가격이 아니고, 크기와 등급이 섞여 있어요."
+- "업체를 평가하거나 보증하지 않아요."
+
+**`GET /v1/suppliers/{supplier_id}/email`** returns one supplier at a time; there is no endpoint for several addresses.
+
+| `data` field | Type | Meaning |
+| --- | --- | --- |
+| `supplier_id` | string | As requested |
+| `supplier_name` | string | The client compares it with the name in the list and opens the mail app only when they are the same, because `supplier_id` may have been reassigned since the list was read |
+| `email` | string | For the recipient field of the MD's own mail app only: do not show, store, or log it |
+| `email_source` | string | Source of the address |
+| `email_checked_at` | `YYYY-MM-DD` | Date the address was checked; also `meta.as_of` |
+
+- `meta.sources` holds `email_source`. `meta.notes`: "공정위 통신판매사업자 신고 주소예요. 지금 쓰지 않는 주소일 수 있어요."
+- A successful response carries `Cache-Control: no-store`. The backend does not log the address.
+- **Limit:** 10 requests per minute per IP address, counted over any 60 seconds. Requests that end in `404` count; refused ones do not. The next request returns `429` `rate_limited` with "업체 메일은 1분에 10곳까지 열 수 있어요. {seconds}초 뒤에 다시 눌러 주세요." The supplier list has no limit. Behind a proxy, addresses are told apart only when the backend is set to trust the proxy (`FORWARDED_ALLOW_IPS`, be README); otherwise all users share one limit.
+- Other errors (§4): `404` `supplier_not_found`, `404` `email_not_found` ("메일 정보 없음"), and `422` `validation_error` for a `supplier_id` of another form.
+
 ## 4. Payload and error behavior
 
 - Metrics and grades keep the DATA_CONTRACT status, N/A reason, versions, and allowed evidence. Expected absent evidence is a domain result, also within HTTP `200` responses.
@@ -399,11 +467,14 @@ Values outside these rules, including a cursor the backend did not issue, return
 
 | HTTP | `code` | When |
 | --- | --- | --- |
-| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input. `/reviews` uses the same form for assumptions, and `["body", "opinion"]` or `["body", "regular_price"]` for its own fields |
+| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input. `/reviews` uses the same form for assumptions, and `["body", <field name>]` for its own fields: `opinion`, `status`, `price_basis`, or `regular_price` |
 | 404 | `item_not_found` | Well-formed `item_id` missing from the item master |
 | 404 | `research_not_found` | Unknown `research_id` (§3.2–§3.4); for `POST /v1/research`, a `parent_research_id` that is unknown or not `completed`. "No longer kept" applies only to the in-memory store (tests, runs without a database) or a record deleted by a retention period (off by default) (§3.2 storage) |
 | 404 | `review_not_found` | Unknown `review_id` (§3.5) |
+| 404 | `supplier_not_found` | `supplier_id` not in the supplier list (§3.6) |
+| 404 | `email_not_found` | The supplier is in the list but has no e-mail address (§3.6) |
 | 404 | `result_not_found` | The item exists but the mart has no row for it. All 16 items have one row per item-grain table (DATA_CONTRACT §1.1), so this signals a load problem to report to the data owner, not a missing value; missing values stay `200` with `status: "na"` |
+| 429 | `rate_limited` | More than 10 `/suppliers/{supplier_id}/email` requests in a minute from one IP address; `message` gives the seconds to wait (§3.6) |
 | 503 | `service_unavailable` | The database cannot be reached; only the exception class is logged |
 | 500 | `internal_error` | Any other unhandled error |
 - Access control follows the PRD visibility rule (PR-07: proposed single shared team workspace) and is enforced server-side. Agree how repeat submissions and retries reuse an existing operation. Proposal generation happens only through its explicit POST.
@@ -418,6 +489,7 @@ Values outside these rules, including a cursor the backend did not issue, return
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
 | 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
 | 0.4 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo: §2 `/items/{item_id}/onset` added (be #22); §3 `/briefing` describes the implemented response (be #23; form agreed with 지혜인 in fe #46: signals as object keys, status `available`/`empty`/`na` with `na_reason`, one topic summary sentence, `not_judged`, one evidence gap entry per item); §2 `/evidence` marked implemented (be #15); §1 unit code `iso_week` [Proposed] for `/onset`. The first draft of PR #148 described the earlier `/briefing` form of be #22; it was replaced before merge (지혜인, 이선진, PR #148). |
+| 0.10 | 2026-12-31 | DRAFT | Supplier endpoints as implemented (be #43; main issues #194, #195): new §3.6 `GET /v1/items/{item_id}/suppliers` and `GET /v1/suppliers/{supplier_id}/email`; §4 `rate_limited`, `supplier_not_found`, and `email_not_found`. Three descriptions completed after a check of the running backend against 0.9, with no change to the API: §3 `/v1/grades` `input_id` in `cohort.inputs`, `components`, and `flags`, `field` in `components`, and the `flags` form (`input_id`, `kind`, `reason`); §3.2 `trace` `error_code` (be #36); §4 `validation_error` `status` and `price_basis` among the own fields of `/reviews`. |
 | 0.9 | 2026-12-29 | DRAFT | Introduction Review and simulation fields as implemented (main issues #164, #180, #186, #194; be #33, #39, #40, #41). New §3.5 `/v1/reviews`: save, list, and open a record, with versions per item, `price_basis`, and `regular_price`; §4 `review_not_found`. §3.1: cost inputs (`commission_pct`, `shipping_cost`, `packaging_cost`, `units_per_box`) with `net_margin_pct`, `break_even_price`, and `unit_breakdown`; `target_margin_pct` and `target_margin`; `kamis_history` with `rows.compare`; `profit` and `net_margin_pct` in `cost_range`; retail reference fields and `retail_unit_weight_kg`; P1 also for an empty source, with the example corrected; all `notes` keys; `formula_version` `BS03-0.3`. Meanings and formulas stay in BUSINESS_ANALYTICS §5. The supplier list and e-mail endpoints (main issue #195) are not included: be #43 is not merged yet. |
 | 0.8 | 2026-12-23 | DRAFT | SG01 grade endpoints (be #28) added to §3 with the `display` rule after V4 (main #159 §6 option (b); be #37): `cohort.display` and `cohort.display_reason`; under `inputs_only` `grade` and `score` are `null` with the shape unchanged, and component percentiles stay (D8). §3.1 `grade_checked`, §3.2 no grade tool, and §3.4 `grade` section `plan` aligned. After the be #37 review (지혜인): the `grade` section `title` is 소싱 지표 설명 under `inputs_only` (key unchanged), the `inputs_only` plan uses the screen names of the inputs, and `cohort.inputs[].weight` is `null` under `inputs_only`. §1 Units: `score` and `percentile` [Proposed] (used by the grade endpoints). |
 | 0.7 | 2026-12-22 | DRAFT | AI02 report draft and report (be #35, shape agreed on fe issue #64): §3.2 `mode` adds `draft` and `report`, `result.outline` and `result.report`; new §3.4 with the request rules (parent modes, `422`), the 10 sections and their `source` (`ai` ×8, `grade_api`, `evidence`), outline and report fields (paragraphs `{text, evidence_ids}`), server-computed `period`, per-paragraph validation, no grade statements, and fallback; §3.3 list `mode` values; §4 `research_not_found` covers §3.4. |
