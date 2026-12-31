@@ -3,9 +3,9 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.58 |
+| Version | 0.60 |
 | Status | Reference — snapshot, not an authority |
-| Date | 2026-12-29 |
+| Date | 2026-12-31 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
 | Document owner | 김한승 (global context owner, TEAM_ROLES §6) |
 | Scope | Repository, path, owner, version, and status of the main context documents in the four repositories. Nothing else |
@@ -57,7 +57,7 @@
 | `fresh-adventure-fe` | USER_TEST (PV1 plan) and USER_TEST_SCRIPT (session script) | `docs/USER_TEST.md`, `docs/USER_TEST_SCRIPT.md` | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.7 | DRAFT (0.5 APPROVED 2026-12-14, main #125) |
-| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.9 | DRAFT |
+| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.10 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.9 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 이선진 (TEAM_ROLES v0.11, PROPOSED; 김한승 under the approved v0.10) | 0.2 | DRAFT |
@@ -136,3 +136,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.56 | 2026-12-23 | Reference | 김민지 documents: TECHSTACK 0.9 DRAFT (§4.2 automatic data refresh: `run_refresh.py` and cron on one server, main issue #171; LLM provider and model OpenAI `gpt-6.2-sol`, main issue #157); 0.8 stays APPROVED. ARCHITECTURE 0.7 DRAFT (§2 refresh run and cron, other deployments load the mart CSV files, thirteen marts after data PR #103; §6 deployment by each member, R21); 0.5 stays APPROVED. Takes 0.56 because 0.53 is used by open PR #188 |
 | 0.57 | 2026-12-29 | Reference | 김한승 documents: API_SPEC 0.9 DRAFT (§3.5 `/v1/reviews`; §3.1 cost inputs, target margin, 24-month wholesale comparison, and retail reference price; be #33, #39, #40, #41) |
 | 0.58 | 2026-12-29 | Reference | 김민지 documents after data PR #112 (supplier list marts `supplier` and `supplier_offer`, fifteen marts, zip v7; main issues #194, #195): DATA_CONTRACT 0.7 DRAFT (§1.1), ARCHITECTURE 0.8 DRAFT (§1–§3), DATA_SPEC 0.8 DRAFT and ERD 0.8 DRAFT (data PR #112); 0.5, 0.5, 0.6, and 0.6 stay APPROVED. Takes 0.58 because 0.57 is used by open PR #199 |
+| 0.60 | 2026-12-31 | Reference | 김한승 documents: API_SPEC 0.10 DRAFT (§3.6 supplier list and e-mail endpoints with their §4 error codes, be #43; descriptions completed in §3 `/v1/grades`, §3.2 `trace`, and §4 `/reviews` field locations). Takes 0.60 because 0.59 is used by open PR #206 |
