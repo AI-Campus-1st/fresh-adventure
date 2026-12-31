@@ -4,13 +4,13 @@
 | --- | --- |
 | Document | DATA_CONTRACT |
 | Version | 0.7 |
-| Status | DRAFT (v0.7) · v0.5 APPROVED 2026-12-14 |
+| Status | APPROVED (v0.7) |
 | Document Owner | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) — TEAM_ROLES §5 |
 | Repository | `fresh-adventure` |
 | Path | `docs/contracts/DATA_CONTRACT.md` |
-| Last Updated | 2026-12-29 |
-| Approved by | v0.5: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진, with 김한승 also approving the co-owned parts (§1 outside §1.1, §2, §3); recorded by 김민지 (document owner). First approval. The two [Proposed] items (Dataset manifest, snapshot activation) and the §3 open list are not part of the approval |
-| Approval Date | 2026-12-14 (v0.5). v0.6, v0.7: pending |
+| Last Updated | 2026-12-31 |
+| Approved by | v0.5: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진, with 김한승 also approving the co-owned parts (§1 outside §1.1, §2, §3); recorded by 김민지 (document owner). First approval. The two [Proposed] items (Dataset manifest, snapshot activation) and the §3 open list are not part of the approval. v0.7 (with v0.6): team agreement (main issue #104); agreed in main issue #205 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). The [Proposed] items and the §3 open list are not part of the approval |
+| Approval Date | 2026-12-31 (v0.7, with v0.6); 2026-12-14 (v0.5) |
 
 DATA publishes versioned analytical outputs. Table and column definitions live in DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) (v0.1 is the interim contract for the W2 result tables); this document adds the cross-repository handoff rules. BE validates them and serves them through [API_SPEC](API_SPEC.md). FE consumes API projections and uses the supplied units, time windows, and N/A reasons. Indicator definitions live in [BUSINESS_ANALYTICS](../analytics/BUSINESS_ANALYTICS.md) and [MARKETING_ANALYTICS](../analytics/MARKETING_ANALYTICS.md); common rules and the grade live in [ANALYTICS](../analytics/ANALYTICS.md).
 
@@ -87,3 +87,4 @@ Open: transfer and storage format, approved audience classes, retention, snapsho
 | 0.5 approval | 2026-12-14 | APPROVED | First approval, by team agreement (main issue #104): agreed in main issue #125 by 지혜인, 김한승, and 이선진, at main `d080335` (DATA_CONTRACT unchanged through `fe1e569`); 김한승 also approved the co-owned parts (§1 outside §1.1, §2, §3). The two [Proposed] items (Dataset manifest and `dataset_version`; snapshot activation) and the §3 open list stay open. No content change. |
 | 0.6 | 2026-12-23 | DRAFT | §1.1 (김민지): thirteen mart tables after data PR #103 — `kamis_retail_monthly` in `004_kamis_retail.sql` (KAMIS large-retailer reference price, BUSINESS_ANALYTICS §5.5.1, main issue #164): sources (reference only, not in DQ01), schema of record, snapshot, coverage (rows only where a wholesale row and a retailer price exist; 마늘 pairs on `item_id` and `ym`), loading, distribution (zip v5); reading: Alembic scope and first application table after be PR #34. Other sections unchanged |
 | 0.7 | 2026-12-29 | DRAFT | §1.1 (김민지): fifteen mart tables after data PR #112 — `supplier` and `supplier_offer` in `005_supplier.sql` (main issues #194, #195): sources (list for the MD only, not in DQ01; e-mail one supplier at a time), schema of record, snapshot (yearly file, `supplier_id` not stored in records), coverage, missing values, loading without the supplier files, distribution (zip v7). Other sections unchanged |
+| 0.7 approval | 2026-12-31 | APPROVED | Approved by team agreement (main issue #104): agreed in main issue #205 by 이선진, 지혜인 (2026-12-29), and 김한승 (2026-12-31), at main `1846990`; covers v0.6 and v0.7 (§1.1). [Open] and [Proposed] items stay open. No content change. |
