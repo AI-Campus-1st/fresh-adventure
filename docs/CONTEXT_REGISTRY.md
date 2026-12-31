@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Document | CONTEXT_REGISTRY.md |
-| Version | 0.61 |
+| Version | 0.62 |
 | Status | Reference — snapshot, not an authority |
 | Date | 2026-12-31 |
 | As of | Main repository rows checked against the document headers at `origin/main` `9f003ed` (#109); data, be, and fe rows as recorded in the revision history |
@@ -57,7 +57,7 @@
 | `fresh-adventure-fe` | USER_TEST (PV1 plan) and USER_TEST_SCRIPT (session script) | `docs/USER_TEST.md`, `docs/USER_TEST_SCRIPT.md` | 지혜인 | 0.1 | DRAFT |
 | `fresh-adventure` | PRD | [planning/PRD.md](planning/PRD.md) | 김한승 | 0.4 | DRAFT |
 | `fresh-adventure` | DATA_CONTRACT | [contracts/DATA_CONTRACT.md](contracts/DATA_CONTRACT.md) | 김민지 (source, mart); 김한승 (analytical output, API, consolidation) | 0.7 | APPROVED (2026-12-31, main #205) |
-| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.10 | DRAFT |
+| `fresh-adventure` | API_SPEC | [contracts/API_SPEC.md](contracts/API_SPEC.md) | 김한승 | 0.11 | DRAFT |
 | `fresh-adventure` | ANALYTICS | [analytics/ANALYTICS.md](analytics/ANALYTICS.md) | 김한승 | 0.9 | DRAFT |
 | `fresh-adventure` | TEST_PLAN | [testing/TEST_PLAN.md](testing/TEST_PLAN.md) | 김한승 | 0.5 | DRAFT |
 | `fresh-adventure-data` | DATA_FEASIBILITY | `docs/DATA_FEASIBILITY.md` | 이선진 (TEAM_ROLES v0.11, PROPOSED; 김한승 under the approved v0.10) | 0.2 | DRAFT |
@@ -139,3 +139,4 @@ Other detailed technical documents (collection, preprocessing, pipeline, LLM and
 | 0.59 | 2026-12-31 | Reference | 김민지 documents: ARCHITECTURE 0.8, TECHSTACK 0.9, DATA_CONTRACT 0.7, DATA_SPEC 0.8, and ERD 0.8 APPROVED (2026-12-31; main issue #205 team agreement) |
 | 0.60 | 2026-12-31 | Reference | 김한승 documents: API_SPEC 0.10 DRAFT (§3.6 supplier list and e-mail endpoints with their §4 error codes, be #43; descriptions completed in §3 `/v1/grades`, §3.2 `trace`, and §4 `/reviews` field locations) |
 | 0.61 | 2026-12-31 | Reference | 김한승 documents: TEST_PLAN 0.5 DRAFT (§3.2 V1 results on zip v7, main issue #172) |
+| 0.62 | 2026-12-31 | Reference | 김한승 documents: API_SPEC 0.11 DRAFT (§3.7 target cost before a quote, §3.8 login, §3.5 and §3.6 before login, §4 error codes; be #44, #45, #46, #49) |

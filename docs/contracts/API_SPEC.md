@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document | API_SPEC |
-| Version | 0.10 |
+| Version | 0.11 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
@@ -57,11 +57,15 @@ Candidate HTTP API for BE and FE implementation review. The [PRD](../planning/PR
 | `POST /v1/research` | `mode` (`question`, `item_interpretation`, `draft`, or `report`), `question` (1–500 characters; required in `question` and `draft` mode), and `item_ids` (§3.2); `report` needs `parent_research_id` (§3.4) | `202` with `research_id` and `state: "queued"` (§3.2). AI01, analytics only (no RAG documents until DA4). **Implemented** (be #27; `draft` and `report`, AI02 §3.4, be #35) |
 | `GET /v1/research/{research_id}` | Research ID | State, analysis trace, and, when `completed`, the outcome, answer, candidates, evidence, limitations, and validation result (§3.2); `outline` or `report` in `draft` and `report` mode (§3.4). **Implemented** (be #27) |
 | `POST /v1/simulations` | Item ID and the MD's assumptions, each with an optional source and checked date (§3.1) | Introduction Simulation result (BS03): the validated assumptions, calculated values, review points, KAMIS wholesale and retail reference prices, target margin limits, 24-month wholesale comparison, purchase-price variation, formula version, and fixed sentences (§3.1). Nothing is saved. **Implemented** (be #17, #18, #33, #40, #41) |
+| `POST /v1/simulations/target-plan` | The `POST /v1/simulations` request plus `promo_price` and `promo_ad_cost` (§3.7) | Target cost before a quote, at the regular and the promotion price, with KAMIS wholesale and retail prices (§3.7). Nothing is saved. **Implemented** (be #45, #49) |
 | `POST /v1/reviews` | The `POST /v1/simulations` request plus `opinion`, `status`, `price_basis`, and `regular_price` (§3.5) | `201` with the saved Introduction Review record (도입 검토 기록): the server calculates again and saves the whole result (§3.5). **Implemented** (be #39) |
 | `GET /v1/reviews` | Optional `limit`, `cursor`, `item_id`, `latest_only` (§3.5) | Saved records of the team workspace, newest first, with `next_cursor` (§3.5). **Implemented** (be #39) |
 | `GET /v1/reviews/{review_id}` | Review ID | The record as saved, never calculated again (§3.5). **Implemented** (be #39) |
-| `GET /v1/items/{item_id}/suppliers` | Optional `max_price` (§3.6) | Suppliers that listed the item, latest listing first, with a listed price where one can be compared; e-mail only as `has_email` (§3.6). **Implemented** (be #43) |
-| `GET /v1/suppliers/{supplier_id}/email` | Supplier ID from the list | One supplier's e-mail address, with a request limit (§3.6). **Implemented** (be #43) |
+| `POST /v1/auth/login` | `login_id`, `password` (§3.8) | Login state and a session cookie (§3.8). **Implemented** (be #44) |
+| `POST /v1/auth/logout` | None | Ends the session (§3.8). **Implemented** (be #44) |
+| `GET /v1/auth/me` | None | Login state, before login too (§3.8). **Implemented** (be #44) |
+| `GET /v1/items/{item_id}/suppliers` | Optional `max_price` (§3.6) | Suppliers that listed the item, latest listing first, with a listed price where one can be compared; e-mail only as `has_email`; before login only counts (§3.6). **Implemented** (be #43, #46) |
+| `GET /v1/suppliers/{supplier_id}/email` | Supplier ID from the list | One supplier's e-mail address, with a request limit; needs login (§3.6). **Implemented** (be #43, #46) |
 | `GET /v1/reports` | Optional `limit`, `cursor`, `item_id` (§3.3) | Research records of the team workspace, newest first, with `next_cursor` (§3.3). AI02. **Implemented** (be #34) |
 | `GET /v1/reports/{research_id}` | Research ID | The full record, same shape as `GET /v1/research/{research_id}` (§3.3). **Implemented** (be #34) |
 | `POST /v1/reports/{id}/proposals` | Explicit request with selected inputs | `202` with proposal ID and state |
@@ -253,7 +257,7 @@ Fields that are not listed, or values outside these rules, return `422` `validat
 
 ### 3.3 `GET /v1/reports` and `GET /v1/reports/{research_id}` (AI02)
 
-**Implemented** (be #34). Research records (§3.2) in the team workspace (MVP F5). The MVP has no user accounts: every record is visible to the whole team (PR-07). No delete or edit endpoint yet. Drafts and reports (§3.4) are research records too and appear in this list.
+**Implemented** (be #34). Research records (§3.2) in the team workspace (MVP F5). These endpoints need no login (§3.8): every record is visible to the whole team (PR-07). No delete or edit endpoint yet. Drafts and reports (§3.4) are research records too and appear in this list.
 
 **`GET /v1/reports` query**
 
@@ -342,7 +346,7 @@ A `report` without `parent_research_id`, a `report` whose parent is not a `draft
 
 ### 3.5 `/v1/reviews`: Introduction Review records (도입 검토 기록)
 
-**Implemented** (be #39, merged 2026-12-29; main issues #186 and #194). A record keeps the MD's assumptions, the result as it was when saved, and the MD's opinion. The server runs the §3.1 calculation again and saves its whole answer; results sent by the screen are not accepted. Records never change: there is no edit or delete endpoint, and a new opinion or status is saved as the next version. The MVP has no user accounts, so every record is visible to the whole team (PR-07).
+**Implemented** (be #39, merged 2026-12-29; main issues #186 and #194). A record keeps the MD's assumptions, the result as it was when saved, and the MD's opinion. The server runs the §3.1 calculation again and saves its whole answer; results sent by the screen are not accepted. Records never change: there is no edit or delete endpoint, and a new opinion or status is saved as the next version. All three endpoints need login (§3.8; be #44): before login they return `401` `login_required`. Everyone who is logged in sees every record (PR-07).
 
 **`POST /v1/reviews` request:** `item_id` and `assumptions` as in §3.1, plus:
 
@@ -396,6 +400,8 @@ Values outside these rules, including a cursor the backend did not issue, return
 
 **Implemented** (be #43, merged 2026-12-31; main issues #194 and #195). A list for the MD to choose from. It is not an input to any calculation, and it carries no rating or recommendation (PTS §11.2). The service sends no mail: the MD sends it from their own mail app (PTS §7.3; D-011, PROPOSED). Data: marts `supplier` and `supplier_offer` (DATA_CONTRACT §1.1; `fresh-adventure-data/docs/DATA_SPEC.md` §4.7).
 
+**Before login** (be #46; main issue #202 §5) the list gives only how many suppliers there are, in all and by type, with `locked: true`, and the e-mail endpoint returns `401` `login_required` (§3.8). Names and listed prices are not sent to the browser. `within_count` is also hidden, because trying several `max_price` values would reveal the prices.
+
 **`supplier_id` must not be stored.** It is assigned again when a new supplier file is loaded, so the same ID can later mean another supplier. Use it only for the e-mail request that follows the list.
 
 **`GET /v1/items/{item_id}/suppliers` query**
@@ -412,11 +418,13 @@ Values outside these rules, including a cursor the backend did not issue, return
 | `status` | `available`, `na` | `na` when there is no list for the item |
 | `na_reason` | string or `null` | "업체 목록 없음" when `na` |
 | `base_unit` | `kg`, `count` | `count` (per piece) only for 수박 (`F02`), `kg` for every other item |
+| `locked` | boolean | `true` before login: `suppliers` is empty, and `priced_count` and `within_count` are `null` |
 | `max_price` | integer or `null` | As sent |
-| `supplier_count` | integer | Suppliers in the list |
-| `priced_count` | integer | Suppliers with a `unit_price` |
-| `within_count` | integer or `null` | Suppliers with a `unit_price` at or below `max_price`; `null` without `max_price` |
-| `suppliers` | list | One row per supplier, below. Latest `last_listed_on` first, then more `listings`, then `supplier_id`; never by price |
+| `supplier_count` | integer | Suppliers in the list; also before login |
+| `type_counts` | object | Suppliers by `supplier_type`: always the three types as keys, 0 included; also before login |
+| `priced_count` | integer or `null` | Suppliers with a `unit_price`; `null` before login |
+| `within_count` | integer or `null` | Suppliers with a `unit_price` at or below `max_price`; `null` without `max_price` or before login |
+| `suppliers` | list | One row per supplier, below; empty before login. Latest `last_listed_on` first, then more `listings`, then `supplier_id`; never by price |
 | `units` | object | `max_price`, `unit_price`, and `pack_price` `krw`; `pack_kg` `kg` |
 
 | `suppliers[]` field | Type | Meaning |
@@ -436,9 +444,11 @@ Values outside these rules, including a cursor the backend did not issue, return
 
 `product`, `pack_kg`, `pack_price`, `unit_price`, and `price_listed_on` are `null` together when no listing of the supplier has a price that can be compared. The supplier stays in the list.
 
-With no list, including a database loaded before the supplier marts, the response is still `200`: `status` `na`, `suppliers` empty, `supplier_count` and `priced_count` 0, and `within_count` 0 (`null` without `max_price`). `meta.as_of` is then `null`, and `meta.sources` and `meta.notes` are empty.
+With no list, including a database loaded before the supplier marts, the response is still `200`: `status` `na`, `suppliers` empty, `supplier_count` and every `type_counts` value 0, `priced_count` 0 (`null` before login), and `within_count` 0 (`null` without `max_price` or before login). `meta.as_of` is then `null`, and `meta.sources` and `meta.notes` are empty.
 
-`meta.notes` of an `available` list, in order:
+A successful response carries `Cache-Control: no-store`, because the same address answers differently after login.
+
+`meta.notes` of an `available` list, in order (before login only "업체 이름과 올린 가격은 로그인하면 볼 수 있어요."):
 
 - "업체가 올린 가격이에요. 실제 거래 가격이 아니고, 크기와 등급이 섞여 있어요."
 - "업체를 평가하거나 보증하지 않아요."
@@ -455,8 +465,98 @@ With no list, including a database loaded before the supplier marts, the respons
 
 - `meta.sources` holds `email_source`. `meta.notes`: "공정위 통신판매사업자 신고 주소예요. 지금 쓰지 않는 주소일 수 있어요."
 - A successful response carries `Cache-Control: no-store`. The backend does not log the address.
-- **Limit:** 10 requests per minute per IP address, counted over any 60 seconds. Requests that end in `404` count; refused ones do not. The next request returns `429` `rate_limited` with "업체 메일은 1분에 10곳까지 열 수 있어요. {seconds}초 뒤에 다시 눌러 주세요." The supplier list has no limit. Behind a proxy, addresses are told apart only when the backend is set to trust the proxy (`FORWARDED_ALLOW_IPS`, be README); otherwise all users share one limit.
-- Other errors (§4): `404` `supplier_not_found`, `404` `email_not_found` ("메일 정보 없음"), and `422` `validation_error` for a `supplier_id` of another form.
+- **Limit:** 10 requests per minute per IP address, counted over any 60 seconds. Requests that end in `404` count; refused ones, including `401` before login, do not. The next request returns `429` `rate_limited` with "업체 메일은 1분에 10곳까지 열 수 있어요. {seconds}초 뒤에 다시 눌러 주세요." The supplier list has no limit. Behind a proxy, addresses are told apart only when the backend is set to trust the proxy (`FORWARDED_ALLOW_IPS`, be README); otherwise all users share one limit.
+- Other errors (§4): `401` `login_required`, `404` `supplier_not_found`, `404` `email_not_found` ("메일 정보 없음"), and `422` `validation_error` for a `supplier_id` of another form.
+
+### 3.7 `POST /v1/simulations/target-plan`: target cost before a quote (견적 전 목표 원가)
+
+**Implemented** (be #45 and #49, merged 2026-12-31; main issues #194 and #202). For the ① 목표 원가 step, before there is a purchase price: the target cost at the regular price (정가) and, if the MD enters one, at a promotion price (행사가), with the KAMIS prices of the item. Formulas, rounding, and wording are owned by BUSINESS_ANALYTICS §5.2.1, §5.5.2, and §5.7. The backend calculates every value. Nothing is saved, and no login is needed.
+
+**Request:** the `POST /v1/simulations` request (§3.1), plus:
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `promo_price` | integer or `null` | Optional. 행사가, KRW per base unit, 1 or more. Empty: no promotion result |
+| `promo_ad_cost` | integer or `null` | Optional. 행사 광고비: the total our company pays for this promotion, KRW, 0 or more; empty is calculated as 0. Used only in `promo`, spread over the quantity like the fixed cost. An amount already in `fixed_cost` must not be entered again |
+
+Both are plain numbers without a source or date. `selling_price`, `target_margin_pct`, and `quantity` are required to calculate. `purchase_price` may be sent, but its value is neither used nor checked against the §3.1 rules.
+
+**Response (`data`)**, after the four item fields of §1
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `status`, `na_reason` | `available` or `na`; string or `null` | `na` only when a required input is empty, for example "판매가, 목표 마진, 예상 판매량 필요". Each price below has its own `status` |
+| `missing_inputs` | list | The empty required inputs, from `selling_price`, `target_margin_pct`, `quantity`; otherwise empty |
+| `formula_version` | string | `BS03-0.3` |
+| `base_unit` | `kg` or `count` | `count` for 수박 |
+| `target_margin_pct` | number or `null` | As entered |
+| `regular` | object or `null` | Result at `selling_price` (below); `null` when `status` is `na` |
+| `promo` | object or `null` | Result at `promo_price` (below), with `ad_cost`; `null` without a `promo_price` or when `status` is `na` |
+| `promo_gap` | integer or `null` | `regular.max_purchase_price` − `promo.max_purchase_price`; `null` when either is missing |
+| `market` | object or `null` | The `kamis_history` object of §3.1, comparing `regular.max_purchase_price` instead of a purchase price. `null` without a regular target cost or without any KAMIS data. The promotion target cost is not compared |
+| `retail_reference` | object or `null` | Same as `overview.retail` |
+| `overview` | object | KAMIS prices of the item (below), also given when `status` is `na` |
+| `units` | map | Unit code by field name (§1) |
+| `notes` | list of `{key, text}` | The sentences that apply, also in `meta.notes` in the same order. Keys, in order: `whole`, `costs_missing`, `market_price`; the retail keys and the 24-month keys of §3.1. The `kamis_history_result` sentence names the target cost |
+
+| `regular` and `promo` field | Type | Meaning |
+| --- | --- | --- |
+| `selling_price` | integer | The price used: `selling_price` or `promo_price` |
+| `status`, `na_reason` | `available` or `na`; string or `null` | `na` when there is no target cost: it is below 1 KRW ("매입가를 1원까지 낮춰도 목표 마진에 못 미쳐요."), commission and target margin add up to 100% or more, or, in `promo`, the 행사가 is not below the 정가 ("행사가는 정가보다 낮아야 해요."; not an input error) |
+| `max_purchase_price` | integer or `null` | Target cost (목표 원가), KRW per base unit |
+| `break_even_purchase_price` | integer or `null` | Target cost at a 0% margin: a higher purchase price is a loss. It can have a value when `max_purchase_price` is `null`; it is `null` when the 행사가 is not below the 정가 |
+| `ad_cost` (`promo` only) | integer or `null` | `promo_ad_cost` as entered |
+
+| `overview` field | Type | Meaning |
+| --- | --- | --- |
+| `wholesale_latest` | `{price, ym}` or `null` | KAMIS wholesale price per base unit in the latest month, to one decimal; `null` when the item has no price in that month |
+| `wholesale_range` | object or `null` | The 24 months: `from_ym`, `to_ym`, `months_with_price`, `min_price`, `min_ym`, `max_price`, `max_ym`, and `last_ym` (latest month with a price). `null` when the 24-month comparison is `na` (§3.1) |
+| `retail` | `{price, ym, unit, per_kg}` or `null` | Retail reference price of §3.1 in KRW per `unit`. `per_kg` only when `retail_unit_weight_kg` is sent for an item sold by the piece or head; otherwise `null` |
+
+`null` in `overview` is shown as "-".
+
+**`costs_missing`:** an empty cost is calculated as 0, which makes the target cost higher. This note names the costs left out, for example "배송비·포장비 미반영", from 수수료, 배송비, 포장비, 고정비. Without `units_per_box`, 배송비 and 포장비 are left out even when they are entered. The note is absent when nothing is left out or when `status` is `na`.
+
+**Errors:** a value that breaks its rule returns `422` `validation_error`, before an empty input is considered. `message` holds the Korean reasons, joined with " · ", so the screen can show it. `errors[].loc` is `["body", "assumptions", <input name>]`, or `["body", "promo_price"]` and `["body", "promo_ad_cost"]`. A request of another form, such as an unknown field, gets the general message.
+
+### 3.8 `/v1/auth`: login
+
+**Implemented** (be #44, merged 2026-12-31; main issue #202 §5). There is no sign-up endpoint: the team creates accounts with a backend command (be README). Everyone who is logged in shares the same records; there are no roles.
+
+| Method and path | Request | Response |
+| --- | --- | --- |
+| `POST /v1/auth/login` | `login_id` (1–100 characters; spaces around it are removed and capital letters are lowered), `password` (1–200 characters) | `200` with the login state and the session cookie. A session this browser already had is ended |
+| `POST /v1/auth/logout` | None | `200` with `logged_in: false`, also when not logged in. Ends this browser's session and deletes the cookie |
+| `GET /v1/auth/me` | None | `200` with the login state, before login too |
+
+**Login state (`data`)**
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `logged_in` | boolean | |
+| `login_id`, `display_name` | string or `null` | `null` when not logged in |
+
+`200` responses carry `Cache-Control: no-store`; `meta` has no sources or notes.
+
+**Session cookie:** `fa_session`, `HttpOnly` and `SameSite=Lax`, valid for 7 days from login and not extended by use. Scripts cannot read it, so the client asks `GET /v1/auth/me`. It is sent only over HTTPS (`Secure`) unless the backend sets `SESSION_COOKIE_SECURE=false` for local runs. The browser must call the API from the same origin, through the dev proxy or Nginx: the backend does not allow cross-origin requests with cookies. The database keeps only hashes of passwords and session tokens.
+
+**What needs login**
+
+| Path | Before login |
+| --- | --- |
+| `/v1/reviews`, all three endpoints (§3.5) | `401` `login_required` |
+| `GET /v1/suppliers/{supplier_id}/email` (§3.6) | `401` `login_required` |
+| `GET /v1/items/{item_id}/suppliers` (§3.6) | `200` with `locked: true` and counts only |
+| Every other endpoint | Same as after login |
+
+**Errors**
+
+| Case | Response |
+| --- | --- |
+| Wrong login ID or password | `401` `invalid_credentials`: "아이디나 비밀번호가 맞지 않아요." The same for an unknown login ID; no cookie is set |
+| Endpoint that needs login, with no session or an expired one | `401` `login_required`: "로그인한 뒤에 쓸 수 있어요." Checked before the request fields |
+| More than 10 login requests in a minute from one IP address, right or wrong | `429` `rate_limited`: "로그인을 너무 자주 시도했어요. {seconds}초 뒤에 다시 해 주세요." Counted as in §3.6, separately from the e-mail limit |
+| Empty or too long `login_id` or `password` | `422` `validation_error`; the values sent are not returned |
 
 ## 4. Payload and error behavior
 
@@ -467,17 +567,19 @@ With no list, including a database loaded before the supplier marts, the respons
 
 | HTTP | `code` | When |
 | --- | --- | --- |
-| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input. `/reviews` uses the same form for assumptions, and `["body", <field name>]` for its own fields: `opinion`, `status`, `price_basis`, or `regular_price` |
+| 422 | `validation_error` | Malformed request, for example an `item_id` outside `F01`–`F08`, `V01`–`V08`; field errors in `errors`. For `/simulations`, `errors[].loc` is `["body", "assumptions", <input name>, ...]`: the third element names the input. `/reviews` uses the same form for assumptions, and `["body", <field name>]` for its own fields: `opinion`, `status`, `price_basis`, or `regular_price`. `/simulations/target-plan`: §3.7 |
+| 401 | `login_required` | Endpoint that needs login, without a valid session (§3.8) |
+| 401 | `invalid_credentials` | Wrong login ID or password (§3.8) |
 | 404 | `item_not_found` | Well-formed `item_id` missing from the item master |
 | 404 | `research_not_found` | Unknown `research_id` (§3.2–§3.4); for `POST /v1/research`, a `parent_research_id` that is unknown or not `completed`. "No longer kept" applies only to the in-memory store (tests, runs without a database) or a record deleted by a retention period (off by default) (§3.2 storage) |
 | 404 | `review_not_found` | Unknown `review_id` (§3.5) |
 | 404 | `supplier_not_found` | `supplier_id` not in the supplier list (§3.6) |
 | 404 | `email_not_found` | The supplier is in the list but has no e-mail address (§3.6) |
 | 404 | `result_not_found` | The item exists but the mart has no row for it. All 16 items have one row per item-grain table (DATA_CONTRACT §1.1), so this signals a load problem to report to the data owner, not a missing value; missing values stay `200` with `status: "na"` |
-| 429 | `rate_limited` | More than 10 `/suppliers/{supplier_id}/email` requests in a minute from one IP address; `message` gives the seconds to wait (§3.6) |
+| 429 | `rate_limited` | More than 10 requests in a minute from one IP address to `/suppliers/{supplier_id}/email` (§3.6) or to `/auth/login` (§3.8), counted separately; `message` gives the seconds to wait |
 | 503 | `service_unavailable` | The database cannot be reached; only the exception class is logged |
 | 500 | `internal_error` | Any other unhandled error |
-- Access control follows the PRD visibility rule (PR-07: proposed single shared team workspace) and is enforced server-side. Agree how repeat submissions and retries reuse an existing operation. Proposal generation happens only through its explicit POST.
+- Access control follows the PRD visibility rule (PR-07: proposed single shared team workspace) and is enforced server-side; §3.8 lists what needs login. Agree how repeat submissions and retries reuse an existing operation. Proposal generation happens only through its explicit POST.
 - Agree on polling cadence, timeout, limits, request versioning, and example fixtures before FE and BE implementation sign-off. Contract checks cover restricted evidence, partial data, duplicate candidates, and repeat submission.
 
 ## Revision history
@@ -489,6 +591,7 @@ With no list, including a database loaded before the supplier marts, the respons
 | 0.2 range | 2026-12-15 | DRAFT | `/market/monthly` period 2021-01 to 2026-10 after data PR #80 (data issue #79, agreed by 이선진). Written by 이선진; document owner 김한승 absent, so 김민지 approves in his place (conventions §3-3). Version unchanged. |
 | 0.3 | 2026-12-16 | DRAFT | `POST /v1/simulations` request and response fields (§3.1) as implemented in be #17 and #18; names from BUSINESS_ANALYTICS v0.11 §5.8. Written by 이선진 (BS03); document owner 김한승 reviews. No change to the API |
 | 0.4 | 2026-12-16 | DRAFT | MK02 and MK04 implemented for the 12/18 first demo: §2 `/items/{item_id}/onset` added (be #22); §3 `/briefing` describes the implemented response (be #23; form agreed with 지혜인 in fe #46: signals as object keys, status `available`/`empty`/`na` with `na_reason`, one topic summary sentence, `not_judged`, one evidence gap entry per item); §2 `/evidence` marked implemented (be #15); §1 unit code `iso_week` [Proposed] for `/onset`. The first draft of PR #148 described the earlier `/briefing` form of be #22; it was replaced before merge (지혜인, 이선진, PR #148). |
+| 0.11 | 2026-12-31 | DRAFT | Login and the target cost before a quote, as implemented (main issues #194, #202). New §3.8 `/v1/auth` `login`, `logout`, and `me`, with the session cookie and the list of what needs login (be #44); §3.5 `/v1/reviews` needs login. §3.6 before login: `locked`, `type_counts`, counts only, `401` for the e-mail address, and `Cache-Control: no-store` on the list (be #46). New §3.7 `POST /v1/simulations/target-plan` with `promo_price`, `promo_ad_cost`, and the `costs_missing` note (be #45, #49). §4 `login_required`, `invalid_credentials`, and `rate_limited` for login. "The MVP has no user accounts" removed from §3.3 and §3.5. |
 | 0.10 | 2026-12-31 | DRAFT | Supplier endpoints as implemented (be #43; main issues #194, #195): new §3.6 `GET /v1/items/{item_id}/suppliers` and `GET /v1/suppliers/{supplier_id}/email`; §4 `rate_limited`, `supplier_not_found`, and `email_not_found`. Three descriptions completed after a check of the running backend against 0.9, with no change to the API: §3 `/v1/grades` `input_id` in `cohort.inputs`, `components`, and `flags`, `field` in `components`, and the `flags` form (`input_id`, `kind`, `reason`); §3.2 `trace` `error_code` (be #36); §4 `validation_error` `status` and `price_basis` among the own fields of `/reviews`. |
 | 0.9 | 2026-12-29 | DRAFT | Introduction Review and simulation fields as implemented (main issues #164, #180, #186, #194; be #33, #39, #40, #41). New §3.5 `/v1/reviews`: save, list, and open a record, with versions per item, `price_basis`, and `regular_price`; §4 `review_not_found`. §3.1: cost inputs (`commission_pct`, `shipping_cost`, `packaging_cost`, `units_per_box`) with `net_margin_pct`, `break_even_price`, and `unit_breakdown`; `target_margin_pct` and `target_margin`; `kamis_history` with `rows.compare`; `profit` and `net_margin_pct` in `cost_range`; retail reference fields and `retail_unit_weight_kg`; P1 also for an empty source, with the example corrected; all `notes` keys; `formula_version` `BS03-0.3`. Meanings and formulas stay in BUSINESS_ANALYTICS §5. The supplier list and e-mail endpoints (main issue #195) are not included: be #43 is not merged yet. |
 | 0.8 | 2026-12-23 | DRAFT | SG01 grade endpoints (be #28) added to §3 with the `display` rule after V4 (main #159 §6 option (b); be #37): `cohort.display` and `cohort.display_reason`; under `inputs_only` `grade` and `score` are `null` with the shape unchanged, and component percentiles stay (D8). §3.1 `grade_checked`, §3.2 no grade tool, and §3.4 `grade` section `plan` aligned. After the be #37 review (지혜인): the `grade` section `title` is 소싱 지표 설명 under `inputs_only` (key unchanged), the `inputs_only` plan uses the screen names of the inputs, and `cohort.inputs[].weight` is `null` under `inputs_only`. §1 Units: `score` and `percentile` [Proposed] (used by the grade endpoints). |
