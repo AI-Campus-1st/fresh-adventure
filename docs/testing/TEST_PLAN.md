@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | TEST_PLAN |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | DRAFT |
 | Document Owner | 김한승 |
 | Repository | `fresh-adventure` |
 | Path | `docs/testing/TEST_PLAN.md` |
-| Last Updated | 2026-12-17 |
+| Last Updated | 2026-12-31 |
 | Approved by | Pending |
 | Approval Date | Pending |
 
@@ -18,7 +18,7 @@ Scope follows [MVP](../planning/MVP.md) v0.8 §3 and §7, [기획안 v5.5](../pr
 
 | ID | Scenario and evidence | Status |
 | --- | --- | --- |
-| V1 | Verify the source inventory, provenance, collection date and freshness, per-item and per-period coverage, correct units, actual zeros, and unavailable dried red pepper indicators. The quality report is the DQ01 evidence-status table and coverage report (김민지; DATA_SPEC). Existing evidence: `build_marts.py` checks, database CHECK constraints, loaded row counts, and monthly volume reconciled with BS01 (data PR #24). | Required |
+| V1 | Verify the source inventory, provenance, collection date and freshness, per-item and per-period coverage, correct units, actual zeros, and unavailable dried red pepper indicators. The quality report is the DQ01 evidence-status table and coverage report (김민지; DATA_SPEC). Existing evidence: `build_marts.py` checks, database CHECK constraints, loaded row counts, and monthly volume reconciled with BS01 (data PR #24). Results: §3.2. | Required |
 | V2 | Compare BS01, BS02, grade components, and simulation results (BS03 test cases) against independently worked cases. Record expected and actual values, rounding, and boundary handling. | Required |
 | BI04 | Check that charts reproduce the result tables: values, aggregation, filters, units, labels, and missing values (TEAM_ROLES BI04, 김민지). Reproduction only; domain validation stays in V2. Example: the BS02 heatmap has 384 cells matching the mart, and its 90 `na` cells are blank. | Required |
 | V3 | Rerun the same versioned inputs and compare outputs from a fresh run. Record input hashes, method version, and differences. | Required |
@@ -89,6 +89,37 @@ Expected results are the responses of the shared Compose on 2026-12-16 14:36 KST
 | Labels | Presentation and screens | Prototype and analytics-only outputs carry a label. Grades carry "명세 승인 전 · 경계 미확정", and the presentation says the grade criteria are still being validated and a grade is not a purchase recommendation (ANALYTICS §2.8). AI Sourcing output carries "AI 응답 · 검증 전"; prototype-v2, if used, carries a prototype label. The summary line is not written by an LLM, so the presentation does not call it AI-generated. Week counts on screen are the API values (7 and 12 weeks as of reference week 2026-12-07), not the document examples (about 6 and 11 weeks) | | |
 | Known issues | — | be `/briefing` follow-up (be #25): interest-surge `na` decision, 404 for missing item-level marts, and `meta` sources. No effect on the demo result above | | |
 
+### 3.2 V1 results (2026-12-30 and 2026-12-31)
+
+All 13 checks passed on zip v7. Criteria, full results, and discussion: main issue #172. Seven checks (2, 3, 5, 6, 7, 9, 11) are run again on the final data after the 2027-01-04 refresh (김민지); those results are not in this table yet.
+
+| Item | Value |
+| --- | --- |
+| Data snapshot | Mart zip v7 (2026-12-29; 15 tables, 4,759 rows), DQ01 `--as-of 2026-12-30` |
+| Data checks (김민지) | 2026-12-30 09:13 KST, local, Python 3.13.7, PostgreSQL 17.12; data `9ae3980`, main `801d2d0`, be `4f4ce25`, fe `2aee91f` |
+| API and Product Intelligence checks, 10 and 13 (김한승) | 2026-12-31, local, zip v7; API be `ba4360e`; screen fe `2aee91f` on a local backend built before be #43 |
+| Candidate Comparison screen check, 10 (김민지) | 2026-12-31, zip v7; be `ba4360e`, fe `2fa161b` |
+
+| # | Check | Pass criterion | Actual result | Result |
+| --- | --- | --- | --- | --- |
+| 1 | Source inventory | A source file is recorded for all 15 tables; no source missing from the documents | 15/15 tables; 0 undocumented sources | Pass |
+| 2 | Collection complete | All 48 `dq01_source_coverage` rows complete; no row-count mismatch in 4,608 정산정보 units and 96 KAMIS units | 48/48 rows; 4,608/4,608 and 96/96 units; 0 mismatches | Pass |
+| 3 | Source and collection date | No empty `fetched_at`; `source` empty only in rows with `status = na` | 0 empty `fetched_at` in the 14 tables that have the column (`item` has none); `source` empty in 1 row, the dried red pepper shipping season (`na`) | Pass |
+| 4 | Values traced to raw files | 16 sampled values, one per item, match the raw row and its collection date | 16/16 values and 16/16 dates, from 10 tables. The collection dates of two supplier samples (수박, 마늘) and the strawberry shipping season were not traced to the original record | Pass |
+| 5 | Freshness | All 112 `dq01_evidence_status` rows `current` | 112/112 | Pass |
+| 6 | Coverage | Every row below 100% has the reason `missing_source` | 2 rows below 100%, both `missing_source`; 0 unexplained gaps. MK02 of 무 and 양파 is `not_applicable` (0 expected months) and counted separately | Pass |
+| 7 | Row counts | Rows built = rows loaded for all 15 tables | 15/15 | Pass |
+| 8 | Units | Only API_SPEC §1 unit codes (`supplier_offer.base_unit` also `개`, the same as `count`); one unit per item and variety | 0 other units; 0 items or varieties with more than one unit | Pass |
+| 9 | Zeros and missing values | `na` rows have no indicator value and have `na_reason` and `na_code`; every zero is also zero in the raw data | 0 wrong `na` rows; no zero in prices, volumes, or indicators; the 18 zeros in the BS01 trade-check columns match the raw data | Pass |
+| 10 | Dried red pepper | BS01 `na` with `insufficient_coverage`; DQ01 `insufficient`; the screens show `-` or N/A with the reason, not 0 | Mart and `/market` `na` with the reason, growth empty. Product Intelligence: volume and growth `-` with the reason. Candidate Comparison: `-` with the reason in the table, N/A with the reason in the growth bar chart | Pass |
+| 11 | Reconciliation | 12-month volume (2025-12 to 2026-11) equals BS01 for all 16 items before rounding, tolerance 0 (floating-point differences below 0.001 kg count as 0) | 16/16, recalculated from 7,555,246 raw rows | Pass |
+| 12 | Database constraints | Four kinds of deliberately wrong rows are refused | 4/4 refused | Pass |
+| 13 | Disclosure limits | No raw DataLab values in marts, notebook outputs, repositories, or API responses | Marts and the text files of the four repositories (500 of 540 files): 0 raw DataLab values. Repository files: 0 supplier e-mails or business registration numbers (the `supplier` mart holds the e-mails on purpose; it is not committed). 165 API responses: 0 raw DataLab columns, e-mails, or registration numbers; 20 saved reports: 0 supplier e-mails (no result was recorded for DataLab columns or registration numbers in the reports) | Pass |
+
+- **Criteria changed after a trial run:** checks 3, 9, and 11 were reworded on 2026-12-29, before this run, after a trial on zip v4 (2026-12-22) showed that the first wording did not fit the database schema (3 and 9) or needed a rule for floating-point differences (11). The data were not changed.
+- **Criteria changed after this run:** the screen wording of check 10 was "N/A with the reason" and became "`-` or N/A with the reason" on 2026-12-31, proposed by 김한승 and agreed by 김민지, because BUSINESS_ANALYTICS §3.6 specifies `-` with the reason. The other criteria did not change after 2026-12-29.
+- **Not searched in check 13:** 40 non-text files such as images, Git history, and issue and PR comments. `GET /v1/suppliers/{supplier_id}/email` was left out because it returns one supplier's address on purpose.
+
 ## Revision history
 
 | Version | Date | Status at Revision | Description |
@@ -97,3 +128,4 @@ Expected results are the responses of the shared Compose on 2026-12-16 14:36 KST
 | 0.2 | 2026-12-09 | DRAFT | Schedule dates aligned with ROADMAP v0.6 (working days); no scope change. |
 | 0.3 | 2026-12-16 | DRAFT | Scope basis MVP v0.8 and 기획안 v5.5 (approved 2026-12-16, #146). F9: the v5.5 simulation outputs (expected profit, return on investment, break-even sales rate, purchase-price variation reference) checked against BUSINESS_ANALYTICS §5.8 and §5.9 T1–T14 and V1–V4. F2: product search screen removed (#82), AC-01 through Product Intelligence and Candidate Comparison, '출하 기간' filter removed. F3: first-demo grade display pending R30; SG01 v1 checks per ANALYTICS v0.3. F7: shipping months matched with `/items` `shipping_season`; rule-based summary line until AI01; upcoming-season current week is the briefing reference week. §3.1 first-demonstration checklist with expected results from the shared Compose on 2026-12-16 (zip v4, be #22, #23, #26). V8 and the first-demo line without the removed discovery screen. Schedule and blockers per ROADMAP v0.8, DA4 (data #75), D-010. V6 and V7 use the AI01 question set in AI_EVALUATION v0.3. Main issue #157: first-demo grade shows a pending notice (R30); AI Sourcing is a limited real flow (analytics only, no RAG, no grade tool, "AI 응답 · 검증 전", prototype-v2 as fallback), replacing "LLM responses are not demonstrated"; recording PC needs its own `LLM_API_KEY`; §3.1 research rows with expected results from exploratory run 3 (be #27). |
 | 0.4 | 2026-12-17 | DRAFT | First-demonstration grade display (main issue #157 and fe #54, 2026-12-17; replaces R30's pending notice): F3 and the §3.1 Product Intelligence row expect the API grade with "명세 승인 전 · 경계 미확정" (ANALYTICS v0.5 §2.8); Candidate Comparison row expects grade badges with the label once on the grade row if fe #54 is merged, and no grades in the add-candidate list; Labels row adds the grade label and presentation wording. PR #161 review (이선진): label placement, the grade-section table instead of a tab, agreement in #157 and fe #54. |
+| 0.5 | 2026-12-31 | DRAFT | §3.2 V1 results added (main issue #172): 13 of 13 checks passed on zip v7, with the versions used, the criteria reworded after the trial run and after this run, and what was not checked. Seven checks are run again after the 2027-01-04 refresh. |
