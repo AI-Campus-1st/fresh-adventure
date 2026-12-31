@@ -13,7 +13,7 @@
 | Detail reference | [Proposal v4.5](proposal_v4.5.md) |
 | Previous version | [Proposal v5.5](proposal_v5.5.md) (approved 2026-12-16) |
 
-> **[Confirmed]** marks approved documents or team decisions. **[Meeting Decision]** marks items agreed at the December 2 meeting; detailed requirements are defined in the MVP and PRD. **[Proposed]** marks items under consideration for adoption, and **[Open]** marks items that need further discussion. **[Planned]** marks features that were agreed in a meeting or decided by the owner but are not built yet. At the feature freeze on 2026-12-31, the mark is removed from features that are built, and features that are not built are removed from the text.
+> **[Confirmed]** marks approved documents or team decisions. **[Meeting Decision]** marks items agreed at the December 2 meeting; detailed requirements are defined in the MVP and PRD. **[Proposed]** marks items under consideration for adoption, and **[Open]** marks items that need further discussion. **[Planned]** marks features that were agreed in a meeting or decided by the owner but are not built yet. At the feature freeze (target 2026-12-31, no later than 2027-01-04 18:00), the mark is removed from features that are built, and features that are not built are removed from the text.
 >
 > Where this proposal differs from PTS v1.0, PTS v1.0 prevails.
 >
@@ -26,8 +26,8 @@ Changes from v5.4 to v5.5 are listed in [proposal v5.5](proposal_v5.5.md).
 1. **Target cost (4-7), supplier search (4-8), and quote request (4-9):** added (issues #194, #195; BUSINESS_ANALYTICS v0.19 §5.2.1, §5.5.2).
 2. **Introduction Simulation (4-1):** sales commission, shipping, and packaging costs are now included in the calculation (issue #164; BUSINESS_ANALYTICS §5.2).
 3. **Introduction Review Record (4-6):** changed from an additional feature candidate to an adopted feature (issue #186).
-4. **[Planned] features:** menu structure (4-1), opening screens by question (4-2), a shorter comparison table (4-3), and login (4-10) (issues #200, #202).
-5. **Scope, flow, and data:** sending supplier e-mail and managing replies added to the out-of-scope list (3-3), supplier search and quote request added to TO-BE (section 5), two data sources added (6-2), and the document search status updated (6-2, 7-1).
+4. **Menu and screens:** menu structure (4-1), opening screens by question (4-2), and a shorter comparison table (4-3) added. **[Planned] features:** introduction review record (4-6), the supplier section in Product Intelligence (4-8), and login (4-10) (issues #200, #202).
+5. **Scope, flow, and data:** sending supplier e-mail, connecting to mailboxes, and collecting replies automatically added to the out-of-scope list (3-3), supplier search and quote request added to TO-BE (section 5), two data sources added (6-2), and the document search status updated (6-2, 7-1).
 6. **Sourcing Grade (6-3):** the current display after the V4 result added (issue #159).
 
 ## 1. Project Overview
@@ -100,7 +100,7 @@ The service supports the market research, candidate search, product analysis, an
 
 Final decisions on product introduction, negotiation of supply terms, and order requests and execution remain the judgment and work of the user and their organization.
 
-Actual sales volume and revenue forecasting, optimal order quantity calculation, advertising execution, automatic ordering, inventory optimization, sending e-mail to suppliers, and managing sent messages and quote replies are out of scope.
+Actual sales volume and revenue forecasting, optimal order quantity calculation, advertising execution, automatic ordering, inventory optimization, sending e-mail to suppliers, connecting to mailboxes, and collecting replies automatically are out of scope.
 
 ## 4. Service Composition
 
@@ -117,13 +117,13 @@ Product Intelligence provides detailed analysis for the items that appear in the
 
 Introduction Simulation results are calculations under the MD's assumptions, not forecasts or recommendations. They are kept separate from grades and never affect Sourcing Grades. KAMIS market prices may appear next to the inputs as reference values only; they are never auto-filled and are labeled "market price ≠ purchase cost" (PTS v1.0 §7.4, §11.2, §12.2). Break-even is the point where net receipts (revenue − commission − shipping and packaging costs) recover the order amount and fixed cost. Expected revenue, profit, and return on investment assume the whole assumed quantity is sold. They include the entered sales commission, shipping, and packaging costs, and do not include advertising, disposal and return losses, or VAT. The purchase-price variation treats the entered purchase price as the usual price (index 100) and applies the latest 24-month wholesale price range (BS02); it is a reference calculation, not a forecast of the purchase price. If BS02 is not available, the reason is shown instead of a value, and the calculation is not used in review points or grades. Formulas, rounding, and fixed wording are in BUSINESS_ANALYTICS §5.
 
-**Menu structure [Planned]**
+**Menu structure**
 
 | Menu | Contents |
 | --- | --- |
 | AI 소싱 (AI Sourcing) | Briefing, asking questions |
 | 새 상품 찾기 (Find New Products) | Product Intelligence, Candidate Comparison |
-| 도입 검토 (Introduction Review) | Target cost, supplier search, quote request |
+| 소싱 진행 (Sourcing in Progress) | Introduction Review (target cost, supplier search, quote request), received quotes |
 | 즐겨찾기 (Favorites) | Favorite reports and introduction review records |
 | 기록 (History) | Questions answered by AI and introduction review records |
 
@@ -136,7 +136,7 @@ The AI Sourcing screen lets users quickly check key market changes and sourcing-
 - Provide the briefing signals (signal cards) in a separate tab.
 - Provide suggested questions below the AI question area (for example, "지금 출하 중인 품목 중 소싱 후보는?" — "Which items in season now are sourcing candidates?"). Finding items, such as items in season now, is done through AI sourcing questions.
 
-**Opening screens by question [Planned]**
+**Opening screens by question**
 
 The service opens the screen that fits the question. Items and topics are found by fixed rules, without AI. Product Intelligence and Candidate Comparison open directly only for items that are already open (items in the last seven days of AI sourcing reports and this week's briefing signal-card items). Before the question is sent, the user sees which screen it will open.
 
@@ -159,7 +159,7 @@ Briefing principles:
 
 The service lets users compare key indicators, Sourcing Grades, and decision evidence across sourcing candidates. Candidates are chosen from the same items that Product Intelligence opens: the items in the last seven days of AI sourcing reports (including ★ favorites) and this week's briefing signal-card items. Candidates are compared side by side with their monthly price-index heatmaps: two items by default, up to four.
 
-**[Planned]** The comparison table leaves out the trade volume and price volatility rows. Price volatility is shown as '가격 안정성' (price stability) in the sourcing indicator radar, and the monthly trade volume and price trend charts are collapsed. The monthly price-index heatmap stays as it is.
+The comparison table leaves out the trade volume and price volatility rows. Price volatility is shown as '가격 안정성' (price stability) in the sourcing indicator radar. The monthly price-index heatmap stays as it is.
 
 ### 4-4. Sourcing Report and Proposal [Meeting Decision]
 
@@ -177,7 +177,7 @@ Screens and user experience are built around AI sourcing, the core feature of th
 
 ### 4-6. Introduction Review Record [Planned]
 
-The service saves the analysis evidence, user-entered conditions, and review comments together to keep a record of the introduction review. The team decided to add it before the feature freeze on December 31 (issue #186).
+The service saves the analysis evidence, user-entered conditions, and review comments together to keep a record of the introduction review. The team decided to add it before the feature freeze (target 2026-12-31, no later than 2027-01-04 18:00) (issues #186, #194).
 
 - Saved content: inputs (with sources and checked dates), server calculation results, points to check, the MD's comments, and a status (초안 draft, 검토 중 in review, 보류 on hold, 결재 요청 approval requested)
 - When a record is saved, the server recalculates and stores its own result.
@@ -192,7 +192,7 @@ Before requesting a quote, the MD first decides how much they can pay. The targe
 
 | Step | Details |
 | --- | --- |
-| Input | The MD enters the selling price, expected sales quantity, and target margin in Introduction Simulation. The purchase price can be left empty |
+| Input | The MD enters the selling price, initial order quantity, and target margin. The purchase price can be left empty |
 | Check the result | The MD checks the target cost. If a promotion price is entered, the MD can switch between the regular and promotion prices |
 | Next step | The MD views the supplier list against the target cost (4-8) |
 | After receiving a quote | The MD enters the quoted price as the purchase price, checks the margin and limits, and saves an introduction review record |
@@ -201,9 +201,10 @@ Before requesting a quote, the MD first decides how much they can pay. The targe
 
 | Input | Description |
 | --- | --- |
-| Selling price, expected sales quantity | The same values as in Introduction Simulation (4-1) |
+| Selling price, initial order quantity | The same values as in Introduction Simulation (4-1). The initial order quantity is how much the MD plans to buy first, and it is used as the expected sales quantity in Introduction Simulation |
 | Target margin (optional) | % of the selling price. A goal the MD sets; the service does not fill it in |
 | Promotion price (optional) | The selling price during a promotion, entered directly in KRW |
+| Promotion advertising cost (optional) | The total advertising cost for the promotion. It is used only in the target cost at the promotion price, when a promotion price is entered |
 | Costs | Sales commission, shipping cost, packaging cost, units per box, and fixed cost. All except the fixed cost have starting values that the MD can change |
 
 **Results**
@@ -251,7 +252,7 @@ The MD looks up suppliers that have listed the item in public data and chooses w
 
 **[Planned]** Product Intelligence also has a supplier section that shows the same list.
 
-**[Planned]** Supplier names and listed prices are visible after login. Before login, only the number of suppliers and the number by type are shown, and the server does not send names or listed prices (4-10).
+Supplier names and listed prices are visible after login. Before login, only the number of suppliers and the number by type are shown, and the server does not send names or listed prices (4-10).
 
 **Data basis**
 
@@ -277,11 +278,11 @@ The service fills in a quote request for each supplier the MD chooses and opens 
 
 | Step | Details |
 | --- | --- |
-| Choose suppliers | The MD selects up to 10 suppliers with an e-mail address at a time |
-| Check the request | The MD enters the quantity and checks the questions. The expected sales quantity is not auto-filled as the quantity |
+| Choose suppliers | The MD selects up to four suppliers to compare from the list. E-mail can be sent only to suppliers with an e-mail address |
+| Check the request | The request includes the initial order quantity that the MD entered when setting the target cost (4-7). The service does not calculate or fill in the quantity. The MD checks the quantity and the questions before sending |
 | Open the mail app | The MD opens a separate message for each supplier. The address is fetched one supplier at a time at this point and placed only in the recipient field |
 | Send | The MD sends the message from their own mail app |
-| After receiving a quote | The MD enters the quoted price as the purchase price in Introduction Simulation and reviews it (4-7) |
+| After receiving a quote | The MD enters the quote. If the MD pastes the reply text, fixed rules fill in the fields, and the quote is saved only after the MD checks it. Quotes are collected in the received quotes screen (받은 견적함), and the MD reviews the margin at the quoted price (4-7) |
 
 **Quote request items**
 
@@ -289,16 +290,16 @@ The service fills in a quote request for each supplier the MD chooses and opens 
 | --- | --- |
 | Product | Variety, grade, and size; origin |
 | Price | Unit price and unit (box weight); whether shipping is included; whether VAT is included |
-| Terms | Minimum order quantity, available delivery date, quote validity period |
+| Terms | Minimum order quantity, harvest and shipping dates, shelf life, packing unit, quote validity period |
+| Promotion | Whether the supplier can share promotion costs (when a promotion price is entered) |
 
 **Quote request principles**
 
-- **The target cost is not included in the request**, because it would tell the supplier in advance what the MD can pay.
-- The service does not send e-mail and does not store sent messages or replies. Negotiation and the final decision are made by the MD outside the service (PTS §7.3).
+- **The target cost and the promotion price are not included in the request**, because they would tell the supplier in advance what the MD can pay.
+- The service does not send e-mail. Request marks and received quotes are not stored on the server and stay only in the MD's browser. However, when the MD saves an introduction review record, the chosen supplier's name and unit price stay in that record. Negotiation and the final decision are made by the MD outside the service (PTS §7.3).
 - E-mail address lookups are limited to 10 per minute per IP address.
-- **[Planned]** Opening the mail app is available after login (4-10).
+- Opening the mail app is available after login (4-10).
 - The screen notes that these are the addresses reported to the Fair Trade Commission and may no longer be in use.
-- If the screen cannot meet the e-mail conditions by the feature freeze on 2026-12-31, e-mail is left out and only the supplier list is provided.
 
 ### 4-10. Login [Planned]
 
@@ -463,7 +464,7 @@ Detailed development schedules and completion criteria by feature are managed in
 
 | Area | Main items to review |
 | --- | --- |
-| Service scope | Whether each [Planned] feature is included at the feature freeze on 12/31 (issues #200, #202) |
+| Service scope | Whether each remaining [Planned] feature is included at the feature freeze (no later than 1/4 18:00) (issues #194, #200, #202) |
 | AI sourcing | How the briefing and AI questions connect; how the detailed briefing tab is shown after a question is entered |
 | Briefing | Final copy and display of the four briefing signals (owners 지혜인 and 이선진); signal rules are in [MARKETING_ANALYTICS](../analytics/MARKETING_ANALYTICS.md) §5 (DRAFT) and copy in the PRD |
 | Sourcing report and proposal | Main information provided and how users use it |
