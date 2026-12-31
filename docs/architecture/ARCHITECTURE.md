@@ -3,11 +3,11 @@
 | Item | Value |
 | --- | --- |
 | Document | ARCHITECTURE.md (system level) |
-| Status | **DRAFT** (v0.8) · v0.5 **APPROVED** 2026-12-21 |
+| Status | **APPROVED** (v0.8) |
 | Version | 0.8 |
 | Date | 2026-12-29 |
-| Approved by | v0.3: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진; recorded by 김민지 (document owner). First approval. [Proposed] and [Open] items are not part of the approval. v0.4: team agreement (main issue #104); agreed in main issue #129 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). [Open] items are not part of the approval. v0.5: team agreement (main issue #104); agreed in main issue #168 by 지혜인, 이선진, 김한승; recorded by 김민지 (document owner). [Open] items are not part of the approval. Details: revision history |
-| Approval date | 2026-12-21 (v0.5); 2026-12-16 (v0.4); 2026-12-14 (v0.3) |
+| Approved by | v0.3: team agreement (main issue #104); agreed in main issue #125 by 지혜인, 김한승, 이선진; recorded by 김민지 (document owner). First approval. [Proposed] and [Open] items are not part of the approval. v0.4: team agreement (main issue #104); agreed in main issue #129 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). [Open] items are not part of the approval. v0.5: team agreement (main issue #104); agreed in main issue #168 by 지혜인, 이선진, 김한승; recorded by 김민지 (document owner). [Open] items are not part of the approval. v0.8 (with v0.6, v0.7): team agreement (main issue #104); agreed in main issue #205 by 이선진, 지혜인, 김한승; recorded by 김민지 (document owner). [Proposed] and [Open] items are not part of the approval. Details: revision history |
+| Approval date | 2026-12-31 (v0.8, with v0.6 and v0.7); 2026-12-21 (v0.5); 2026-12-16 (v0.4); 2026-12-14 (v0.3) |
 | Document owner | 김민지 (TEAM_ROLES §5) |
 | Consulted | 김한승 (backend, API, AI), 지혜인 (frontend), 이선진 (KAMIS, KOSIS, 정산정보 analysis) |
 | Source | [TECHSTACK](TECHSTACK.md) v0.5 (APPROVED); [DATA_CONTRACT](../contracts/DATA_CONTRACT.md) v0.1; [API_SPEC](../contracts/API_SPEC.md) v0.1; [TEAM_ROLES](../planning/TEAM_ROLES.md) v0.10 §5–§6; [DECISION_LOG](../DECISION_LOG.md) D-002, D-008; data repository `compose.yaml`, DATA_SPEC (`fresh-adventure-data/docs/DATA_SPEC.md`) v0.1, ERD (`fresh-adventure-data/docs/ERD.md`) v0.1; team meeting 2026-12-09. Version 0.4: data PR #72 (database users, data issue #52). Version 0.5: main issue #129 (김한승, 2026-12-16). Version 0.6: be PR #34 (김한승, 2026-12-22), data PR #108. Version 0.7: main issue #171 (agreed 2026-12-21), data PRs #103, #105 |
@@ -23,7 +23,7 @@
   v0.8: 업체 목록 표 2개(`supplier`, `supplier_offer`)가 더해져 마트 표는 15개다(data #112). 1년에 한 번 나오는 파일이라 자동 갱신에서는 새로 받지 않고 그대로 복사한다.
 - **실행 순서:** `db`(healthy) → `mart-load`(적재 후 종료, 성공해야 다음 단계) → `backend`(healthy) → `frontend`. 백엔드는 시작할 때 `alembic upgrade head`로 앱 표를 맞춘 뒤 `uvicorn`을 띄운다(be #34, `DB_USER`가 없으면 마이그레이션을 건너뜀).
 - **DB:** `fresh_adventure` 하나. 마트 표는 data 레포 `sql/schema/`, 앱 테이블은 be 레포 Alembic. 앱 테이블은 마트 표를 외래키로 참조하지 않는다. DB 계정은 둘이다(data #72): `mart-load`는 `DB_USER`(`fresh`)로 마트 표를 적재하고, 적재 전에 백엔드 계정 `fresh_backend`를 만들거나 맞춘다. 백엔드는 `fresh_backend`로 접속해 마트 표는 읽기만 하고, 자기 앱 표(`app_`)만 만들고 쓴다. Alembic 버전 표 `alembic_version`은 `app_` 접두사가 없지만 같은 백엔드 계정이 만들고 소유한다. 계정을 나누기 전 볼륨에서 다른 계정 소유로 남아 있으면 `mart-load`가 백엔드 계정으로 옮긴다(data #108).
-- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했고(main #125), v0.4(DB 계정 분리 반영)를 2026-12-16 팀 합의로 승인했다(main #129). v0.5(`alembic_version` 소유 한 줄)를 2026-12-21 팀 합의로 승인했다(main #168). v0.6(백엔드 시작 시 마이그레이션, `alembic_version` 소유 정리), v0.7(자동 데이터 갱신), v0.8(업체 목록 표)은 승인 전이다. [제안]·[미정] 항목은 승인 범위 밖이다.
+- **승인:** v0.3을 2026-12-14 팀 합의로 처음 승인했고(main #125), v0.4(DB 계정 분리 반영)를 2026-12-16 팀 합의로 승인했다(main #129). v0.5(`alembic_version` 소유 한 줄)를 2026-12-21 팀 합의로 승인했다(main #168). v0.6(백엔드 시작 시 마이그레이션, `alembic_version` 소유 정리), v0.7(자동 데이터 갱신), v0.8(업체 목록 표)을 2026-12-31 팀 합의로 승인했다(main #205). [제안]·[미정] 항목은 승인 범위 밖이다.
 - **배포:** EC2 한 대 + Docker Compose(+ 필요하면 Nginx·HTTPS)가 후보다. 백엔드는 컨테이너 하나·워커 하나로 돌린다(시작할 때 끝나지 않은 분석 기록을 실패로 바꾸므로, be #34). 배포는 한 사람이 맡지 않고 각자 한다(R21, 2026-12-21 팀 결정). 배포 DB는 [미정]이다.
 
 ---
@@ -189,6 +189,7 @@ TECHSTACK v0.5 §4.4 requires separate users so the backend can only read marts.
 
 | Version | Date | Status at Revision | Description |
 | --- | --- | --- | --- |
+| 0.8 approval | 2026-12-31 | APPROVED | Approved by team agreement (main issue #104): agreed in main issue #205 by 이선진, 지혜인 (2026-12-29), and 김한승 (2026-12-31), at main `1846990`; covers v0.6–v0.8. [Open] and [Proposed] items stay open. No content change. |
 | 0.8 | 2026-12-29 | DRAFT | Supplier list marts after data PR #112 (main issues #194, #195): §1 diagram source; §2 fifteen marts, snapshot (zip v7), and the supplier list outside the automatic collection; §3.3 zip v6 and v7. Korean summary. Status DRAFT for v0.8; v0.6 and v0.7 not yet approved; v0.5 stays approved (2026-12-21). |
 | 0.7 | 2026-12-23 | DRAFT | Automatic data refresh (main issue #171, agreed by all four members 2026-12-21; TECHSTACK v0.9 §4.2): §2 `run_refresh.py` with collection of new periods, collection check, restore on failure, log and lock; cron on the refresh server only (DataLab weekly, 정산정보 and KAMIS monthly), other deployments load its mart CSV files, pause by turning cron off; thirteen marts (data PR #103) and snapshot per refresh. §3.3 shared zips after data issue #41. §6 owner: each member deploys (R21, 2026-12-21); data refresh row. §7 item 5 updated, item 6 added. Korean summary. Status DRAFT for v0.7; v0.6 (2026-12-22) not yet approved; v0.5 stays approved (2026-12-21). |
 | 0.6 | 2026-12-22 | DRAFT | Backend migrations at startup after be PR #34 (김한승): §3.2 the backend start command runs `alembic upgrade head`, then `uvicorn` (skipped without `DB_USER`), with the first application table `app_research`; §4.1 `setup_backend_user.py` makes the backend user the owner of an existing `alembic_version` left from a volume made before the users were split (data PR #108, 김한승 be #34); §7 item 1 done; §6 backend processes: one worker, because startup recovery fails unfinished research records (be #34 review); Korean summary. Status DRAFT for v0.6; v0.5 stays approved (2026-12-21). |
