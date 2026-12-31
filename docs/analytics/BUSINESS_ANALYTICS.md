@@ -4,13 +4,13 @@
 | --- | --- |
 | Document | BUSINESS_ANALYTICS.md |
 | Status | **DRAFT** |
-| Version | 0.21 |
+| Version | 0.22 |
 | Date | 2026-12-31 |
 | Approved by | - |
 | Approval date | - |
 | Document owner | 이선진 (Business Strategy Lead) |
 | Reviewers | 김한승 (grade consumer, simulation function review), 김민지 (data pipeline), 지혜인 (screen wording) |
-| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #75, #76, #82, #98, #164, #194; data repository PRs #2, #5, #10, #24, #30, and #38 |
+| Source | [PTS.md](../planning/PTS.md) v1.0; [TEAM_ROLES.md](../planning/TEAM_ROLES.md) §4.3; D-005 in [DECISION_LOG.md](../DECISION_LOG.md); [대표품목_16개_확정안](대표품목_16개_확정안.md) §4; issues #11, #16, #17, #19, #21, #63, #72, #75, #76, #82, #98, #164, #194; be issue #53; data repository PRs #2, #5, #10, #24, #30, and #38 |
 | Scope | Definitions, data rules, result tables, output contracts, and interpretation limits for BS01 (market size and growth), BS02 (market price trend and volatility, and the shipping season used by badges and Product Intelligence, §4.10), and BS03 (Introduction Simulation formulas and test cases, §5). |
 
 > This is a draft analytical specification. It records rules the team has agreed in issues and in 대표품목_16개_확정안 §4; it does not make them approved by itself. Where this document and 대표품목_16개_확정안 differ, report the difference to the document owner.
@@ -509,7 +509,7 @@ Review points tell the MD what to check again. They do not affect the result or 
 
 K = monthly average ÷ KAMIS unit (kg), from the wholesale prices of the cost varieties (§4.2).
 
-- **Month:** the latest month in the KAMIS data (now 2026-11). If the item has no survey price in that month (off-season), K and P5 are shown as "-". An older price is not used, because comparing it with today's quote would mislead.
+- **Month:** the latest month in the KAMIS data (now 2026-11). If the item has no survey price in that month (off-season), K and P5 are shown as "-". An older price is not used, because comparing it with today's quote would mislead. Only the market card of the target cost screen can show another month (§5.5.3).
 - **Two varieties in that month** (배추, 무): average weighted by survey days, as in §4.5.
 - K is for reference: "시장 가격 ≠ 매입 원가".
 
@@ -540,7 +540,7 @@ The retail reference price is shown **next to the selling price P**, as K is sho
 | Variety | The cost varieties of §4.2. Two varieties in the month (배추, 무): average weighted by survey days, as for K |
 | Garlic | Retail prices are not split by variety, so "깐마늘(국산)" is used (대표품목_16개_확정안 §4) |
 | Grade | 상품. Items without this grade use the grade set in issue #164: 감귤 M과, 포도 L과 |
-| Month | The **same month as K** |
+| Month | The **same month as K**. On the market card, the month of the card (§5.5.3) |
 | Missing | Shown as "-" when K is "-", or when no 유통업체 price was surveyed that month. An older price is not used |
 
 **Unit**
@@ -587,6 +587,25 @@ Rules drafted by 김민지 (main issue #194, 2026-12-28). It tells the MD where 
 
 - **Limit:** the first months of a season are often the most expensive (딸기: the highest month is 2026-11), so a quote received early in the season looks cheap. 배추 and 무 mix different crops.
 - **Before a quote** (§5.2.1; agreed by 김한승, 이선진, and 김민지 in issue #194, 2026-12-31): there is no C, so each K_m is compared with the **regular-price target cost** in whole KRW. Every other rule is the same. The promotion target cost is not compared. Without a regular target cost the comparison is not shown; the range of the 24 months can still be shown, because it does not depend on the price compared. A month below the target cost does not mean the MD can buy at that price, so the "always" sentence of §5.7 stays with the result.
+
+### 5.5.3 Reference Month of the Market Card [Proposed]
+
+Requested by 지혜인; the issue records that 이선진 and 김한승 agreed verbally on 2026-12-31 (be issue #53). The market card (시세 참고) of the target cost screen (§5.2.1) shows the wholesale price, the range of the 24 months, and the retail reference price. With the latest month only, every value of an item without a price in that month was "-" (참외, 포도, and 복숭아 for 2026-11), although KAMIS has prices for earlier months.
+
+| Item | Rule |
+| --- | --- |
+| Months to choose from | The months of the 24-month window (§5.5.2) that have a wholesale price K_m |
+| Starting month | The most recent of them. For an item with a price in the latest month this is the latest month, as before |
+| Wholesale price | K_m of the card's month, calculated as K (§5.5) |
+| Retail reference price | §5.5.1 for the card's month, also the price per kg from the MD's weight. "-" if no 유통업체 price was surveyed that month |
+| Range of the 24 months | Always the window ending at the latest month in the KAMIS data; it does not move with the card's month. It is shown even if the latest month has no price. With n < 6 it is not shown, as in §5.5.2 |
+| No month to choose from | Every value is "-" |
+| Month sent that is not one of them | `invalid`, as in §5.1 |
+| Shown with the card | The **year and month** of the values. If it is not the latest month in the KAMIS data, the fixed wording of §5.7 |
+
+- **Only for this card.** The target cost (§5.2.1), K and P5 (§5.4, §5.5), the comparison over 24 months (§5.5.2), the purchase-price variation (§5.6), and the sourcing grade do not change with the chosen month. They use the latest month in the KAMIS data, and an older price is still not compared with a quote or with the target cost.
+- **Why the wording does not say "out of season":** a month can also be without a price inside the shipping season, because KAMIS did not survey it.
+- **Limit:** an older month is not today's price. For seasonal items the most recent price is from the end of the last season, and the next season can start at a very different price (포도: 11,009 KRW per kg in 2025-07, 6,121 in 2026-10).
 
 ### 5.6 Purchase-Price Variation (reference)
 
@@ -643,6 +662,8 @@ Screens, saved records, and reports that show the result also show these sentenc
 | KAMIS retail reference price: 사과, 감귤, 단감, 참외, 복숭아, 배추, 무, with the weight empty | "개·포기 단위 가격이라 1kg 판매가와 바로 비교할 수 없어요." |
 | KAMIS retail reference price: the same items, with a weight | "내가 넣은 무게로 계산한 1kg 가격이에요." |
 | KAMIS retail reference price: 마늘 | "대형마트 판매가는 품종을 나누지 않아요." |
+| Market card (§5.5.3): the month is not the latest month in the KAMIS data (screen text) **[Proposed]** | "{year}년 {month}월 기준 · {latest_month}월은 KAMIS 도매 조사 가격이 없어요." If the MD chose an older month although the latest month has a price: "{year}년 {month}월 기준이에요. 가장 최근 달은 {latest_year}년 {latest_month}월이에요." |
+| Market card (§5.5.3): always with the choice of a month (screen text) **[Proposed]** | "기준 달은 시세 참고에만 써요. 목표 원가와 견적 비교는 바뀌지 않아요." |
 | Purchase-price variation | "입력한 매입가를 평소 가격으로 보고, 최근 24개월 도매가 변동 폭을 적용한 참고 계산이에요. 매입가를 예측한 값이 아니에요. 시세가 이미 높을 때 받은 견적이면 '높을 때' 값이 실제보다 크게 나올 수 있어요." |
 | Target margin (§5.2.1): both limits (`target_limits`) **[Proposed]** | "할인 한도는 광고비를 쓰지 않을 때, 광고비 한도는 할인하지 않을 때예요. 둘을 더해서 쓸 수 없어요." |
 | Target margin: any discount or advertising limit shown (`target_not_advice`) **[Proposed]** | "쓸 수 있는 한도예요. 이만큼 할인하거나 광고하라는 뜻은 아니에요." |
@@ -689,6 +710,8 @@ One backend function calculates everything (`app/services/simulation.py`, `POST 
 | `notes` | §5.7 sentences that apply, as `{key, text}`; keys `whole`, `all_sold`, `margin` (before fixed cost), `net_margin`, `not_included`, `break_even`, `break_even_price`, `delivery_missing` (only when B is empty), `order`, `market_price`, `cost_range`. Sentences for values that are not shown are left out. Keys for the KAMIS retail reference price are added with its be implementation | - |
 
 **Before a quote** (`POST /v1/simulations/target-plan`, §5.2.1) **[Proposed]**: the request adds `promo_price` (P′) and `promo_ad_cost` (E). `regular` and `promo` each give `max_purchase_price` (target cost) and `break_even_purchase_price`; `promo_gap` is the gap; `market` is the §5.5.2 comparison with the regular target cost. The names follow be PR #45; API_SPEC governs them once 김한승 adds the endpoint.
+
+**Month of the market card** (§5.5.3; be issue #53) **[Proposed]**: the request adds `ym` (`YYYY-MM`, optional; empty gives the starting month). `overview` adds `ym` (the month used), `latest_ym` (the latest month in the KAMIS data), and `months` (the months to choose from). `overview.wholesale_latest` and `overview.retail`, also its `per_kg`, are the values of `ym`. Every field outside `overview` is the same for any `ym`. The names are a proposal by 지혜인; 김한승 decides them in API_SPEC.
 
 BS02 and KAMIS values are read through the existing read-only queries (`app/repositories/marts.py`).
 
@@ -854,6 +877,22 @@ K in T9, T10, and B3–B6 is an example. Tests pass a fixed K.
 | R14 | w = 0, −1, or 0.1234 | `invalid` |
 | R15 | R8 with and without w | Results and review points do not change |
 
+**Reference month of the market card (§5.5.3)** **[Proposed]**
+
+Calculated from the KAMIS marts with data to 2026-11. Prices before rounding are compared; the table shows one decimal.
+
+| # | Condition | Expected |
+| --- | --- | --- |
+| RM1 | 참외, no month sent | 2026-08: wholesale 4,305.9 KRW per kg, retail 17,993.1 KRW per 10개; range 2,886.0 (2026-07) to 8,946.3 (2025-04), n 12 |
+| RM2 | 포도, no month sent | 2026-10: wholesale 6,121.3 KRW per kg, retail 7,939.6 KRW per kg; range 6,121.3 (2026-10) to 11,009.3 (2025-07), n 8 |
+| RM3 | 복숭아, no month sent | 2026-09: wholesale 5,112.5 KRW per kg, retail 18,928.5 KRW per 10개; range 5,112.5 (2026-09) to 7,197.3 (2025-07), n 6 (the minimum) |
+| RM4 | 양파, no month sent | 2026-11, the latest month: 1,326.4 KRW per kg, as before 0.22 |
+| RM5 | 참외 of RM1, w = 0.35 | 5,140.9 KRW per kg |
+| RM6 | 감자, month 2025-05 (no 유통업체 price) | Wholesale price shown, retail "-" |
+| RM7 | 참외, month 2026-11, or any item with a month outside the window | `invalid` |
+| RM8 | 사과 with a target cost, month 2026-02 and then 2026-11 | Only the card changes. Target cost, K, P5, and the comparison over 24 months are the same |
+| RM9 | 참외 with a target cost, no month sent | The comparison over 24 months is still not shown, reason (1) of §5.5.2 (H7) |
+
 Prices in R1–R4 are examples. Tests pass fixed prices.
 
 ## 6. Open Items
@@ -874,11 +913,12 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 12 | Simulation screen composition and wording (§5.7), then React implementation | 이선진, 지혜인 (React) | 2026-12-23 |
 | 13 | KAMIS retail reference price (§5.5.1): mart table and load (김민지), API fields and API_SPEC §3.1 (김한승, after the mart is merged), screen (이선진, 지혜인) | As listed | To be agreed in issue #164 |
 | 14 | Commission, shipping, and packaging (§5.1–§5.9): names agreed 2026-12-21 (issue #164); calculation function and unit tests in be, API_SPEC §3.1, then the screen | 이선진 (function), 김한승 (API), 지혜인 (React) | 2026-12-31 |
-| 15 | Retail reference price per kg from the MD's weight (§5.5.1): API fields after item 13 (김한승), then the screen (지혜인). If it is not ready by the 2026-12-31 freeze, only the KAMIS unit is shown | 김한승, 지혜인 | 2026-12-31 |
+| 15 | Retail reference price per kg from the MD's weight (§5.5.1): API fields after item 13 (김한승), then the screen (지혜인). The server part is merged. The input is in fe PR #98 (이선진), to be reviewed by 지혜인; without it only the KAMIS unit is shown | 이선진, 지혜인 | At the latest 2027-01-04 18:00 |
 | 16 | P1 for an empty source (§5.4): condition, unit tests B7–B9, and API_SPEC §3.1 (김한승), then the P1 sentence on the screen, "출처가 내 추정이거나 비어 있어요" (지혜인) | 김한승, 지혜인 | 2026-12-31 |
 | 17 | Target margin and target cost (§5.2.1), 24 months of wholesale prices (§5.5.2), and expected profit in §5.6 (issue #194): agreement on this version, function and API_SPEC §3.1, then the screen | 이선진 (formulas, function), 김한승 (review, API_SPEC), 지혜인 (React) | 2026-12-31 |
 | 18 | Target cost before a quote (§5.2.1, §5.5.2; issue #194): advertising cost E in `target-plan` with unit tests A1–A8 and API_SPEC (김한승, be PR #45), then the screen (지혜인, fe PR #94) | 김한승, 지혜인 | 2026-12-31, at the latest 2027-01-04 18:00 (issue #194) |
 | 19 | Promotion advertising cost in the results at the promotion price (§5.2.1): `promo_ad_cost` in `POST /v1/simulations` with unit tests AD1–AD4, API_SPEC §3.1, then the screen (③ comparison and the detail view send it with P′) | 이선진 (function), 김한승 (review, API_SPEC), 지혜인 (React) | At the latest 2027-01-04 18:00 (issue #194) |
+| 20 | Reference month of the market card (§5.5.3): `ym` in `target-plan` with unit tests RM1–RM9 and API_SPEC (김한승, be issue #53), then the screen (지혜인) and the month for the weight input of fe PR #98 (이선진). If it is not ready, the card stays on the latest month and shows the reason beside "-" | 김한승, 지혜인, 이선진 | At the latest 2027-01-04 18:00 |
 
 ---
 
@@ -907,3 +947,4 @@ Prices in R1–R4 are examples. Tests pass fixed prices.
 | 0.19 | 2026-12-29 | 이선진 | §5.1 starting values of S and G now have a source (issue #194; agreed by 김민지 and 지혜인): S 3,000 → 5,700 KRW (수박 4,700) and G 1,000 → 1,700 KRW, with the weight band, size, check date, and limits. §5.7 one screen text about the counter price (김민지). Formulas, fields, and test cases unchanged: the 3,000 and 1,000 KRW in §5.9 are made-up inputs, not starting values. |
 | 0.20 | 2026-12-31 | 이선진 | **[Proposed]** (issue #194) §5.2.1 target cost before a quote at the regular and the promotion price, with the promotion advertising cost E spread over Q like fixed cost (김한승; agreed by 이선진), rounding (§5.3), output names (§5.8), test cases A1–A8 and H9–H10 (§5.9), and §6 item 18. §5.5.2 and §5.7 before a quote the 24 months are compared with the regular target cost (김한승; agreed by 이선진 and 김민지). §5.8 "not implemented yet" removed for fields that are now in be. Existing formulas, results, and test cases unchanged. |
 | 0.21 | 2026-12-31 | 이선진 | **[Proposed]** (issue #194) §5.2.1 the promotion advertising cost E also counts in the results at the promotion price, so the target cost before a quote and the margin rate after it agree; until 0.20 it was used only before a quote. Rounding (§5.3), wording (§5.7), `promo_ad_cost`, `unit_breakdown.promo_ad`, and formula version `BS03-0.4` (§5.8), test cases AD1–AD4 (§5.9), and §6 item 19. Without E no result, wording, or test case changes. |
+| 0.22 | 2026-12-31 | 이선진 | **[Proposed]** (be issue #53) New §5.5.3: the MD can choose the month of the market card on the target cost screen; it starts at the most recent month with a wholesale price, so 참외, 포도, and 복숭아 no longer show only "-" out of season. The chosen month is used for the card only. Wording (§5.7), `ym`, `latest_ym`, and `months` (§5.8), test cases RM1–RM9 (§5.9), and §6 items 15 and 20. No formula, result, review point, or existing test case changes. |
