@@ -450,7 +450,7 @@ Proposed by 김한승 (main issue #194, 2026-12-29). With a target margin rate m
 
 | Symbol | Input | Unit | Validation |
 | --- | --- | --- | --- |
-| P′ | Promotion price (행사가) | KRW per base unit | Integer ≥ 1, below P |
+| P′ | Promotion price (행사가) | KRW per base unit | Integer ≥ 1. P′ ≥ P is not an input error (422): only the promotion values are left out (see the cases below) |
 | E | Promotion advertising cost (행사 광고비): the total our company pays for this promotion | KRW | Integer ≥ 0 |
 
 | Output | Formula |
